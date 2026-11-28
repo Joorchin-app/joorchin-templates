@@ -1,8 +1,9 @@
 # Repository provisioning contract v1
 
-These files are inputs for Joorchin's Git/source and full-bundle importers:
+The root project is native (`runtime: "native"`) with a server-verified scaffold
+revision. The separate BYF starter declares `runtime: "byf"`. These files are inputs for Joorchin's Git/source and full-bundle importers:
 
-- `joorchin/project.json`: `{ "contractVersion": 1 }`.
+- `joorchin/project.json`: contract version, runtime and native scaffold revision.
 - `joorchin/models.json`: an array of canonical `{name, schemaDefinition}` entries.
 - `joorchin/assets.json`: a map from stable keys to `{file: "public/images/hero.webp"}`.
 
@@ -56,7 +57,7 @@ Ordinary favicon/font assets can remain static.
 
 On import, Joorchin validates image bytes, uploads through the asset service,
 bills the app owner's storage, and writes `src/joorchin-assets.generated.json`.
-The helper uses the client SDK's app-scoped asset endpoint when an app ID exists.
+The helper uses the app-scoped asset endpoint when an app ID exists.
 A missing or foreign-app mapping is an error, never a local-image fallback.
 Never author or commit destination asset IDs. The checked-in empty mapping exists
 only to let the project build before import; Joorchin always replaces it.
@@ -74,9 +75,20 @@ imports do not imply atomic rollback or automatic publication.
 full outer bundle with `manifest.json`, `app.json`, `entities.json`, and nested
 `source.tar.gz`. Models come from the same checked declarations; local images travel
 inside source and are ingested at the destination. The exporter never fabricates
-Joorchin storage records. Full bundles preserve BYF mode on supported servers.
+Joorchin storage records. Full bundles preserve their declared website/BYF mode. Native source goes into website apps.
 
 Source archives: 64 MiB compressed, 256 MiB unpacked, 20,000 files. Full bundles:
 256 MiB overall. Neither package includes credentials, dependencies, build output,
 customer records, users or merchant settings. Required plugins and external
 credentials must be configured separately in Joorchin.
+
+## Mandatory compatibility
+
+Source/Git imports require a contract and a compatible Vite/React project. Native
+imports verify protected bytes against the server's canonical manifest, not a
+manifest supplied by the repository. A runtime/destination mismatch is rejected.
+Next.js/SQL server dependencies, API route trees, missing entries/lockfiles, changed
+native scripts, missing/undeclared images and direct image paths fail validation.
+Full-bundle validation runs before app creation. Legacy full bundles without a
+repository contract still undergo frontend runtime validation. These structural
+checks supplement the real build and rendered/business-flow acceptance checks.

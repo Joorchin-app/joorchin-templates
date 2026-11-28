@@ -1,13 +1,23 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { create, list } from "tar";
 import { statSync } from "node:fs";
 import { resolve } from "node:path";
+import { validateRepositoryCompatibility } from "../joorchin/contracts/compatibility.mjs";
 import { readProject } from "./project-contract.mjs";
 
 readProject();
+const errors = validateRepositoryCompatibility(process.cwd());
+if (errors.length) throw new Error(errors.join("\n"));
+for (const base of ["/", "/app/joorchin-compat/"]) {
+  execFileSync("pnpm", ["build"], { stdio: "inherit", env: { ...process.env, VITE_BASE: base } });
+  const html = readFileSync("dist/index.html", "utf8");
+  if (!html.includes(`src="${base}assets/`)) throw new Error(`Built entry does not respect ${base}`);
+}
 const out = resolve(process.argv[2] || "joorchin-source.tar.gz");
 if (!out.endsWith(".tar.gz")) throw new Error("Output must end in .tar.gz");
-const skip = new Set(["node_modules", "dist", ".git", "coverage", ".DS_Store"]);
+const skip = new Set(["node_modules", "dist", ".git", "coverage", ".DS_Store", "starters"]);
 const filter = (path) => !path.split("/").some((part) => skip.has(part) || /^\.env(?:\.|$)/.test(part)) && !path.endsWith(".tar.gz");
 await create({ file: out, gzip: true, portable: true, noMtime: true, noPax: true,
   filter: (path, stat) => {

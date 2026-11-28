@@ -1,16 +1,9 @@
-# Joorchin integration notes (fill this in per app)
+# App integration notes
 
-| Item | Value |
-|---|---|
-| Joorchin app ID | injected as `VITE_APP_ID` at build; do not hardcode |
-| API origin | default from client-sdk; override only via `VITE_JOORCHIN_SERVER_URL` and state which environment (dev `joorchin.site` / prod `joorchin.ai`) |
-| Plugins required | e.g. `bookings` (list them) |
-| Models / entities used | list names and fields |
-| Customer vs staff auth | which surface each page uses |
-| Test data needed | what the owner must create in Joorchin to exercise the app |
-
-Import provisions models from `joorchin/models.json` and images declared in
-`joorchin/assets.json` when `joorchin/project.json` opts into contract v1.
-Source import does not install plugins, create seed records, configure merchant
-credentials or restore app settings. Those remain separate owner operations.
-See `docs/REPOSITORY_CONTRACT.md` for supported importer requirements.
+Default: native website app; author pages in src/pages/*.jsx and use delivered SDKs.
+Record required plugins, model names/fields, visitor/staff audiences and test flows.
+Models/images are provisioned at import. Plugins, records and credentials are not.
+The external Vite adapter leaves the protected platform config unchanged and
+removes its test identity for standalone development. Set JOORCHIN_LOCAL_API_URL
+to your local Core origin to proxy `/api/v1` during local testing; it is never an
+API credential. Hosted previews use the ordinary platform Vite config and identity.

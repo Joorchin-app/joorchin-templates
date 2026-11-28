@@ -24,7 +24,7 @@ try {
     sourceChecksum: checksum,
     notes: "External repository bundle; declared images are ingested by the repository contract on import."
   };
-  for (const [name, value] of Object.entries({ manifest, app: { name: packageJson.name, appMode: "byf" }, entities: project.models })) {
+  for (const [name, value] of Object.entries({ manifest, app: { name: packageJson.name, appMode: project.project.runtime === "native" ? "website" : "byf" }, entities: project.models })) {
     writeFileSync(join(dir, `${name}.json`), JSON.stringify(value) + "\n");
   }
   await create({ file: out, cwd: dir, gzip: true, portable: true, noMtime: true, noPax: true },

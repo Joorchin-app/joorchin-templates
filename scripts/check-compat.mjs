@@ -5,7 +5,10 @@
 import { readFileSync, readdirSync, lstatSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import { readProject } from "./project-contract.mjs";
+
 const root = process.cwd();
+readProject(root);
 const SKIP = new Set(["node_modules", "dist", ".git", "coverage"]);
 const results = [];
 const add = (gate, ok, msg) => results.push({ gate, ok, msg });
@@ -47,6 +50,8 @@ add("identity", appIdOk, "source reads VITE_APP_ID (Joorchin injects this name)"
 const bad = [];
 for (const f of src) {
   const t = read(f);
+  if (rel(f) !== "src/lib/images.ts" && /["'`]\/?(?:\.\.?\/)*(?:public\/)?images\//.test(t))
+    bad.push(`${rel(f)}: direct managed image reference (use image(key))`);
   if (/(?:src|href)=["'`]\/(?!\/)[^"'`]*["'`]/.test(t) && rel(f) !== "index.html")
     bad.push(`${rel(f)}: root-absolute src/href (use BASE_URL / asset())`);
   if (/url\(\s*["']?\/(?!\/)/.test(t)) bad.push(`${rel(f)}: root-absolute css url()`);

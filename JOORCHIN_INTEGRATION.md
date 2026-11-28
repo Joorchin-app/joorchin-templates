@@ -9,5 +9,8 @@
 | Customer vs staff auth | which surface each page uses |
 | Test data needed | what the owner must create in Joorchin to exercise the app |
 
-Source import does NOT install plugins, migrate data, configure merchant
-credentials or restore app settings. Those are done in Joorchin by the owner.
+Import provisions models from `joorchin/models.json` and images declared in
+`joorchin/assets.json` when `joorchin/project.json` opts into contract v1.
+Source import does not install plugins, create seed records, configure merchant
+credentials or restore app settings. Those remain separate owner operations.
+See `docs/REPOSITORY_CONTRACT.md` for supported importer requirements.

@@ -4,7 +4,7 @@
 Use **Bring your frontend** (`appMode: 'byf'`). It preserves the customer's
 React/TS source and hosts it with Joorchin's preview/publish runtime. Do not
 convert external apps into native generated-site projects just to host them.
-This repository (J-T) is the tested starting point for the AI builder.
+See `REPOSITORY_CONTRACT.md` for declared schema/image provisioning and importer requirements.
 
 ## Steps
 1. Create your repo from this template ("Use this template") or fork it.
@@ -20,15 +20,15 @@ This repository (J-T) is the tested starting point for the AI builder.
 7. Wait for the import job to finish. `partial` = source applied, preview not
    working: NOT accepted. Even `succeeded`/`ready` must be followed by opening
    the preview and confirming the app renders (see FINDINGS #6).
-8. Install required plugins / create test data in Joorchin. Source import does
-   not do this. Publish is a separate action.
+8. Import creates declared models and managed images on supported servers.
+   Install required plugins / create test data separately. Publish is separate.
 9. Later edits: change the branch, merge, then refresh/re-upload in Joorchin.
    Repo pushes do not auto-deploy.
 
 ## Import paths (do not mix up)
 | Path | Use for |
 |---|---|
-| Full Joorchin app bundle | Round-trip of an existing Joorchin app. Do not hand-craft. |
+| Full Joorchin app bundle | Existing Joorchin exports or `pnpm export:bundle`; schemas and images are provisioned on supported servers. |
 | **Source upload / Git (BYF)** | External builders. Replaces workspace source; platform only heals `.npmrc` and `Dockerfile.prod`. |
 | Native generated-site | Managed runtime (`be/vps/generated-site`); platform owns entry files, pages are `src/pages/**/*.jsx`. Not what an external `App.tsx` app is. A native overlay import does not exist yet. |
 

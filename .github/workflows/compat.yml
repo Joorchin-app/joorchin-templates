@@ -9,6 +9,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm build
       - run: VITE_BASE=/app/test-app/ pnpm build
@@ -16,3 +17,10 @@ jobs:
         run: grep -q 'src="/app/test-app/' dist/index.html
       - run: pnpm check:joorchin
       - run: pnpm export:joorchin joorchin-source.tar.gz
+      - run: pnpm export:bundle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joorchin-imports
+          path: |
+            joorchin-source.tar.gz
+            joorchin-app.tar.gz

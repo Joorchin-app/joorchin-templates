@@ -23,16 +23,26 @@ are the integration contract.
 9. Keep `js-tiktoken` in dependencies (the published client-sdk 0.3.x imports
    it without declaring it).
 
+## Models and images
+Read `docs/REPOSITORY_CONTRACT.md`. Author canonical models and permissions in
+`joorchin/models.json`, with owner-facing labels/descriptions. Put images under
+`public/images/`, declare stable keys in `joorchin/assets.json`, and reference them
+through `image()` from `src/lib/images.ts`. Do not import managed image files or
+hardcode image URLs. Never edit the generated destination asset map.
+Use `pnpm export:bundle` for a full app bundle; it is distinct from source upload.
+
 ## Before you finish
 ```bash
 pnpm install --frozen-lockfile
+pnpm test
 pnpm typecheck
 pnpm build
 VITE_BASE=/app/test-app/ pnpm build   # then check asset URLs begin with /app/test-app/
 pnpm check:joorchin
-pnpm export:joorchin                  # writes joorchin-source.tar.gz
+pnpm export:joorchin                  # source upload
+pnpm export:bundle                    # full app bundle
 ```
 Report real results and any failure. A green build is not "production ready":
-plugins, backend data and preview acceptance are set up in Joorchin itself.
+models/images are provisioned at import; plugins, records and preview acceptance need separate verification.
 
 See `JOORCHIN_INTEGRATION.md` for what to record, `examples/` for API usage.

@@ -18,3 +18,12 @@
 
 Until P1 is fixed, the template is a correct source package but a BYF app with
 any npm dependency will not render in the dev preview.
+
+## Repository provisioning revision
+
+This revision adds contract-v1 model/image declarations, SDK image resolution,
+full-bundle export, and local contract tests. A fresh local Joorchin integration
+test with the actual J-T bundle verified persisted models/records, tenant-scoped
+asset delivery, repeated-import reuse and cross-app asset denial. The test uses a
+disposable database and an in-process VPS receiver; it does not certify a deployed
+Studio import, a real VPS preview container, or production acceptance.

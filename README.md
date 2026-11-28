@@ -1,19 +1,24 @@
-# J-T: Joorchin BYF template
+# J-T: Joorchin external-agent starter
 
-A tested starting point for building an app with an external AI builder (Arena,
-Lovable, Bolt, etc.) and importing it into Joorchin as a **Bring your frontend**
-(`appMode: byf`) app.
+Give this repository to an agent without access to Joorchin's private repository.
+It can build a Vite/React site, declare its data models, and add local images.
+Joorchin provisions the declared models and ingests images during import.
 
-## Use it
-1. Click **Use this template** on GitHub (new independent repo) or fork it.
-2. Connect that repo to your AI builder before generating.
-3. Prompt: see [`docs/ARENA_PROMPT.md`](docs/ARENA_PROMPT.md).
-4. Run the checks in [`START_HERE.md`](START_HERE.md); CI runs them on every push.
-5. In Joorchin Studio: **Bring my own frontend** -> create app -> Source settings ->
-   connect GitHub, or upload `joorchin-source.tar.gz` from `pnpm export:joorchin`.
-6. Wait for the preview to be *ready* (a `partial` import is not accepted).
+**Requires the repository-contract importer in Joorchin.** This feature is being
+validated locally; older deployed servers do not provision these declarations.
 
-## Docs
-- [`docs/FLOW.md`](docs/FLOW.md): the full flow, import paths, limits
-- [`docs/FINDINGS.md`](docs/FINDINGS.md): defects found in a real Arena export and their fixes
-- [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md): what was verified and what is still open
+1. Use this template and ask the agent to read `AGENTS.md` and `docs/REPOSITORY_CONTRACT.md`.
+2. Build the site. Define models in `joorchin/models.json`; put raster images in
+   `public/images/`, name them in `joorchin/assets.json`, and use `image(key)`.
+3. Run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm typecheck`,
+   `pnpm build`, and `pnpm check:joorchin`.
+4. Import using either route:
+   - Create a BYF app in Studio and connect this Git repository, or upload
+     `joorchin-source.tar.gz` from `pnpm export:joorchin`.
+   - Run `pnpm export:bundle` and import `joorchin-app.tar.gz` using Joorchin's
+     full-app bundle importer (platform-admin operation).
+5. Verify the import reports ready, open the preview, and exercise real writes.
+
+Both routes consume the same model/image declarations. Publish is a separate action.
+See [the contract](docs/REPOSITORY_CONTRACT.md), [agent prompt](docs/ARENA_PROMPT.md),
+and [integration checklist](JOORCHIN_INTEGRATION.md).

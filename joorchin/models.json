@@ -1,0 +1,139 @@
+[
+  {
+    "name": "booking",
+    "schemaDefinition": {
+      "label": "رزرو کلاس",
+      "description": "درخواست‌های رزرو کلاس آزمایشی و عضویت که از سایت ثبت می‌شوند",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "full_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام کامل",
+          "description": "نام و نام خانوادگی متقاضی"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "label": "ایمیل",
+          "description": "نشانی ایمیل برای ارسال تأیید رزرو"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تلفن",
+          "description": "شماره تماس متقاضی (اختیاری)"
+        },
+        "class_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "label": "شناسه کلاس",
+          "description": "کلاس انتخاب‌شده، مثلاً burn45"
+        },
+        "class_name": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام کلاس",
+          "description": "نام نمایشی کلاس در زمان ثبت رزرو"
+        },
+        "session_date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "label": "تاریخ جلسه",
+          "description": "تاریخ برگزاری جلسه به‌صورت YYYY-MM-DD"
+        },
+        "session_time": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "label": "ساعت شروع",
+          "description": "ساعت شروع جلسه به‌صورت HH:MM"
+        },
+        "coach_id": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "مربی",
+          "description": "شناسه مربی جلسه انتخاب‌شده"
+        },
+        "plan": {
+          "type": "string",
+          "maxLength": 20,
+          "enum": ["trial", "dropin", "monthly", "unlimited"],
+          "label": "طرح مورد علاقه",
+          "description": "طرح عضویتی که متقاضی بیشتر به آن علاقه دارد"
+        },
+        "experience": {
+          "type": "string",
+          "maxLength": 20,
+          "enum": ["new", "some", "regular"],
+          "label": "سطح تجربه",
+          "description": "میزان تجربه ورزشی متقاضی"
+        },
+        "goals": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "اهداف",
+          "description": "اهداف انتخاب‌شده با ویرگول از هم جدا شده‌اند"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "یادداشت",
+          "description": "آسیب‌دیدگی یا توضیحات تکمیلی متقاضی"
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 5,
+          "enum": ["en", "fa"],
+          "label": "زبان سایت",
+          "description": "زبانی که متقاضی هنگام ثبت رزرو انتخاب کرده بود"
+        },
+        "waiver_accepted": {
+          "type": "boolean",
+          "label": "پذیرش تعهدنامه",
+          "description": "آیا متقاضی تعهدنامه و قوانین باشگاه را پذیرفته است"
+        }
+      },
+      "required": ["full_name", "email", "class_id", "session_date", "session_time", "waiver_accepted"]
+    }
+  },
+  {
+    "name": "subscriber",
+    "schemaDefinition": {
+      "label": "مشترکان خبرنامه",
+      "description": "نشانی ایمیل کسانی که برای دریافت خبرنامه ثبت‌نام کرده‌اند",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "label": "ایمیل",
+          "description": "نشانی ایمیل مشترک خبرنامه"
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 5,
+          "enum": ["en", "fa"],
+          "label": "زبان سایت",
+          "description": "زبانی که مشترک هنگام ثبت‌نام استفاده می‌کرد"
+        }
+      },
+      "required": ["email"]
+    }
+  }
+]

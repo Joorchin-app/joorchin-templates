@@ -1,0 +1,83 @@
+[
+  {
+    "name": "appointmentrequest",
+    "schemaDefinition": {
+      "label": "درخواست‌های وقت سالن ماه",
+      "description": "درخواست‌های مراجعه؛ تا تأیید تیم سالن، وقت قطعی محسوب نمی‌شوند. اطلاعات تماس خصوصی است.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام درخواست‌کننده وقت",
+          "minLength": 1
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "label": "شماره تماس",
+          "description": "شماره تماس برای هماهنگی و تأیید وقت",
+          "minLength": 1
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 10,
+          "label": "تاریخ دلخواه",
+          "description": "تاریخ پیشنهادی به قالب میلادی YYYY-MM-DD",
+          "minLength": 1
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 5,
+          "label": "ساعت دلخواه",
+          "description": "ساعت پیشنهادی مراجعه",
+          "minLength": 1
+        },
+        "treatment": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "خدمت",
+          "description": "خدمت یا مشاوره درخواستی",
+          "minLength": 1
+        },
+        "artist": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "هنرمند",
+          "description": "هنرمند دلخواه یا بدون ترجیح",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "توضیحات",
+          "description": "توضیحات اختیاری درخواست‌کننده"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 2,
+          "label": "زبان",
+          "description": "زبان انتخابی درخواست‌کننده، en یا fa",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "preferredDate",
+        "preferredTime",
+        "treatment",
+        "artist",
+        "language"
+      ]
+    }
+  }
+]

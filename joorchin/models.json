@@ -1,0 +1,147 @@
+[
+  {
+    "name": "booking",
+    "schemaDefinition": {
+      "label": "رزرو کلاس (Class bookings)",
+      "description": "درخواست‌های رزرو کلاس رایگان از فرم سایت. شامل اطلاعات تماس بازدیدکننده است و فقط از طریق پنل قابل مشاهده است.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام (Name)",
+          "description": "نام و نام خانوادگی بازدیدکننده"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "label": "ایمیل (Email)",
+          "description": "ایمیل برای ارسال تأییدیه رزرو"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "موبایل (Phone)",
+          "description": "شماره تماس اختیاری"
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "label": "کلاس (Class)",
+          "description": "نام کلاس انتخاب‌شده"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "label": "شناسه جلسه (Session)",
+          "description": "شناسه جلسه هفتگی، مثل 1-1800 (سه‌شنبه ۱۸:۰۰)"
+        },
+        "sessionLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "زمان جلسه (When)",
+          "description": "تاریخ و ساعت جلسه به زبان بازدیدکننده"
+        },
+        "experience": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "سطح تجربه (Experience)",
+          "description": "new / some / regular"
+        },
+        "goals": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "اهداف (Goals)",
+          "description": "اهداف انتخاب‌شده با ویرگول جدا شده‌اند"
+        },
+        "plan": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "پلن مورد نظر (Plan)",
+          "description": "trial / dropin / monthly / unlimited"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "یادداشت (Notes)",
+          "description": "آسیب‌ها یا نکاتی که مربی باید بداند"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 8,
+          "label": "زبان (Language)",
+          "description": "زبان سایت هنگام ثبت: en یا fa"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "className",
+        "sessionId",
+        "sessionLabel"
+      ],
+      "exampleRecord": {
+        "name": "Alex Rivera",
+        "email": "alex@email.com",
+        "phone": "(555) 123-4567",
+        "className": "Burn 45",
+        "sessionId": "1-1800",
+        "sessionLabel": "Tue, Jan 14 · 6:00 PM",
+        "experience": "new",
+        "goals": "Lose fat, Build strength",
+        "plan": "trial",
+        "notes": "",
+        "language": "en"
+      }
+    }
+  },
+  {
+    "name": "subscriber",
+    "schemaDefinition": {
+      "label": "خبرنامه (Newsletter)",
+      "description": "ایمیل‌های عضو‌شده در خبرنامه هفتگی. فقط از طریق پنل قابل مشاهده است.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "label": "ایمیل (Email)",
+          "description": "ایمیل عضو خبرنامه"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 8,
+          "label": "زبان (Language)",
+          "description": "زبان سایت هنگام ثبت: en یا fa"
+        }
+      },
+      "required": [
+        "email"
+      ],
+      "exampleRecord": {
+        "email": "you@email.com",
+        "language": "en"
+      }
+    }
+  }
+]

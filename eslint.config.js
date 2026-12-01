@@ -35,7 +35,6 @@ export default defineConfig([
       'src/App.jsx',
       'src/components/JoorchinBuiltBy.jsx',
       'src/components/ThemeToggle.jsx',
-      'src/pwa/InstallPage.jsx',
       'src/pwa/PwaInstallBanner.jsx',
     ],
     rules: {

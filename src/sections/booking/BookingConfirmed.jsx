@@ -1,9 +1,8 @@
 /**
  * Booking confirmation summary — shows the reserved slot window plus the
- * `customerName` / `customerEmail` / `notes` that were actually submitted
- * (the booking entity has no service/price/phone fields).
+ * `customerName` / `customerPhone` / `customerEmail` / `notes` that were submitted.
  */
-import { CheckCircle, Calendar, Clock, User, Mail, MessageSquare } from 'lucide-react';
+import { CheckCircle, Calendar, Clock, User, Phone, Mail, MessageSquare } from 'lucide-react';
 import { formatSlotDate, formatSlotRange } from './slot-utils';
 
 const CONFIRMED_DATE_FORMAT = {
@@ -55,6 +54,11 @@ export function BookingConfirmed({
             icon={<User className="h-5 w-5" />}
             label="نام"
             value={formData.customerName}
+          />
+          <Row
+            icon={<Phone className="h-5 w-5" />}
+            label="شماره تماس"
+            value={formData.customerPhone}
           />
           <Row
             icon={<Mail className="h-5 w-5" />}

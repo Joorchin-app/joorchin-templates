@@ -3,127 +3,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #f1f1f1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b9c2bf;
+  background: #bdbdbd;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8f9a96;
-}
-
-/* Cheque app */
-.cheque-app {
-  min-height: 100dvh;
-  background: #f6f8f7;
-  color: #10231f;
-}
-
-.cheque-heading,
-h1,
-h2,
-h3 {
-  font-family: var(--font-heading), "Estedad", system-ui, sans-serif;
-}
-
-body {
-  font-family: var(--font-body), "Vazirmatn", system-ui, sans-serif;
-}
-
-.cheque-bell button {
-  min-width: 44px;
-  min-height: 44px;
-}
-
-.cheque-num {
-  font-variant-numeric: tabular-nums;
-  unicode-bidi: plaintext;
-}
-
-.cheque-bottom-bar {
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-.cheque-field {
-  display: block;
-  width: 100%;
-  min-height: 44px;
-  border: 1px solid #8a9693;
-  border-radius: 10px;
-  background: #fff;
-  padding: 0.5rem 0.75rem;
-  font: inherit;
-  color: inherit;
-}
-
-.cheque-field:focus-visible {
-  outline: 2px solid #0e5e55;
-  outline-offset: 2px;
-}
-
-.cheque-field[aria-invalid="true"] {
-  border-color: #b42318;
-}
-
-.cheque-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: background-color 120ms ease, opacity 120ms ease;
-}
-
-.cheque-btn:focus-visible {
-  outline: 2px solid #0e5e55;
-  outline-offset: 2px;
-}
-
-.cheque-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.cheque-btn-primary {
-  background: #0e5e55;
-  color: #fff;
-}
-
-.cheque-btn-primary:hover:not(:disabled) {
-  background: #0a4a43;
-}
-
-.cheque-btn-outline {
-  background: #fff;
-  border-color: #8a9693;
-  color: #10231f;
-}
-
-.cheque-btn-outline:hover:not(:disabled) {
-  background: #eef2f1;
-}
-
-.cheque-btn-danger {
-  background: #fff;
-  border-color: #b42318;
-  color: #b42318;
-}
-
-.cheque-btn-danger:hover:not(:disabled) {
-  background: #fdecea;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cheque-btn {
-    transition: none;
-  }
+  background: #9e9e9e;
 }

@@ -1,10 +1,10 @@
 /**
  * Booking contact details — fields match the bookings plugin `booking` entity:
- * `customerName` (required), `customerEmail` (optional), `notes` (optional).
- * No phone / reminder fields — they do not exist on the booking entity.
+ * `customerName` (required), `customerPhone` (optional/recommended for SMS),
+ * `customerEmail` (optional), `notes` (optional).
  * Controlled: pass `formData` + `onChange`.
  */
-import { User, Mail, MessageSquare } from 'lucide-react';
+import { User, Phone, Mail, MessageSquare } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -13,7 +13,7 @@ export function BookingDetailsForm({
   formData = {},
   onChange,
   title = 'اطلاعات شما',
-  subtitle = 'برای ثبت رزرو، نام خود را وارد کنید',
+  subtitle = 'برای ثبت رزرو، اطلاعات تماس خود را وارد کنید',
 }) {
   const update = (patch) => onChange?.({ ...formData, ...patch });
 
@@ -42,6 +42,25 @@ export function BookingDetailsForm({
             placeholder="نام کامل"
             required
             className="border-input focus-visible:ring-brand-500"
+          />
+        </div>
+
+        <div>
+          <Label
+            htmlFor="booking-customer-phone"
+            className="mb-2 flex items-center gap-2 text-ink"
+          >
+            <Phone className="h-4 w-4 text-brand-500" />
+            شماره موبایل
+          </Label>
+          <Input
+            id="booking-customer-phone"
+            type="tel"
+            value={formData.customerPhone ?? ''}
+            onChange={(e) => update({ customerPhone: e.target.value })}
+            placeholder="۰۹۱۲۰۰۰۰۰۰۰"
+            className="border-input focus-visible:ring-brand-500"
+            dir="ltr"
           />
         </div>
 

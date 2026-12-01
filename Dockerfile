@@ -1,4 +1,5 @@
-FROM node:20-alpine
+ARG NODE_IMAGE=node:20-alpine
+FROM ${NODE_IMAGE}
 
 WORKDIR /app
 
@@ -29,7 +30,7 @@ ENV APP_DEPS=/opt/app-deps
 ENV PNPM_BAKED_STORE=/opt/pnpm-store
 
 # Copy package files
-COPY package.json pnpm-lock.yaml* ./
+COPY package.json pnpm-lock.yaml* pnpm-workspace.yaml deepmerge@4.3.1.patch ./
 ARG NPM_REGISTRY=
 # `--registry` / `NPM_REGISTRY` point at npmjs or the in-cluster pull-through
 # cache; neither hosts `@joorchin/*`. Configure the scope explicitly instead of
@@ -39,16 +40,12 @@ ARG JOORCHIN_NPM_REGISTRY=
 # Install dependencies (non-frozen so it tolerates lockfile drift). Keep the
 # store too: the incremental-install fallback (agent added a dep the image
 # doesn't carry) can then resolve everything else without hitting the registry.
-# pnpm install retries: the Iran npm route drops/corrupts tarballs.
+# Mirror failover happens inside Verdaccio; run a single install attempt.
+# Write config without pnpm: its launcher must resolve the native binary first.
 RUN set -eux; \
-    if [ -n "$NPM_REGISTRY" ]; then pnpm config set registry "$NPM_REGISTRY"; fi; \
-    if [ -n "$JOORCHIN_NPM_REGISTRY" ]; then pnpm config set @joorchin:registry "$JOORCHIN_NPM_REGISTRY"; fi; \
-    for i in 1 2 3 4 5; do \
-      if pnpm install --ignore-scripts --store-dir="$PNPM_BAKED_STORE"; then break; fi; \
-      echo "pnpm install attempt ${i} failed, retrying in 5s"; \
-      [ "${i}" = "5" ] && { echo "pnpm install failed after 5 attempts"; exit 1; }; \
-      sleep 5; \
-    done; \
+    if [ -n "$NPM_REGISTRY" ]; then printf 'registry=%s\n' "$NPM_REGISTRY" >> .npmrc; fi; \
+    if [ -n "$JOORCHIN_NPM_REGISTRY" ]; then printf '@joorchin:registry=%s\n' "$JOORCHIN_NPM_REGISTRY" >> .npmrc; fi; \
+    pnpm install --ignore-scripts --store-dir="$PNPM_BAKED_STORE"; \
     mkdir -p "$APP_DEPS"; \
     cp -al /app/node_modules "$APP_DEPS/node_modules"; \
     cp -a /app/package.json "$APP_DEPS/"; \

@@ -1,151 +1,71 @@
 import * as React from "react";
+import * as MenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { Check } from "lucide-react";
+import { useControlDirection } from "@/lib/i18n-context";
 import { cn } from "@/lib/utils";
 
-const MenuContext = React.createContext(null);
-
 /**
- * Action menu: arrow keys move between items, Enter/Space selects, Escape and
- * outside click close it, and focus returns to the trigger.
+ * Action menu (Radix): arrow keys, typeahead, Home/End, Escape, focus return and
+ * collision-aware placement come from the primitive. Items fire `onSelect`.
  */
-export function DropdownMenu({ children }) {
-  const [open, setOpen] = React.useState(false);
-  const rootRef = React.useRef(null);
-  const triggerRef = React.useRef(null);
-  const id = React.useId();
-  React.useEffect(() => {
-    if (!open) return undefined;
-    const onPointer = (event) => {
-      if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false);
-    };
-    document.addEventListener("pointerdown", onPointer);
-    return () => document.removeEventListener("pointerdown", onPointer);
-  }, [open]);
-  const value = React.useMemo(() => ({ open, setOpen, triggerRef, id }), [open, id]);
-  return (
-    <MenuContext.Provider value={value}>
-      <div ref={rootRef} className="relative inline-block">{children}</div>
-    </MenuContext.Provider>
-  );
+export function DropdownMenu({ dir, ...props }) {
+  return <MenuPrimitive.Root dir={useControlDirection(dir)} {...props} />;
 }
+export const DropdownMenuTrigger = MenuPrimitive.Trigger;
+export const DropdownMenuGroup = MenuPrimitive.Group;
+export const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup;
 
-function useMenu() {
-  const ctx = React.useContext(MenuContext);
-  if (!ctx) throw new Error("DropdownMenu parts must be inside <DropdownMenu>");
-  return ctx;
-}
-
-export const DropdownMenuTrigger = React.forwardRef(function DropdownMenuTrigger({ onClick, onKeyDown, ...props }, ref) {
-  const { open, setOpen, triggerRef, id } = useMenu();
+/** `align`: "start" | "end" relative to the trigger (logical, so RTL-safe). */
+export const DropdownMenuContent = React.forwardRef(function DropdownMenuContent(
+  { className, align = "start", sideOffset = 8, collisionPadding = 16, ...props },
+  ref,
+) {
   return (
-    <button
-      type="button"
-      aria-haspopup="menu"
-      aria-expanded={open}
-      aria-controls={open ? id : undefined}
-      {...props}
-      ref={(node) => {
-        triggerRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
-      onClick={(event) => {
-        onClick?.(event);
-        if (!event.defaultPrevented) setOpen(!open);
-      }}
-      onKeyDown={(event) => {
-        onKeyDown?.(event);
-        if (event.key === "ArrowDown" && !open) {
-          event.preventDefault();
-          setOpen(true);
-        }
-      }}
-    />
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.Content
+        ref={ref}
+        align={align}
+        sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
+        className={cn(
+          "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-40 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-control border border-border/60 bg-popover p-1.5 text-popover-foreground shadow-lg",
+          className,
+        )}
+        {...props}
+      />
+    </MenuPrimitive.Portal>
   );
 });
 
-export const DropdownMenuContent = React.forwardRef(function DropdownMenuContent({ className, align = "start", onKeyDown, ...props }, ref) {
-  const { open, setOpen, triggerRef, id } = useMenu();
-  const listRef = React.useRef(null);
-  React.useEffect(() => {
-    if (open) listRef.current?.querySelector('[role="menuitem"]:not([aria-disabled="true"])')?.focus();
-  }, [open]);
-  if (!open) return null;
-  const items = () => [...(listRef.current?.querySelectorAll('[role="menuitem"]:not([aria-disabled="true"])') ?? [])];
-  const handleKeyDown = (event) => {
-    onKeyDown?.(event);
-    const list = items();
-    const index = list.indexOf(document.activeElement);
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      list[(index + 1) % list.length]?.focus();
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      list[(index - 1 + list.length) % list.length]?.focus();
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      list[0]?.focus();
-    } else if (event.key === "End") {
-      event.preventDefault();
-      list[list.length - 1]?.focus();
-    } else if (event.key === "Escape" || event.key === "Tab") {
-      setOpen(false);
-      if (event.key === "Escape") triggerRef.current?.focus();
-    }
-  };
+const itemClass =
+  "relative flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-2 text-sm outline-none transition-colors duration-100 focus:bg-subtle focus:text-subtle-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+
+export const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({ className, ...props }, ref) {
+  return <MenuPrimitive.Item ref={ref} className={cn(itemClass, className)} {...props} />;
+});
+export const DropdownMenuCheckboxItem = React.forwardRef(function DropdownMenuCheckboxItem({ className, children, ...props }, ref) {
   return (
-    <div
-      ref={(node) => {
-        listRef.current = node;
-        if (typeof ref === "function") ref(node);
-        else if (ref) ref.current = node;
-      }}
-      id={id}
-      role="menu"
-      onKeyDown={handleKeyDown}
-      className={cn(
-        "absolute top-full z-50 mt-2 min-w-40 rounded-surface border bg-background p-1 text-foreground shadow-md",
-        align === "end" ? "end-0" : "start-0",
-        className,
-      )}
-      {...props}
-    />
+    <MenuPrimitive.CheckboxItem ref={ref} className={cn(itemClass, "pe-9", className)} {...props}>
+      {children}
+      <span className="absolute end-3 flex size-4 items-center justify-center">
+        <MenuPrimitive.ItemIndicator><Check className="size-4" /></MenuPrimitive.ItemIndicator>
+      </span>
+    </MenuPrimitive.CheckboxItem>
   );
 });
-
-export const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({ className, disabled, onSelect, onClick, ...props }, ref) {
-  const { setOpen, triggerRef } = useMenu();
-  const select = (event) => {
-    if (disabled) return;
-    onClick?.(event);
-    onSelect?.(event);
-    setOpen(false);
-    triggerRef.current?.focus();
-  };
+export const DropdownMenuRadioItem = React.forwardRef(function DropdownMenuRadioItem({ className, children, ...props }, ref) {
   return (
-    <div
-      ref={ref}
-      role="menuitem"
-      tabIndex={-1}
-      aria-disabled={disabled || undefined}
-      onClick={select}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          select(event);
-        }
-      }}
-      className={cn(
-        "flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-subtle focus:text-subtle-foreground aria-disabled:pointer-events-none aria-disabled:opacity-50",
-        className,
-      )}
-      {...props}
-    />
+    <MenuPrimitive.RadioItem ref={ref} className={cn(itemClass, "pe-9", className)} {...props}>
+      {children}
+      <span className="absolute end-3 flex size-4 items-center justify-center">
+        <MenuPrimitive.ItemIndicator><Check className="size-4" /></MenuPrimitive.ItemIndicator>
+      </span>
+    </MenuPrimitive.RadioItem>
   );
 });
-
-export function DropdownMenuLabel({ className, ...props }) {
-  return <div className={cn("px-2 py-1.5 text-sm font-semibold", className)} {...props} />;
-}
-export function DropdownMenuSeparator({ className, ...props }) {
-  return <div role="separator" className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />;
-}
+export const DropdownMenuLabel = React.forwardRef(function DropdownMenuLabel({ className, ...props }, ref) {
+  return <MenuPrimitive.Label ref={ref} className={cn("px-3 py-1.5 text-xs font-semibold text-muted-foreground", className)} {...props} />;
+});
+export const DropdownMenuSeparator = React.forwardRef(function DropdownMenuSeparator({ className, ...props }, ref) {
+  return <MenuPrimitive.Separator ref={ref} className={cn("-mx-1.5 my-1.5 h-px bg-border", className)} {...props} />;
+});

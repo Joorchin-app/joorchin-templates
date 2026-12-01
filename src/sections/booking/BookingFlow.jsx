@@ -33,6 +33,8 @@ export function BookingFlow({
   onAuthRequired,
   /** Optional hook after a successful booking, receives the created row. */
   onBooked,
+  /** Optional pre-seed for the notes field (e.g. chosen service). */
+  initialNotes,
   homeHref = '/',
   title = 'رزرو نوبت',
   subtitle = 'در دو مرحله ساده نوبت خود را ثبت کنید',
@@ -46,8 +48,9 @@ export function BookingFlow({
   const [slot, setSlot] = useState(null);
   const [formData, setFormData] = useState({
     customerName: '',
+    customerPhone: '',
     customerEmail: '',
-    notes: '',
+    notes: initialNotes ?? '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
@@ -97,10 +100,13 @@ export function BookingFlow({
         startsAt: slot.startsAt,
         status: 'pending',
       };
-      if (formData.customerEmail.trim()) {
+      if (formData.customerPhone?.trim()) {
+        body.customerPhone = formData.customerPhone.trim();
+      }
+      if (formData.customerEmail?.trim()) {
         body.customerEmail = formData.customerEmail.trim();
       }
-      if (formData.notes.trim()) body.notes = formData.notes.trim();
+      if (formData.notes?.trim()) body.notes = formData.notes.trim();
 
       const booking = await createBooking(body);
       onBooked?.(booking);

@@ -15,7 +15,10 @@ export function Field({ label, hint, error, required, className, children }) {
   const id = React.useId();
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = error ? `${id}-error` : undefined;
-  const describedBy = [hintId, errorId].filter(Boolean).join(" ") || undefined;
+  const describedBy = [
+    React.isValidElement(children) ? children.props["aria-describedby"] : undefined,
+    error ? errorId : hintId,
+  ].filter(Boolean).join(" ") || undefined;
   const control = React.isValidElement(children)
     ? React.cloneElement(children, {
         id: children.props.id ?? id,
@@ -25,7 +28,7 @@ export function Field({ label, hint, error, required, className, children }) {
       })
     : children;
   return (
-    <div className={cn("grid gap-1.5", className)}>
+    <div className={cn("grid min-w-0 gap-1.5", className)}>
       {label ? (
         <Label htmlFor={React.isValidElement(children) ? (children.props.id ?? id) : id}>
           {label}

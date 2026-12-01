@@ -40,6 +40,9 @@ pnpm dev
 
 After changing `package.json`, template files that must be baked into the preview image, or `IMAGE_VERSION`, rebuild with `bun run build:generated-site:local` (from `be/vps`). Bump `IMAGE_VERSION` to force a new tag when the lockfile did not change.
 
-The rebuild writes a new dependency inventory under [`sbom/`](./sbom/README.md). Commit it with the `IMAGE_VERSION` or lockfile change, or CI fails.
-
 See [`docs/GENERATED_APP_DEPENDENCIES.md`](../../../docs/GENERATED_APP_DEPENDENCIES.md) for the dependency model: agent installs, plugins, validation auto-fix and production publish.
+
+Staff reports use `@/api/backoffice/data-export` (install `data-export`). Never
+implement CSV, Excel or PDF writers in app pages. `listSources`, `previewExport`,
+`downloadExport` and `createExportJob` share the platform export engine; visitor
+pages cannot import this staff client. Sensitive values are excluded by default.

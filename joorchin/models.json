@@ -1,0 +1,114 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام ارسال‌کننده پیام"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "متن درخواست ارسال‌کننده"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "description": "پیام‌های ثبت‌شده از فرم تماس سایت"
+    }
+  },
+  {
+    "name": "viewing_request",
+    "schemaDefinition": {
+      "label": "درخواست‌های بازدید",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام متقاضی بازدید"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "ایمیل",
+          "description": "ایمیل تماس متقاضی"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تلفن",
+          "description": "شماره تماس متقاضی (اختیاری)"
+        },
+        "property_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "label": "شناسه ملک",
+          "description": "شناسه داخلی ملک انتخاب‌شده"
+        },
+        "property_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "label": "نام ملک",
+          "description": "عنوان ملک انتخاب‌شده"
+        },
+        "preferred_date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "label": "تاریخ پیشنهادی",
+          "description": "تاریخ پیشنهادی بازدید"
+        },
+        "preferred_time": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "ساعت پیشنهادی",
+          "description": "بازه ساعت پیشنهادی بازدید"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "پیام",
+          "description": "توضیح تکمیلی متقاضی (اختیاری)"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "property_id",
+        "property_name",
+        "preferred_date"
+      ],
+      "description": "درخواست‌های بازدید حضوری ثبت‌شده از صفحه ملک"
+    }
+  }
+]

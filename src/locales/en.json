@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "Aurora Beauty Lounge — Hair, Skin & Spa in Tehran",
+    "description": "Aurora Beauty Lounge is a bilingual hair, skin, nails and spa salon offering facials, hairstyling, manicure, makeup and relaxing massages in English and Persian."
+  },
+  "common": {
+    "welcome": "Welcome",
+    "contact": "Contact",
+    "book": "Book now",
+    "loading": "Loading…",
+    "readMore": "Read more"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "gallery": "Gallery",
+    "booking": "Book",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language"
+  },
+  "brand": {
+    "name": "Aurora Beauty",
+    "nameFa": "آرورا بیوتی",
+    "tagline": "Where elegance meets care"
+  },
+  "hero": {
+    "eyebrow": "Hair · Skin · Nails · Spa",
+    "title": "Rediscover your natural glow",
+    "subtitle": "A calm, modern salon where expert stylists and therapists help you look and feel your best — in English or فارسی.",
+    "ctaBook": "Book an appointment",
+    "ctaServices": "Explore services",
+    "badge": "New clients get 15% off the first visit",
+    "stat1Value": "12k+",
+    "stat1Label": "Happy clients",
+    "stat2Value": "25",
+    "stat2Label": "Expert stylists",
+    "stat3Value": "8",
+    "stat3Label": "Years of care"
+  },
+  "intro": {
+    "title": "A salon designed around you",
+    "text": "From the moment you step in, Aurora is about slowing down and being looked after. We blend European techniques with Persian warmth to create looks that feel effortless and unmistakably you."
+  },
+  "services": {
+    "title": "Our services",
+    "subtitle": "Tailored treatments for hair, skin, nails and body — book a single visit or a full day of indulgence.",
+    "all": "All services",
+    "categories": {
+      "hair": "Hair",
+      "skin": "Skin & Facial",
+      "nails": "Nails",
+      "makeup": "Makeup",
+      "spa": "Spa & Massage",
+      "brows": "Brows & Lashes"
+    },
+    "items": {
+      "haircut": { "name": "Cut & Styling", "desc": "Precision cut, wash and finish tailored to your face and lifestyle.", "duration": "60 min", "price": "from $35", "category": "hair", "image": "srv-hair" },
+      "haircolor": { "name": "Color & Highlights", "desc": "Balayage, gloss and full color with ammonia-free care.", "duration": "120 min", "price": "from $70", "category": "hair", "image": "srv-hair" },
+      "facial": { "name": "Signature Facial", "desc": "Deep cleanse, exfoliation and hydration for an instant glow.", "duration": "60 min", "price": "from $55", "category": "skin", "image": "srv-facial" },
+      "derma": { "name": "Dermaplaning Glow", "desc": "Gentle resurfacing that smooths and brightens the skin.", "duration": "45 min", "price": "from $45", "category": "skin", "image": "srv-facial" },
+      "manicure": { "name": "Deluxe Manicure", "desc": "Shape, buff, cuticle care and long-lasting polish.", "duration": "45 min", "price": "from $30", "category": "nails", "image": "srv-nails" },
+      "pedicure": { "name": "Spa Pedicure", "desc": "Soothing foot soak, scrub and polish for soft, happy feet.", "duration": "60 min", "price": "from $40", "category": "nails", "image": "srv-nails" },
+      "makeup": { "name": "Event Makeup", "desc": "Soft glam or full glam for weddings, parties and photos.", "duration": "60 min", "price": "from $60", "category": "makeup", "image": "srv-makeup" },
+      "bridal": { "name": "Bridal Package", "desc": "Trial, day-of makeup and hair for your most important day.", "duration": "180 min", "price": "from $220", "category": "makeup", "image": "srv-makeup" },
+      "massage": { "name": "Relaxing Massage", "desc": "Swedish and aromatherapy flow to release tension.", "duration": "60 min", "price": "from $65", "category": "spa", "image": "srv-massage" },
+      "brows": { "name": "Brow Shaping", "desc": "Mapping, waxing and tint for perfectly balanced brows.", "duration": "30 min", "price": "from $25", "category": "brows", "image": "srv-brows" },
+      "lashes": { "name": "Lash Extensions", "desc": "Classic or volume sets for effortless everyday lift.", "duration": "90 min", "price": "from $80", "category": "brows", "image": "srv-brows" }
+    }
+  },
+  "why": {
+    "title": "Why clients choose Aurora",
+    "items": {
+      "expert": { "title": "Expert team", "desc": "Certified stylists and therapists trained in international techniques." },
+      "clean": { "title": "Spotless & safe", "desc": "Hospital-grade sanitation and single-use tools for every guest." },
+      "products": { "title": "Premium products", "desc": "We use gentle, cruelty-free professional brands." },
+      "bilingual": { "title": "English & فارسی", "desc": "Fully bilingual service and booking for locals and visitors." }
+    }
+  },
+  "testimonials": {
+    "title": "Loved by our clients",
+    "items": {
+      "t1": { "name": "Sara M.", "role": "Regular client", "text": "The best facial I've had in Tehran. Calm space, kind team, glowing skin." },
+      "t2": { "name": "Emily R.", "role": "Visitor", "text": "Booked in English with no hassle. My balayage turned out exactly as asked." },
+      "t3": { "name": "Nahal K.", "role": "Bride", "text": "The bridal package made my wedding day stress-free and beautiful." }
+    }
+  },
+  "gallery": {
+    "title": "Inside Aurora",
+    "subtitle": "A peek at our space, our work and the little details we obsess over."
+  },
+  "team": {
+    "title": "Meet the team",
+    "subtitle": "The hands and hearts behind your glow.",
+    "items": {
+      "m1": { "name": "Laleh A.", "role": "Master stylist", "image": "about" },
+      "m2": { "name": "Maryam S.", "role": "Skin therapist", "image": "srv-facial" },
+      "m3": { "name": "Sara N.", "role": "Nail artist", "image": "srv-nails" }
+    }
+  },
+  "booking": {
+    "title": "Book your visit",
+    "subtitle": "Pick a service and a time — we'll confirm by message. Walk-ins are welcome too.",
+    "demoNote": "Demo mode: connect this app to Joorchin to store real appointments.",
+    "service": "Service",
+    "name": "Full name",
+    "phone": "Phone number",
+    "date": "Preferred date",
+    "time": "Preferred time",
+    "notes": "Notes (optional)",
+    "submit": "Request appointment",
+    "submitting": "Sending…",
+    "success": "Thank you! Your request was received. We'll be in touch shortly.",
+    "error": "Something went wrong. Please call us or try again.",
+    "notConfigured": "Connect to Joorchin to enable online booking."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Questions, gift cards or group bookings — we'd love to hear from you.",
+    "address": "No. 12, Velenjak St., Tehran",
+    "phone": "+98 21 1234 5678",
+    "email": "hello@aurorabeauty.ir",
+    "hoursTitle": "Opening hours",
+    "hours": { "mon": "Mon–Sat: 9:00 – 20:00", "sun": "Sunday: 11:00 – 18:00" },
+    "formName": "Name",
+    "formEmail": "Email",
+    "formMessage": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent! We'll reply soon.",
+    "error": "Could not send. Please try again or call us."
+  },
+  "footer": {
+    "about": "Aurora Beauty Lounge — a calm, modern hair, skin, nails and spa salon in Tehran, serving clients in English and فارسی.",
+    "quickLinks": "Quick links",
+    "services": "Services",
+    "contactUs": "Contact",
+    "follow": "Follow us",
+    "rights": "© 2026 Aurora Beauty Lounge. All rights reserved.",
+    "newsletter": "Newsletter",
+    "newsletterText": "Tips, offers and salon news.",
+    "subscribe": "Subscribe",
+    "emailPlaceholder": "your@email.com"
+  }
+}

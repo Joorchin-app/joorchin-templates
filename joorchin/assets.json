@@ -1,0 +1,35 @@
+{
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "about": {
+    "file": "public/images/about.jpg"
+  },
+  "srv-hair": {
+    "file": "public/images/srv-hair.jpg"
+  },
+  "srv-facial": {
+    "file": "public/images/srv-facial.jpg"
+  },
+  "srv-nails": {
+    "file": "public/images/srv-nails.jpg"
+  },
+  "srv-makeup": {
+    "file": "public/images/srv-makeup.jpg"
+  },
+  "srv-massage": {
+    "file": "public/images/srv-massage.jpg"
+  },
+  "srv-brows": {
+    "file": "public/images/srv-brows.jpg"
+  },
+  "gallery-1": {
+    "file": "public/images/gallery-1.jpg"
+  },
+  "gallery-2": {
+    "file": "public/images/gallery-2.jpg"
+  }
+}

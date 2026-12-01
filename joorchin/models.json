@@ -1,0 +1,97 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام ارسال‌کننده پیام"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "متن درخواست ارسال‌کننده"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "description": "پیام‌های ثبت‌شده از فرم تماس سایت"
+    }
+  },
+  {
+    "name": "appointment",
+    "schemaDefinition": {
+      "label": "نوبت‌های سالن",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "service": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "سرویس",
+          "description": "خدمت درخواستی"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام و نام خانوادگی مراجع"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "label": "تلفن",
+          "description": "شماره تماس مراجع"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تاریخ",
+          "description": "تاریخ ترجیحی مراجعه"
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "زمان",
+          "description": "ساعت ترجیحی مراجعه"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "یادداشت",
+          "description": "توضیحات تکمیلی"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "service"
+      ],
+      "description": "درخواست‌های نوبت ثبت‌شده از فرم رزرو سالن"
+    }
+  }
+]

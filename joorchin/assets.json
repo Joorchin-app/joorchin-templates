@@ -1,10 +1,29 @@
 {
-  "hero": { "file": "public/images/fresh-selection.jpg" },
-  "salmon": { "file": "public/images/salmon.jpg" },
-  "chicken": { "file": "public/images/chicken.jpg" },
-  "steak": { "file": "public/images/steak.jpg" },
-  "shrimp": { "file": "public/images/shrimp.jpg" },
-  "salmonRecipe": { "file": "public/images/lemon-dill-salmon.jpg" },
-  "chickenRecipe": { "file": "public/images/saffron-chicken-bowls.jpg" },
-  "steakRecipe": { "file": "public/images/rosemary-steak.jpg" }
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "hero": {
+    "file": "public/images/fresh-selection.jpg"
+  },
+  "salmon": {
+    "file": "public/images/salmon.jpg"
+  },
+  "chicken": {
+    "file": "public/images/chicken.jpg"
+  },
+  "steak": {
+    "file": "public/images/steak.jpg"
+  },
+  "shrimp": {
+    "file": "public/images/shrimp.jpg"
+  },
+  "salmonRecipe": {
+    "file": "public/images/lemon-dill-salmon.jpg"
+  },
+  "chickenRecipe": {
+    "file": "public/images/saffron-chicken-bowls.jpg"
+  },
+  "steakRecipe": {
+    "file": "public/images/rosemary-steak.jpg"
+  }
 }

@@ -1,0 +1,126 @@
+# Porting an existing repository onto this scaffold
+
+For any agent given a source repository (Next.js, Nuxt, CRA, Vite, Astro, Remix, plain HTML, anything with a server or database) and told to deliver it as a Joorchin site. You are not importing the repository. You are rebuilding its UI, content, routes and data model on this scaffold, then discarding its runtime.
+
+Work in this checkout. Treat the source repository as read-only reference material, in a separate directory. Never copy its `package.json`, config files, lockfile, server code or framework entries into this project.
+
+## Rules that decide everything
+
+1. The root is the native scaffold. Platform files stay byte-for-byte unchanged (hashes in `joorchin/contracts/native-scaffold.json`, which you never edit). If a source feature needs a protected file changed, it does not port. Record it as a gap.
+2. Joorchin's server rejects, before any import: `next`, `nuxt`, `pg`, `drizzle-orm`, `prisma`, `@prisma/client`, `express`, `fastify`, `vite-plugin-singlefile`; `next.config.*`, `nuxt.config.*`; `src/app/**`, `src/pages/api/**`; `package-lock.json`, `yarn.lock`. A source dependency on any of these is never carried over.
+3. There is no backend you write. Persistence is Joorchin's: app models (`joorchin/models.json`) or plugins (ecommerce, bookings, auth, push, delivery). No SQL, no ORM, no route handlers, no server actions, no cron.
+4. No fabricated success. A form that fails to save shows the error. Missing `VITE_APP_ID` disables writes with a setup message. Never fall back to fixtures or `localStorage` after an API error.
+5. Visitor pages import only `@/api/joorchin`, `@/api/plugins/*`, `@/api/hooks`. Never `@/api/backoffice/*` (that is the staff surface).
+6. Tell the user what did not port. A green build with silently dropped features is a failed port.
+
+## Procedure
+
+### 1. Inventory the source (before writing code)
+
+Produce `PORT_INVENTORY.md` in the repo root listing, with file paths:
+
+- **Routes**: every page and its URL, including dynamic segments.
+- **Data**: every table/collection, its fields, relations, who may read and write it.
+- **Server logic**: every API route, server action, webhook, cron, background job, middleware, auth flow, email/SMS/payment call.
+- **Assets**: images, fonts, icons, with licenses where visible.
+- **Content**: copy, languages, direction (RTL/LTR), SEO metadata.
+- **Env vars and third-party services**.
+
+Read the raw files, not the README. The README describes intent; the code is what exists.
+
+### 2. Classify every item
+
+| Source item | Target |
+| --- | --- |
+| Page / route | `src/pages/**/*.jsx` |
+| Dynamic route `/product/[id]` | `src/pages/Product/[id].jsx` (path params) |
+| Shared layout | `src/components/**/Layout.jsx` (discovered by the platform router) |
+| Table of site-owned records (inquiries, posts, FAQs) | model in `joorchin/models.json` |
+| Products, cart, orders, checkout, tracking, payments | `ecommerce` plugin. Do not model commerce as generic records |
+| Appointments, availability | `bookings` plugin |
+| Login, signup, sessions | platform auth (`@/api/auth`, `.joorchin/AUTH.md`). Never port password tables or JWT code |
+| Delivery / pickup | `delivery` plugin |
+| Push notifications | `push` plugin |
+| Contact / newsletter form | model with `create` public, `read` empty |
+| Static catalog or marketing content | keep as data in `src/` (components or a content module) |
+| Local images | `public/images/` + `joorchin/assets.json` + `image(key)` |
+| Custom server logic with no plugin equivalent | **gap**: stop, report, do not invent an endpoint |
+
+If a plugin is required, record it in `JOORCHIN_INTEGRATION.md`. Plugins, records and credentials are not provisioned by import; the Joorchin owner sets them up separately.
+
+### 3. Map the data model
+
+- One entry per table in `joorchin/models.json`: `{name, schemaDefinition}`. Names start with a letter, use letters/digits/underscores, lowercase in SDK calls, max 25 models.
+- Every model and field gets a `label` and `description` (Persian for Persian sites).
+- Declare `permissions` for read/create/update/delete explicitly. `{}` denies. `{ "public": true }` allows anonymous. Never make contact details or orders publicly readable.
+- Relations reference another model declared in the same file.
+- Drop ORM artefacts: auto-increment ids, `createdAt`/`updatedAt` (the platform provides them), join tables that a relation replaces, password/session/token columns.
+- Seed rows are not imported. If the source seeds a catalog, put that content in source as static data, or record it as a manual provisioning step.
+- Replace `await db.insert(...)` with `createEntity('model', {...})`, `useEntityMutation('model')`, or the plugin API. Replace reads with `useEntityList` / `useEntity` / `usePluginList`.
+
+### 4. Rebuild the UI
+
+- Convert each page to a plain React component in `src/pages/`. Next `Link` becomes the router's link; `next/image` becomes `<img src={image("key")}>`; `next/font` becomes self-hosted fonts already in the scaffold or files under `public/fonts`; server components become client components that fetch through hooks.
+- Remove `getServerSideProps`, `getStaticProps`, route handlers and `"use server"`. Data is fetched client-side through the SDK. If the page needs data at build time that cannot come from a model, bake it into source.
+- Styling: Tailwind is already configured. Port styles into site/theme styles and compose the existing primitives (`@joorchin/site-ui`). Do not add a second styling system or a CDN font.
+- Keep `dir="rtl"` and Persian copy for Persian sites. Check inputs inherit alignment.
+- Never write root-absolute asset paths. Use `image(key)` for declared images and respect `VITE_BASE`.
+- Do not touch `src/App.jsx`, `src/main.jsx`, `vite*.config.js`, `src/api/**`, `src/platform/**`, `vendor/**`, `scripts/**`.
+
+### 5. Images
+
+Copy the source's images to `public/images/`, declare each key in `joorchin/assets.json` (`{"hero": {"file": "public/images/hero.webp"}}`), and reference only through `image("hero", {width, format})`, including CSS backgrounds and `srcSet`. Supported: PNG, JPEG, WebP, GIF, AVIF; at most 500 files, 50 MiB each. Remove the sample entry from the scaffold if unused. Never author `src/joorchin-assets.generated.json`.
+
+### 6. Verify
+
+Run all of these and report the real output:
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm test
+pnpm build
+VITE_BASE=/app/test-app/ pnpm build   # asset URLs must start with /app/test-app/
+pnpm export:joorchin
+pnpm export:bundle
+```
+
+A passing build proves structure only. It does not prove persistence, plugin setup or that the pages look right. Say so, and list the manual acceptance checks the owner must run: each form saves a real row, each route renders at mobile and desktop widths, RTL is correct, permissions deny what they should.
+
+### 7. Deliver
+
+Return: the exported `joorchin-source.tar.gz` and bundle, the filled-in `PORT_INVENTORY.md`, and a **Parity report** with three lists:
+
+- **Ported**: source feature, target file.
+- **Changed**: source behavior, what it does now, why.
+- **Not ported (gaps)**: feature, reason (no plugin equivalent, needs a server, needs a protected-file change, needs credentials), and what the Joorchin side would have to build.
+
+Do not weaken, delete or bypass `scripts/check-compat.mjs`, the contracts directory or the exporters to make a port pass. Joorchin validates with its own trusted copies; tampering only hides the failure until import.
+
+## Common mistakes
+
+| Mistake | Result |
+| --- | --- |
+| Keeping the framework and wrapping it | Rejected at import (forbidden dependency/files) |
+| Porting the ORM schema to a local JSON file or IndexedDB | Data never reaches Joorchin; pages look fine and persist nothing |
+| Recreating orders/cart as generic models | Duplicates the ecommerce plugin; money rows are read-only in generic CRUD |
+| `import "/images/x.jpg"` or `<img src="/images/x.jpg">` | Fails managed-image validation and breaks under `/app/<id>/` |
+| Editing `src/App.jsx` to add routes | Protected file; add a file in `src/pages/` instead |
+| `catch { setDone(true) }` | Fabricated success; a lost lead |
+| Declaring a model with `read: { public: true }` for inquiries | Leaks customer contact details |
+| Reporting "ported" without the gap list | The owner finds missing features after launch |
+
+## Worked example: a Next.js + Postgres storefront
+
+Source: Next 16 app with `src/app/page.tsx`, `src/app/api/{products,orders,orders/track,contact,newsletter}`, a Drizzle schema, local images.
+
+| Source | Target |
+| --- | --- |
+| `page.tsx` + `components/*` | `src/pages/Home.jsx` plus components, as client components |
+| `api/products` + products table | `ecommerce` plugin products; catalog content that is only marketing copy stays in source |
+| `api/orders`, `orders/track` | `ecommerce` plugin checkout and order tracking APIs. Pay-on-delivery becomes a plugin payment setting, recorded in `JOORCHIN_INTEGRATION.md` |
+| `api/contact` | `inquiry` model (public create, no public read) |
+| `api/newsletter` | `newsletter_subscriber` model (public create, no public read) |
+| `api/health`, `drizzle.config.json`, `src/db/**`, `next.config.ts` | Dropped |
+| `public/fonts`, `public/images` | Fonts under `public/fonts`; images declared in `joorchin/assets.json` |
+
+Gaps to report: any server-side validation or pricing logic beyond what the ecommerce plugin enforces, and the plugin setup the owner must complete.

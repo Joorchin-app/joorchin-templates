@@ -28,7 +28,7 @@ export const DropdownMenuContent = React.forwardRef(function DropdownMenuContent
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
         className={cn(
-          "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-40 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-control border border-border/60 bg-popover p-1.5 text-popover-foreground shadow-lg",
+          "cv-pop z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-40 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border border-border/60 bg-popover p-1.5 text-popover-foreground shadow-lg",
           className,
         )}
         {...props}
@@ -38,7 +38,7 @@ export const DropdownMenuContent = React.forwardRef(function DropdownMenuContent
 });
 
 const itemClass =
-  "relative flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-sm px-3 py-2 text-sm outline-none transition-colors duration-100 focus:bg-subtle focus:text-subtle-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "relative flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium outline-none transition-colors duration-100 focus:bg-subtle focus:text-subtle-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 export const DropdownMenuItem = React.forwardRef(function DropdownMenuItem({ className, ...props }, ref) {
   return <MenuPrimitive.Item ref={ref} className={cn(itemClass, className)} {...props} />;

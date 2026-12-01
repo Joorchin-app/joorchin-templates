@@ -34,10 +34,10 @@ import { formatToman } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const STATUS_ACTIONS = [
-  { status: "cleared", label: "پاس شد", icon: CheckCircle2, show: (s) => s !== "cleared" && s !== "cancelled" },
-  { status: "bounced", label: "برگشتی", icon: XCircle, show: (s) => s !== "bounced" && s !== "cancelled" },
-  { status: "cancelled", label: "ابطال چک", icon: Ban, show: (s) => s === "pending" || s === "cleared" },
-  { status: "pending", label: "بازگشت به جریان", icon: RotateCcw, show: (s) => s !== "pending" },
+  { status: "cleared", label: "پاس شد", icon: CheckCircle2, tone: "text-brand-600", show: (s) => s !== "cleared" && s !== "cancelled" },
+  { status: "bounced", label: "برگشتی", icon: XCircle, tone: "text-state-error", show: (s) => s !== "bounced" && s !== "cancelled" },
+  { status: "cancelled", label: "ابطال چک", icon: Ban, tone: "text-muted-foreground", show: (s) => s === "pending" || s === "cleared" },
+  { status: "pending", label: "بازگشت به جریان", icon: RotateCcw, tone: "text-state-warning-ink", show: (s) => s !== "pending" },
 ];
 
 /**
@@ -56,12 +56,12 @@ export function ChequeActionsMenu({ cheque, onEdit, className }) {
             variant="ghost"
             size="icon"
             aria-label={`اقدامات چک ${cheque.counterparty || ""}`}
-            className="text-muted-foreground"
+            className="rounded-full text-muted-foreground hover:text-foreground data-[state=open]:bg-neutral-100 data-[state=open]:text-foreground"
           >
             <MoreVertical aria-hidden="true" className="size-4" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-44">
+        <DropdownMenuContent align="end" className="min-w-52">
           <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
             {cheque.bank || "بدون بانک"} · {cheque.number || "بدون شماره"}
           </DropdownMenuLabel>
@@ -77,7 +77,7 @@ export function ChequeActionsMenu({ cheque, onEdit, className }) {
                 key={action.status}
                 onSelect={() => setStatus.mutate({ cheque, status: action.status })}
               >
-                <Icon aria-hidden="true" className="size-4 text-muted-foreground" />
+                <Icon aria-hidden="true" className={cn("size-4", action.tone)} />
                 {action.label}
               </DropdownMenuItem>
             );
@@ -95,14 +95,17 @@ export function ChequeActionsMenu({ cheque, onEdit, className }) {
 
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent className="max-w-sm">
-          <DialogHeader>
+          <DialogHeader className="items-center text-center sm:text-center">
+            <span aria-hidden="true" className="mb-2 grid size-14 place-items-center rounded-2xl bg-state-error/10 text-state-error">
+              <Trash2 className="size-6" />
+            </span>
             <DialogTitle>حذف چک</DialogTitle>
             <DialogDescription>
               چک {formatToman(cheque.amount)} به نام «{cheque.counterparty}» حذف می‌شود. این
               عملیات بازگشت‌پذیر نیست.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="gap-2 sm:gap-2">
+          <DialogFooter className="gap-2 sm:justify-center sm:gap-2">
             <Button variant="ghost" onClick={() => setConfirmOpen(false)}>
               انصراف
             </Button>

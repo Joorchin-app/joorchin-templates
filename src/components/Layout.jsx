@@ -1,12 +1,17 @@
 /**
- * اسکلت اپ چک‌وَرا — سرصفحهٔ چسبان، ناوبری، نوار پایین موبایل و پابرگ.
+ * اسکلت اپ چکوارا — هدر شیشه‌ای چسبان با نشانگر متحرک، نوار پایین موبایل با
+ * دکمهٔ شناور «چک جدید»، پابرگ برند و گذار نرم بین صفحات.
  * به‌عنوان Layout والد روت‌ها به‌صورت خودکار توسط App.jsx سوار می‌شود.
  */
 
-import { Link, NavLink } from "react-router-dom";
-import { CalendarDays, LayoutDashboard, Landmark, Plus, ReceiptText } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { MotionConfig, motion } from "framer-motion";
+import { CalendarDays, LayoutDashboard, Plus, ReceiptText, Sparkles } from "lucide-react";
+import { BrandLockup } from "@/components/brand/Logo.jsx";
+import { SplashScreen } from "@/components/brand/SplashScreen.jsx";
 import { Toaster } from "@/components/ui/sonner";
+import { BRAND, BRAND_ASSETS, BRAND_PILLARS } from "@/lib/brand";
 import { faInt } from "@/lib/fa-num";
 import { cn } from "@/lib/utils";
 
@@ -16,109 +21,246 @@ const NAV_ITEMS = [
   { to: "/calendar", label: "تقویم", icon: CalendarDays },
 ];
 
+const MOBILE_ITEMS = [
+  NAV_ITEMS[0],
+  NAV_ITEMS[1],
+  null, // جای دکمهٔ شناور
+  NAV_ITEMS[2],
+  { to: "/welcome", label: "معرفی", icon: Sparkles },
+];
+
+function useScrolled(threshold = 8) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > threshold);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [threshold]);
+  return scrolled;
+}
+
+function useIsActive() {
+  const { pathname } = useLocation();
+  return (item) => (item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`));
+}
+
 export default function Layout({ children }) {
+  const location = useLocation();
+  const scrolled = useScrolled();
+  const isActive = useIsActive();
+
+  // هر بار که صفحه عوض می‌شود به بالای صفحه برگرد (به جز تغییر فقط کوئری).
+  useEffect(() => {
+    // «instant» تا scroll-behavior: smooth سراسری باعث اسکرول طولانی نشود.
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [location.pathname]);
+
   return (
-    <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      <Toaster position="top-center" />
+    <MotionConfig reducedMotion="user">
+      <div className="cv-app-bg flex min-h-dvh flex-col text-foreground">
+        <SplashScreen />
+        <Toaster position="top-center" richColors={false} />
 
-      <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-        <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-          <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-control focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <span
-              aria-hidden="true"
-              className="grid size-10 place-items-center rounded-surface bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-sm"
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-control bg-primary text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:px-4 focus:py-2"
+        >
+          پرش به محتوا
+        </a>
+
+        <header
+          className={cn(
+            "sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300",
+            scrolled
+              ? "border-b border-border/70 bg-white/80 shadow-[0_8px_30px_-18px_rgb(11_26_51/0.35)] backdrop-blur-xl"
+              : "border-b border-transparent bg-transparent",
+          )}
+        >
+          <div className="mx-auto flex h-[4.25rem] w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
+            <Link
+              to="/"
+              aria-label={`${BRAND.name} — داشبورد`}
+              className="group shrink-0 rounded-2xl p-1 transition-transform duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
             >
-              <Landmark className="size-5" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight">چک‌وَرا</span>
-              <span className="hidden text-[11px] text-muted-foreground sm:block">
-                دفترچهٔ چک دیجیتال
-              </span>
-            </span>
-          </Link>
-
-          <nav className="mx-auto hidden items-center gap-1 md:flex" aria-label="ناوبری اصلی">
-            {NAV_ITEMS.map(({ to, label, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  cn(
-                    "rounded-control px-3.5 py-2 text-sm font-medium transition-colors duration-150",
-                    isActive
-                      ? "bg-subtle text-foreground"
-                      : "text-muted-foreground hover:bg-subtle/60 hover:text-foreground",
-                  )
-                }
-              >
-                {label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="ms-auto md:ms-2">
-            <Link to="/cheques?new=1" className={cn(buttonVariants({ size: "sm" }))}>
-              <Plus aria-hidden="true" className="size-4" />
-              چک جدید
+              <BrandLockup
+                iconClassName="size-10 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105"
+                wordmarkClassName="h-7"
+              />
             </Link>
+
+            <nav
+              className="mx-auto hidden items-center gap-1 rounded-full border border-border/70 bg-white/70 p-1 shadow-sm backdrop-blur md:flex"
+              aria-label="ناوبری اصلی"
+            >
+              {NAV_ITEMS.map((item) => {
+                const active = isActive(item);
+                const Icon = item.icon;
+                return (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.end}
+                    className={cn(
+                      "relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      active ? "text-white" : "text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    {active ? (
+                      <motion.span
+                        layoutId="cv-nav-pill"
+                        className="absolute inset-0 rounded-full bg-navy-900 shadow-[0_6px_16px_-6px_rgb(11_26_51/0.6)]"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                      />
+                    ) : null}
+                    <Icon aria-hidden="true" className="relative size-4" />
+                    <span className="relative">{item.label}</span>
+                  </NavLink>
+                );
+              })}
+            </nav>
+
+            <div className="ms-auto flex items-center gap-2 md:ms-0">
+              <Link
+                to="/welcome"
+                className={cn(
+                  "hidden rounded-full px-3 py-2 text-sm font-bold transition-colors lg:inline-flex",
+                  location.pathname === "/welcome"
+                    ? "text-brand-700"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                چرا چکوارا؟
+              </Link>
+              <Link
+                to="/cheques?new=1"
+                className="group hidden items-center gap-2 rounded-full bg-brand-600 py-2 pe-4 ps-2 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgb(0_112_79/0.7)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex"
+              >
+                <span className="grid size-6 place-items-center rounded-full bg-white/20 transition-transform duration-300 group-hover:rotate-90">
+                  <Plus aria-hidden="true" className="size-4" />
+                </span>
+                چک جدید
+              </Link>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-12">
-        {children}
-      </main>
-
-      <footer data-joorchin-site-footer="1" className="border-t bg-subtle/40">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-          <p className="text-sm font-bold">چک‌وَرا</p>
-          <p className="mt-1 text-xs leading-5 text-muted-foreground">
-            مدیریت چک‌های دریافتی و پرداختی، یادآوری سررسید و پایش جریان نقدی.
-          </p>
-          <div
-            data-joorchin-footer-utility="1"
-            className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground"
+        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-4 sm:px-6 md:pb-16 md:pt-6">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="tabular-nums">© {faInt(new Date().getFullYear())} چک‌وَرا</span>
-            <Link to="/admin" className="transition-colors hover:text-foreground">
-              پنل مدیریت
-            </Link>
-            <Link to="/notifications/inbox" className="transition-colors hover:text-foreground">
-              اعلان‌ها
-            </Link>
-          </div>
-        </div>
-      </footer>
+            {children}
+          </motion.div>
+        </main>
 
-      {/* نوار ناوبری موبایل */}
-      <nav
-        className="cv-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 backdrop-blur md:hidden"
-        aria-label="ناوبری موبایل"
-      >
-        <div className="grid grid-cols-3">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  cn(
-                    "flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition-colors duration-150",
-                    isActive ? "text-brand-700" : "text-muted-foreground",
-                  )
-                }
-              >
-                <Icon aria-hidden="true" className="size-5" />
-                {item.label}
-              </NavLink>
-            );
-          })}
-        </div>
-      </nav>
-    </div>
+        <footer data-joorchin-site-footer="1" className="relative mt-8 border-t border-border/70 bg-white">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-28 pt-10 sm:px-6 md:grid-cols-[1.2fr_2fr] md:pb-10">
+            <div>
+              <img
+                src={BRAND_ASSETS.logoHorizontal}
+                alt={`${BRAND.name} — ${BRAND.tagline}`}
+                width={389}
+                height={161}
+                loading="lazy"
+                decoding="async"
+                className="h-20 w-auto"
+              />
+              <p className="mt-4 max-w-sm text-sm leading-7 text-muted-foreground">
+                دفترچهٔ چک هوشمند برای کسب‌وکارها و خانواده‌ها؛ ثبت چک‌های دریافتی و پرداختی،
+                یادآوری سررسید و تصویر روشن از جریان نقدی.
+              </p>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-[1fr_auto]">
+              <ul className="grid grid-cols-2 gap-3">
+                {BRAND_PILLARS.map((pillar) => (
+                  <li key={pillar.key} className="flex items-center gap-3 rounded-2xl bg-neutral-50 p-3">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white shadow-sm">
+                      <img src={pillar.icon} alt="" width={28} height={28} loading="lazy" className="max-h-6 w-auto" />
+                    </span>
+                    <span className="text-sm font-bold">{pillar.title}</span>
+                  </li>
+                ))}
+              </ul>
+              <nav aria-label="پیوندهای پابرگ" className="flex flex-row flex-wrap gap-x-5 gap-y-2 text-sm sm:flex-col">
+                {NAV_ITEMS.map((item) => (
+                  <Link key={item.to} to={item.to} className="font-medium text-muted-foreground transition-colors hover:text-brand-700">
+                    {item.label}
+                  </Link>
+                ))}
+                <Link to="/welcome" className="font-medium text-muted-foreground transition-colors hover:text-brand-700">
+                  معرفی چکوارا
+                </Link>
+              </nav>
+            </div>
+          </div>
+          <div className="border-t border-border/70">
+            <div
+              data-joorchin-footer-utility="1"
+              className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-4 text-xs text-muted-foreground sm:px-6"
+            >
+              <span className="tabular-nums">
+                © {faInt(new Date().getFullYear())} {BRAND.name} · {BRAND.tagline}
+              </span>
+              <Link to="/admin" className="transition-colors hover:text-foreground">
+                پنل مدیریت
+              </Link>
+              <Link to="/notifications/inbox" className="transition-colors hover:text-foreground">
+                اعلان‌ها
+              </Link>
+            </div>
+          </div>
+        </footer>
+
+        {/* نوار ناوبری موبایل با دکمهٔ شناور مرکزی */}
+        <nav
+          className="cv-bottom-nav fixed inset-x-3 bottom-3 z-40 rounded-[1.75rem] border border-border/70 bg-white/90 px-2 pt-2 shadow-[0_18px_40px_-16px_rgb(11_26_51/0.45)] backdrop-blur-xl md:hidden"
+          aria-label="ناوبری موبایل"
+        >
+          <div className="grid grid-cols-5 items-end">
+            {MOBILE_ITEMS.map((item) => {
+              if (!item) {
+                return (
+                  <div key="fab" className="flex justify-center">
+                    <Link
+                      to="/cheques?new=1"
+                      aria-label="ثبت چک جدید"
+                      className="-mt-8 grid size-14 place-items-center rounded-2xl bg-brand-600 text-white shadow-[0_12px_24px_-8px_rgb(0_112_79/0.8)] ring-4 ring-white transition-transform duration-200 active:scale-90"
+                    >
+                      <Plus aria-hidden="true" className="size-6" />
+                    </Link>
+                  </div>
+                );
+              }
+              const Icon = item.icon;
+              const active = isActive(item);
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={cn(
+                    "relative flex flex-col items-center gap-1 rounded-2xl pb-1.5 pt-1 text-[11px] font-bold transition-colors duration-200",
+                    active ? "text-brand-700" : "text-muted-foreground",
+                  )}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="cv-mobile-pill"
+                      className="absolute inset-x-2 top-0 h-8 rounded-full bg-brand-50"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  ) : null}
+                  <Icon aria-hidden="true" className="relative mt-1 size-5" />
+                  <span className="relative">{item.label}</span>
+                </NavLink>
+              );
+            })}
+          </div>
+        </nav>
+      </div>
+    </MotionConfig>
   );
 }

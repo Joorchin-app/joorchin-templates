@@ -8,8 +8,12 @@ export function Toaster(props) {
       dir={typeof document === "undefined" ? "rtl" : document.documentElement.dir || "rtl"}
       toastOptions={{
         classNames: {
-          toast: "rounded-surface border bg-background text-foreground shadow-md",
-          description: "text-muted-foreground",
+          toast:
+            "!rounded-2xl !border !border-border/70 !bg-card !text-foreground !shadow-lg !font-[inherit] !gap-3 !px-4 !py-3.5",
+          title: "!font-bold !text-sm",
+          description: "!text-muted-foreground !text-xs",
+          success: "[&_[data-icon]]:!text-brand-600",
+          error: "[&_[data-icon]]:!text-state-error",
         },
       }}
       {...props}

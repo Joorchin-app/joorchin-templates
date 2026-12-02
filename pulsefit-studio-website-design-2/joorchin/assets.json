@@ -1,0 +1,59 @@
+{
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "hero_poster": {
+    "file": "public/images/hero_poster.jpg"
+  },
+  "booking_bg": {
+    "file": "public/images/booking_bg.jpg"
+  },
+  "class_burn45": {
+    "file": "public/images/class_burn45.jpg"
+  },
+  "class_boxburn": {
+    "file": "public/images/class_boxburn.jpg"
+  },
+  "class_powerflow": {
+    "file": "public/images/class_powerflow.jpg"
+  },
+  "class_restore": {
+    "file": "public/images/class_restore.jpg"
+  },
+  "class_liftlab": {
+    "file": "public/images/class_liftlab.jpg"
+  },
+  "class_ironhour": {
+    "file": "public/images/class_ironhour.jpg"
+  },
+  "coach_marcus": {
+    "file": "public/images/coach_marcus.jpg"
+  },
+  "coach_jade": {
+    "file": "public/images/coach_jade.jpg"
+  },
+  "coach_kai": {
+    "file": "public/images/coach_kai.jpg"
+  },
+  "coach_sofia": {
+    "file": "public/images/coach_sofia.jpg"
+  },
+  "result_daniel_before": {
+    "file": "public/images/result_daniel_before.jpg"
+  },
+  "result_daniel_after": {
+    "file": "public/images/result_daniel_after.jpg"
+  },
+  "result_sasha_before": {
+    "file": "public/images/result_sasha_before.jpg"
+  },
+  "result_sasha_after": {
+    "file": "public/images/result_sasha_after.jpg"
+  },
+  "result_linda_before": {
+    "file": "public/images/result_linda_before.jpg"
+  },
+  "result_linda_after": {
+    "file": "public/images/result_linda_after.jpg"
+  }
+}

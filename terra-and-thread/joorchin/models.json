@@ -1,0 +1,37 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام ارسال‌کننده پیام"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "متن درخواست ارسال‌کننده"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "description": "پیام‌های ثبت‌شده از فرم تماس سایت"
+    }
+  }
+]

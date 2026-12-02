@@ -1,0 +1,50 @@
+{
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "collection-men": {
+    "file": "public/images/collection-men.jpg"
+  },
+  "collection-women": {
+    "file": "public/images/collection-women.jpg"
+  },
+  "collection-accessories": {
+    "file": "public/images/collection-accessories.jpg"
+  },
+  "p-tee-1": {
+    "file": "public/images/p-tee-1.jpg"
+  },
+  "p-tee-2": {
+    "file": "public/images/p-tee-2.jpg"
+  },
+  "p-tee-3": {
+    "file": "public/images/p-tee-3.jpg"
+  },
+  "p-hoodie": {
+    "file": "public/images/p-hoodie.jpg"
+  },
+  "p-pants": {
+    "file": "public/images/p-pants.jpg"
+  },
+  "p-dress": {
+    "file": "public/images/p-dress.jpg"
+  },
+  "p-sweater": {
+    "file": "public/images/p-sweater.jpg"
+  },
+  "p-tote": {
+    "file": "public/images/p-tote.jpg"
+  },
+  "p-beanie": {
+    "file": "public/images/p-beanie.jpg"
+  },
+  "ig-1": {
+    "file": "public/images/ig-1.jpg"
+  },
+  "ig-2": {
+    "file": "public/images/ig-2.jpg"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

@@ -34,9 +34,9 @@ export const IMAGES = {
 };
 
 export const BRAND = {
-  name: "پت‌کر",
-  latin: "PetCare",
-  title: "پت‌کر | فروشگاه آنلاین غذا و لوازم حیوانات خانگی",
+  name: "پتیپا",
+  latin: "PetiPaw",
+  title: "پتیپا | فروشگاه آنلاین غذا و لوازم حیوانات خانگی",
   description:
     "خرید اینترنتی غذای خشک، تشویقی، اسباب‌بازی و لوازم بهداشتی سگ و گربه با ارسال سریع به سراسر کشور.",
 };
@@ -47,7 +47,7 @@ export const FREE_SHIPPING_TOMAN = 1_500_000;
 export const ANNOUNCEMENT = {
   shipping: "ارسال رایگان برای خریدهای بالای ۱٬۵۰۰٬۰۰۰ تومان",
   coupon: "۱۵٪ تخفیف اولین خرید با کد",
-  code: "PETCARE15",
+  code: "PETIPAW15",
 };
 
 export const NAV_ITEMS = [
@@ -426,7 +426,7 @@ export const NEWSLETTER = {
     "ایمیل یا شماره موبایل خود را وارد کنید تا کد تخفیف بلافاصله برایتان نمایش داده شود.",
   placeholder: "ایمیل یا شماره موبایل",
   cta: "دریافت کد تخفیف",
-  code: "PETCARE15",
+  code: "PETIPAW15",
   codeLabel: "کد تخفیف شما",
   copy: "کپی",
   copied: "کپی شد",
@@ -435,7 +435,7 @@ export const NEWSLETTER = {
 };
 
 export const FOOTER = {
-  bio: "پت‌کر، فروشگاه آنلاین غذا، تشویقی و لوازم حیوانات خانگی. ما با وسواس بهترین برندها را انتخاب می‌کنیم تا دوست پشمالوی شما سالم و شاد بماند.",
+  bio: "پتیپا، فروشگاه آنلاین غذا، تشویقی و لوازم حیوانات خانگی. ما با وسواس بهترین برندها را انتخاب می‌کنیم تا دوست پشمالوی شما سالم و شاد بماند.",
   socials: [
     { id: "instagram", label: "اینستاگرام", href: "#" },
     { id: "telegram", label: "تلگرام", href: "#" },
@@ -459,7 +459,7 @@ export const FOOTER = {
     hours: "پاسخگویی همه‌روزه، ۹ صبح تا ۹ شب",
     channels: "پشتیبانی آنلاین و تلفنی",
   },
-  trustTitle: "تضمین‌های پت‌کر",
+  trustTitle: "تضمین‌های پتیپا",
   trust: [
     { id: "payment", label: "پرداخت امن", icon: "shield" },
     { id: "authentic", label: "ضمانت اصالت کالا", icon: "badge" },
@@ -470,5 +470,5 @@ export const FOOTER = {
     { label: "قوانین و مقررات", href: "#" },
     { label: "حریم خصوصی", href: "#" },
   ],
-  copyright: "تمامی حقوق برای پت‌کر محفوظ است.",
+  copyright: "تمامی حقوق برای پتیپا محفوظ است.",
 };

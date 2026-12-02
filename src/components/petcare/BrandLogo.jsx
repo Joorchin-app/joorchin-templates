@@ -1,14 +1,18 @@
-import { PawPrint } from "lucide-react";
 import { BRAND } from "@/content/petcare";
+import { image } from "@/lib/images";
 import { cn } from "@/lib/utils";
 
-/** PetCare wordmark: paw badge + Persian name + small Latin caption. */
+/** PetiPaw wordmark: brand logo + Persian name + small Latin caption. */
 export function BrandLogo({ tone = "ink", className }) {
   const light = tone === "light";
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <span className="grid size-10 place-items-center rounded-2xl bg-orange text-ink shadow-card">
-        <PawPrint aria-hidden className="size-5 fill-current" />
+      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-2xl border border-cream-300/70 bg-white p-0.5 shadow-card">
+        <img
+          src={image("petipawLogo")}
+          alt=""
+          className="size-full object-contain"
+        />
       </span>
       <span className="flex flex-col leading-none">
         <span className={cn("text-xl font-black", light ? "text-white" : "text-ink")}>{BRAND.name}</span>

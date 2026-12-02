@@ -1,0 +1,26 @@
+{
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "portrait": {
+    "file": "public/images/portrait.jpg"
+  },
+  "lumen": {
+    "file": "public/images/case-lumen.jpg"
+  },
+  "verde": {
+    "file": "public/images/case-verde.jpg"
+  },
+  "nomade": {
+    "file": "public/images/case-nomade.jpg"
+  },
+  "pulse": {
+    "file": "public/images/case-pulse.jpg"
+  },
+  "ferro": {
+    "file": "public/images/case-ferro.jpg"
+  },
+  "mira": {
+    "file": "public/images/case-mira.jpg"
+  }
+}

@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/site.css";
+
+@source "../index.html";
+@source "./**/*.{js,jsx}";

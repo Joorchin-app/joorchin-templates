@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "title": "PulseFit Studio — HIIT, Yoga & Strength Classes | Claim Your Free Class",
+    "description": "PulseFit Studio is a boutique gym in Brooklyn offering high-intensity HIIT, power yoga and coached strength training in small groups. Claim your free class today."
+  },
+  "studio": {
+    "name": "PulseFit",
+    "street": "214 Kent Avenue",
+    "city": "Brooklyn, NY 11249",
+    "address": "214 Kent Ave, Brooklyn, NY 11249",
+    "phone": "(718) 555-0142",
+    "email": "hello@pulsefit.studio",
+    "hours": ["Mon–Fri · 5:30 AM – 9:30 PM", "Sat · 7:30 AM – 2:00 PM", "Sun · 8:30 AM – 1:00 PM"]
+  },
+  "common": {
+    "am": "AM",
+    "pm": "PM",
+    "usd": "$",
+    "perMonth": "/ month",
+    "perClass": "/ class",
+    "free": "Free"
+  },
+  "nav": {
+    "classes": "Classes",
+    "schedule": "Schedule",
+    "coaches": "Coaches",
+    "pricing": "Pricing",
+    "results": "Results",
+    "cta": "Free class",
+    "open": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "switch": "فارسی",
+    "call": "Call the studio",
+    "logo": "PulseFit Studio — home"
+  },
+  "hero": {
+    "badge": "Williamsburg · Brooklyn · First class free",
+    "titleA": "Sweat harder.",
+    "titleB": "Lift heavier.",
+    "titleC": "Flow deeper.",
+    "lead": "High-octane **HIIT**, sweaty **power yoga** and coached **strength training** in groups of 18 or fewer. Real coaches. Loud music. Your first class is on us.",
+    "cta": "Claim your free class",
+    "secondary": "View schedule",
+    "loved": "Loved by 2,400+ members · 380 Google reviews",
+    "rated": "Rated {rating} out of 5",
+    "stats": {
+      "members": "Members strong",
+      "classes": "Classes every week",
+      "max": "Max per class",
+      "rating": "Google rating"
+    },
+    "liveHr": "Live heart rate",
+    "bpm": "BPM",
+    "zone": "Zone 4 · Peak",
+    "kcal": "742 kcal",
+    "next": "Next class",
+    "today": "Today",
+    "startsIn": "Starts in",
+    "grab": "Grab a spot",
+    "spotsLeft": "{n} spots left",
+    "low": "Only {n} left",
+    "full": "Full · waitlist"
+  },
+  "marquee": {
+    "top": ["HIIT", "Power yoga", "Strength", "Boxing", "First class free", "All levels", "Small groups", "No egos"],
+    "bottom": ["Sweat", "Lift", "Flow", "Repeat", "Join the pulse", "Brooklyn NY", "Est. 2016", "Feel the burn"]
+  },
+  "types": {
+    "All": "All",
+    "HIIT": "HIIT",
+    "Yoga": "Yoga",
+    "Strength": "Strength"
+  },
+  "levels": {
+    "label": "Level",
+    "1": "Beginner",
+    "2": "Intermediate",
+    "3": "Advanced"
+  },
+  "rooms": {
+    "pit": "The Pit",
+    "loft": "Zen Loft",
+    "iron": "Iron Room"
+  },
+  "days": {
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "sat": "Saturday",
+    "sun": "Sunday"
+  },
+  "daysShort": {
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri",
+    "sat": "Sat",
+    "sun": "Sun"
+  },
+  "classes": {
+    "index": "01",
+    "eyebrow": "Classes",
+    "bgWord": "Train",
+    "titleA": "Find your",
+    "titleB": "fire",
+    "desc": "Three disciplines, six signature formats. Every class is capped small and coached hard — the attention of a personal trainer with the energy of a packed room.",
+    "filter": "Filter classes by type",
+    "difficulty": "Difficulty",
+    "avgBurn": "Avg. burn",
+    "kcal": "KCAL",
+    "book": "Book",
+    "with": "with {name}",
+    "perWeek": "{count}x / week",
+    "min": "{n} min",
+    "newHere": "New here?",
+    "beginnerStart": "Start with",
+    "beginnerOr": "or",
+    "beginnerEnd": "— both are built for total beginners.",
+    "beginnerCta": "Book a beginner class",
+    "items": {
+      "burn45": {
+        "name": "Burn 45",
+        "tagline": "Signature full-body intervals",
+        "description": "Sprint, jump, swing, repeat. Heart-rate-zoned intervals across rowers, ropes and kettlebells — 45 minutes of beautifully organised chaos."
+      },
+      "boxburn": {
+        "name": "Box & Burn",
+        "tagline": "Bag work meets metcon",
+        "description": "Learn real combos on heavy bags, then empty the tank with bodyweight finishers. Gloves and wraps provided — just bring the fight."
+      },
+      "powerflow": {
+        "name": "Power Flow",
+        "tagline": "Heated vinyasa for athletes",
+        "description": "A sweaty, strength-focused vinyasa in our 32°C loft. Build balance, core control and the kind of mobility that makes every lift better."
+      },
+      "restore": {
+        "name": "Restore",
+        "tagline": "Deep stretch & breathwork",
+        "description": "Long-hold yin postures and guided breathwork to down-regulate, recover and bulletproof your joints. Your nervous system will thank you."
+      },
+      "liftlab": {
+        "name": "Lift Lab",
+        "tagline": "Coached barbell fundamentals",
+        "description": "Squat, hinge, press, pull. Small-group technique coaching that turns total beginners into confident lifters — safely, from day one."
+      },
+      "ironhour": {
+        "name": "Iron Hour",
+        "tagline": "Heavy compounds, zero fluff",
+        "description": "Periodised strength blocks built on heavy compound lifts and brutal accessory supersets. Every set logged, every PR celebrated."
+      }
+    }
+  },
+  "schedule": {
+    "index": "02",
+    "eyebrow": "Schedule",
+    "bgWord": "Weekly",
+    "titleA": "The weekly",
+    "titleB": "grind",
+    "desc": "Coached sessions every week, from 6 AM sunrise burners to after-work heavy lifting. Filter by day or coach and lock in your spot in two taps.",
+    "legend": "Class type legend",
+    "dayFilter": "Filter by day",
+    "coachFilter": "Filter by coach",
+    "typeFilter": "Filter by class type",
+    "day": "Day",
+    "coach": "Coach",
+    "type": "Type",
+    "fullWeek": "Full week",
+    "allCoaches": "All coaches",
+    "dayCount": "{n} classes",
+    "today": "Today",
+    "meta": "{count} {classWord} · {scope}",
+    "classWord": "classes",
+    "classWordOne": "class",
+    "withCoach": "with {name}",
+    "reset": "Reset",
+    "empty": "No classes match",
+    "emptyDesc": "Try a different day or coach — or open up the full week to see every session.",
+    "showWeek": "Show full week",
+    "caption": "PulseFit weekly class schedule",
+    "cols": {
+      "time": "Time",
+      "class": "Class",
+      "coach": "Coach",
+      "studio": "Studio",
+      "level": "Level",
+      "availability": "Availability",
+      "book": "Book"
+    },
+    "ends": "ends {time}",
+    "minutes": "{n} min",
+    "bookBtn": "Book",
+    "waitlistBtn": "Waitlist",
+    "full": "Full · waitlist",
+    "low": "Only {n} left",
+    "spots": "{n} spots left",
+    "fullShort": "Full",
+    "leftShort": "{n} left"
+  },
+  "trainers": {
+    "index": "03",
+    "eyebrow": "Coaches",
+    "bgWord": "Coach",
+    "titleA": "Coaches who",
+    "titleB": "push",
+    "titleC": "you",
+    "desc": "Certified, obsessive and genuinely invested in your progress. They'll learn your name, your goals and your excuses — then help you outwork all three.",
+    "combined": "Years combined",
+    "certified": "Certified coaches",
+    "certifiedValue": "100%",
+    "yearsExp": "{n} yrs exp",
+    "classesLink": "{first}'s classes",
+    "perWeek": "{n}/wk",
+    "instagram": "{name} on Instagram",
+    "items": {
+      "marcus": {
+        "name": "Marcus Reyes",
+        "role": "Head of Strength",
+        "bio": "Former collegiate powerlifter who has coached 1,000+ members to their first bodyweight deadlift. Obsessed with clean technique and big, boring progress.",
+        "quote": "Strong is a skill. We practise it every single day."
+      },
+      "jade": {
+        "name": "Jade Carter",
+        "role": "HIIT & Conditioning Lead",
+        "bio": "Ex-track sprinter who builds the playlists you'll hear in your sleep. Her Burn 45 sessions sell out within minutes — for good reason.",
+        "quote": "Your excuses don't burn calories. Let's go."
+      },
+      "kai": {
+        "name": "Kai Thompson",
+        "role": "Boxing & Metcon Coach",
+        "bio": "Golden Gloves finalist turned coach. Kai teaches real technique first — slips, combos, footwork — then makes you earn every single round.",
+        "quote": "Hands up. Chin down. Keep moving forward."
+      },
+      "sofia": {
+        "name": "Sofia Lind",
+        "role": "Lead Yoga Instructor",
+        "bio": "Sofia blends power vinyasa with sports-recovery science. Expect strength, sweat, breathwork — and the best savasana of your week.",
+        "quote": "Flexibility is just strength with patience."
+      }
+    }
+  },
+  "pricing": {
+    "index": "04",
+    "eyebrow": "Membership",
+    "bgWord": "Join",
+    "titleA": "Invest in",
+    "titleB": "yourself",
+    "desc": "Simple pricing. No joining fees, no lock-in contracts, no awkward sales pitch. Every membership starts with a free class.",
+    "monthly": "Pay monthly",
+    "annual": "Pay annually",
+    "save": "Save 15%",
+    "toggle": "Switch to annual billing",
+    "popular": "Most popular",
+    "bestValue": "Best value",
+    "billedYearly": "Billed {total} yearly · save {save}",
+    "perDay": "That's just {rate} a day",
+    "packNote": "Or grab a 10-class pack for {price}",
+    "monthNote": "Month-to-month · cancel anytime",
+    "plans": {
+      "dropin": {
+        "name": "Drop-In",
+        "tagline": "Test the waters. Any class, any time, zero commitment.",
+        "cta": "Book a drop-in",
+        "features": [
+          { "t": "1 class of your choice", "on": true },
+          { "t": "Towels, lockers & showers", "on": true },
+          { "t": "Book up to 3 days ahead", "on": true },
+          { "t": "Monthly guest passes", "on": false },
+          { "t": "InBody body-composition scans", "on": false },
+          { "t": "Member app & progress tracking", "on": false }
+        ]
+      },
+      "monthly": {
+        "name": "Monthly",
+        "tagline": "12 classes a month — the sweet spot for real, steady progress.",
+        "cta": "Start monthly",
+        "features": [
+          { "t": "12 classes every month", "on": true },
+          { "t": "All HIIT, yoga & strength formats", "on": true },
+          { "t": "Book up to 7 days ahead", "on": true },
+          { "t": "1 guest pass every month", "on": true },
+          { "t": "Quarterly InBody scan", "on": true },
+          { "t": "Member app & progress tracking", "on": true }
+        ]
+      },
+      "unlimited": {
+        "name": "Unlimited",
+        "tagline": "Train every day. Recover like a pro. The all-access pass.",
+        "cta": "Go unlimited",
+        "features": [
+          { "t": "Unlimited classes, every day", "on": true },
+          { "t": "Priority booking 14 days ahead", "on": true },
+          { "t": "2 guest passes every month", "on": true },
+          { "t": "Monthly InBody scan + coach review", "on": true },
+          { "t": "1:1 goal-setting session with a coach", "on": true },
+          { "t": "15% off smoothie bar & retail", "on": true }
+        ]
+      }
+    },
+    "perks": [
+      { "title": "No joining fee", "text": "Not now, not ever." },
+      { "title": "Freeze anytime", "text": "Travel, injury, life — pause for free." },
+      { "title": "No lock-in", "text": "Cancel with 30 days' notice." },
+      { "title": "Student & corporate rates", "text": "Ask us at the front desk." }
+    ]
+  },
+  "results": {
+    "index": "05",
+    "eyebrow": "Transformations",
+    "bgWord": "Results",
+    "titleA": "Real people.",
+    "titleB": "Real results.",
+    "desc": "No filters, no crash diets, no gimmicks — just consistent training, smart coaching and a community that shows up. Drag the slider to see the change.",
+    "before": "Before",
+    "after": "After · {duration}",
+    "drag": "Drag to compare",
+    "sliderLabel": "Before and after comparison for {name}",
+    "sliderValue": "{n}% of the before photo visible",
+    "pick": "Choose a member story",
+    "start": "Start your story",
+    "disclaimer": "Individual results vary. Consistency doesn't.",
+    "since": "Member since {year}",
+    "byline": "— {name}, {age} · Member since {year}",
+    "stories": {
+      "daniel": {
+        "name": "Daniel R.",
+        "program": "Burn 45 + Lift Lab",
+        "duration": "6 months",
+        "headline": "Down 18 kg. Up a 140 kg deadlift.",
+        "quote": "I walked in unable to finish the warm-up. Six months later I'm pulling 140 kilos off the floor and chasing my kids around the park again. The coaches never once let me quit on myself.",
+        "stats": [
+          { "value": "−18kg", "label": "Body weight" },
+          { "value": "−14%", "label": "Body fat" },
+          { "value": "140kg", "label": "Deadlift PR" }
+        ]
+      },
+      "sasha": {
+        "name": "Sasha M.",
+        "program": "Box & Burn + Power Flow",
+        "duration": "12 months",
+        "headline": "From “not a gym person” to five days a week.",
+        "quote": "I tried every app and every diet. What finally worked was a room full of people expecting me to show up. Box & Burn is my therapy — Power Flow keeps me sane.",
+        "stats": [
+          { "value": "−11kg", "label": "Body weight" },
+          { "value": "+6kg", "label": "Lean muscle" },
+          { "value": "5x", "label": "Classes / week" }
+        ]
+      },
+      "linda": {
+        "name": "Linda K.",
+        "program": "Lift Lab + Restore",
+        "duration": "12 months",
+        "headline": "Her first ever pull-up — at 52.",
+        "quote": "At 52 I assumed ‘strong’ just wasn't for me. Marcus taught me to lift from scratch, and I did my first pull-up on my birthday. I've never felt more at home in my body.",
+        "stats": [
+          { "value": "−16kg", "label": "Body weight" },
+          { "value": "−12cm", "label": "Waistline" },
+          { "value": "1st", "label": "Pull-up ever" }
+        ]
+      }
+    }
+  },
+  "booking": {
+    "index": "06",
+    "eyebrow": "Book now",
+    "titleA": "Your first class is",
+    "titleB": "on us",
+    "desc": "Pick a class, choose a time, show up. We'll handle the rest — gloves, mats, towels and a coach who learns your name.",
+    "steps": [
+      { "title": "Pick your class", "text": "Choose any HIIT, yoga or strength session — every format is open to first-timers." },
+      { "title": "Arrive 15 min early", "text": "Meet your coach for a quick movement screen, a studio tour and a fresh towel." },
+      { "title": "Train. Sweat. Decide.", "text": "Love it? Pick a plan. Not for you? No hard feelings — and absolutely no hard sell." }
+    ],
+    "find": "Find us",
+    "hours": "Opening hours",
+    "callDesk": "Call the desk",
+    "emailLabel": "Email",
+    "freeTrial": "Free trial · No card needed",
+    "formTitle": "Claim your free class",
+    "takes": "Takes 30 seconds",
+    "name": "Full name",
+    "namePh": "Alex Rivera",
+    "emailField": "Email",
+    "emailPh": "alex@email.com",
+    "phone": "Phone",
+    "phonePh": "(555) 123-4567",
+    "optional": "Optional",
+    "classField": "Class",
+    "classPh": "Select a class…",
+    "sessionField": "Date & time",
+    "pickClassFirst": "Choose a class first",
+    "level": "Experience level",
+    "goals": "Your goals",
+    "goalsHint": "— pick any",
+    "interest": "I'm interested in",
+    "notes": "Injuries or anything we should know?",
+    "notesPh": "e.g. old knee injury, first time lifting…",
+    "waiver": "I agree to the PulseFit liability waiver and studio policies, and I'm happy to get my booking confirmation by email.",
+    "submit": "Claim my free class",
+    "sending": "Locking in your spot…",
+    "footnote": "No credit card required · Free cancellation up to 2 hours before class",
+    "exp": {
+      "new": "New to training",
+      "some": "Train sometimes",
+      "regular": "Train regularly"
+    },
+    "goalItems": {
+      "fat": "Lose fat",
+      "strength": "Build strength",
+      "endurance": "Boost endurance",
+      "mobility": "Improve mobility",
+      "stress": "Reduce stress",
+      "boxing": "Learn to box"
+    },
+    "interestItems": {
+      "trial": { "label": "Free class", "sub": "Just trying it" },
+      "dropin": { "label": "Drop-in", "sub": "$28 / class" },
+      "monthly": { "label": "Monthly", "sub": "$129 / mo" },
+      "unlimited": { "label": "Unlimited", "sub": "$189 / mo" }
+    },
+    "errors": {
+      "name": "Tell us your name.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "classId": "Pick a class to try.",
+      "sessionId": "Choose a date & time.",
+      "waiver": "Please accept the waiver to continue.",
+      "submit": "We couldn't send your booking. Please try again or call the studio.",
+      "unavailable": "Online booking switches on once this site is connected to the studio's booking system. Until then, call or email us and we'll reserve your spot."
+    },
+    "successTitleWaitlist": "You're on the list",
+    "successTitle": "You're in, {name}!",
+    "successBadgeWaitlist": "Waitlist request received",
+    "successBadge": "Booking request received",
+    "successBody": "We'll confirm your spot by email at {email}. Your first class is completely free.",
+    "successBodyWaitlist": "We'll email you the moment a spot opens up in {name}.",
+    "interestedIn": "Interested in {plan} ({sub}) — we'll walk you through it after class.",
+    "details": {
+      "class": "Class",
+      "when": "When",
+      "coach": "Coach",
+      "studio": "Studio"
+    },
+    "calendar": "Add to calendar",
+    "another": "Book another class",
+    "reminder": "Arrive 15 min early · Bring water & trainers · Towels on us"
+  },
+  "footer": {
+    "desc": "Boutique HIIT, yoga and strength training in the heart of Williamsburg. Small groups, big energy, real results.",
+    "explore": "Explore",
+    "visit": "Visit",
+    "drop": "The weekly drop",
+    "dropDesc": "New classes, community events and member-only offers. One email a week, zero spam.",
+    "emailPh": "you@email.com",
+    "subscribe": "Subscribe",
+    "subscribed": "You're on the list",
+    "invalid": "Enter a valid email address.",
+    "failed": "Couldn't subscribe right now. Please try again later.",
+    "rights": "All rights reserved.",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "waiverLink": "Liability waiver",
+    "social": "PulseFit Studio on {name}",
+    "links": {
+      "classes": "Classes",
+      "schedule": "Schedule",
+      "coaches": "Coaches",
+      "membership": "Membership",
+      "results": "Results",
+      "book": "Book a class"
+    }
+  },
+  "mobile": {
+    "book": "Book now",
+    "free": "First class free",
+    "aria": "Book now — your first class is free"
+  }
+}

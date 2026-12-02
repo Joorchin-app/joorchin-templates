@@ -1,0 +1,220 @@
+[
+  {
+    "name": "reservation",
+    "schemaDefinition": {
+      "label": "رزروها",
+      "description": "درخواست‌های رزرو میز ثبت‌شده از فرم سایت",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "label": "نام",
+          "description": "نام و نام خانوادگی مهمان"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "label": "ایمیل",
+          "description": "ایمیل برای ارسال تأییدیه رزرو"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32,
+          "label": "تلفن",
+          "description": "شماره تماس برای هماهنگی همان روز"
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "label": "تاریخ",
+          "description": "تاریخ میلادی رزرو (YYYY-MM-DD)"
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 5,
+          "label": "ساعت",
+          "description": "ساعت سرویس به وقت محلی (HH:MM)"
+        },
+        "partySize": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8,
+          "label": "تعداد نفرات",
+          "description": "تعداد مهمان‌ها؛ ۹ نفر و بیشتر تلفنی"
+        },
+        "occasion": {
+          "type": "string",
+          "maxLength": 60,
+          "label": "مناسبت",
+          "description": "تولد، سالگرد، قرار عاشقانه و مانند آن"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "توضیحات",
+          "description": "حساسیت غذایی، درخواست صندلی و هر نکتهٔ دیگر"
+        },
+        "locale": {
+          "type": "string",
+          "enum": ["en", "fa"],
+          "label": "زبان",
+          "description": "زبانی که مهمان با آن رزرو کرده است"
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "وضعیت",
+          "description": "confirmed، seated، completed یا cancelled"
+        }
+      },
+      "required": ["name", "email", "phone", "date", "time", "partySize"],
+      "exampleRecord": {
+        "name": "روآن آچه‌به",
+        "email": "guest@example.com",
+        "phone": "(503) 555-0199",
+        "date": "2026-06-12",
+        "time": "19:00",
+        "partySize": 2,
+        "occasion": "سالگرد",
+        "notes": "یک مهمان بدون گلوتن",
+        "locale": "fa",
+        "status": "confirmed"
+      }
+    }
+  },
+  {
+    "name": "menu_item",
+    "schemaDefinition": {
+      "label": "غذاهای منو",
+      "description": "آیتم‌های منوی دوزبانه با برچسب رژیم غذایی",
+      "permissions": {
+        "create": {},
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "sectionSlug": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "بخش منو",
+          "description": "شناسهٔ بخش، مانند hearth یا pasta"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام غذا در منوی انگلیسی"
+        },
+        "nameFa": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام (فارسی)",
+          "description": "نام غذا در منوی فارسی"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400,
+          "label": "توضیح",
+          "description": "توضیح کوتاه مواد اولیه در منوی انگلیسی"
+        },
+        "descriptionFa": {
+          "type": "string",
+          "maxLength": 400,
+          "label": "توضیح (فارسی)",
+          "description": "توضیح کوتاه مواد اولیه در منوی فارسی"
+        },
+        "priceCents": {
+          "type": "integer",
+          "minimum": 0,
+          "label": "قیمت (سِنت)",
+          "description": "قیمت به سنت دلار آمریکا"
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "label": "برچسب‌ها",
+          "description": "vegetarian، vegan، gluten-free، spicy، nut"
+        },
+        "signature": {
+          "type": "boolean",
+          "label": "محبوب سرآشپز",
+          "description": "نمایش نشان «محبوب سرآشپز» روی این غذا"
+        }
+      },
+      "required": ["sectionSlug", "name", "description", "priceCents"],
+      "exampleRecord": {
+        "sectionSlug": "hearth",
+        "name": "Wood-Fired Oysters",
+        "nameFa": "صدف تنوری",
+        "description": "Six Willapa Bay oysters, smoked chili butter, pickled shallot.",
+        "descriptionFa": "شش صدف خلیج ویلاپا، کرهٔ فلفل دودی، موسیر ترش.",
+        "priceCents": 2100,
+        "tags": ["spicy"],
+        "signature": true
+      }
+    }
+  },
+  {
+    "name": "review",
+    "schemaDefinition": {
+      "label": "نظرها",
+      "description": "نظرهای منتشرشدهٔ مهمان‌ها در دو زبان",
+      "permissions": {
+        "create": {},
+        "read": { "public": true },
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "author": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "نویسنده",
+          "description": "نام نمایشی مهمان"
+        },
+        "rating": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "label": "امتیاز",
+          "description": "امتیاز از ۵"
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "متن نظر",
+          "description": "متن اصلی انگلیسی"
+        },
+        "bodyFa": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "متن نظر (فارسی)",
+          "description": "ترجمهٔ فارسی نظر"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "منبع",
+          "description": "گوگل، یلپ، تریپ‌ادوایزر یا مطبوعات"
+        }
+      },
+      "required": ["author", "rating", "body", "source"],
+      "exampleRecord": {
+        "author": "پریا ن.",
+        "rating": 5,
+        "body": "Finally a fire kitchen that treats gluten-free like a menu.",
+        "bodyFa": "بالاخره آشپزخانه‌ای با آتش که بدون گلوتن را مثل یک منو می‌بیند.",
+        "source": "Yelp"
+      }
+    }
+  }
+]

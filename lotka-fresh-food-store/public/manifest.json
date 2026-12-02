@@ -1,0 +1,32 @@
+{
+  "name": "لوتکا — پیشخوان گوشت، مرغ و ماهی تازه",
+  "short_name": "لوتکا",
+  "description": "فروشگاه آنلاین مرغ، گوشت، ماهی و میگوی تازه در لاهیجان و حومه؛ با زنجیرهٔ سرد و پیک اختصاصی.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4eee2",
+  "theme_color": "#0f3b33",
+  "categories": ["food", "shopping"],
+  "icons": [
+    {
+      "src": "images/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "محصولات", "url": "products" },
+    { "name": "سبد خرید", "url": "checkout" }
+  ]
+}

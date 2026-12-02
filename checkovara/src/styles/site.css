@@ -1,0 +1,315 @@
+/* ----------------------------------------------------------------------------
+   چکوارا — هویت بصری و CSS اختصاصی اپ
+   پالت از دارایی‌های برند استخراج شده است:
+     • سرمه‌ای لوگوتایپ  #0b1a33   (جوهر/متن)
+     • سبز آیکن برند      #00704f   (رنگ اصلی/اقدام)
+     • قرمز ستاره         #ef3b33   (تأکید — فقط در جزئیات)
+     • آبی کاغذ چک        #eaf3fc   (نمایش چک)
+   این بلوک @theme بعد از tokens.css بارگذاری می‌شود و نقش‌ها را بازنویسی می‌کند.
+   ---------------------------------------------------------------------------- */
+
+@theme {
+  /* سبز برند */
+  --color-brand-50: #e9f7f0;
+  --color-brand-100: #cfeedf;
+  --color-brand-200: #a1dcc1;
+  --color-brand-300: #69c39e;
+  --color-brand-400: #2fa77b;
+  --color-brand-500: #0b8a61;
+  --color-brand-600: #00704f;
+  --color-brand-700: #005c41;
+  --color-brand-800: #004a35;
+  --color-brand-900: #003a2a;
+  --color-brand-950: #00241a;
+
+  /* خاکستری‌های متمایل به سرمه‌ای */
+  --color-neutral-50: #f6f7f9;
+  --color-neutral-100: #eef1f4;
+  --color-neutral-200: #e2e6ec;
+  --color-neutral-250: #d8dde5;
+  --color-neutral-300: #c8cfd9;
+  --color-neutral-400: #9aa4b4;
+  --color-neutral-500: #6b7689;
+  --color-neutral-600: #505b6e;
+  --color-neutral-700: #3b4557;
+  --color-neutral-800: #263044;
+  --color-neutral-900: #152039;
+  --color-neutral-950: #0b1a33;
+
+  /* سرمه‌ای لوگو */
+  --color-navy-700: #1c2b4a;
+  --color-navy-800: #13213f;
+  --color-navy-900: #0b1a33;
+  --color-navy-950: #060f22;
+
+  /* ستارهٔ قرمز */
+  --color-star: #ef3b33;
+  --color-star-ink: #c4241c;
+
+  /* کاغذ چک */
+  --color-paper: #eef5fd;
+  --color-paper-edge: #b9d4f1;
+  --color-paper-ink: #2a6cb5;
+
+  /* نقش‌ها */
+  --color-accent: #ef3b33;
+  --color-secondary: #0b1a33;
+  --color-surface: #ffffff;
+  --color-ink: #0b1a33;
+  --color-muted: #5b6577;
+  --color-on-brand: #ffffff;
+  --color-on-brand-500: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-surface: #0b1a33;
+
+  /* وضعیت‌ها — هم‌خانوادهٔ پالت برند */
+  --color-state-error: #e5484d;
+  --color-state-warning: #f5a524;
+  --color-state-success: #12a26b;
+  --color-state-info: #3b82f6;
+  --color-state-error-ink: #c0262d;
+  --color-state-warning-ink: #8a5300;
+  --color-state-success-ink: #00694a;
+  --color-state-info-ink: #1d5fbf;
+
+  /* گوشه‌ها و سایه‌ها */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+  --radius-button: 12px;
+  --radius-control: 12px;
+  --radius-surface: 20px;
+
+  --shadow-sm: 0 1px 2px rgb(11 26 51 / 0.05), 0 1px 1px rgb(11 26 51 / 0.03);
+  --shadow-md: 0 10px 30px -12px rgb(11 26 51 / 0.18), 0 2px 6px -2px rgb(11 26 51 / 0.06);
+  --shadow-lg: 0 24px 60px -20px rgb(11 26 51 / 0.32), 0 8px 18px -8px rgb(11 26 51 / 0.12);
+
+  --font-heading: var(--font-vazirmatn);
+  --font-body: var(--font-vazirmatn);
+}
+
+:root {
+  --background: #f4f6f5;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --primary: var(--color-brand-600);
+  --primary-foreground: #ffffff;
+  --subtle: var(--color-neutral-100);
+  --border: var(--color-neutral-200);
+  --input: var(--color-neutral-250);
+  --ring: var(--color-brand-500);
+  --muted-foreground: var(--color-muted);
+}
+
+body {
+  font-feature-settings: "ss01";
+}
+
+/* --------------------------------------------------------------------------
+   اسکرول‌بار
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-neutral-300);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-neutral-400);
+}
+
+/* --------------------------------------------------------------------------
+   پس‌زمینهٔ برند: درخشش سبز ملایم + بافت نقطه‌ای
+   -------------------------------------------------------------------------- */
+.cv-app-bg {
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgb(0 112 79 / 0.08), transparent 70%),
+    radial-gradient(40rem 24rem at 0% 0%, rgb(239 59 51 / 0.04), transparent 70%),
+    var(--background);
+  /* decorative blobs/rotations must never create sideways scroll on phones */
+  overflow-x: clip;
+}
+
+.cv-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgb(11 26 51 / 0.08) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.cv-dots-light {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.12) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+
+/* کارت سرمه‌ای با درخشش سبز — کارت ماندهٔ خالص */
+.cv-navy-card {
+  background:
+    radial-gradient(30rem 16rem at 100% 0%, rgb(11 138 97 / 0.45), transparent 60%),
+    radial-gradient(22rem 14rem at 0% 110%, rgb(239 59 51 / 0.18), transparent 60%),
+    linear-gradient(160deg, var(--color-navy-800), var(--color-navy-950));
+}
+
+/* --------------------------------------------------------------------------
+   نوار ناوبری موبایل — ناحیهٔ امن آیفون
+   -------------------------------------------------------------------------- */
+.cv-bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+}
+
+/* --------------------------------------------------------------------------
+   اسکرول افقی نرم
+   -------------------------------------------------------------------------- */
+.cv-chip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-300) transparent;
+  overscroll-behavior-x: contain;
+}
+.cv-chip-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cv-no-scrollbar {
+  scrollbar-width: none;
+}
+.cv-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   ماسکات — محو شدن لبهٔ پایین تصویر روی هر پس‌زمینه
+   -------------------------------------------------------------------------- */
+.cv-mascot-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+}
+
+@keyframes cv-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-0.6deg); }
+}
+.cv-float {
+  animation: cv-float 6s ease-in-out infinite;
+}
+
+@keyframes cv-spin-slow {
+  to { transform: rotate(360deg); }
+}
+.cv-spin-slow {
+  animation: cv-spin-slow 18s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   اسکلتون با درخشش
+   -------------------------------------------------------------------------- */
+@keyframes cv-shimmer {
+  100% { transform: translateX(-100%); }
+}
+.cv-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-neutral-100);
+}
+.cv-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: cv-shimmer 1.4s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   پنجره‌ها و منوها (Radix data-state)
+   -------------------------------------------------------------------------- */
+@keyframes cv-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cv-overlay-out { from { opacity: 1; } to { opacity: 0; } }
+/* Tailwind v4 centres the dialog with the separate `translate` property, so
+   these keyframes only animate `transform` on top of it. */
+@keyframes cv-dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cv-dialog-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(8px) scale(0.98); }
+}
+@keyframes cv-pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cv-overlay[data-state="open"] { animation: cv-overlay-in 200ms ease-out; }
+.cv-overlay[data-state="closed"] { animation: cv-overlay-out 160ms ease-in; }
+.cv-dialog[data-state="open"] { animation: cv-dialog-in 260ms cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+.cv-dialog[data-state="closed"] { animation: cv-dialog-out 160ms ease-in; }
+.cv-pop[data-state="open"] {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, top);
+  animation: cv-pop-in 160ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* --------------------------------------------------------------------------
+   حلقهٔ تپندهٔ «امروز» در تقویم
+   -------------------------------------------------------------------------- */
+@keyframes cv-ping {
+  0% { transform: scale(1); opacity: 0.55; }
+  80%, 100% { transform: scale(1.9); opacity: 0; }
+}
+.cv-ping {
+  animation: cv-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   کاغذ چک — خطوط امنیتی گیوش
+   -------------------------------------------------------------------------- */
+.cv-cheque-paper {
+  background:
+    repeating-linear-gradient(115deg, rgb(42 108 181 / 0.045) 0 2px, transparent 2px 9px),
+    linear-gradient(135deg, #f5f9fe, var(--color-paper));
+}
+
+/* --------------------------------------------------------------------------
+   کانفتی جشن پاس شدن چک
+   -------------------------------------------------------------------------- */
+.cv-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  overflow: hidden;
+}
+.cv-confetti > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   کاهش حرکت
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .cv-float,
+  .cv-spin-slow,
+  .cv-ping,
+  .cv-skeleton::after {
+    animation: none !important;
+  }
+  .cv-dialog[data-state],
+  .cv-overlay[data-state],
+  .cv-pop[data-state] {
+    animation-duration: 1ms !important;
+  }
+  .cv-chip-scroll {
+    scroll-behavior: auto;
+  }
+}

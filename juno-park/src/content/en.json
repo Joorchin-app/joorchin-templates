@@ -1,0 +1,543 @@
+{
+  "meta": {
+    "locale": "en",
+    "name": "Juno Park",
+    "role": "Designer & Creative Developer",
+    "roleShort": "Designer & developer",
+    "location": "Lisbon, Portugal",
+    "locationShort": "Lisbon",
+    "email": "hello@junopark.studio",
+    "availability": "Booking projects from June 2026",
+    "titleSuffix": "Juno Park — Designer & Creative Developer, Lisbon"
+  },
+  "nav": {
+    "work": "Work",
+    "about": "About",
+    "services": "Services",
+    "contact": "Contact",
+    "letsTalk": "Let’s talk",
+    "resume": "Download résumé",
+    "resumeSaved": "Résumé saved",
+    "resumeFile": "Download résumé (PDF, English)",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "allWork": "All work",
+    "backToTop": "Back to top",
+    "onThisPage": "On this page",
+    "latestProject": "Latest project",
+    "language": "Language",
+    "primary": "Primary",
+    "mobile": "Mobile",
+    "home": "Back to the top of the homepage"
+  },
+  "hero": {
+    "headline": ["Brands", "and websites,", "*end to end.*"],
+    "intro": "I design brand identities and build the websites that carry them — one person, from first workshop to launch day. Based in Lisbon, working with studios, founders and small teams since 2021.",
+    "viewWork": "View my work",
+    "downloadResume": "Download résumé",
+    "available": "Available:",
+    "openCaseStudy": "Open the case study"
+  },
+  "work": {
+    "index": "01",
+    "eyebrow": "Selected work",
+    "title": "Recent projects,",
+    "titleAccent": "2023 – 2026",
+    "description": "Six projects for studios, founders and small teams — each one designed and built end to end. Open any card for the challenge, the process and the results.",
+    "more": "Six of sixty-odd projects. The rest are in the résumé, or one email away.",
+    "openCaseStudy": "Open the case study."
+  },
+  "about": {
+    "index": "02",
+    "eyebrow": "About",
+    "title": "A designer who",
+    "titleAccent": "ships.",
+    "paragraphs": [
+      "I spent six years at agencies in Berlin and Copenhagen designing brands, then watching the websites that carried them get built by someone else — usually slower, and a little worse. In 2021 I went independent so I could do both.",
+      "Today I work with a handful of clients at a time, from first workshop to launch day. I care about typography that reads, pages that load in under two seconds, and a process that doesn’t need a project manager to translate."
+    ],
+    "quote": "Good work is mostly listening. Then a lot of small decisions, made carefully.",
+    "facts": [
+      { "label": "Based in", "value": "Lisbon, Portugal" },
+      { "label": "Independent since", "value": "2021" },
+      { "label": "Previously", "value": "Studio Feld, Nordlys" },
+      { "label": "Languages", "value": "English, Korean, Portuguese" }
+    ],
+    "portraitAlt": "Juno Park, a designer with short dark hair in a cream linen shirt, standing in her bright Lisbon studio",
+    "portraitCaption": "In the Lisbon studio, 2025. Photograph by Rui Mendes.",
+    "clientsLabel": "Selected clients",
+    "clients": [
+      { "name": "Fen & Field", "style": "italic" },
+      { "name": "LUMEN", "style": "regular" },
+      { "name": "Harbor Health", "style": "bold" },
+      { "name": "Stillwater", "style": "italic" },
+      { "name": "Résonance", "style": "regular" },
+      { "name": "ATLAS", "style": "bold" },
+      { "name": "Marrow Press", "style": "italic" }
+    ]
+  },
+  "services": {
+    "index": "03",
+    "eyebrow": "Services",
+    "title": "Four ways we",
+    "titleAccent": "might work together",
+    "description": "Most projects are a blend — a brand that needs a website, a product that needs a design system. Pick a starting point and we’ll shape the rest.",
+    "items": [
+      {
+        "title": "Brand identity",
+        "description": "Naming, wordmarks, colour and type — plus the guidelines that keep it coherent as you grow.",
+        "includes": ["Logo & wordmark", "Typography & colour", "Brand guidelines", "Print & packaging"]
+      },
+      {
+        "title": "Websites, designed & built",
+        "description": "Marketing sites and portfolios designed in Figma and built by hand in React or Astro. No page-builder templates.",
+        "includes": ["UX & UI design", "React, Next.js or Astro", "CMS set-up", "Performance & SEO"]
+      },
+      {
+        "title": "Product design",
+        "description": "From fuzzy idea to shipped feature: research, flows, prototypes and a design system your developers will use.",
+        "includes": ["User research", "Flows & prototypes", "Design systems", "Developer hand-off"]
+      },
+      {
+        "title": "Art direction & creative dev",
+        "description": "Editorial layouts, campaign visuals and the interactive moments that make people stop scrolling.",
+        "includes": ["Art direction", "Editorial layout", "WebGL & motion", "Launch assets"]
+      }
+    ],
+    "processEyebrow": "How a project runs",
+    "processTitle": "Eight to twelve weeks. Five clear phases.",
+    "processBody": "You’ll always know what’s happening this week, what I need from you and what comes next. Fixed price, agreed up front — most projects land between €8k and €40k.",
+    "steps": [
+      { "title": "Listen", "duration": "Week 1", "body": "A workshop, a long call and a lot of questions. We agree on what success looks like." },
+      { "title": "Define", "duration": "Week 2", "body": "Scope, timeline and a written creative brief you can push back on." },
+      { "title": "Design", "duration": "Weeks 3 – 6", "body": "Two or three directions, then one — refined in weekly reviews. No big reveal." },
+      { "title": "Build", "duration": "Weeks 6 – 10", "body": "I build it myself: real code, real content, tested on real devices." },
+      { "title": "Launch", "duration": "Week 11 on", "body": "Go live, a hand-over call, and thirty days of support while it settles." }
+    ],
+    "skillsLabel": "Tools & skills",
+    "skills": [
+      "Brand identity",
+      "Typography",
+      "Design systems",
+      "UX research",
+      "Figma",
+      "React",
+      "TypeScript",
+      "Next.js",
+      "Astro",
+      "Three.js / WebGL",
+      "Motion",
+      "Accessibility (WCAG 2.2)",
+      "Sanity CMS",
+      "Shopify",
+      "Print production"
+    ]
+  },
+  "testimonials": {
+    "index": "04",
+    "eyebrow": "Kind words",
+    "title": "What clients say",
+    "titleAccent": "afterwards",
+    "description": "Four of the people I’ve worked with most recently. They’re all happy to give a reference — just ask.",
+    "items": [
+      {
+        "quote": "Juno took a brand we’d been quietly embarrassed by for years and gave it a spine. Then she built a store that actually sells — our online orders doubled in a quarter.",
+        "name": "Marta Ferreira",
+        "role": "Co-founder, Fen & Field",
+        "projectSlug": "fen-and-field",
+        "projectTitle": "Fen & Field"
+      },
+      {
+        "quote": "A rare combination: the eye of an art director and the rigour of an engineer. Our readers noticed the new site within a day — in a good way.",
+        "name": "Tobias Lund",
+        "role": "Editor-in-chief, Lumen Journal",
+        "projectSlug": "lumen-journal",
+        "projectTitle": "Lumen Journal"
+      },
+      {
+        "quote": "She sat in on patient interviews, sketched flows with our clinicians, and shipped a design system our developers still thank us for.",
+        "name": "Dr. Amara Osei",
+        "role": "Head of Digital, Harbor Health",
+        "projectSlug": "harbor-health",
+        "projectTitle": "Harbor Health"
+      },
+      {
+        "quote": "Clear process, honest timelines, zero drama. The labels did exactly what we needed them to do: they got us picked up.",
+        "name": "Ewan Ross",
+        "role": "Co-founder, Stillwater Roasters",
+        "projectSlug": "stillwater-coffee",
+        "projectTitle": "Stillwater Coffee"
+      }
+    ]
+  },
+  "contact": {
+    "index": "05",
+    "eyebrow": "Contact",
+    "title": "Have a project in",
+    "titleAccent": "mind?",
+    "body": "Tell me a little about it. I read every message myself and reply within two business days — usually with a few questions and a rough sense of timing.",
+    "studioLabel": "Studio",
+    "studioValue": ["Lisbon, Portugal", "GMT, working worldwide"],
+    "hoursLabel": "Hours",
+    "hoursValue": ["Monday to Friday", "9:00 – 18:00 GMT"],
+    "elsewhere": "Elsewhere",
+    "opensInNewTab": "opens in a new tab",
+    "socials": [
+      { "name": "Instagram", "handle": "@junopark.studio", "href": "https://www.instagram.com/junopark.studio" },
+      { "name": "LinkedIn", "handle": "/in/junopark", "href": "https://www.linkedin.com/in/junopark" },
+      { "name": "Dribbble", "handle": "/junopark", "href": "https://dribbble.com/junopark" },
+      { "name": "GitHub", "handle": "/junopark", "href": "https://github.com/junopark" }
+    ]
+  },
+  "form": {
+    "label": "Project enquiry",
+    "name": "Your name",
+    "namePlaceholder": "Marta Ferreira",
+    "email": "Email",
+    "emailPlaceholder": "you@studio.com",
+    "type": "What do you need?",
+    "typePlaceholder": "Choose one",
+    "types": ["Brand identity", "Website, designed & built", "Product design", "A mix of the above", "Not sure yet"],
+    "timeline": "When do you need it?",
+    "timelinePlaceholder": "No preference yet",
+    "optional": "Optional",
+    "timelines": ["As soon as possible", "Within 1 – 3 months", "Within 3 – 6 months", "Later, or flexible"],
+    "budget": "Budget range",
+    "budgets": ["Under €5k", "€5k – €15k", "€15k – €40k", "€40k +", "Not sure yet"],
+    "message": "About the project",
+    "messagePlaceholder": "What are you making, who is it for, and when would you like it to be live?",
+    "submit": "Send enquiry",
+    "sending": "Sending…",
+    "note": "No mailing lists, no retainer pitch. Just a reply from me within two business days.",
+    "errors": {
+      "name": "Please tell me your name.",
+      "email": "I’ll need an email address to reply to.",
+      "emailInvalid": "That email doesn’t look quite right.",
+      "type": "Pick the closest fit — ‘Not sure yet’ is a fine answer.",
+      "budget": "A rough range is enough.",
+      "message": "A sentence or two helps me reply properly."
+    },
+    "successTitle": "Thanks, {name}. Message received.",
+    "successBody": "I read every message myself and will reply to {email} within two business days — usually with a few questions and a rough sense of timing.",
+    "successType": "You’re after",
+    "successBudget": "Budget range",
+    "successTiming": "Timing",
+    "sendAnother": "Send another message",
+    "copyEmail": "Copy my email address",
+    "copied": "Address copied",
+    "notConnected": "Once the site is connected to Joorchin, this form saves enquiries to its inbox. Until then, send the same message by email:",
+    "emailFallback": "Send by email instead",
+    "errorGeneric": "That didn’t send. Please try again, or email me directly."
+  },
+  "footer": {
+    "ctaTitle": "Let’s make something",
+    "ctaAccent": "good.",
+    "navigate": "Navigate",
+    "elsewhere": "Elsewhere",
+    "downloads": "Downloads",
+    "emailMe": "Email me",
+    "studio": "Studio",
+    "address": ["Rua da Prata 42", "1100-415 Lisbon, Portugal"],
+    "lisbonTime": "Lisbon",
+    "copyright": "© 2026 Juno Park. Designed and built by hand in Lisbon."
+  },
+  "caseStudy": {
+    "eyebrow": "Case study",
+    "client": "Client",
+    "year": "Year",
+    "role": "Role",
+    "services": "Services",
+    "challenge": "The challenge",
+    "process": "The process",
+    "results": "The results",
+    "briefCaption": "The brief, in the client’s own words",
+    "palette": "Palette",
+    "typography": "Typography",
+    "deliverables": "Deliverables",
+    "previous": "Previous project",
+    "next": "Next project",
+    "similar": "Planning something similar? I’d love to hear about it.",
+    "startConversation": "Start a conversation",
+    "notFoundTitle": "This case study isn’t in the portfolio.",
+    "notFoundBody": "The link may be out of date, or the address may have a typo. The work itself is one click away.",
+    "notFoundCta": "Back to all work"
+  },
+  "projects": [
+    {
+      "slug": "fen-and-field",
+      "title": "Fen & Field",
+      "client": "Fen & Field Ceramics, Porto",
+      "category": "Brand identity & e-commerce",
+      "year": "2026",
+      "role": "Brand designer, web designer & developer",
+      "services": ["Brand identity", "Packaging", "E-commerce design", "Shopify build"],
+      "summary": "A new identity and online store for a two-person ceramics studio that had outgrown its market stall.",
+      "coverKey": "fen-field-cover",
+      "coverAlt": "Handmade stoneware mugs in oatmeal and terracotta glazes beside a kraft paper box on an oak table",
+      "detailKey": "fen-field-detail",
+      "detailAlt": "Kraft mailer boxes, cream tissue paper and linen ribbon laid out on a sand-coloured cloth",
+      "detailCaption": "The packaging system: kraft, cream and terracotta — three colours that survive a parcel to Berlin.",
+      "tint": "#e6d6c4",
+      "span": 7,
+      "offset": false,
+      "brief": "Make us look like we’ve been doing this for twenty years. We have — sort of.",
+      "challenge": [
+        "Fen & Field had a loyal following at Porto’s Saturday markets and an online shop that looked like everyone else’s. Their stoneware was warm and tactile; their digital presence was neither. When wholesale enquiries began arriving from shops in Madrid and Berlin, founders Marta and Rui realised the studio needed a brand and a store that could carry the work beyond the stall.",
+        "The tension was in the brief itself: look established without looking corporate, and make it possible to buy a mug in under two minutes on a phone, in the sun, at a market."
+      ],
+      "process": [
+        { "title": "Two days at the wheel", "body": "I spent two days in the Porto studio photographing every glaze and talking with Marta, Rui and four of their most loyal customers. The insight wasn’t about ceramics at all. People weren’t buying a mug; they were buying the story of the person who threw it." },
+        { "title": "A wordmark with a thumbprint", "body": "The identity centres on a hand-cut serif wordmark with slightly uneven terminals, a palette taken from the actual glazes — oatmeal, terracotta, ash — and a packaging system sturdy enough to survive international shipping." },
+        { "title": "Designing the store in the browser", "body": "Instead of designing every page twice, I built the Shopify theme in the browser from week three. Product pages lead with a full rotation of the piece and a ‘made by’ card naming the maker and the batch." },
+        { "title": "Launching at the market", "body": "We launched with a QR code card in every market bag. The first online order arrived forty minutes after the stall opened." }
+      ],
+      "system": {
+        "palette": ["#E9DFCF", "#C9A98C", "#C4502E", "#8A6A4F", "#2B2521"],
+        "type": "Fraunces, a variable serif, set with DM Sans",
+        "specimen": "Thrown by hand, fired in Porto",
+        "deliverables": ["Wordmark & identity", "Packaging system", "Shopify theme", "Photography direction", "Brand guidelines, 48 pp"]
+      },
+      "results": {
+        "stats": [
+          { "value": "+68%", "label": "Online revenue in the first 90 days" },
+          { "value": "1.9s", "label": "Largest Contentful Paint on 4G" },
+          { "value": "41%", "label": "Checkout completion, up from 23%" }
+        ],
+        "body": [
+          "In the first quarter after launch, online revenue grew 68% year on year and wholesale enquiries tripled.",
+          "The store scores 98 for performance on Lighthouse — which matters when most of your customers are browsing on a phone, outdoors, on mobile data."
+        ],
+        "quote": { "text": "Juno took a brand we’d been quietly embarrassed by for years and gave it a spine. Then she built a store that actually sells.", "name": "Marta Ferreira", "role": "Co-founder, Fen & Field" }
+      }
+    },
+    {
+      "slug": "lumen-journal",
+      "title": "Lumen Journal",
+      "client": "Lumen Journal, Copenhagen",
+      "category": "Editorial design & development",
+      "year": "2025",
+      "role": "Editorial designer & front-end developer",
+      "services": ["Editorial design", "Design system", "Next.js build", "CMS modelling"],
+      "summary": "A reading-first redesign for an independent culture magazine with 40,000 monthly readers and a website from 2016.",
+      "coverKey": "lumen-cover",
+      "coverAlt": "An independent magazine open on a walnut table, one large serif headline across the spread",
+      "detailKey": "lumen-detail",
+      "detailAlt": "A tablet on a linen sofa showing a reading app set in large serif type",
+      "detailCaption": "Long reads on a tablet: a 68-character measure and footnotes that open in place.",
+      "tint": "#dcd6cb",
+      "span": 5,
+      "offset": true,
+      "brief": "Make reading the longest thing we publish feel like the easiest thing to do.",
+      "challenge": [
+        "Lumen had grown from a photocopied zine into a magazine with 40,000 monthly readers, but its website hadn’t kept up. Articles were set in 13-pixel type on a six-column grid built for desktop, while two-thirds of readers arrived on phones. Long-form features — the reason the magazine exists — were its least-read pages.",
+        "The editors wanted a site that felt like the print edition: quiet, confident and generous with space. The publisher wanted to keep every ad slot."
+      ],
+      "process": [
+        { "title": "Reading the whole archive", "body": "I read every feature from the past three years and measured them. The median piece runs 2,400 words; the longest is 11,000. The layout had to handle both without switching templates." },
+        { "title": "A typographic system, not a template", "body": "One variable serif for text and headlines, tuned per breakpoint. A measure capped at 68 characters. Footnotes that open inline. Drop caps and pull quotes are set by the CMS, not by hand." },
+        { "title": "The progress rail", "body": "A thin rail beside each article tracks your place and lists its sections — a nod to the magazine’s contents page. On small screens it gives way to a two-pixel progress bar." },
+        { "title": "Keeping the ads, losing the jump", "body": "Ad slots are lazy-loaded and sized in CSS so the page never shifts. The publisher kept the revenue; readers got a layout that holds still." }
+      ],
+      "system": {
+        "palette": ["#F4EFE6", "#1B1A17", "#9A948A", "#C4502E"],
+        "type": "Fraunces, a variable serif, with a system sans",
+        "specimen": "The quiet confidence of a well-set page",
+        "deliverables": ["Editorial design system", "Nine article templates", "Next.js front end", "Sanity content model", "Performance budget"]
+      },
+      "results": {
+        "stats": [
+          { "value": "+42%", "label": "Average time on page" },
+          { "value": "−31%", "label": "Bounce rate on long reads" },
+          { "value": "1.1s", "label": "Largest Contentful Paint, median" }
+        ],
+        "body": [
+          "Six months after launch, readers spend 42% longer on features and leave 31% less often before the second page.",
+          "Newsletter sign-ups from article pages doubled. And the editors now lay out a full issue without touching a line of code."
+        ],
+        "quote": { "text": "A rare combination: the eye of an art director and the rigour of an engineer. Readers noticed within a day — in a good way.", "name": "Tobias Lund", "role": "Editor-in-chief, Lumen Journal" }
+      }
+    },
+    {
+      "slug": "harbor-health",
+      "title": "Harbor Health",
+      "client": "Harbor Health Network, Boston",
+      "category": "Product design",
+      "year": "2025",
+      "role": "Lead product designer",
+      "services": ["User research", "UX flows", "UI design", "Design system", "Usability testing"],
+      "summary": "Rebuilding the patient portal for a network of 14 clinics, starting with the appointment flow 46% of patients abandoned.",
+      "coverKey": "harbor-cover",
+      "coverAlt": "A smartphone on a sage green surface showing a calm healthcare app with rounded cream cards",
+      "detailKey": "harbor-detail",
+      "detailAlt": "A studio wall of printed wireframes, flow diagrams and muted sticky notes",
+      "detailCaption": "Week three: eleven screens become four. The wall in the Boston studio.",
+      "tint": "#cfd8c9",
+      "span": 5,
+      "offset": false,
+      "orientation": "portrait",
+      "brief": "Nobody should have to call us because the website was hard.",
+      "challenge": [
+        "Harbor Health’s patient portal had been assembled over a decade by three different vendors. Booking an appointment took eleven screens, and 46% of patients gave up before the end — then phoned the front desk, which is the problem a portal is supposed to solve.",
+        "The network needed one portal that worked for a 74-year-old managing blood pressure and a 24-year-old booking a sports physical on the bus. It had to meet WCAG 2.2 AA and ship before open enrolment."
+      ],
+      "process": [
+        { "title": "Twenty-four patient interviews", "body": "I interviewed patients across three age groups and shadowed front-desk staff at two clinics. The biggest finding wasn’t usability — it was trust. People abandoned booking because they couldn’t tell whether it had worked." },
+        { "title": "One flow, three entry points", "body": "We collapsed eleven screens into four and designed a single confirmation state that shows the clinic, the provider and a map — the thing patients asked for most." },
+        { "title": "A calm, clinical design system", "body": "Sage, cream and ink. One typeface. Large touch targets. Motion that explains rather than decorates. Every component met AA contrast from the first sketch." },
+        { "title": "Testing until it held", "body": "Three rounds of moderated testing with 18 patients. Booking completion in the final round: 91%, including every participant over seventy." }
+      ],
+      "system": {
+        "palette": ["#F2F1EC", "#CFD8C9", "#5E6B4F", "#1B1A17"],
+        "type": "DM Sans, with a 4.5:1 minimum contrast",
+        "specimen": "Your appointment is confirmed",
+        "deliverables": ["Research report", "14 UX flow maps", "UI design in Figma", "Harbor UI design system", "Usability findings"]
+      },
+      "results": {
+        "stats": [
+          { "value": "91%", "label": "Booking completion, up from 54%" },
+          { "value": "−38%", "label": "Scheduling calls to clinics" },
+          { "value": "AA", "label": "WCAG 2.2 across all tested flows" }
+        ],
+        "body": [
+          "Within two months of launch, online booking completion had climbed from 54% to 91% and scheduling calls had fallen by more than a third.",
+          "The design system has since been adopted by two other product teams inside the network."
+        ],
+        "quote": { "text": "She sat in on patient interviews, sketched flows with our clinicians, and shipped a design system our developers still thank us for.", "name": "Dr. Amara Osei", "role": "Head of Digital, Harbor Health" }
+      }
+    },
+    {
+      "slug": "resonance-type",
+      "title": "Résonance Type",
+      "client": "Résonance Type Foundry, Berlin",
+      "category": "Creative development",
+      "year": "2024",
+      "role": "Creative developer & art director",
+      "services": ["Art direction", "Interaction design", "WebGL development", "Motion"],
+      "summary": "An interactive specimen site for a variable typeface, built so people feel the axes before they read about them.",
+      "coverKey": "resonance-cover",
+      "coverAlt": "A large monitor in a dark studio showing a single enormous cream serif letter",
+      "tint": "#2a2724",
+      "span": 7,
+      "offset": true,
+      "brief": "Make the specimen the product.",
+      "challenge": [
+        "Résonance’s first release — a variable serif that shares the foundry’s name — had nine axes and a launch page that listed them in a table. Type designers loved the font. Potential buyers couldn’t tell what made it different.",
+        "The foundry wanted a site where the typeface itself was the interface — one that would still load quickly on a phone in Seoul."
+      ],
+      "process": [
+        { "title": "Letters as the hero", "body": "The homepage is a single enormous letter that answers the cursor: position maps to weight and width, and speed feeds the contrast axis. There is nothing to read before you have already felt it." },
+        { "title": "A specimen that writes itself", "body": "Every demo block is editable. Type your own headline, drag the sliders, and the CSS updates live — with a one-click copy of the exact variation settings." },
+        { "title": "Graceful degradation", "body": "On low-power devices the WebGL layer swaps to a CSS-only version. The whole site ships in 340 KB, font included." },
+        { "title": "Launching live", "body": "We launched on a Tuesday with a live type-tuning session. 120,000 people visited in the first week." }
+      ],
+      "system": {
+        "palette": ["#1B1A17", "#2A2724", "#F4EFE6", "#E07A52"],
+        "type": "Résonance, a nine-axis variable serif",
+        "specimen": "R — weight 100 to 900",
+        "deliverables": ["Art direction", "Interaction design", "WebGL letterform renderer", "Editable specimen editor", "Launch assets"]
+      },
+      "results": {
+        "stats": [
+          { "value": "120k", "label": "Visits in launch week" },
+          { "value": "4:10", "label": "Average time on site" },
+          { "value": "38%", "label": "Visitors who edited a specimen" }
+        ],
+        "body": [
+          "The site became the foundry’s best salesperson: licence revenue in the first month beat the previous six combined.",
+          "It picked up an Awwwards Honourable Mention, and the letterform renderer is now open source."
+        ],
+        "quote": { "text": "People finally understood what the axes did — because they had played with them.", "name": "Lena Hoffmann", "role": "Founder, Résonance Type" }
+      }
+    },
+    {
+      "slug": "stillwater-coffee",
+      "title": "Stillwater Coffee",
+      "client": "Stillwater Roasters, Portland",
+      "category": "Packaging & identity",
+      "year": "2024",
+      "role": "Brand designer & illustrator",
+      "services": ["Brand identity", "Packaging system", "Illustration", "Print production"],
+      "summary": "A label system for a specialty roaster competing with forty other bags on the same shelf.",
+      "coverKey": "stillwater-cover",
+      "coverAlt": "Minimal coffee bags in cream, terracotta and brown with single-line landscape illustrations on a shop shelf",
+      "tint": "#dcc9ab",
+      "span": 7,
+      "offset": false,
+      "coverPosition": "62% 50%",
+      "brief": "Be the bag someone picks up just to look at.",
+      "challenge": [
+        "Stillwater roasted exceptional coffee and sold it in bags that looked like everyone else’s: kraft paper, a round badge, a lot of small text. On a shelf with forty competitors it disappeared.",
+        "The roastery was about to pitch three regional grocery chains. It needed packaging that was unmistakable at two metres, legible at twenty centimetres, and cheap enough to print in runs of 500."
+      ],
+      "process": [
+        { "title": "Forty bags on one wall", "body": "I bought every competitor on the shelf and photographed them together. Almost all were kraft with a dark badge. The gap was obvious: light, colour and one strong shape." },
+        { "title": "The horizon line", "body": "The identity is a single horizontal line — still water — with a different landscape drawn above it for each roast. Colour encodes roast level. The line never moves." },
+        { "title": "Designing for the printer", "body": "Two-colour flexo on matte stock, with the line and landscape printed in a single pass. I spent a day at the printer’s signing off the first run." },
+        { "title": "Beyond the bag", "body": "The same line now runs across cups, wholesale cards and a 32-page lookbook." }
+      ],
+      "system": {
+        "palette": ["#EFE6D6", "#D9A441", "#C4502E", "#4A3B31"],
+        "type": "Fraunces italic with DM Sans",
+        "specimen": "Dawn, midday, dusk",
+        "deliverables": ["Identity & illustration system", "Label system, 9 SKUs", "Cups & wholesale collateral", "Print production", "Brand guidelines"]
+      },
+      "results": {
+        "stats": [
+          { "value": "3", "label": "Regional chains signed within six months" },
+          { "value": "+27%", "label": "Retail sell-through vs. old packaging" },
+          { "value": "2", "label": "Inks — the whole system prints in two colours" }
+        ],
+        "body": [
+          "Within six months of the relaunch, Stillwater was stocked in three regional chains that had previously passed.",
+          "Sell-through rose 27% against the old packaging, and the label system has grown to nine coffees without a redesign."
+        ],
+        "quote": { "text": "Clear process, honest timelines, zero drama. The labels did exactly what we needed: they got us picked up.", "name": "Ewan Ross", "role": "Co-founder, Stillwater Roasters" }
+      }
+    },
+    {
+      "slug": "atlas-co-op",
+      "title": "Atlas Co-op",
+      "client": "Atlas Travel Co-op, Vancouver",
+      "category": "Website design & development",
+      "year": "2023",
+      "role": "Designer & developer",
+      "services": ["Content strategy", "Web design", "Astro build", "Accessibility"],
+      "summary": "An accessibility-first website for a worker-owned travel co-op that needed to earn trust before it could earn bookings.",
+      "coverKey": "atlas-cover",
+      "coverAlt": "A laptop on an oak desk showing a travel website with a wide photograph of misty mountains",
+      "tint": "#cdd6da",
+      "span": 5,
+      "offset": true,
+      "brief": "Help people trust us the way they’d trust a friend who’s been there.",
+      "challenge": [
+        "Atlas is owned by the 34 guides who lead its trips. That’s a great story, and the old website didn’t tell it — it looked like a discount tour operator and couldn’t be used with a keyboard.",
+        "The co-op needed a site that explained a business model most people had never heard of, presented 60 trips, and met WCAG 2.1 AA — a third of their travellers are over 65."
+      ],
+      "process": [
+        { "title": "Story before catalogue", "body": "We flipped the structure. The homepage leads with the guides — each one a co-owner — and their trips follow. The full catalogue comes second." },
+        { "title": "Thirty-four photographers, one look", "body": "Every guide shoots on the same film stock. I wrote a one-page photography guide so that 34 people could build a consistent image library over a single season." },
+        { "title": "Accessible by default", "body": "Semantic HTML, visible focus states and a 4.5:1 contrast floor. The whole site was tested with two screen-reader users before launch." },
+        { "title": "Fast on a mountain", "body": "Built in Astro with almost no JavaScript. It loads in 1.4 seconds on throttled 3G — which matters when your customers are in Patagonia." }
+      ],
+      "system": {
+        "palette": ["#F4EFE6", "#C9D3D8", "#5B6F7A", "#1B1A17"],
+        "type": "Fraunces with DM Sans",
+        "specimen": "Owned by the people who lead the trips",
+        "deliverables": ["Content strategy & information architecture", "Website design", "Astro build & CMS", "Accessibility audit", "Photography guide"]
+      },
+      "results": {
+        "stats": [
+          { "value": "+35%", "label": "Bookings in the first year" },
+          { "value": "AA", "label": "WCAG 2.1, independently audited" },
+          { "value": "1.4s", "label": "Load time on throttled 3G" }
+        ],
+        "body": [
+          "Bookings rose 35% in the first year, and an independent audit found zero WCAG 2.1 AA failures.",
+          "The guide-first homepage has become the co-op’s main recruiting tool for new guides."
+        ],
+        "quote": { "text": "Our guides finally look like the owners they are. And for the first time, every one of our travellers can actually use the site.", "name": "Priya Natarajan", "role": "Co-director, Atlas Travel Co-op" }
+      }
+    }
+  ]
+}

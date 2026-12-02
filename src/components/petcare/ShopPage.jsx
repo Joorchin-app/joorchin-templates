@@ -3,7 +3,15 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, PawPrint, ShieldCheck, Truck, Undo2 } from "lucide-react";
 import { Newsletter } from "./Newsletter";
 import { BestSellers } from "./BestSellers";
-import { TRUST_CARDS } from "@/content/petcare";
+import { ProductCard } from "./ProductCard";
+import { SectionHeading } from "./SectionHeading";
+import {
+  ARTICLES,
+  FEATURED_PRODUCT_IDS,
+  PRODUCT_PAGE,
+  ROUTES,
+  TRUST_CARDS,
+} from "@/content/petcare";
 import { cn } from "@/lib/utils";
 
 const TRUST_ICONS = { truck: Truck, shield: ShieldCheck, headset: Undo2 };
@@ -35,6 +43,18 @@ export function ShopPage({
   const rows = useMemo(
     () => catalog.products.filter((product) => product.groups.includes(baseGroup)),
     [catalog.products, baseGroup],
+  );
+
+  const featured = useMemo(
+    () =>
+      FEATURED_PRODUCT_IDS.map((id) => catalog.products.find((product) => product.id === id))
+        .filter((product) => product && product.groups.includes(baseGroup))
+        .slice(0, 3),
+    [catalog.products, baseGroup],
+  );
+
+  const relatedArticle = ARTICLES.find((article) =>
+    baseGroup === "dry" ? article.slug === "dry-cat-food-guide" : article.slug === "leash-training",
   );
 
   return (
@@ -94,6 +114,29 @@ export function ShopPage({
         </div>
       </section>
 
+      {featured.length ? (
+        <section aria-label={PRODUCT_PAGE.recentlyTitle} className="pt-10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              title={PRODUCT_PAGE.recentlyTitle}
+              subtitle="پیشنهاد تیم پتی‌پا برای شروع؛ هر کدام صفحه اختصاصی با مشخصات کامل دارند."
+            />
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {featured.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  wished={wishlist ? wishlist.has(product.id) : false}
+                  onToggleWishlist={(id) => wishlist?.toggle(id)}
+                  onQuickView={onQuickView}
+                  onAdd={onAdd}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <BestSellers
         id="best-sellers"
         heading={`${title} — ${rows.length ? "منتخب پتی‌پا" : "به‌زودی"}`}
@@ -132,6 +175,26 @@ export function ShopPage({
           })}
         </div>
       </section>
+
+      {relatedArticle ? (
+        <section aria-label="راهنمای خرید" className="pb-2">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Link
+              to={ROUTES.article(relatedArticle.slug)}
+              className="group flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-cream-300 bg-cream-50 p-5 transition-colors hover:border-orange"
+            >
+              <span>
+                <span className="block text-xs font-bold text-orange-ink">راهنمای خرید در مجله سلامت</span>
+                <span className="mt-1 block text-sm font-black text-ink">{relatedArticle.title}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-muted transition-colors group-hover:text-orange-ink">
+                {relatedArticle.readTime}
+                <ChevronLeft aria-hidden className="size-4" />
+              </span>
+            </Link>
+          </div>
+        </section>
+      ) : null}
 
       <Newsletter />
     </>

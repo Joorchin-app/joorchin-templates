@@ -1,10 +1,19 @@
+import { Link } from "react-router-dom";
+import { ROUTES } from "@/content/petcare";
 import { Eye, Heart, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PetImage } from "./PetImage";
 import { discountPercent, formatPrice, toFa } from "./format";
 
-/** Product card for the best-sellers grid (DESIGN.md §4.6). */
-export function ProductCard({ product, wished, onToggleWishlist, onQuickView, onAdd }) {
+/**
+ * Product card for the best-sellers grid (DESIGN.md §4.6).
+ *
+ * The image and the title link to the dedicated product page; wishlist, quick
+ * view and add-to-cart stay independent buttons so the card works in the grid,
+ * in the wishlist and in the related-products list.
+ */
+export function ProductCard({ product, wished, onToggleWishlist, onQuickView, onAdd, href }) {
+  const productHref = href || (product.id ? ROUTES.product(product.id) : null);
   const discount = discountPercent(product.price, product.compareAtPrice);
 
   return (
@@ -12,11 +21,21 @@ export function ProductCard({ product, wished, onToggleWishlist, onQuickView, on
       data-product-card
       className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-cream-300 bg-cream-50 shadow-card transition-transform duration-200 hover:-translate-y-1">
       <div className="relative aspect-[4/3] overflow-hidden bg-cream-200">
-        <PetImage
-          src={product.images?.[0]}
-          alt={product.title}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-        />
+        {productHref ? (
+          <Link to={productHref} aria-label={product.title} className="block size-full">
+            <PetImage
+              src={product.images?.[0]}
+              alt={product.title}
+              className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </Link>
+        ) : (
+          <PetImage
+            src={product.images?.[0]}
+            alt={product.title}
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        )}
 
         {discount > 0 ? (
           <span className="absolute start-3 top-3 rounded-full bg-orange px-3 py-1 text-xs font-black text-ink">
@@ -47,7 +66,15 @@ export function ProductCard({ product, wished, onToggleWishlist, onQuickView, on
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         {product.categoryLabel ? <span className="text-xs text-muted">{product.categoryLabel}</span> : null}
-        <h3 className="line-clamp-2 text-sm leading-6 font-black text-ink sm:text-base">{product.title}</h3>
+        <h3 className="line-clamp-2 text-sm leading-6 font-black text-ink sm:text-base">
+          {productHref ? (
+            <Link to={productHref} className="transition-colors hover:text-orange-ink">
+              {product.title}
+            </Link>
+          ) : (
+            product.title
+          )}
+        </h3>
 
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <div className="flex min-w-0 flex-col">

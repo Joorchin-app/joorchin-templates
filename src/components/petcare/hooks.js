@@ -11,7 +11,7 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useCategories, useProducts } from "@/api/plugins/ecommerce";
 import { platformConfig } from "@/config/plugins";
 import { CartContext } from "@/lib/cart-context";
-import { DEMO_PRODUCTS } from "@/content/petcare";
+import { DEMO_PRODUCTS, PRODUCT_DETAILS } from "@/content/petcare";
 
 export const SHOP_ENABLED = platformConfig?.enabledPlugins?.ecommerce === true;
 export const AUTH_ENABLED = platformConfig?.enabledPlugins?.auth === true;
@@ -114,6 +114,33 @@ export function useCatalog() {
     products,
     loading: SHOP_ENABLED && productsQuery.isLoading,
     error: SHOP_ENABLED ? productsQuery.error || null : null,
+  };
+}
+
+/**
+ * One product for the dedicated product page.
+ *
+ * Demo mode: the showcase row plus its `PRODUCT_DETAILS` extras.
+ * Server mode: the live row is authoritative; extras are attached by id, so a
+ * product created in Joorchin still renders (without editorial content) instead
+ * of 404-ing.
+ *
+ * @returns {{product: object|null, detail: object|null, mode: 'server'|'demo', loading: boolean, error: Error|null}}
+ */
+export function useProductDetail(slug) {
+  const catalog = useCatalog();
+
+  const row = useMemo(
+    () => (catalog.products || []).find((product) => product.id === slug) || null,
+    [catalog.products, slug],
+  );
+
+  return {
+    product: row,
+    detail: row ? PRODUCT_DETAILS[row.id] || null : null,
+    mode: catalog.mode,
+    loading: catalog.loading,
+    error: catalog.error,
   };
 }
 

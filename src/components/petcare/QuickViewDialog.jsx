@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Heart, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { PRODUCT_PAGE, ROUTES } from "@/content/petcare";
 import { cn } from "@/lib/utils";
 import { PetImage } from "./PetImage";
 import { discountPercent, formatPrice, toFa } from "./format";
@@ -106,6 +108,16 @@ export function QuickViewDialog({ product, open, onOpenChange, onAdd, wished, on
                   <Heart aria-hidden className={cn("size-5", wished && "fill-orange text-orange")} />
                 </button>
               </div>
+
+              {/* Full page: gallery, specs, reviews, FAQ — the modal stays the quick path. */}
+              <Link
+                to={ROUTES.product(product.id)}
+                onClick={() => onOpenChange(false)}
+                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-orange-ink underline-offset-4 hover:underline"
+              >
+                {PRODUCT_PAGE.viewFullPage}
+                <ArrowLeft aria-hidden className="size-3.5" />
+              </Link>
             </div>
           </div>
         </div>

@@ -61,6 +61,13 @@ export const ROUTES = {
   accessories: "/accessories",
   articles: "/articles",
   article: (slug) => `/articles/${slug}`,
+  /**
+   * Product pages are single-segment routes (`/product/royal-canin-adult-dog`)
+   * because the scaffold's route discovery does not build `:param` paths inside
+   * a directory that also has an `index` page. `/product/:id` redirects here.
+   */
+  product: (slug) => `/product/${slug}`,
+  legacyProduct: (slug) => `/product/${slug}`,
   about: "/about",
 };
 
@@ -73,6 +80,17 @@ export const NAV_ITEMS = [
   { id: "accessories", label: "لوازم جانبی", href: ROUTES.accessories, shopFilter: "accessories" },
   { id: "articles", label: "مجله سلامت", href: ROUTES.articles },
   { id: "about", label: "درباره ما", href: ROUTES.about },
+];
+
+/**
+ * "Quick buy" strip on the heart of each shop page — the four products most
+ * often opened from the product page itself.
+ */
+export const FEATURED_PRODUCT_IDS = [
+  "royal-canin-adult-dog",
+  "salmon-grain-free-cat",
+  "velvet-cloud-bed",
+  "leather-dog-collar",
 ];
 
 export const HERO = {
@@ -731,6 +749,292 @@ export const ARTICLES = [
     productIds: ["leather-dog-collar", "dental-chew-ball"],
   },
 ];
+
+/**
+ * Product detail content for the shop pages (`/product/:slug`).
+ *
+ * The list itself is `DEMO_PRODUCTS`; everything a dedicated product page needs
+ * beyond the card — gallery, highlights, spec table, ingredients, reviews, FAQ —
+ * lives here so a product row stays small and the page stays data-driven.
+ * When the ecommerce plugin is installed, the live row replaces the catalog
+ * entry and these extras simply do not apply (see `getProductDetail`).
+ */
+export const PRODUCT_DETAILS = {
+  "royal-canin-adult-dog": {
+    brand: "ROYAL CANIN",
+    badges: ["پرفروش‌ترین", "تأییدشده توسط دامپزشکان"],
+    gallery: [IMAGES.dogFood, IMAGES.bowl, IMAGES.promo],
+    highlights: [
+      "پروتئین مرغ و برنج با قابلیت هضم بالا",
+      "متعادل‌کننده وزن و حفظ توده عضلانی",
+      "غنی از EPA/DHA برای سلامت مفاصل",
+      "دانه‌بندی مناسب سگ‌های بالغ نژاد متوسط",
+    ],
+    specs: [
+      { key: "وزن بسته", value: "۳ کیلوگرم" },
+      { key: "گروه سنی", value: "بالغ (۱ تا ۷ سال)" },
+      { key: "منبع پروتئین", value: "مرغ" },
+      { key: "پروتئین خام", value: "۲۵٪" },
+      { key: "چربی خام", value: "۱۴٪" },
+      { key: "کشور تولید", value: "فرانسه" },
+    ],
+    ingredients:
+      "گوشت مرغ خشک‌شده، برنج، ذرت، چربی حیوانی، گندم، گلوتن ذرت، پالپ چغندر، روغن ماهی (منبع EPA/DHA)، مواد معدنی، ویتامین‌ها (A، D3، E، C)، تورین.",
+    usage:
+      "روزانه ۲ وعده؛ مقدار بر اساس وزن سگ از جدول روی بسته تعیین می‌شود. همیشه آب تازه در دسترس باشد و تغییر رژیم در ۷ روز انجام شود.",
+    warnings: "دور از دسترس کودکان و در جای خشک و خنک نگهداری شود. برای سگ‌های دارای بیماری کلیوی یا قلبی با دامپزشک مشورت کنید.",
+    reviews: [
+      { id: "r1", name: "مهدی رضایی", rating: 5, date: "۱۴۰۵/۰۷/۲۰", text: "بعد از دو هفته موهای سگم براق‌تر شد و اشتهایش بهتر شده. بسته‌بندی سالم رسید." },
+      { id: "r2", name: "نگار احمدی", rating: 4, date: "۱۴۰۵/۰۶/۳۰", text: "کیفیت خوبه، فقط ای کاش بسته ۵ کیلویی هم موجود باشه." },
+    ],
+    faq: [
+      { question: "این غذا برای توله‌سگ هم مناسب است؟", answer: "نه؛ این فرمول برای سگ‌های بالغ ۱ تا ۷ سال تنظیم شده است. برای توله از غذای مخصوص توله استفاده کنید." },
+      { question: "بعد از باز کردن بسته چطور نگهداری کنم؟", answer: "در ظرف دربسته، جای خشک و خنک و دور از نور؛ بسته را در یخچال نگذارید." },
+    ],
+    related: ["salmon-grain-free-cat", "ceramic-bowl-stand", "velvet-cloud-bed"],
+  },
+  "salmon-grain-free-cat": {
+    brand: "REFLEX PLUS",
+    badges: ["بدون غلات", "مناسب معده حساس"],
+    gallery: [IMAGES.catFood, IMAGES.bowl, IMAGES.catTreats],
+    highlights: [
+      "پروتئین سالمون تازه به‌عنوان منبع اصلی",
+      "بدون گندم، ذرت و سویا",
+      "پری‌بیوتیک برای تعادل فلور روده",
+      "تورین و ویتامین E برای سلامت قلب و پوست",
+    ],
+    specs: [
+      { key: "وزن بسته", value: "۲ کیلوگرم" },
+      { key: "گروه سنی", value: "بالغ (۱ تا ۷ سال)" },
+      { key: "منبع پروتئین", value: "سالمون" },
+      { key: "پروتئین خام", value: "۳۲٪" },
+      { key: "چربی خام", value: "۱۵٪" },
+      { key: "ویژگی", value: "بدون غلات" },
+    ],
+    ingredients:
+      "سالمون تازه (۲۵٪)، پروتئین سالمون خشک‌شده، نخود، نشاسته سیب‌زمینی، چربی مرغ، پالپ چغندر، روغن ماهی، تورین، پری‌بیوتیک (FOS)، ویتامین‌ها و مواد معدنی.",
+    usage:
+      "روزانه ۲ تا ۳ وعده کوچک؛ مقدار بر اساس وزن گربه. در کنار غذای خشک، آب تازه و در صورت تمایل غذای مرطوب بدهید.",
+    warnings: "برای بچه‌گربه زیر ۱ سال مناسب نیست. در صورت مشاهده تغییر ناگهانی اشتها یا وزن با دامپزشک تماس بگیرید.",
+    reviews: [
+      { id: "r1", name: "سارا محمدی", rating: 5, date: "۱۴۰۵/۰۷/۱۵", text: "گربه‌ام بدغذا بود و این را خورد. بوی غذا هم تند نیست." },
+      { id: "r2", name: "امیر کریمی", rating: 4, date: "۱۴۰۵/۰۶/۱۸", text: "برای معده حساس گربه‌ام خوب بود. قیمت کمی بالاست." },
+      { id: "r3", name: "لیلا ن.", rating: 5, date: "۱۴۰۵/۰۵/۰۲", text: "بعد از یک ماه موهایش نرم‌تر شده." },
+    ],
+    faq: [
+      { question: "«بدون غلات» یعنی بدون کربوهیدرات؟", answer: "نه؛ نشاسته سیب‌زمینی و نخود جایگزین غلات شده‌اند. هدف حذف گندم و ذرت است." },
+      { question: "برای گربه عقیم‌شده مناسب است؟", answer: "مناسب است، اما مقدار روزانه را با توجه به وزن کنترل کنید تا اضافه‌وزن رخ ندهد." },
+    ],
+    related: ["chicken-cat-sticks", "ceramic-bowl-stand", "royal-canin-adult-dog"],
+  },
+  "dental-chew-ball": {
+    brand: "TRIXIE",
+    badges: ["ضدجویدن", "مناسب سگ و گربه"],
+    gallery: [IMAGES.toy, IMAGES.collar, IMAGES.bowl],
+    highlights: [
+      "لاستیک طبیعی مقاوم و بدون BPA",
+      "شیارهای دندانی برای تمیز کردن سطح دندان",
+      "قابل پر کردن با تشویقی",
+      "شست‌وشو با آب گرم",
+    ],
+    specs: [
+      { key: "جنس", value: "لاستیک طبیعی" },
+      { key: "قطر", value: "۷ سانتی‌متر" },
+      { key: "مناسب", value: "سگ کوچک تا متوسط / گربه" },
+      { key: "رنگ", value: "چندرنگ" },
+    ],
+    ingredients: "لاستیک طبیعی غیرسمی، بدون BPA و فتالات.",
+    usage: "روزانه ۱۰ تا ۲۰ دقیقه در اختیار حیوان بگذارید. تشویقی را داخل شیارها قرار دهید و پس از هر بار استفاده با آب گرم بشویید.",
+    warnings: "هنگام استفاده اولیه کنار حیوان باشید. در صورت ایجاد پارگی، اسباب‌بازی را دور بیندازید.",
+    reviews: [
+      { id: "r1", name: "پویا ص.", rating: 5, date: "۱۴۰۵/۰۷/۰۸", text: "سگم ساعت‌ها با آن سرگرم است و دیگر مبل را نمی‌جود." },
+      { id: "r2", name: "مریم ک.", rating: 4, date: "۱۴۰۵/۰۶/۱۲", text: "خوب است اما برای سگ بزرگ کمی کوچک است." },
+    ],
+    faq: [
+      { question: "برای سگ‌های با جویدن شدید مناسب است؟", answer: "برای جویدن معمولی مناسب است؛ برای سگ‌های بسیار قوی‌فک، مدل‌های مخصوص جویدن سخت را انتخاب کنید." },
+    ],
+    related: ["leather-dog-collar", "chicken-cat-sticks", "velvet-cloud-bed"],
+  },
+  "velvet-cloud-bed": {
+    brand: "TRIXIE",
+    badges: ["قابل شست‌وشو", "ضدحساسیت"],
+    gallery: [IMAGES.bed, IMAGES.hero, IMAGES.promo],
+    highlights: [
+      "روکش مخمل نرم با زیپ قابل جدا شدن",
+      "پرکننده الیاف ضدحساسیت",
+      "کف ضدلغزش و لبه بلند برای تکیه دادن",
+      "مناسب سگ و گربه تا ۱۵ کیلوگرم",
+    ],
+    specs: [
+      { key: "اندازه", value: "۶۰ × ۵۰ × ۲۰ سانتی‌متر" },
+      { key: "روکش", value: "مخمل پلی‌استر" },
+      { key: "پرکننده", value: "الیاف سیلیکونی ضدحساسیت" },
+      { key: "شست‌وشو", value: "ماشین لباسشویی ۳۰ درجه" },
+    ],
+    ingredients: "روکش مخمل، الیاف سیلیکونی، کف ضدلغزش.",
+    usage: "روکش را قبل از شست‌وشو جدا کنید و در برنامه ملایم بشویید. از خشک‌کن با حرارت بالا استفاده نکنید.",
+    warnings: "پیش از استفاده اولین بار، پارگی دوخت‌ها را بررسی کنید.",
+    reviews: [
+      { id: "r1", name: "حسین م.", rating: 5, date: "۱۴۰۵/۰۷/۲۲", text: "گربه‌ام از روز اول رفت داخلش و دیگر جای دیگری نمی‌خوابد." },
+      { id: "r2", name: "زهرا ب.", rating: 4, date: "۱۴۰۵/۰۶/۰۵", text: "نرم و خوش‌ساخت است، کمی بزرگ‌تر از تصور من بود." },
+    ],
+    faq: [
+      { question: "لبه‌ها فرم خود را از دست می‌دهند؟", answer: "با شست‌وشو در برنامه ملایم و خشک کردن در سایه، فرم لبه‌ها حفظ می‌شود." },
+    ],
+    related: ["ceramic-bowl-stand", "dental-chew-ball", "salmon-grain-free-cat"],
+  },
+  "leather-dog-collar": {
+    brand: "BEAPHAR",
+    badges: ["دست‌ساز", "چرم طبیعی"],
+    gallery: [IMAGES.collar, IMAGES.hero, IMAGES.toy],
+    highlights: [
+      "چرم طبیعی با دوخت دست",
+      "سگک فلزی مقاوم و حلقه D جوش‌خورده",
+      "لبه‌های گرد و بدون اصطکاک",
+      "مناسب سگ‌های متوسط تا بزرگ",
+    ],
+    specs: [
+      { key: "جنس", value: "چرم طبیعی" },
+      { key: "طول قابل تنظیم", value: "۳۵ تا ۵۰ سانتی‌متر" },
+      { key: "عرض", value: "۲.۵ سانتی‌متر" },
+      { key: "مناسب", value: "سگ متوسط تا بزرگ" },
+    ],
+    ingredients: "چرم طبیعی دباغی‌شده، سگک فولادی، حلقه D.",
+    usage: "برای انتخاب اندازه، دور گردن را با یک انگشت فاصله اندازه بگیرید. چرم طبیعی به‌مرور نرم می‌شود.",
+    warnings: "از قرار دادن قلاده در آب خودداری کنید؛ برای شنا از قلاده ضدآب استفاده کنید.",
+    reviews: [
+      { id: "r1", name: "آرش ط.", rating: 5, date: "۱۴۰۵/۰۷/۱۱", text: "بوی چرم طبیعی می‌دهد و دوختش تمیز است." },
+      { id: "r2", name: "نازنین ر.", rating: 5, date: "۱۴۰۵/۰۶/۲۶", text: "برای لابرادور من اندازه‌اش عالی بود." },
+    ],
+    faq: [
+      { question: "چطور اندازه درست را انتخاب کنم؟", answer: "دور گردن را با متر اندازه بگیرید و ۲ سانتی‌متر اضافه کنید؛ قلاده باید جا برای یک انگشت داشته باشد." },
+    ],
+    related: ["dental-chew-ball", "velvet-cloud-bed", "oatmeal-pet-shampoo"],
+  },
+  "ceramic-bowl-stand": {
+    brand: "BEAPHAR",
+    badges: ["سرامیک بهداشتی", "پایه چوبی"],
+    gallery: [IMAGES.bowl, IMAGES.dogFood, IMAGES.catFood],
+    highlights: [
+      "ارتفاع استاندارد برای راحتی گردن",
+      "سرامیک بدون سرب و قابل شست‌وشو",
+      "پایه چوب طبیعی با پد ضدلغزش",
+      "ظرفیت ۴۰۰ میلی‌لیتر",
+    ],
+    specs: [
+      { key: "جنس ظرف", value: "سرامیک" },
+      { key: "جنس پایه", value: "چوب راش" },
+      { key: "ظرفیت", value: "۴۰۰ میلی‌لیتر" },
+      { key: "ارتفاع", value: "۱۲ سانتی‌متر" },
+    ],
+    ingredients: "سرامیک، چوب راش با پوشش بی‌خطر.",
+    usage: "ظرف را روزانه با آب و مایع ظرفشویی بشویید؛ پایه چوبی را با پارچه نمدار تمیز کنید.",
+    warnings: "برای ماشین ظرفشویی مناسب نیست. از ضربه زدن به لبه سرامیک خودداری کنید.",
+    reviews: [
+      { id: "r1", name: "فرزانه پ.", rating: 5, date: "۱۴۰۵/۰۷/۲۹", text: "سگم دیگر گردنش را خم نمی‌کند و راحت غذا می‌خورد." },
+      { id: "r2", name: "بهنام ب.", rating: 4, date: "۱۴۰۵/۰۶/۰۳", text: "کیفیت سرامیک خوب است، پایه چوبی هم محکم است." },
+    ],
+    faq: [
+      { question: "ظرف را می‌شود در ماشین ظرفشویی شست؟", answer: "نه؛ سرامیک با شوینده قوی ماشین ظرفشویی کدر می‌شود. شست‌وشوی دستی توصیه می‌شود." },
+    ],
+    related: ["royal-canin-adult-dog", "salmon-grain-free-cat", "velvet-cloud-bed"],
+  },
+  "chicken-cat-sticks": {
+    brand: "GIMCAT",
+    badges: ["۹۵٪ گوشت مرغ", "بدون نمک افزوده"],
+    gallery: [IMAGES.catTreats, IMAGES.catFood, IMAGES.bowl],
+    highlights: [
+      "تشویقی نرم و کم‌کالری",
+      "بدون شکر و نمک افزوده",
+      "مناسب آموزش و پاداش روزانه",
+      "بسته‌بندی به‌صورت استیک‌های جداگانه",
+    ],
+    specs: [
+      { key: "وزن بسته", value: "۱۶۰ گرم" },
+      { key: "تعداد", value: "۲۰ استیک" },
+      { key: "منبع پروتئین", value: "۹۵٪ مرغ" },
+      { key: "مناسب", value: "گربه بالغ" },
+    ],
+    ingredients: "گوشت مرغ (۹۵٪)، نشاسته، گلیسیرین گیاهی، ویتامین E.",
+    usage: "روزانه حداکثر ۲ استیک به‌عنوان پاداش. تشویقی جایگزین غذای کامل نیست.",
+    warnings: "بعد از بازشدن بسته، در یخچال نگهداری کنید و تا ۳ روز مصرف کنید.",
+    reviews: [
+      { id: "r1", name: "شیرین ج.", rating: 5, date: "۱۴۰۵/۰۷/۰۳", text: "گربه‌ام برایش می‌میرد! برای آموزش خیلی خوب است." },
+      { id: "r2", name: "کامران ن.", rating: 5, date: "۱۴۰۵/۰۶/۱۱", text: "قیمت مناسب و کیفیت خوب." },
+    ],
+    faq: [
+      { question: "روزی چند تا بدهم؟", answer: "حداکثر ۲ عدد در روز؛ تشویقی نباید بیش از ۱۰٪ کالری روزانه را تشکیل دهد." },
+    ],
+    related: ["salmon-grain-free-cat", "dental-chew-ball", "ceramic-bowl-stand"],
+  },
+  "oatmeal-pet-shampoo": {
+    brand: "JOSERA",
+    badges: ["بدون سولفات", "مناسب پوست حساس"],
+    gallery: [IMAGES.shampoo, IMAGES.bed, IMAGES.hero],
+    highlights: [
+      "عصاره جو دوسر و آلوئه‌ورا",
+      "pH متعادل برای پوست حیوان",
+      "بدون سولفات و پارابن",
+      "بوی ملایم بدون تحریک",
+    ],
+    specs: [
+      { key: "حجم", value: "۳۰۰ میلی‌لیتر" },
+      { key: "نوع پوست", value: "حساس / خشک" },
+      { key: "مناسب", value: "سگ و گربه" },
+      { key: "بدون", value: "سولفات، پارابن" },
+    ],
+    ingredients: "آب، عصاره جو دوسر، آلوئه‌ورا، گلیسرین گیاهی، سورفکتانت ملایم، اسانس طبیعی.",
+    usage: "پس از خیس کردن موها، شامپو را رقیق کنید و ماساژ دهید؛ سپس کامل آبکشی و خشک کنید. هر ۴ تا ۶ هفته استفاده کنید.",
+    warnings: "از تماس با چشم خودداری کنید. برای حیوانات زیر ۸ هفته با دامپزشک مشورت کنید.",
+    reviews: [
+      { id: "r1", name: "الهام س.", rating: 5, date: "۱۴۰۵/۰۷/۱۷", text: "پوست سگم حساس است و هیچ قرمزی ایجاد نشد." },
+      { id: "r2", name: "رضا ف.", rating: 4, date: "۱۴۰۵/۰۶/۲۱", text: "بوی ملایمی دارد، کف کمی دارد اما تمیز می‌کند." },
+    ],
+    faq: [
+      { question: "برای گربه هم استفاده کنم؟", answer: "بله؛ pH آن برای گربه هم مناسب است. گربه‌ها معمولاً نیازی به حمام مکرر ندارند." },
+    ],
+    related: ["velvet-cloud-bed", "leather-dog-collar", "dental-chew-ball"],
+  },
+};
+
+/** Shop-page copy reused by the product page breadcrumb. */
+export const PRODUCT_PAGE = {
+  breadcrumbHome: "خانه",
+  breadcrumbShop: "فروشگاه",
+  inStock: "موجود در انبار",
+  outOfStock: "ناموجود",
+  lowStock: "تنها چند عدد باقی مانده",
+  addToCart: "افزودن به سبد خرید",
+  added: "افزوده شد",
+  buyNow: "خرید سریع",
+  wishlist: "افزودن به علاقه‌مندی‌ها",
+  wished: "در علاقه‌مندی‌ها",
+  share: "کپی لینک محصول",
+  shared: "لینک کپی شد",
+  sku: "کد محصول",
+  brandLabel: "برند",
+  deliveryTitle: "ارسال و تحویل",
+  deliveryBody: "ارسال به سراسر کشور؛ سفارش‌های قبل از ساعت ۱۴ همان روز آماده‌سازی می‌شوند.",
+  returnsTitle: "بازگشت کالا",
+  returnsBody: "۷ روز مهلت بازگشت، به شرط باز نشدن بسته‌بندی اصلی.",
+  authenticityTitle: "اصالت کالا",
+  authenticityBody: "تأمین از توزیع‌کننده رسمی با بررسی تاریخ انقضا.",
+  tabs: { description: "توضیحات", specs: "مشخصات", usage: "روش استفاده", reviews: "نظرات" },
+  highlightsTitle: "ویژگی‌های کلیدی",
+  ingredientsTitle: "ترکیبات",
+  usageTitle: "روش استفاده و نگهداری",
+  warningTitle: "هشدارها",
+  reviewedBy: "بر اساس {count} نظر ثبت‌شده",
+  noReviews: "هنوز نظری برای این محصول ثبت نشده است.",
+  faqTitle: "پرسش‌های پرتکرار",
+  relatedTitle: "محصولات مشابه",
+  viewFullPage: "مشاهده صفحه کامل محصول",
+  recentlyTitle: "پیشنهاد پتی‌پا",
+  notFoundTitle: "این محصول پیدا نشد",
+  notFoundBody: "ممکن است نشانی اشتباه باشد یا محصول از فروشگاه حذف شده باشد.",
+  backToShop: "بازگشت به فروشگاه",
+  secureNote: "پرداخت امن با درگاه‌های معتبر بانکی",
+};
 
 /** Category chips of the magazine index. `id` is also the filter value. */
 export const ARTICLE_CATEGORIES = [

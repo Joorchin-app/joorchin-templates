@@ -32,7 +32,8 @@ const CRUMB_LABELS = {
  */
 function BreadcrumbBar() {
   const { pathname } = useLocation();
-  if (pathname === ROUTES.home) return null;
+  // Home has no trail; the product page renders a three-level trail of its own.
+  if (pathname === ROUTES.home || pathname.startsWith("/product/")) return null;
 
   const article = pathname.startsWith(`${ROUTES.articles}/`);
   const current = CRUMB_LABELS[pathname] || (article ? "مقاله" : null);
@@ -151,6 +152,17 @@ export function SiteShell({ children, initialQuery = "" }) {
 
   const handlePickProduct = useCallback((product) => setQuickView(product), []);
 
+  // Feedback only where the heart sits alone (product page, quick view) — the
+  // grids toggle silently because the card itself shows the filled heart.
+  const { toggle: toggleWishlistRaw, has: hasWishlist } = wishlist;
+  const toggleWishlist = useCallback(
+    (id) => {
+      if (!hasWishlist(id)) toast.success("به علاقه‌مندی‌ها اضافه شد");
+      toggleWishlistRaw(id);
+    },
+    [hasWishlist, toggleWishlistRaw],
+  );
+
   return (
     <div dir="rtl" className="min-h-screen bg-cream-100 text-ink">
       <Header
@@ -172,7 +184,7 @@ export function SiteShell({ children, initialQuery = "" }) {
       {children({
         catalog,
         cart,
-        wishlist,
+        wishlist: { ...wishlist, toggle: toggleWishlist },
         query,
         setQuery,
         onAdd: handleAdd,

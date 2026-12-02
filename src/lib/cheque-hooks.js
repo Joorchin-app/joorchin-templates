@@ -4,6 +4,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "@/components/ui/sonner";
+import { celebrate } from "./celebrate.js";
 import {
   DIRECTION_META,
   STATUS_META,
@@ -50,7 +51,7 @@ export function useSaveCheque() {
 
 const STATUS_TOAST = {
   pending: "چک به حالت «در جریان» برگشت",
-  cleared: "چک «پاس شده» علامت خورد",
+  cleared: "چک پاس شد!",
   bounced: "چک «برگشتی» علامت خورد",
   cancelled: "چک باطل شد",
 };
@@ -63,7 +64,10 @@ export function useSetChequeStatus() {
       saveCheque({ ...cheque, status }),
     onSuccess: (_saved, { status }) => {
       invalidateCheques(queryClient);
-      toast.success(STATUS_TOAST[status] || "وضعیت چک به‌روزرسانی شد");
+      if (status === "cleared") celebrate();
+      toast.success(STATUS_TOAST[status] || "وضعیت چک به‌روزرسانی شد", {
+        description: status === "cleared" ? "یک قدم دیگر به سمت آرامش مالی." : undefined,
+      });
     },
     onError: (error) => {
       toast.error(error?.message || "تغییر وضعیت انجام نشد");

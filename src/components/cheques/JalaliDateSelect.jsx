@@ -67,7 +67,7 @@ export function JalaliDateSelect({ label, value, onChange, id, error, className 
   };
 
   const helper = selected
-    ? `${WEEKDAYS_LONG[persianWeekday(toGregorian(jy, jm, jd))]} ${faNum(jd)} ${JALALI_MONTHS[jm - 1]} ${faNum(jy)}`
+    ? `${WEEKDAYS_LONG[persianWeekday(toGregorian(jy, jm, jd))]} ${faNum(jd)} ${JALALI_MONTHS[jm - 1]} ${faInt(jy)}`
     : "";
 
   return (

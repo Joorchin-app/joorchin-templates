@@ -1,40 +1,92 @@
 /**
- * داشبورد چک‌وَرا — وضعیت مالی از دید چک‌ها: خالص در جریان، سررسیدهای نزدیک،
- * معوقه‌ها و دسترسی سریع به ثبت چک.
+ * داشبورد چکوارا — خوش‌آمد با ماسکات، ماندهٔ خالص، آمار، سررسیدهای ۳۰ روز آینده،
+ * نمودار جریان نقدی و نزدیک‌ترین چک‌ها.
  */
 
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   AlertTriangle,
+  ArrowDownLeft,
+  ArrowLeft,
+  ArrowUpRight,
   CalendarDays,
   CheckCircle2,
   Clock,
-  Landmark,
   Plus,
   ReceiptText,
+  Star,
   WifiOff,
+  XCircle,
 } from "lucide-react";
+import { Mascot } from "@/components/brand/Mascot.jsx";
+import { AnimatedNumber } from "@/components/motion/AnimatedNumber.jsx";
+import { Reveal, RevealItem } from "@/components/motion/Reveal.jsx";
+import { EASE_OUT } from "@/components/motion/presets.js";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ChequeActionsMenu } from "@/components/cheques/ChequeActionsMenu.jsx";
 import { ChequeDialog } from "@/components/cheques/ChequeDialog.jsx";
 import {
   AmountText,
   DemoNotice,
+  DirectionIcon,
   DueChip,
   EmptyState,
+  SectionHeader,
   SkeletonBlock,
   StatCard,
-  StatusBadge,
 } from "@/components/cheques/bits.jsx";
+import { BRAND } from "@/lib/brand";
 import { groupPendingByDue, isLocalMode, summarize } from "@/lib/cheques";
 import { useCheques } from "@/lib/cheque-hooks";
 import { formatCompact } from "@/lib/format";
 import { faNum, faInt } from "@/lib/fa-num";
-import { formatJalali, todayKey, WEEKDAYS_LONG, persianWeekday, toJalali, JALALI_MONTHS } from "@/lib/jalali";
+import { formatJalali, JALALI_MONTHS, persianWeekday, todayKey, toJalali, WEEKDAYS_LONG } from "@/lib/jalali";
+import { usePageTitle } from "@/lib/use-page-title";
 import { cn } from "@/lib/utils";
 
+// recharts is heavy — load the chart separately so the dashboard paints first.
+const CashflowChart = lazy(() => import("@/components/cheques/CashflowChart.jsx"));
+
+function greeting(date = new Date()) {
+  const h = date.getHours();
+  if (h < 5) return "شب بخیر";
+  if (h < 12) return "صبح بخیر";
+  if (h < 15) return "ظهر بخیر";
+  if (h < 19) return "عصر بخیر";
+  return "شب بخیر";
+}
+
+function heroMessage(stats) {
+  if (stats.overdue.count) {
+    return `${faNum(stats.overdue.count)} چک از سررسیدش گذشته؛ اول سراغ آن برویم تا خوش‌حسابی‌ات حفظ شود.`;
+  }
+  if (stats.week.count) {
+    return `این هفته ${faNum(stats.week.count)} چک به ارزش ${formatCompact(stats.week.sum)} سررسید دارد. همه‌چیز زیر نظر است.`;
+  }
+  return "این هفته هیچ سررسیدی نداری؛ خیالت راحت. هر وقت چک تازه‌ای رسید، اینجا ثبتش کن.";
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
+        <SkeletonBlock className="h-72 rounded-[2rem]" />
+        <SkeletonBlock className="h-72 rounded-[2rem]" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => (
+          <SkeletonBlock key={i} className="h-40" />
+        ))}
+      </div>
+      <SkeletonBlock className="h-44 w-full" />
+    </div>
+  );
+}
+
 export default function Home() {
+  usePageTitle("داشبورد");
   const { data, isPending, isError, error, refetch } = useCheques();
   const cheques = useMemo(() => data ?? [], [data]);
   const stats = useMemo(() => summarize(cheques), [cheques]);
@@ -53,194 +105,308 @@ export default function Home() {
   }, [cheques]);
 
   const openNew = () => setDialog({ open: true, initial: null });
+  const openEdit = (cheque) => setDialog({ open: true, initial: cheque });
 
-  const overdueNote =
-    stats.overdue.count > 0
-      ? `${faNum(stats.overdue.count)} چک در جریان از سررسیدشان گذشته است (${formatCompact(stats.overdue.sum)}).`
-      : null;
+  const flowTotal = stats.inPending.sum + stats.outPending.sum;
+  const inShare = flowTotal ? Math.round((stats.inPending.sum / flowTotal) * 100) : 50;
 
   return (
     <div className="space-y-6">
-      {/* سرصفحهٔ خوش‌آمد */}
-      <section className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            سلام؛ دفترچهٔ چک شما آماده است.
-          </h1>
-          <p className="mt-1.5 text-sm text-muted-foreground tabular-nums">
-            امروز {WEEKDAYS_LONG[persianWeekday(now)]} {faNum(jalaliToday.jd)}{" "}
-            {JALALI_MONTHS[jalaliToday.jm - 1]} {faInt(jalaliToday.jy)}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link to="/cheques" className={cn(buttonVariants({ variant: "outline", size: "sm" }))}>
-            <ReceiptText aria-hidden="true" className="size-4" />
-            فهرست چک‌ها
-          </Link>
-          <Button size="sm" onClick={openNew}>
-            <Plus aria-hidden="true" className="size-4" />
-            ثبت چک جدید
-          </Button>
-        </div>
-      </section>
-
       {isLocalMode() && !isPending ? <DemoNotice /> : null}
 
       {isError ? (
-        <Card className="border-destructive/40">
-          <CardContent className="flex flex-col items-start gap-3 p-surface">
-            <p className="flex items-center gap-2 text-sm font-semibold text-state-error-ink">
-              <WifiOff aria-hidden="true" className="size-4" />
-              {error?.message || "دریافت چک‌ها انجام نشد"}
+        <div className="flex flex-col items-start gap-3 rounded-[1.5rem] border border-state-error/30 bg-white p-5 shadow-sm">
+          <p className="flex items-center gap-2 text-sm font-bold text-state-error-ink">
+            <WifiOff aria-hidden="true" className="size-4" />
+            {error?.message || "دریافت چک‌ها انجام نشد"}
+          </p>
+          {error?.status === 401 ? (
+            <p className="text-sm text-muted-foreground">
+              برای دسترسی به چک‌ها{" "}
+              <Link to="/admin/login" className="font-bold text-brand-700 underline underline-offset-4">
+                وارد حساب مدیر
+              </Link>{" "}
+              شوید.
             </p>
-            {error?.status === 401 ? (
-              <p className="text-sm text-muted-foreground">
-                برای دسترسی به چک‌ها{" "}
-                <Link to="/admin/login" className="underline">
-                  وارد حساب مدیر
-                </Link>{" "}
-                شوید.
-              </p>
-            ) : null}
-            <Button variant="outline" size="sm" onClick={() => refetch()}>
-              تلاش دوباره
-            </Button>
-          </CardContent>
-        </Card>
+          ) : null}
+          <Button variant="outline" size="sm" onClick={() => refetch()}>
+            تلاش دوباره
+          </Button>
+        </div>
       ) : null}
 
       {isPending ? (
-        <div className="space-y-4">
-          <SkeletonBlock className="h-44 w-full" />
-          <div className="grid gap-3 sm:grid-cols-3">
-            <SkeletonBlock className="h-28" />
-            <SkeletonBlock className="h-28" />
-            <SkeletonBlock className="h-28" />
-          </div>
-          <SkeletonBlock className="h-36 w-full" />
-        </div>
+        <DashboardSkeleton />
       ) : (
         <>
-          {overdueNote ? (
-            <div
-              role="alert"
-              className="flex items-start gap-3 rounded-surface border border-state-error/40 bg-state-error/10 px-4 py-3"
+          {/* ───────────── قهرمان ───────────── */}
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-[1.45fr_1fr] [&>*]:min-w-0">
+            {/* خوش‌آمد با ماسکات */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: EASE_OUT }}
+              className="relative overflow-hidden rounded-[2rem] border border-border/70 bg-white shadow-sm"
             >
-              <AlertTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-state-error-ink" />
-              <div>
-                <p className="text-sm font-bold text-state-error-ink">سررسیدهای گذشته</p>
-                <p className="mt-0.5 text-sm text-state-error-ink/90">{overdueNote}</p>
-                <Link
-                  to="/cheques?status=pending&sort=due-asc"
-                  className="mt-1 inline-block text-xs font-bold text-state-error-ink underline underline-offset-4"
-                >
-                  بررسی معوقه‌ها
-                </Link>
-              </div>
-            </div>
-          ) : null}
+              <div aria-hidden="true" className="cv-dots absolute -start-10 -top-10 h-56 w-72 opacity-60 [mask-image:radial-gradient(closest-side,#000,transparent)]" />
+              <div aria-hidden="true" className="absolute -bottom-24 end-0 size-80 rounded-full bg-brand-100/70 blur-3xl" />
+              <Star
+                aria-hidden="true"
+                className="cv-spin-slow absolute end-[42%] top-6 hidden size-5 fill-star text-star sm:block"
+              />
 
-          {/* کارت خالص در جریان + آمار */}
-          <section className="grid gap-4 lg:grid-cols-5">
-            <Card className="cv-hero relative overflow-hidden border-brand-800/40 bg-gradient-to-bl from-brand-900 via-brand-800 to-brand-600 text-white shadow-md lg:col-span-2">
-              <CardContent className="relative z-10 flex h-full flex-col justify-between gap-4 p-6">
-                <p className="text-sm font-medium text-white/80">ماندهٔ خالص چک‌های در جریان</p>
-                <p
-                  className={cn(
-                    "text-3xl font-extrabold tabular-nums",
-                    stats.net < 0 && "text-amber-200",
-                  )}
-                >
-                  {formatCompact(stats.net)}
+              <div className="relative z-10 p-6 sm:max-w-[60%] sm:p-8">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-900 px-3 py-1 text-[11px] font-bold text-white">
+                  <Star aria-hidden="true" className="size-3 fill-star text-star" />
+                  {BRAND.tagline}
+                </span>
+                <p className="mt-4 text-sm font-semibold text-muted-foreground tabular-nums">
+                  {WEEKDAYS_LONG[persianWeekday(now)]} {faNum(jalaliToday.jd)} {JALALI_MONTHS[jalaliToday.jm - 1]}{" "}
+                  {faInt(jalaliToday.jy)}
                 </p>
-                <div className="grid grid-cols-2 gap-2 text-sm">
-                  <div className="rounded-control bg-white/12 px-3 py-2 backdrop-blur-sm">
-                    <p className="text-[11px] text-white/75">دریافتی در جریان</p>
-                    <p className="mt-0.5 font-bold tabular-nums">{formatCompact(stats.inPending.sum)}</p>
-                    <p className="text-[11px] text-white/70">{faNum(stats.inPending.count)} چک</p>
-                  </div>
-                  <div className="rounded-control bg-white/12 px-3 py-2 backdrop-blur-sm">
-                    <p className="text-[11px] text-white/75">پرداختی در جریان</p>
-                    <p className="mt-0.5 font-bold tabular-nums">{formatCompact(stats.outPending.sum)}</p>
-                    <p className="text-[11px] text-white/70">{faNum(stats.outPending.count)} چک</p>
-                  </div>
+                <h1 className="mt-1 text-3xl font-black leading-tight tracking-tight sm:text-4xl">
+                  {greeting(now)}، <span className="text-brand-600">رفیق!</span>
+                </h1>
+                <p className="mt-3 max-w-md text-[15px] leading-8 text-neutral-600">{heroMessage(stats)}</p>
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  <Button onClick={openNew} className="h-11 rounded-full px-5">
+                    <Plus aria-hidden="true" className="size-4" />
+                    ثبت چک جدید
+                  </Button>
+                  <Link
+                    to="/calendar"
+                    className={cn(buttonVariants({ variant: "outline" }), "h-11 rounded-full px-5")}
+                  >
+                    <CalendarDays aria-hidden="true" className="size-4" />
+                    تقویم سررسید
+                  </Link>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
 
-            <div className="grid gap-3 sm:grid-cols-3 lg:col-span-3">
-              <StatCard
-                icon={Clock}
-                label="سررسید هفتهٔ آینده"
-                value={`${faNum(stats.week.count)} چک`}
-                hint={stats.week.count ? formatCompact(stats.week.sum) : "سررسیدی ندارید"}
-                tone={stats.week.count ? "warning" : "default"}
-              />
-              <StatCard
-                icon={AlertTriangle}
-                label="چک‌های برگشتی"
-                value={`${faNum(stats.bounced.count)} چک`}
-                hint={stats.bounced.count ? formatCompact(stats.bounced.sum) : "بدون مورد برگشتی"}
-                tone={stats.bounced.count ? "danger" : "default"}
-              />
-              <StatCard
-                icon={CheckCircle2}
-                label="پاس‌شده‌ها"
-                value={`${faNum(stats.cleared.count)} چک`}
-                hint={stats.cleared.count ? formatCompact(stats.cleared.sum) : "هنوز چیزی پاس نشده"}
-                tone={stats.cleared.count ? "success" : "default"}
-              />
-            </div>
+              <motion.div
+                initial={{ opacity: 0, y: 40, rotate: 3 }}
+                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                transition={{ delay: 0.15, type: "spring", stiffness: 120, damping: 16 }}
+                className="relative z-0 mx-auto -mt-2 w-64 sm:absolute sm:bottom-0 sm:end-2 sm:mt-0 sm:w-[44%] sm:max-w-[360px]"
+              >
+                <Mascot priority alt="ماسکات چکوارا با یک برگ چک و علامت لایک" />
+              </motion.div>
+            </motion.div>
+
+            {/* ماندهٔ خالص */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: EASE_OUT }}
+              className="cv-navy-card relative flex flex-col overflow-hidden rounded-[2rem] p-6 text-white shadow-lg sm:p-7"
+            >
+              <div aria-hidden="true" className="cv-dots-light absolute inset-0 opacity-60" />
+              <Star aria-hidden="true" className="absolute -end-6 -top-6 size-28 rotate-12 fill-white/[0.04] text-white/[0.06]" />
+              <div className="relative flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-white/75">ماندهٔ خالص چک‌های در جریان</p>
+                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white/80 tabular-nums">
+                  {faNum(stats.inPending.count + stats.outPending.count)} چک
+                </span>
+              </div>
+              <p
+                className={cn(
+                  "relative mt-3 text-4xl font-black tracking-tight tabular-nums sm:text-[2.6rem]",
+                  stats.net < 0 ? "text-[#ffb4ae]" : "text-white",
+                )}
+              >
+                <AnimatedNumber value={stats.net} format={formatCompact} duration={1.4} />
+              </p>
+              <p className="relative mt-1 text-xs text-white/60">
+                {stats.net >= 0 ? "دریافتی‌ها از پرداختی‌ها بیشتر است." : "پرداختی‌های در جریان از دریافتی‌ها بیشتر است."}
+              </p>
+
+              {/* نوار نسبت */}
+              <div className="relative mt-6">
+                <div className="flex h-2.5 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`سهم دریافتی ${faNum(inShare)} درصد`}>
+                  <motion.span
+                    className="h-full rounded-full bg-brand-400"
+                    initial={{ width: 0 }}
+                    animate={{ width: `${inShare}%` }}
+                    transition={{ duration: 1.1, delay: 0.35, ease: EASE_OUT }}
+                  />
+                  <motion.span
+                    className="h-full flex-1 rounded-full bg-[#ff7b72]"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.6 }}
+                  />
+                </div>
+              </div>
+
+              <div className="relative mt-auto grid grid-cols-2 gap-2 pt-5">
+                <div className="rounded-2xl bg-white/[0.07] p-3.5 ring-1 ring-inset ring-white/10">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
+                    <ArrowDownLeft aria-hidden="true" className="size-3.5 text-brand-300" />
+                    دریافتی در جریان
+                  </p>
+                  <p className="mt-1 font-black tabular-nums">{formatCompact(stats.inPending.sum)}</p>
+                  <p className="text-[11px] text-white/55">{faNum(stats.inPending.count)} چک</p>
+                </div>
+                <div className="rounded-2xl bg-white/[0.07] p-3.5 ring-1 ring-inset ring-white/10">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold text-white/70">
+                    <ArrowUpRight aria-hidden="true" className="size-3.5 text-[#ff9b94]" />
+                    پرداختی در جریان
+                  </p>
+                  <p className="mt-1 font-black tabular-nums">{formatCompact(stats.outPending.sum)}</p>
+                  <p className="text-[11px] text-white/55">{faNum(stats.outPending.count)} چک</p>
+                </div>
+              </div>
+            </motion.div>
           </section>
 
-          {/* خط زمانی سررسیدها */}
-          <section>
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-lg font-extrabold">سررسیدهای ۳۰ روز آینده</h2>
+          {/* ───────────── هشدار معوقه ───────────── */}
+          {stats.overdue.count > 0 ? (
+            <motion.div
+              role="alert"
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.25, duration: 0.4 }}
+              className="flex flex-wrap items-center gap-4 rounded-[1.5rem] border border-state-error/25 bg-gradient-to-l from-state-error/[0.08] to-white p-4 sm:p-5"
+            >
+              <span className="relative grid size-11 shrink-0 place-items-center rounded-2xl bg-state-error text-white">
+                <span aria-hidden="true" className="cv-ping absolute inset-0 rounded-2xl bg-state-error" />
+                <AlertTriangle aria-hidden="true" className="relative size-5" />
+              </span>
+              <div className="min-w-48 flex-1">
+                <p className="font-black text-state-error-ink">سررسیدهای گذشته</p>
+                <p className="mt-0.5 text-sm text-neutral-700">
+                  {faNum(stats.overdue.count)} چک در جریان از سررسیدش گذشته است ({formatCompact(stats.overdue.sum)}).
+                </p>
+              </div>
               <Link
-                to="/calendar"
-                className="inline-flex items-center gap-1 text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
+                to="/cheques?status=pending&sort=due-asc"
+                className="inline-flex items-center gap-1.5 rounded-full bg-state-error px-4 py-2 text-sm font-bold text-white transition-[background-color,transform] hover:-translate-x-0.5 hover:bg-state-error-ink"
               >
-                <CalendarDays aria-hidden="true" className="size-4" />
-                تقویم کامل
+                بررسی معوقه‌ها
+                <ArrowLeft aria-hidden="true" className="size-4" />
               </Link>
-            </div>
+            </motion.div>
+          ) : null}
+
+          {/* ───────────── آمار ───────────── */}
+          <Reveal className="grid grid-cols-2 gap-3 lg:grid-cols-4 [&>*]:min-w-0">
+            <RevealItem>
+              <StatCard
+                icon={Clock}
+                label="سررسید ۷ روز آینده"
+                count={stats.week.count}
+                sum={stats.week.sum}
+                emptyHint="سررسیدی ندارید"
+                tone={stats.week.count ? "warning" : "default"}
+                to="/cheques?status=pending&sort=due-asc"
+              />
+            </RevealItem>
+            <RevealItem>
+              <StatCard
+                icon={AlertTriangle}
+                label="معوقه"
+                count={stats.overdue.count}
+                sum={stats.overdue.sum}
+                emptyHint="هیچ چکی عقب نیفتاده"
+                tone={stats.overdue.count ? "danger" : "default"}
+                to="/cheques?status=pending&sort=due-asc"
+              />
+            </RevealItem>
+            <RevealItem>
+              <StatCard
+                icon={XCircle}
+                label="برگشتی"
+                count={stats.bounced.count}
+                sum={stats.bounced.sum}
+                emptyHint="بدون مورد برگشتی"
+                tone={stats.bounced.count ? "danger" : "default"}
+                to="/cheques?status=bounced"
+              />
+            </RevealItem>
+            <RevealItem>
+              <StatCard
+                icon={CheckCircle2}
+                label="پاس‌شده"
+                count={stats.cleared.count}
+                sum={stats.cleared.sum}
+                emptyHint="هنوز چیزی پاس نشده"
+                tone={stats.cleared.count ? "success" : "default"}
+                to="/cheques?status=cleared"
+              />
+            </RevealItem>
+          </Reveal>
+
+          {/* ───────────── خط زمانی ۳۰ روز ───────────── */}
+          <section>
+            <SectionHeader
+              title="سررسیدهای ۳۰ روز آینده"
+              subtitle="روی هر روز بزنید تا چک‌هایش را ببینید"
+              action={
+                <Link
+                  to="/calendar"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-brand-700 shadow-sm ring-1 ring-border/70 transition-colors hover:bg-brand-50"
+                >
+                  <CalendarDays aria-hidden="true" className="size-4" />
+                  تقویم کامل
+                </Link>
+              }
+            />
             {dueDays.length ? (
-              <div className="cv-chip-scroll -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+              <Reveal
+                inView
+                className="cv-chip-scroll -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 pt-1 sm:-mx-6 sm:px-6"
+              >
                 {dueDays.map(({ key, list }) => {
                   const date = new Date(`${key}T12:00:00`);
                   const j = toJalali(date);
                   const total = list.reduce((sum, c) => sum + c.amount, 0);
-                  const hasIn = list.some((c) => c.direction === "in");
-                  const hasOut = list.some((c) => c.direction === "out");
+                  const inCount = list.filter((c) => c.direction === "in").length;
+                  const outCount = list.length - inCount;
+                  const isToday = key === today;
                   return (
-                    <Link
-                      key={key}
-                      to={`/cheques?due=${key}`}
-                      className={cn(
-                        "min-w-36 shrink-0 snap-start rounded-surface border bg-card p-3.5 shadow-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-ring hover:shadow-md",
-                        key === today && "border-ring ring-2 ring-ring/30",
-                      )}
-                    >
-                      <p className="text-[11px] text-muted-foreground">
-                        {WEEKDAYS_LONG[persianWeekday(date)]}
-                      </p>
-                      <p className="mt-0.5 text-lg font-extrabold tabular-nums">
-                        {faNum(j.jd)}{" "}
-                        <span className="text-xs font-medium text-muted-foreground">
-                          {JALALI_MONTHS[j.jm - 1]}
-                        </span>
-                      </p>
-                      <div className="mt-2 flex items-center gap-1" aria-hidden="true">
-                        {hasIn ? <span className="size-2 rounded-full bg-state-success" /> : null}
-                        {hasOut ? <span className="size-2 rounded-full bg-state-error" /> : null}
-                      </div>
-                      <p className="mt-1.5 text-sm font-bold tabular-nums">{formatCompact(total)}</p>
-                      <p className="text-[11px] text-muted-foreground">{faNum(list.length)} چک</p>
-                    </Link>
+                    <RevealItem key={key} className="shrink-0 snap-start">
+                      <Link
+                        to={`/cheques?due=${key}`}
+                        className={cn(
+                          "group block w-40 overflow-hidden rounded-[1.25rem] border bg-card shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-md",
+                          isToday ? "border-brand-500 ring-4 ring-brand-500/15" : "border-border/70",
+                        )}
+                      >
+                        <div
+                          className={cn(
+                            "flex items-center justify-between px-3.5 py-2 text-[11px] font-bold",
+                            isToday ? "bg-brand-600 text-white" : "bg-neutral-50 text-muted-foreground",
+                          )}
+                        >
+                          <span>{isToday ? "امروز" : WEEKDAYS_LONG[persianWeekday(date)]}</span>
+                          <span className="tabular-nums">{faNum(list.length)} چک</span>
+                        </div>
+                        <div className="p-3.5">
+                          <p className="text-3xl font-black leading-none tabular-nums">
+                            {faNum(j.jd)}
+                            <span className="ms-1.5 text-sm font-bold text-muted-foreground">{JALALI_MONTHS[j.jm - 1]}</span>
+                          </p>
+                          <div className="mt-3 flex items-center gap-1.5 text-[11px] font-bold">
+                            {inCount ? (
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-50 px-1.5 py-0.5 text-brand-700">
+                                <ArrowDownLeft aria-hidden="true" className="size-3" />
+                                {faNum(inCount)}
+                              </span>
+                            ) : null}
+                            {outCount ? (
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-neutral-100 px-1.5 py-0.5 text-navy-900">
+                                <ArrowUpRight aria-hidden="true" className="size-3" />
+                                {faNum(outCount)}
+                              </span>
+                            ) : null}
+                          </div>
+                          <p className="mt-2 text-sm font-black tabular-nums">{formatCompact(total)}</p>
+                        </div>
+                      </Link>
+                    </RevealItem>
                   );
                 })}
-              </div>
+              </Reveal>
             ) : (
               <EmptyState
                 icon={CalendarDays}
@@ -250,54 +416,79 @@ export default function Home() {
             )}
           </section>
 
-          {/* نزدیک‌ترین چک‌ها */}
-          <section>
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="text-lg font-extrabold">نزدیک‌ترین سررسیدها</h2>
-              <Link
-                to="/cheques"
-                className="text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
-              >
-                مشاهدهٔ همه
-              </Link>
-            </div>
-            {upcoming.length ? (
-              <div className="divide-y overflow-hidden rounded-surface border bg-card shadow-sm">
-                {upcoming.map((cheque) => (
-                  <div key={cheque.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-                    <div className="min-w-40 flex-1">
-                      <p className="truncate text-sm font-bold">{cheque.counterparty || "بدون طرف حساب"}</p>
-                      <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-                        <Landmark aria-hidden="true" className="size-3.5 shrink-0" />
-                        {cheque.bank || "بدون بانک"}
-                        {cheque.number ? <span className="tabular-nums">· {cheque.number}</span> : null}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <StatusBadge status={cheque.status} />
-                      <DueChip cheque={cheque} today={today} />
-                      <span className="text-xs text-muted-foreground tabular-nums">
-                        {formatJalali(cheque.dueDate)}
-                      </span>
-                    </div>
-                    <AmountText cheque={cheque} className="text-sm" />
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <EmptyState
-                icon={ReceiptText}
-                title="هنوز چکی ثبت نشده است"
-                description="اولین چک را ثبت کنید تا داشبورد، تقویم سررسید و آمار جریان نقدی فعال شود."
+          {/* ───────────── نمودار + نزدیک‌ترین‌ها ───────────── */}
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-[1.25fr_1fr] [&>*]:min-w-0">
+            <Suspense fallback={<div className="cv-skeleton h-[22rem] rounded-[1.5rem]" />}>
+              <CashflowChart cheques={cheques} />
+            </Suspense>
+
+            <div className="rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-sm">
+              <SectionHeader
+                title="نزدیک‌ترین سررسیدها"
                 action={
-                  <Button size="sm" onClick={openNew}>
-                    <Plus aria-hidden="true" className="size-4" />
-                    ثبت اولین چک
-                  </Button>
+                  <Link
+                    to="/cheques"
+                    className="inline-flex items-center gap-1 text-sm font-bold text-brand-700 underline-offset-4 hover:underline"
+                  >
+                    همهٔ چک‌ها
+                    <ArrowLeft aria-hidden="true" className="size-4" />
+                  </Link>
                 }
               />
-            )}
+              {upcoming.length ? (
+                <Reveal as="ul" inView className="-mx-2 space-y-1">
+                  {upcoming.map((cheque) => (
+                    <RevealItem
+                      as="li"
+                      key={cheque.id}
+                      className="group flex items-center gap-3 rounded-2xl px-2 py-2.5 transition-colors hover:bg-neutral-50"
+                    >
+                      <DirectionIcon direction={cheque.direction} className="size-10 rounded-xl" />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-black">{cheque.counterparty || "بدون طرف حساب"}</p>
+                        <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
+                          {formatJalali(cheque.dueDate)}
+                          <DueChip cheque={cheque} today={today} />
+                        </p>
+                      </div>
+                      <AmountText cheque={cheque} compact signed className="text-sm" />
+                      <ChequeActionsMenu cheque={cheque} onEdit={openEdit} className="-me-1" />
+                    </RevealItem>
+                  ))}
+                </Reveal>
+              ) : (
+                <EmptyState
+                  mascot
+                  className="border-none px-2 py-4"
+                  title="هنوز چکی در جریان نیست"
+                  description="اولین چک را ثبت کنید تا داشبورد، تقویم و نمودار جریان نقدی جان بگیرد."
+                  action={
+                    <Button size="sm" onClick={openNew} className="rounded-full">
+                      <Plus aria-hidden="true" className="size-4" />
+                      ثبت اولین چک
+                    </Button>
+                  }
+                />
+              )}
+            </div>
           </section>
+
+          {/* میانبر کوچک به فهرست کامل برای موبایل */}
+          <Link
+            to="/cheques"
+            className="flex items-center justify-between gap-3 rounded-[1.5rem] bg-navy-900 p-5 text-white shadow-md transition-transform hover:-translate-y-0.5 md:hidden"
+          >
+            <span className="flex items-center gap-3">
+              <span className="grid size-10 place-items-center rounded-xl bg-white/10">
+                <ReceiptText aria-hidden="true" className="size-5" />
+              </span>
+              <span>
+                <span className="block font-black">همهٔ چک‌ها</span>
+                <span className="text-xs text-white/65">{faNum(cheques.length)} چک ثبت‌شده</span>
+              </span>
+            </span>
+            <ArrowLeft aria-hidden="true" className="size-5" />
+          </Link>
         </>
       )}
 

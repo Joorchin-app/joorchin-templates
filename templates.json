@@ -1,0 +1,132 @@
+[
+  {
+    "path": "aurora-beauty-lounge",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "beauty-salon",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "car-parts-e-commerce-website",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  },
+  {
+    "path": "checkovara",
+    "framework": "react-vite",
+    "joorchinAppId": "6ad5f48cde9e9abe529de51b"
+  },
+  {
+    "path": "clothing-ecommerce-with-marketing-psychology",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  },
+  {
+    "path": "coffee-with-kian-website",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  },
+  {
+    "path": "demo-repository",
+    "framework": "static-html",
+    "joorchinAppId": null
+  },
+  {
+    "path": "fitness-coach-website-development",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "gym-website-with-sdk-integration",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "haven-realty",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "Joorchin-Template",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "juno-park/joorchin-site",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "lotka",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "lotka-fresh-food-store",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  },
+  {
+    "path": "maya-torres",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "Monograph-Atelier",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "morrow-and-moss/joorchin-native",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "Petshop-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "pulsefit-studio-website-design",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "pulsefit-studio-website-design-2",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "pulsefit-studio-website-design-3",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "restaurant-website-design-brief",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  },
+  {
+    "path": "restaurant-website-design-brief-2",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  },
+  {
+    "path": "skillforge-academy",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "terra-and-thread",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "versatile-project-management-app",
+    "framework": "nextjs",
+    "joorchinAppId": null
+  }
+]

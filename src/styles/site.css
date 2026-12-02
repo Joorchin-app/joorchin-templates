@@ -1,16 +1,120 @@
+/*
+ * PetCare (پت‌کر) theme — DESIGN.md §1 (colors) and §3 (radii, elevation).
+ *
+ * `tokens.css` is platform-owned, so the app's brand lives here. This file is
+ * imported last, so the @theme block below overrides the scaffold defaults for
+ * both the Tailwind utilities (`bg-orange`, `text-ink`, `shadow-card`, …) and
+ * the semantic roles the shared UI primitives read (`--color-surface`,
+ * `--color-ink`, `--color-brand-600`, `--radius-button`, …).
+ */
+
+@theme {
+  /* DESIGN.md §1 — named palette */
+  --color-cream-50: #fdfbf8;
+  --color-cream-100: #fbf8f3;
+  --color-cream-200: #f5efe6;
+  --color-cream-300: #ebe0d0;
+  --color-orange: #f39237;
+  --color-orange-dark: #e07d22;
+  --color-orange-light: #fde8d3;
+  /* AA-safe orange for text on cream / orange-light (≈6:1). */
+  --color-orange-ink: #9a5413;
+  --color-sage: #4d6b62;
+  --color-sage-dark: #385049;
+  --color-forest: #2c4425;
+  --color-ink: #262320;
+  --color-muted: #6e6860;
+
+  /* DESIGN.md §3 — elevation */
+  --shadow-soft: 0 10px 30px -5px rgba(38, 35, 32, 0.05);
+  --shadow-card: 0 8px 24px -4px rgba(243, 146, 55, 0.08);
+  --shadow-glow: 0 12px 28px -6px rgba(243, 146, 55, 0.35);
+
+  /* Semantic roles (override the scaffold's teal identity). */
+  --color-surface: #fbf8f3;
+  --color-on-surface: #262320;
+  --color-accent: #f39237;
+  --color-on-accent: #262320;
+  --color-secondary: #4d6b62;
+  --color-on-secondary: #ffffff;
+
+  /* Brand ramp → orange. `--primary` is brand-600. */
+  --color-brand-50: #fff6ec;
+  --color-brand-100: #fde8d3;
+  --color-brand-200: #fbd3a5;
+  --color-brand-300: #f8bc78;
+  --color-brand-400: #f5a652;
+  --color-brand-500: #f39237;
+  --color-brand-600: #f39237;
+  --color-brand-700: #e07d22;
+  --color-brand-800: #b9651b;
+  --color-brand-900: #8f4e16;
+  --color-brand-950: #5c300d;
+  --color-on-brand: #262320;
+  --color-on-brand-500: #262320;
+
+  /* Warm neutral ramp (cream borders and ink-tinted greys). */
+  --color-neutral-50: #fdfbf8;
+  --color-neutral-100: #f5efe6;
+  --color-neutral-200: #ebe0d0;
+  --color-neutral-250: #e2d8c8;
+  --color-neutral-300: #ddd0bc;
+  --color-neutral-400: #b8ad9c;
+  --color-neutral-500: #8f867a;
+  --color-neutral-600: #6e6860;
+  --color-neutral-700: #55504a;
+  --color-neutral-800: #3d3a36;
+  --color-neutral-900: #2e2b28;
+  --color-neutral-950: #1c1a18;
+
+  /* DESIGN.md §3 — pill controls, 24px cards. */
+  --radius-button: 9999px;
+  --radius-lg: 24px;
+}
+
+html {
+  /* Sticky header height: anchor targets never land underneath it. */
+  scroll-padding-top: 5.5rem;
+}
+
+/* DESIGN.md §4.2 — warm radial orange-gold aura behind the hero. */
+.hero-warm-bg {
+  background:
+    radial-gradient(55% 65% at 78% 34%, rgba(253, 232, 211, 0.95) 0%, rgba(253, 232, 211, 0) 70%),
+    radial-gradient(45% 55% at 10% 12%, rgba(243, 146, 55, 0.2) 0%, rgba(243, 146, 55, 0) 70%),
+    linear-gradient(180deg, #fdfbf8 0%, #fbf8f3 100%);
+}
+
+/* Line-art doodles (heart, paw, bone) scattered in the hero background. */
+.pet-doodle {
+  position: absolute;
+  color: rgba(243, 146, 55, 0.3);
+  pointer-events: none;
+}
+
+/* DESIGN.md §4.11 — warm orange-gold newsletter banner. */
+.newsletter-warm-bg {
+  background: linear-gradient(115deg, #fde8d3 0%, #fbd3a5 48%, #f39237 100%);
+}
+
+/* Native select: keep the pill height and the chevron lane. */
+[data-native-select] {
+  min-height: 3rem;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f5efe6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bdbdbd;
+  background: #ddd0bc;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9e9e9e;
+  background: #b8ad9c;
 }

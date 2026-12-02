@@ -1,0 +1,6 @@
+{
+  "studio": { "file": "public/images/studio.jpg" },
+  "hair": { "file": "public/images/hair.jpg" },
+  "skin": { "file": "public/images/skin.jpg" },
+  "nails": { "file": "public/images/nails.jpg" }
+}

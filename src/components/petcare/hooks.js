@@ -44,6 +44,7 @@ function writeJson(key, value) {
 /* -------------------------------------------------------------------------- */
 
 const GROUP_KEYWORDS = {
+  dry: ["dry", "kibble", "خشک", "کیبل", "غذای خشک"],
   dog: ["dog", "puppy", "سگ", "توله"],
   cat: ["cat", "kitten", "گربه", "بچه‌گربه"],
   accessories: [

@@ -81,7 +81,7 @@ export function Newsletter() {
   }
 
   return (
-    <section aria-label="عضویت در خبرنامه" className="pt-16 pb-12 sm:pt-20 sm:pb-16">
+    <section id="newsletter" aria-label="عضویت در خبرنامه" className="pt-16 pb-12 sm:pt-20 sm:pb-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="newsletter-warm-bg relative rounded-[2.5rem] p-6 shadow-soft sm:p-10 lg:px-16 lg:py-12">
           {/* Cute dog overlapping the top-left edge (left = end in RTL) */}

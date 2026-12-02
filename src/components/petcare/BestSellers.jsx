@@ -28,8 +28,17 @@ function rotate(list, offset) {
 /**
  * Best sellers (DESIGN.md §4.6): paw-flanked heading, filter tabs, carousel
  * controls and a four-column product grid with wishlist toggle + quick view.
+ *
+ * The same component backs the `غذای خشک` and `لوازم جانبی` pages: pass
+ * `allowedFilters` (e.g. `["dog", "cat"]`) and `hideTabs` to drop the tabs that
+ * would leave the page's own filter, and `heading`/`subtitle` for the copy.
  */
 export function BestSellers({
+  id = "best-sellers",
+  heading = "پرفروش‌ترین محصولات",
+  subtitle = "منتخب مشتریان پتی‌پا در هفته گذشته",
+  allowedFilters,
+  hideTabs = false,
   products,
   loading,
   error,
@@ -58,18 +67,25 @@ export function BestSellers({
 
   const visible = rotate(filtered, offset);
 
+  const tabs = allowedFilters
+    ? PRODUCT_FILTERS.filter((tab) => tab.id === "all" || allowedFilters.includes(tab.id))
+    : PRODUCT_FILTERS;
+
   return (
-    <section id="best-sellers" className="scroll-mt-24 py-12 sm:py-16">
+    <section id={id} className="scroll-mt-24 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="پرفروش‌ترین محصولات" subtitle="منتخب مشتریان پت‌کر در هفته گذشته" />
+        <SectionHeading title={heading} subtitle={subtitle} />
 
         <div className="relative mt-8 flex flex-col gap-3 lg:block">
           <div
             role="tablist"
             aria-label="فیلتر محصولات"
-            className="flex flex-wrap items-center justify-center gap-2 lg:px-28"
+            className={cn(
+              "flex flex-wrap items-center justify-center gap-2",
+              hideTabs ? "hidden" : "lg:px-28",
+            )}
           >
-            {PRODUCT_FILTERS.map((tab) => {
+            {tabs.map((tab) => {
               const active = filter === tab.id;
               return (
                 <button

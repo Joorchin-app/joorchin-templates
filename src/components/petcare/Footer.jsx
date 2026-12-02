@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { useStorefront } from "@/api/plugins/ecommerce";
 import { FOOTER } from "@/content/petcare";
 import { SHOP_ENABLED } from "./hooks";
@@ -38,7 +39,7 @@ export function Footer() {
   const address = settings?.address || "";
 
   return (
-    <footer data-joorchin-site-footer="1" className="border-t border-cream-300 bg-white">
+    <footer id="site-footer" data-joorchin-site-footer="1" className="border-t border-cream-300 bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -67,9 +68,9 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5">
               {FOOTER.quickLinks.map((link) => (
                 <li key={link.href + link.label}>
-                  <a href={link.href} className="text-sm text-muted transition-colors hover:text-orange-ink">
+                  <Link to={link.href} className="text-sm text-muted transition-colors hover:text-orange-ink">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -139,9 +140,9 @@ export function Footer() {
           <ul className="flex items-center gap-4">
             {FOOTER.legal.map((link) => (
               <li key={link.label}>
-                <a href={link.href} className="transition-colors hover:text-orange-ink">
+                <Link to={link.href} className="transition-colors hover:text-orange-ink">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

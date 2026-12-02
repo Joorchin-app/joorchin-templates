@@ -1,8 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { Heart, Menu, Search, ShoppingBag, Truck, User, X } from "lucide-react";
 import { AUTH_LOGIN_PATH } from "@/lib/page-routes";
-import { ANNOUNCEMENT, NAV_ITEMS } from "@/content/petcare";
+import { ANNOUNCEMENT, BRAND, NAV_ITEMS, ROUTES } from "@/content/petcare";
 import { cn } from "@/lib/utils";
 import { BrandLogo } from "./BrandLogo";
 import { PetImage } from "./PetImage";
@@ -154,7 +154,6 @@ export function Header({
   onQueryChange,
   onSearchSubmit,
   onPickProduct,
-  onSelectFilter,
   wishlistCount,
   onOpenWishlist,
   cartCount,
@@ -163,6 +162,7 @@ export function Header({
   onLogin,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
   const loginButtonClass =
     "inline-flex h-11 items-center gap-2 rounded-full border border-orange bg-white px-4 text-sm font-bold text-ink transition-colors hover:bg-orange-light";
@@ -189,20 +189,30 @@ export function Header({
 
       <header className="sticky top-0 z-40 border-b border-cream-300 bg-cream-100/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
-          <a href="#hero" className="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">
+          <Link
+            to={ROUTES.home}
+            aria-label={`${BRAND.name} — صفحه اصلی`}
+            className="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+          >
             <BrandLogo />
-          </a>
+          </Link>
 
           <nav aria-label="منوی اصلی" className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => (
-              <a
+              <NavLink
                 key={item.id}
-                href={item.href}
-                onClick={() => item.filter && onSelectFilter(item.filter)}
-                className="rounded-full px-3.5 py-2 text-sm font-bold text-ink transition-colors hover:bg-orange-light hover:text-orange-ink"
+                to={item.href}
+                className={({ isActive }) =>
+                  cn(
+                    "rounded-full px-3.5 py-2 text-sm font-bold transition-colors",
+                    isActive || pathname === item.href
+                      ? "bg-orange-light text-orange-ink"
+                      : "text-ink hover:bg-orange-light hover:text-orange-ink",
+                  )
+                }
               >
                 {item.label}
-              </a>
+              </NavLink>
             ))}
           </nav>
 
@@ -276,16 +286,20 @@ export function Header({
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={item.href}
-                    onClick={() => {
-                      if (item.filter) onSelectFilter(item.filter);
-                      setMenuOpen(false);
-                    }}
-                    className="block rounded-2xl px-4 py-2.5 text-sm font-bold text-ink transition-colors hover:bg-orange-light"
+                  <NavLink
+                    to={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={({ isActive }) =>
+                      cn(
+                        "block rounded-2xl px-4 py-2.5 text-sm font-bold transition-colors",
+                        isActive
+                          ? "bg-orange-light text-orange-ink"
+                          : "text-ink hover:bg-orange-light hover:text-orange-ink",
+                      )
+                    }
                   >
                     {item.label}
-                  </a>
+                  </NavLink>
                 </li>
               ))}
             </ul>

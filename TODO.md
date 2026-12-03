@@ -14,6 +14,20 @@ template must start from the native J-T scaffold — platform entry points, page
 `joorchin/assets.json`, pnpm lockfile and exporters. Never scaffold a replacement Next.js,
 server app, or the `starters/byf/` alternative.
 
+### Standing rule — every app is bilingual (English / فارسی)
+
+Every template in this repository ships bilingual English / Farsi content, following the
+[beauty-salon](beauty-salon/) reference implementation:
+
+- Site-owned `en` / `fa` copy dictionaries in the page components (never machine-translated keys
+  scattered around); Persian copy written properly, not transliterated.
+- Persistent EN/فا language toggle in the header and footer, choice kept in `localStorage`.
+- Document `lang` and `dir` switched with the language (`dir="rtl"` for Farsi), plus an `is-fa`
+  root class and explicit RTL overrides in the site's scoped CSS.
+- Localized prices/numbers/dates; form submissions record the visitor's `language`.
+- Bilingual `joorchin/models.json` labels (the canonical scaffold is already Persian-first).
+
+
 ### Audit — apps not based on `Boiler-plate`
 
 - [ ] Re-run the registry/contract audit and keep it green after every new template:
@@ -118,6 +132,9 @@ Not covered — fill these before adding more variants of covered categories:
 
 ## 3. Checklist for every new template
 
+0. **Bilingual from day one** (§0 standing rule): EN/FA copy dictionaries, language toggle,
+   `lang`/`dir` switching, RTL styles, localized prices, `language` captured on writes —
+   verify by toggling to فارسی and checking layout, dialogs and forms.
 1. Copy `Boiler-plate` into a new root directory; keep platform files byte-for-byte unchanged
    (`joorchin/contracts/native-scaffold.json` hashes must still pass).
 2. Implement pages under `src/pages/**/*.jsx`; visitor pages use only

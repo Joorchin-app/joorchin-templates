@@ -1,5 +1,3 @@
-"use client";
-
 import {
   createContext,
   useCallback,
@@ -12,6 +10,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, X, ShoppingBag, Check } from "lucide-react";
 import { money } from "@/lib/catalog";
+import { submitOrder } from "@/lib/api";
 
 export type CartLine = {
   slug: string;
@@ -131,28 +130,22 @@ function CartDrawer() {
     setBusy(true);
     const fd = new FormData(e.currentTarget);
     try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          customerName: fd.get("name"),
-          email: fd.get("email"),
-          phone: fd.get("phone") || "",
-          city: fd.get("city") || "",
-          fulfilment: fd.get("fulfilment"),
-          items: lines.map((l) => ({
-            slug: l.slug,
-            name: l.name,
-            qty: l.qty,
-            price: l.price,
-          })),
-          subtotal,
-          shipping,
-          total: subtotal + shipping,
-        }),
+      const data = await submitOrder({
+        customerName: String(fd.get("name") ?? ""),
+        email: String(fd.get("email") ?? ""),
+        phone: String(fd.get("phone") ?? ""),
+        city: String(fd.get("city") ?? ""),
+        fulfilment: String(fd.get("fulfilment") ?? ""),
+        items: lines.map((l) => ({
+          slug: l.slug,
+          name: l.name,
+          qty: l.qty,
+          price: l.price,
+        })),
+        subtotal,
+        shipping,
+        total: subtotal + shipping,
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "سفارش ثبت نشد");
       setRef(data.ref);
       setStep("done");
       clear();

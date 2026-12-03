@@ -1,6 +1,5 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
+import { cartGet, cartPost, newsletterPost } from "@/lib/api";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShieldCheck, Truck, RotateCcw, Lock, X, ChevronDown, Check } from "lucide-react";
@@ -15,7 +14,7 @@ import {
   tierFor,
   tierQuote,
 } from "@/lib/commerce";
-import type { ProductFull, ProductCardData } from "@/lib/catalog";
+import type { ProductFull, ProductCardData } from "@/lib/data";
 import { Stars, WishlistButton } from "@/components/ui";
 
 type Bundled = { card: ProductCardData; variantId: number };
@@ -90,8 +89,7 @@ export default function ProductDetail({
   }, [product.slug]);
 
   useEffect(() => {
-    fetch("/api/cart")
-      .then((r) => r.json())
+    cartGet()
       .then((d) => setCartSubtotal(d.subtotal ?? 0))
       .catch(() => undefined);
   }, []);
@@ -143,15 +141,11 @@ export default function ProductDetail({
     const vid = variantId ?? variant?.id;
     if (!vid) return;
     try {
-      const res = await fetch("/api/cart", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ variantId: vid, qty: quantity ?? qty }),
-      });
-      if (!res.ok) return;
+      const res = await cartPost({ variantId: vid, qty: quantity ?? qty });
+      if ("error" in res) return;
       setAdded(true);
       window.dispatchEvent(new Event("cart:changed"));
-      const cart = await fetch("/api/cart").then((r) => r.json());
+      const cart = await cartGet();
       setCartSubtotal(cart.subtotal ?? 0);
       setTimeout(() => setAdded(false), 2600);
     } catch {
@@ -177,11 +171,7 @@ export default function ProductDetail({
     const entries = bundle
       .filter((_, i) => bundleOn[i])
       .map((b) => ({ variantId: b.variantId, qty: 1 }));
-    await fetch("/api/cart", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ entries }),
-    });
+    await cartPost({ entries });
     if (variant) await addToCart(variant.id, 1);
     setAdded(true);
     window.dispatchEvent(new Event("cart:changed"));
@@ -915,13 +905,8 @@ function CaptureForm({ onDone, kind = "offer" }: { onDone: () => void; kind?: "o
     e.preventDefault();
     setState("busy");
     try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, source: "product-exit" }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      const data = await newsletterPost({ email, source: "product-exit" });
+      if ("error" in data) throw new Error(data.error);
       setState("done");
       setMsg(
         kind === "restock"

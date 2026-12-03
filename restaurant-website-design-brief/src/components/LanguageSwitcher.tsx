@@ -1,5 +1,3 @@
-"use client";
-
 import { LOCALE_SHORT, otherLocale, type Locale } from "@/i18n/config";
 import { useI18n } from "@/i18n/I18nProvider";
 

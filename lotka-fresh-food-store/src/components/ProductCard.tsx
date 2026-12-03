@@ -1,8 +1,6 @@
-"use client";
-
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
-import type { Product } from "@/lib/catalog";
+import type { Product } from "@/lib/data";
 import { faNum, img, toman } from "@/lib/format";
 import { useCart } from "./CartProvider";
 import Stars from "./Stars";

@@ -1,4 +1,4 @@
-import type { Testimonial } from "@/lib/catalog";
+import type { Testimonial } from "@/lib/data";
 import Reveal from "./Reveal";
 import Stars from "./Stars";
 import { faNum } from "@/lib/format";

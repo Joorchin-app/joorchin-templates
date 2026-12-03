@@ -1,9 +1,8 @@
-"use client";
-
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, Minus, ArrowLeft, Check } from "lucide-react";
 import { faqs, navLinks } from "@/lib/catalog";
+import { submitLead, subscribe as sendSubscribe } from "@/lib/api";
 
 export function Closing() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -19,19 +18,13 @@ export function Closing() {
     setError("");
     const fd = new FormData(e.currentTarget);
     try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: fd.get("name"),
-          email: fd.get("email"),
-          phone: fd.get("phone") || "",
-          project: fd.get("project"),
-          message: fd.get("message") || "",
-        }),
+      await submitLead({
+        name: String(fd.get("name") ?? ""),
+        email: String(fd.get("email") ?? ""),
+        phone: String(fd.get("phone") ?? ""),
+        project: String(fd.get("project") ?? ""),
+        message: String(fd.get("message") ?? ""),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "ارسال نشد");
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "مشکلی پیش آمد");
@@ -44,12 +37,7 @@ export function Closing() {
     e.preventDefault();
     setMailState("");
     try {
-      const res = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email: mail }),
-      });
-      if (!res.ok) throw new Error("nope");
+      await sendSubscribe(mail);
       setMailState("ok");
       setMail("");
     } catch {

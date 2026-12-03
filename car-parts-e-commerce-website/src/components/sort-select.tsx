@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "@/lib/router";
 import { SORT_OPTIONS, buildQuery } from "@/lib/catalog-params";
 
 export default function SortSelect({ value }: { value: string }) {

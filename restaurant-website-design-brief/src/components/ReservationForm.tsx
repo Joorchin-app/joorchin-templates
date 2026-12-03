@@ -1,11 +1,10 @@
-"use client";
-
 import { useEffect, useMemo, useState } from "react";
 
 import { RESTAURANT } from "@/data/restaurant";
 import { formatClock, formatDate, formatShortDate } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";
 import { addDays, isValidISODate, nextOpenDate, slotsForDate, todayISO } from "@/lib/hours";
+import { createReservation } from "@/lib/api";
 
 type Fields = {
   date: string;
@@ -116,38 +115,24 @@ export function ReservationForm() {
     setStatus("submitting");
     setServerMessage("");
     try {
-      const res = await fetch("/api/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fields.name.trim(),
-          email: fields.email.trim(),
-          phone: fields.phone.trim(),
-          date: fields.date,
-          time: fields.time,
-          partySize: Number(fields.partySize),
-          occasion: fields.occasion,
-          notes: fields.notes.trim() || null,
-          locale,
-        }),
+      const data = await createReservation({
+        name: fields.name.trim(),
+        email: fields.email.trim(),
+        phone: fields.phone.trim(),
+        date: fields.date,
+        time: fields.time,
+        partySize: Number(fields.partySize),
+        occasion: fields.occasion,
+        notes: fields.notes.trim() || null,
+        locale,
       });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        code?: string;
-        error?: string;
-        errors?: Record<string, string>;
-      };
-      if (!res.ok || !data.ok) {
-        setStatus("error");
-        setServerMessage(data.error || err("generic"));
-        if (data.errors) setErrors(data.errors as Errors);
-        return;
-      }
-      setConfirmed({ code: data.code ?? "" });
+      setConfirmed({ code: data.code });
       setStatus("success");
-    } catch {
+    } catch (e) {
       setStatus("error");
-      setServerMessage(err("network"));
+      const errObj = e as Error & { errors?: Record<string, string> };
+      setServerMessage(errObj.message || err("generic"));
+      if (errObj.errors) setErrors(errObj.errors as Errors);
     }
   };
 

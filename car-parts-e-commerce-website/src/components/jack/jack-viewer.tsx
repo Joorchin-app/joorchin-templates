@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -407,12 +404,10 @@ export default function JackViewer() {
         {failed ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-ink/80 p-8 text-center">
             <div className="relative h-56 w-56 overflow-hidden rounded-3xl ring-1 ring-white/10">
-              <Image
+              <img
                 src="/images/cat-jacks.jpg"
                 alt="تجهیزات سنگین بالابر تعمیرگاه"
-                fill
-                sizes="224px"
-                className="object-cover"
+                className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
             <p className="display text-lg text-white">نمای سه‌بعدی به WebGL نیاز دارد</p>

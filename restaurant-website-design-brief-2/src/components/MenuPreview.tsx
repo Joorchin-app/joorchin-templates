@@ -1,8 +1,6 @@
-"use client";
-
-import Link from "next/link";
 import { useState } from "react";
 
+import { Link } from "@/lib/router";
 import { TAG_META, type MenuBundle, type MenuItem, type MenuSection } from "@/data/menu";
 import { formatPrice } from "@/lib/hours";
 import { getDict, num, type Locale } from "@/i18n/config";

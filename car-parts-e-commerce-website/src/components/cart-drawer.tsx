@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useCart } from "@/components/cart-provider";
 import { FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/pricing";
 import { formatAmount, formatMoney } from "@/lib/format";
@@ -98,7 +95,7 @@ export default function CartDrawer() {
                     onClick={closeDrawer}
                     className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface-2"
                   >
-                    <Image src={item.imageUrl} alt={item.name} fill sizes="80px" className="object-cover" />
+                    <img src={item.imageUrl} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
                   </Link>
                   <div className="min-w-0 flex-1">
                     <Link

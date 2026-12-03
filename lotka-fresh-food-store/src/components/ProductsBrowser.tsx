@@ -1,8 +1,6 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, PackageCheck } from "lucide-react";
-import type { Category, Product } from "@/lib/catalog";
+import type { Category, Product } from "@/lib/data";
 import { faNum } from "@/lib/format";
 import ProductCard from "./ProductCard";
 import Reveal from "./Reveal";

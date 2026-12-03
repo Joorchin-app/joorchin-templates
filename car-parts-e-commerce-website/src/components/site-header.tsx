@@ -1,12 +1,10 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/lib/router";
 import { CartBadge, useCart } from "@/components/cart-provider";
 import { FREE_SHIPPING_THRESHOLD_CENTS } from "@/lib/pricing";
 import { formatMoney } from "@/lib/format";
+import { searchGet } from "@/lib/api";
 
 type Suggestion = {
   slug: string;
@@ -63,20 +61,19 @@ export default function SiteHeader() {
       return;
     }
     setLoading(true);
-    const controller = new AbortController();
-    const timer = setTimeout(() => {
-      fetch(`/api/search?q=${encodeURIComponent(term)}`, { signal: controller.signal })
-        .then((response) => response.json())
-        .then((data) => {
-          setSuggestions(Array.isArray(data.items) ? data.items : []);
-          setSearchOpen(true);
-        })
-        .catch(() => undefined)
-        .finally(() => setLoading(false));
+    const timer = setTimeout(async () => {
+      try {
+        const data = await searchGet(term);
+        setSuggestions(Array.isArray(data.items) ? data.items : []);
+        setSearchOpen(true);
+      } catch {
+        setSuggestions([]);
+      } finally {
+        setLoading(false);
+      }
     }, 220);
     return () => {
       clearTimeout(timer);
-      controller.abort();
     };
   }, [term]);
 
@@ -203,12 +200,10 @@ export default function SiteHeader() {
                         className="flex items-center gap-3 px-4 py-3 transition hover:bg-surface-2"
                       >
                         <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-surface-2">
-                          <Image
+                          <img
                             src={item.imageUrl}
                             alt={item.name}
-                            fill
-                            sizes="48px"
-                            className="object-cover"
+                            className="absolute inset-0 h-full w-full object-cover"
                           />
                         </span>
                         <span className="min-w-0 flex-1">

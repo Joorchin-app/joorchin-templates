@@ -1,8 +1,7 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useState } from "react";
 import { formatDate, formatMoney, formatNumber } from "@/lib/format";
+import { ordersGet } from "@/lib/api";
 
 type TrackedOrder = {
   orderNumber: string;
@@ -29,9 +28,8 @@ export default function TrackOrderView() {
     setError("");
     setOrder(null);
     try {
-      const response = await fetch(`/api/orders?number=${encodeURIComponent(number.trim())}`);
-      const data = (await response.json()) as { ok: boolean; order?: TrackedOrder; error?: string };
-      if (data.ok && data.order) setOrder(data.order);
+      const data = await ordersGet(number.trim());
+      if (data.ok && data.order) setOrder(data.order as TrackedOrder);
       else setError(data.error ?? "این سفارش پیدا نشد.");
     } catch {
       setError("خطای شبکه — دوباره تلاش کنید.");

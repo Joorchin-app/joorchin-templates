@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
 
 import { IMG } from "@/data/restaurant";
 import { imageAlt } from "@/lib/images";

@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useCart } from "@/components/cart-provider";
 import { FREE_SHIPPING_THRESHOLD_CENTS, GROUND_SHIPPING_CENTS, TAX_LABEL, taxCentsFor } from "@/lib/pricing";
 import { formatMoney, formatNumber, stockLabel } from "@/lib/format";
@@ -60,7 +57,7 @@ export default function CartView() {
                 href={`/parts/${item.slug}`}
                 className="relative h-32 w-full shrink-0 overflow-hidden rounded-xl bg-surface-2 sm:h-28 sm:w-28"
               >
-                <Image src={item.imageUrl} alt={item.name} fill sizes="160px" className="object-cover" />
+                <img src={item.imageUrl} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
               </Link>
 
               <div className="flex flex-1 flex-col">

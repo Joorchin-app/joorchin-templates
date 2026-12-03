@@ -1,16 +1,13 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Link, useCurrentPath } from "@/lib/router";
 import { RESTAURANT } from "@/data/restaurant";
 import { getDict, type Locale } from "@/i18n/config";
 
 /** Always-reachable contact + reservation bar on phones. */
 export function MobileDock({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {

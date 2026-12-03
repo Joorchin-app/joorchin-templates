@@ -1,9 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Link, useCurrentPath } from "@/lib/router";
 import { RESTAURANT } from "@/data/restaurant";
 import { getDict, type Locale } from "@/i18n/config";
 
@@ -22,7 +19,7 @@ export function FlameMark({ className = "h-6 w-6" }: { className?: string }) {
 
 /** Swaps the locale segment while keeping the visitor on the same page. */
 function useLocaleSwitch(locale: Locale) {
-  const pathname = usePathname() || `/${locale}`;
+  const pathname = useCurrentPath() || `/${locale}`;
   const other: Locale = locale === "fa" ? "en" : "fa";
   const segments = pathname.split("/").filter(Boolean);
   segments[0] = other;
@@ -33,7 +30,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const dict = getDict(locale);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const { href: switchHref } = useLocaleSwitch(locale);
 
   const links = [

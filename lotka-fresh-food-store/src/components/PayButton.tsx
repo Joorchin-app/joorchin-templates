@@ -1,8 +1,7 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/router";
 import { CreditCard, Loader2 } from "lucide-react";
+import { ordersConfirm } from "@/lib/api";
 
 /** دکمهٔ پرداخت در درگاه نمایشی جورچین */
 export default function PayButton({ orderNumber }: { orderNumber: string }) {
@@ -14,14 +13,9 @@ export default function PayButton({ orderNumber }: { orderNumber: string }) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/orders/confirm", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderNumber }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "پرداخت ناموفق بود");
-      router.refresh();
+      const data = await ordersConfirm({ orderNumber });
+      if (!data.ok) throw new Error(data.error ?? "پرداخت ناموفق بود");
+      router.navigate(`/checkout/success?order=${orderNumber}`);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);

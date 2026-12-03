@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/lib/router";
 
 import { IMG, RESTAURANT } from "@/data/restaurant";
 import { getDict, num, type Locale } from "@/i18n/config";

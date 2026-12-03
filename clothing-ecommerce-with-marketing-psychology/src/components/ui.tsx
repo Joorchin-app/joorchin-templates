@@ -1,11 +1,10 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
+import { wishlistPost } from "@/lib/api";
 import { useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import { money, pct, cn } from "@/lib/format";
-import type { ProductCardData } from "@/lib/catalog";
+import type { ProductCardData } from "@/lib/data";
 
 export function Stars({ value, size = 12 }: { value: number; size?: number }) {
   return (
@@ -101,11 +100,7 @@ export function WishlistButton({ productId, className }: { productId: number; cl
     const next = !on;
     setOn(next);
     try {
-      await fetch("/api/wishlist", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ productId, on: next }),
-      });
+      await wishlistPost({ productId, on: next });
       window.dispatchEvent(new Event("cart:changed"));
     } catch {
       setOn(!next);

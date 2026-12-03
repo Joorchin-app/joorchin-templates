@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
 
 import { FlameMark } from "@/components/SiteHeader";
 import { HOURS, HOURS_DISPLAY, RESTAURANT, hoursForDayIndex } from "@/data/restaurant";

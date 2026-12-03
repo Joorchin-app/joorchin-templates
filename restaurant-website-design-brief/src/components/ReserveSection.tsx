@@ -1,5 +1,3 @@
-"use client";
-
 import { ReservationForm } from "@/components/ReservationForm";
 import { Reveal } from "@/components/Reveal";
 import { IMG, RESTAURANT } from "@/data/restaurant";

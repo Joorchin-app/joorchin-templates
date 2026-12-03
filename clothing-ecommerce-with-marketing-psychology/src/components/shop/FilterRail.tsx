@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "@/lib/router";
 import { useCallback } from "react";
 
 type Facets = {

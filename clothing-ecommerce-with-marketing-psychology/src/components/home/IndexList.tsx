@@ -1,10 +1,8 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useState } from "react";
 import { money } from "@/lib/format";
 import { Stars } from "@/components/ui";
-import type { ProductCardData } from "@/lib/catalog";
+import type { ProductCardData } from "@/lib/data";
 
 export default function IndexList({ items }: { items: ProductCardData[] }) {
   const [active, setActive] = useState(0);

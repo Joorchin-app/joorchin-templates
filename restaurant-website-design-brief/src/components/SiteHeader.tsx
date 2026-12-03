@@ -1,9 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Link, useCurrentPath } from "@/lib/router";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { RESTAURANT } from "@/data/restaurant";
 import { useI18n } from "@/i18n/I18nProvider";
@@ -37,7 +34,7 @@ export function PhoneIcon({ className = "h-3.5 w-3.5" }: { className?: string })
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const { t, locale } = useI18n();
 
   const links = [

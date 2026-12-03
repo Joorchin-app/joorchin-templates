@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useRouter } from "@/lib/router";
+import { checkoutPost } from "@/lib/api";
 import { useMemo, useState } from "react";
 import { Lock, Check, ShieldCheck } from "lucide-react";
 import { money, cn } from "@/lib/format";
@@ -98,13 +96,8 @@ export default function CheckoutView({ lines, subtotal }: { lines: Line[]; subto
     }
     setBusy(true);
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...form, shipping: method, discountCode: applied?.code }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      const data = await checkoutPost({ ...form, shipping: method, discountCode: applied?.code });
+      if ("error" in data) throw new Error(data.error);
       router.push(`/order/${data.orderId}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");

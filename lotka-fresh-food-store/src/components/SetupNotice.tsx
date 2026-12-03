@@ -1,7 +1,6 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { TriangleAlert, X } from "lucide-react";
+import { joorchinStatusGet } from "@/lib/api";
 
 /**
  * پیام راه‌اندازی (J-T rule 6): اگر پیکربندی Joorchin نباشد،
@@ -12,10 +11,9 @@ export default function SetupNotice() {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    fetch("/api/joorchin/status")
-      .then((r) => (r.ok ? r.json() : null))
+    joorchinStatusGet()
       .then((d) => {
-        if (d && d.configured === false && d.setup) setMsg(String(d.setup));
+        if (d.configured === false && d.setup) setMsg(String(d.setup));
       })
       .catch(() => undefined);
   }, []);

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import NewsletterForm from "@/components/newsletter-form";
 
 const COLUMNS = [

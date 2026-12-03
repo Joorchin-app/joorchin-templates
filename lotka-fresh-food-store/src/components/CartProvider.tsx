@@ -1,5 +1,3 @@
-"use client";
-
 import {
   createContext,
   useCallback,
@@ -11,7 +9,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBasket, Trash2, X } from "lucide-react";
 import { faNum, img, toman } from "@/lib/format";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 
 export type CartLine = {
   key: string;

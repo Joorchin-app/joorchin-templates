@@ -1,8 +1,7 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import CartDrawer from "@/components/cart-drawer";
+import { cartAdd, cartDelete, cartGet, cartPatch } from "@/lib/api";
 
 export type CartLine = {
   id: number;
@@ -60,15 +59,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/cart")
-      .then((response) => response.json())
-      .then((data) => {
-        if (active) {
-          apply(data);
-          setReady(true);
-        }
-      })
-      .catch(() => setReady(true));
+    try {
+      apply(cartGet());
+      if (active) setReady(true);
+    } catch {
+      if (active) setReady(true);
+    }
     return () => {
       active = false;
     };
@@ -88,14 +84,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, [drawerOpen]);
 
   const request = useCallback(
-    async (init: RequestInit & { url?: string }) => {
-      const { url = "/api/cart", ...rest } = init;
-      setPending(url);
+    async (fn: () => CartResponse) => {
+      setPending("cart");
       try {
-        const response = await fetch(url, rest);
-        const data = (await response.json()) as CartResponse;
-        if (response.ok) apply(data);
-        return response.ok;
+        const data = fn();
+        apply(data);
+        return true;
       } catch {
         return false;
       } finally {
@@ -107,12 +101,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = useCallback(
     async (partId: number, quantity = 1, label?: string) => {
-      const ok = await request({
-        url: "/api/cart",
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ partId, quantity }),
-      });
+      const ok = await request(() => cartAdd(partId, quantity));
       if (ok) {
         setToast(label ? `${label} به سبد اضافه شد` : "به سبد اضافه شد");
         setDrawerOpen(true);
@@ -126,25 +115,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const setQuantity = useCallback(
     async (partId: number, quantity: number) => {
-      await request({
-        url: "/api/cart",
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ partId, quantity }),
-      });
+      await request(() => cartPatch(partId, quantity));
     },
     [request],
   );
 
   const removeItem = useCallback(
     async (partId: number) => {
-      await request({ url: `/api/cart?partId=${partId}`, method: "DELETE" });
+      await request(() => cartDelete(partId));
     },
     [request],
   );
 
   const clearCart = useCallback(async () => {
-    await request({ url: "/api/cart?all=1", method: "DELETE" });
+    await request(() => cartDelete(undefined, true));
   }, [request]);
 
   const value = useMemo<CartContextValue>(

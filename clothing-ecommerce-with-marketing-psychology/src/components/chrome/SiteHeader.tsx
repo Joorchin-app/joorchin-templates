@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link, usePathname, useRouter } from "@/lib/router";
+import { cartGet, wishlistGet } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { Search, Heart, ShoppingBag, Menu, X } from "lucide-react";
 
@@ -33,10 +31,7 @@ export default function SiteHeader() {
   useEffect(() => {
     const load = async () => {
       try {
-        const [c, w] = await Promise.all([
-          fetch("/api/cart").then((r) => r.json()),
-          fetch("/api/wishlist").then((r) => r.json()),
-        ]);
+        const [c, w] = await Promise.all([cartGet(), wishlistGet()]);
         setCount(c.count ?? 0);
         setWish(w.ids?.length ?? 0);
       } catch {

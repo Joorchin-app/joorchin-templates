@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import Logo from "./Logo";
 import { MapPin, Phone, Clock, ShieldCheck, Camera, Send } from "lucide-react";
 import { faNum } from "@/lib/format";

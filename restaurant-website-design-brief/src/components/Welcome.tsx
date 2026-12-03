@@ -1,5 +1,3 @@
-"use client";
-
 import { Reveal } from "@/components/Reveal";
 import { IMG } from "@/data/restaurant";
 import { imageAlt } from "@/lib/images";

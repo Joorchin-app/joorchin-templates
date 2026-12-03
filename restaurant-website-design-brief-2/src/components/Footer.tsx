@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/lib/router";
 
 import { FlameMark } from "@/components/SiteHeader";
 import { RESTAURANT_FA } from "@/data/menu.fa";

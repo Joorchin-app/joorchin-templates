@@ -1,6 +1,5 @@
-"use client";
-
 import { useState } from "react";
+import { supportPost } from "@/lib/api";
 
 const TOPICS = [
   { value: "fitment", label: "آیا روی خودروی من نصب می‌شود؟" },
@@ -27,12 +26,7 @@ export default function SupportForm() {
     event.preventDefault();
     setState("busy");
     try {
-      const response = await fetch("/api/support", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      const data = (await response.json()) as { ok: boolean; message?: string; error?: string };
+      const data = supportPost(values);
       if (data.ok) {
         setState("done");
         setMessage(data.message ?? "پیام شما دریافت شد.");

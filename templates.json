@@ -44,16 +44,21 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "gym-website-with-sdk-integration",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
-  {
-    "path": "haven-realty",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "gym-website-with-sdk-integration",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "haven-realty",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "hotel-boutique-stay",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "Joorchin-Template",
     "framework": "react-vite",

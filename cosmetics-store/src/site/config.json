@@ -1,0 +1,91 @@
+{
+  "slug": "cosmetics-store",
+  "brand": {
+    "en": "Petal & Glow",
+    "fa": "گلبرگ و درخشش"
+  },
+  "title": {
+    "en": "Clean color, calm skin.",
+    "fa": "رنگ پاک، پوست آرام."
+  },
+  "intro": {
+    "en": "Makeup and skincare in a small demo edit. Shade names and prices are illustrative.",
+    "fa": "آرایشی و مراقبت پوست در یک انتخاب کوچک نمونه. نام سایه‌ها و قیمت‌ها نمایشی هستند."
+  },
+  "accent": "#b8447a",
+  "cards": [
+    {
+      "id": "balm",
+      "title": {
+        "en": "Tinted lip balm",
+        "fa": "بالم رنگی لب"
+      },
+      "body": {
+        "en": "Demo tint with a sheer finish. Patch-test before use.",
+        "fa": "رنگ نمونه با پوشش نیمه‌شفاف؛ پیش از مصرف تست پچ انجام شود."
+      },
+      "category": {
+        "en": "Lips",
+        "fa": "لب"
+      },
+      "price": 24,
+      "variants": [
+        {
+          "en": "Rose",
+          "fa": "رز"
+        },
+        {
+          "en": "Coral",
+          "fa": "مرجانی"
+        },
+        {
+          "en": "Berry",
+          "fa": "توتی"
+        }
+      ]
+    },
+    {
+      "id": "serum",
+      "title": {
+        "en": "Vitamin C serum",
+        "fa": "سرم ویتامین سی"
+      },
+      "body": {
+        "en": "Demo formula notes only — verify the ingredient list before publishing.",
+        "fa": "فقط یادداشت فرمول نمونه — پیش از انتشار فهرست ترکیبات بررسی شود."
+      },
+      "category": {
+        "en": "Skincare",
+        "fa": "مراقبت پوست"
+      },
+      "price": 38,
+      "variants": [
+        {
+          "en": "30 ml",
+          "fa": "۳۰ میلی‌لیتر"
+        },
+        {
+          "en": "50 ml",
+          "fa": "۵۰ میلی‌لیتر"
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "title": {
+        "en": "Clay reset mask",
+        "fa": "ماسک خاکی بازنشانی"
+      },
+      "body": {
+        "en": "Demo weekly mask with kaolin story. Not a medical treatment.",
+        "fa": "ماسک هفتگی نمونه با روایت کائولین؛ درمان پزشکی نیست."
+      },
+      "category": {
+        "en": "Skincare",
+        "fa": "مراقبت پوست"
+      },
+      "price": 29
+    }
+  ],
+  "type": "shop"
+}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { readProject } from "./project-contract.mjs";
@@ -13,6 +13,7 @@ function fixture(run) {
     // Deliberate contract fixtures, independent of this template's business models/assets.
     writeFileSync(join(root, "joorchin/models.json"), JSON.stringify([{name:"inquiry",schemaDefinition:{label:"Inquiry / درخواست",description:"Test / آزمون",permissions:{create:{public:true},read:{},update:{},delete:{}},properties:{name:{type:"string",label:"Name / نام",description:"Name / نام"}},required:["name"]}}]));
     writeFileSync(join(root, "joorchin/assets.json"), JSON.stringify({sample:{file:"public/images/sample.png"}}));
+    mkdirSync(join(root, "public", "images"), { recursive: true });
     writeFileSync(join(root, "public/images/sample.png"), Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082", "hex"));
     run(root);
   } finally { rmSync(root, { recursive: true, force: true }); }

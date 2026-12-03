@@ -273,5 +273,55 @@
     "path": "notes-app",
     "framework": "react-vite",
     "joorchinAppId": null
+  },
+  {
+    "path": "outdoor-gear-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "sneaker-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "cosmetics-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "plant-nursery-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "kitchenware-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "art-supplies-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "music-instrument-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "wellness-supplements-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "coffee-roastery-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "eyewear-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
   }
 ]

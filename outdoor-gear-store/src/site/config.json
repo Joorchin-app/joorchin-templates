@@ -1,0 +1,83 @@
+{
+  "slug": "outdoor-gear-store",
+  "brand": {
+    "en": "Ridge & Trail",
+    "fa": "کمپ‌یار"
+  },
+  "title": {
+    "en": "Gear that goes the distance.",
+    "fa": "تجهیزاتی که تا آخر مسیر می‌مانند."
+  },
+  "intro": {
+    "en": "Camping and hiking essentials for weekend trails. All products and prices in this demo catalog are illustrative.",
+    "fa": "وسایل کمپ و کوهنوردی برای مسیرهای آخر هفته. همه کالاها و قیمت‌های این کاتالوگ نمونه، نمایشی هستند."
+  },
+  "accent": "#2f6f4e",
+  "compare": true,
+  "cards": [
+    {
+      "id": "tent",
+      "title": {
+        "en": "Two-person trail tent",
+        "fa": "چادر دو نفره مسیر"
+      },
+      "body": {
+        "en": "Demo shelter with a three-season profile and seam-sealed fly. Illustrative specifications only.",
+        "fa": "پناهگاه نمونه با ساختار سه‌فصل و روکش دوخت‌آب‌بند؛ فقط مشخصات نمایشی."
+      },
+      "category": {
+        "en": "Shelter",
+        "fa": "پناهگاه"
+      },
+      "price": 189,
+      "specs": {
+        "Weight / وزن": "2.4 kg",
+        "Capacity / ظرفیت": "2 people",
+        "Season / فصل": "3-season"
+      }
+    },
+    {
+      "id": "pack",
+      "title": {
+        "en": "40L daypack",
+        "fa": "کوله ۴۰ لیتری"
+      },
+      "body": {
+        "en": "Demo pack with a hip belt and rain cover. Not a real branded product.",
+        "fa": "کوله نمونه با کمربند لگن و روکش باران؛ محصول برند واقعی نیست."
+      },
+      "category": {
+        "en": "Packs",
+        "fa": "کوله"
+      },
+      "price": 96,
+      "specs": {
+        "Weight / وزن": "1.1 kg",
+        "Capacity / ظرفیت": "40 L",
+        "Pockets / جیب‌ها": "5"
+      }
+    },
+    {
+      "id": "lamp",
+      "title": {
+        "en": "Rechargeable camp lantern",
+        "fa": "چراغ قوه قابل شارژ کمپ"
+      },
+      "body": {
+        "en": "Demo lighting with three brightness steps and USB-C charging. Illustrative only.",
+        "fa": "روشنایی نمونه با سه سطح روشنایی و شارژ USB-C؛ فقط نمایشی."
+      },
+      "category": {
+        "en": "Camp light",
+        "fa": "روشنایی کمپ"
+      },
+      "price": 42,
+      "specs": {
+        "Runtime / شارژدهی": "12 h",
+        "Charge / شارژ": "USB-C",
+        "Beams / پرتوها": "2"
+      }
+    }
+  ],
+  "type": "shop"
+}

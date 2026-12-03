@@ -1,0 +1,97 @@
+{
+  "slug": "wellness-supplements-store",
+  "brand": {
+    "en": "Daily Ritual",
+    "fa": "آیین روزانه"
+  },
+  "title": {
+    "en": "Small habits, steady energy.",
+    "fa": "عادت‌های کوچک، انرژی پایدار."
+  },
+  "intro": {
+    "en": "Vitamins and everyday wellness in a demo catalog. Not medical advice; verify labels before publishing.",
+    "fa": "ویتامین‌ها و سلامت روزمره در کاتالوگ نمونه. توصیه پزشکی نیست؛ پیش از انتشار برچسب‌ها بررسی شود."
+  },
+  "accent": "#8f5aa8",
+  "cards": [
+    {
+      "id": "multi",
+      "title": {
+        "en": "Daily multi",
+        "fa": "مولتی روزانه"
+      },
+      "body": {
+        "en": "Demo formula. Ingredient panels are illustrative, not verified claims.",
+        "fa": "فرمول نمونه؛ پنل ترکیبات نمایشی است، نه ادعاهای تأییدشده."
+      },
+      "category": {
+        "en": "Vitamins",
+        "fa": "ویتامین"
+      },
+      "price": 24,
+      "variants": [
+        {
+          "en": "30 capsules",
+          "fa": "۳۰ کپسول"
+        },
+        {
+          "en": "60 capsules",
+          "fa": "۶۰ کپسول"
+        }
+      ]
+    },
+    {
+      "id": "omega",
+      "title": {
+        "en": "Omega-3 softgels",
+        "fa": "امگا ۳ نرم‌ژله‌ای"
+      },
+      "body": {
+        "en": "Demo softgel story for everyday routines. Serving notes are illustrative.",
+        "fa": "روایت نمونه نرم‌ژله‌ای برای روال روزمره؛ یادداشت مصرف نمایشی است."
+      },
+      "category": {
+        "en": "Essentials",
+        "fa": "ضروری‌ها"
+      },
+      "price": 31,
+      "variants": [
+        {
+          "en": "30 softgels",
+          "fa": "۳۰ نرم‌ژله"
+        },
+        {
+          "en": "60 softgels",
+          "fa": "۶۰ نرم‌ژله"
+        }
+      ]
+    },
+    {
+      "id": "electrolyte",
+      "title": {
+        "en": "Electrolyte mix",
+        "fa": "مخلوط الکترولیت"
+      },
+      "body": {
+        "en": "Demo drink mix for training days. Not a medical rehydration product.",
+        "fa": "مخلوط نمونه برای روزهای تمرین؛ محصول بازآبیاری پزشکی نیست."
+      },
+      "category": {
+        "en": "Hydration",
+        "fa": "هیدراتاسیون"
+      },
+      "price": 18,
+      "variants": [
+        {
+          "en": "20 sachets",
+          "fa": "۲۰ بسته"
+        },
+        {
+          "en": "40 sachets",
+          "fa": "۴۰ بسته"
+        }
+      ]
+    }
+  ],
+  "type": "shop"
+}

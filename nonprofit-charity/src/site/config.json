@@ -1,0 +1,85 @@
+{
+  "slug": "nonprofit-charity",
+  "brand": {
+    "en": "Common Ground",
+    "fa": "هم‌ریشه"
+  },
+  "title": {
+    "en": "Stronger communities start together.",
+    "fa": "جامعه قوی‌تر، با هم ساخته می‌شود."
+  },
+  "intro": {
+    "en": "Neighbors supporting neighbors through food access, learning and greener shared spaces. All drives shown here are illustrative; no donations are collected.",
+    "fa": "همسایه‌ها در کنار هم برای دسترسی به غذا، یادگیری و فضای سبز مشترک. پویش‌ها نمایشی هستند و کمک مالی دریافت نمی‌شود."
+  },
+  "section": {
+    "en": "Programs that connect us",
+    "fa": "برنامه‌هایی برای پیوند ما"
+  },
+  "form": {
+    "en": "Volunteer with us",
+    "fa": "داوطلب شوید"
+  },
+  "model": "volunteer",
+  "accent": "#39654f",
+  "cards": [
+    {
+      "id": "pantry",
+      "title": {
+        "en": "Community pantry",
+        "fa": "همیار خوراک"
+      },
+      "body": {
+        "en": "Help sort and distribute pantry essentials with dignity.",
+        "fa": "در دسته‌بندی و توزیع محترمانه اقلام ضروری همراه شوید."
+      },
+      "category": {
+        "en": "Food access",
+        "fa": "دسترسی به غذا"
+      }
+    },
+    {
+      "id": "learn",
+      "title": {
+        "en": "After-school learning",
+        "fa": "یادگیری پس از مدرسه"
+      },
+      "body": {
+        "en": "Mentoring and reading support for local learners.",
+        "fa": "راهنمایی و همراهی در مطالعه برای دانش‌آموزان محله."
+      },
+      "category": {
+        "en": "Learning",
+        "fa": "یادگیری"
+      }
+    },
+    {
+      "id": "grow",
+      "title": {
+        "en": "Grow together",
+        "fa": "با هم بکاریم"
+      },
+      "body": {
+        "en": "Join a weekend planting day in the neighborhood garden.",
+        "fa": "در یک روز کاشت آخر هفته در باغچه محله شرکت کنید."
+      },
+      "category": {
+        "en": "Environment",
+        "fa": "محیط زیست"
+      }
+    }
+  ],
+  "extra": [
+    [
+      "availability",
+      "text",
+      "Your availability",
+      "زمان همکاری"
+    ]
+  ],
+  "type": "site",
+  "note": {
+    "en": "Illustrative donation drive: equip the community pantry with reusable crates and shelving. Demo goal: 100 supply kits. No donations, payment details or fundraising totals are collected here; contact the organization to learn about verified ways to help.",
+    "fa": "پویش کمک نمونه: تجهیز انبار خوراک محله با جعبه‌های چندبارمصرف و قفسه. هدف نمایشی: ۱۰۰ بسته ملزومات. در اینجا کمک مالی، اطلاعات پرداخت یا آمار جذب سرمایه دریافت نمی‌شود؛ راه‌های معتبر همکاری را از سازمان بپرسید."
+  }
+}

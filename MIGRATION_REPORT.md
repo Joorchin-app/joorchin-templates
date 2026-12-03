@@ -1,5 +1,7 @@
 # Native React + Vite migration report
 
+> Historical migration report. For the subsequent 24-template delivery and the current 55-entry registry, see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+
 ## Result
 
 **Framework migration complete; business-flow integration gaps remain open.**

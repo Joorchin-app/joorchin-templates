@@ -1,0 +1,69 @@
+[
+  {
+    "name": "item",
+    "schemaDefinition": {
+      "label": "Items / اقلام",
+      "description": "Items / اقلام",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Item name / نام کالا",
+          "description": "Item name / نام کالا",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "sku": {
+          "type": "string",
+          "label": "SKU / شناسه کالا",
+          "description": "SKU / شناسه کالا",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "number",
+          "label": "Quantity / تعداد",
+          "description": "Quantity / تعداد",
+          "min": 0
+        },
+        "threshold": {
+          "type": "number",
+          "label": "Low-stock threshold / حداقل موجودی",
+          "description": "Low-stock threshold / حداقل موجودی",
+          "min": 0
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "sku",
+        "quantity",
+        "threshold",
+        "language"
+      ]
+    }
+  }
+]

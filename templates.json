@@ -24,16 +24,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-    {
-      "path": "checkovara",
-      "framework": "react-vite",
-      "joorchinAppId": "6ad5f48cde9e9abe529de51b"
-    },
-    {
-      "path": "clinic-website",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
+  {
+    "path": "checkovara",
+    "framework": "react-vite",
+    "joorchinAppId": "6ad5f48cde9e9abe529de51b"
+  },
+  {
+    "path": "clinic-website",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
   {
     "path": "clothing-ecommerce-with-marketing-psychology",
     "framework": "react-vite",
@@ -49,28 +49,23 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-    {
-      "path": "fitness-coach-website-development",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
-    {
-      "path": "gym-website-with-sdk-integration",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
-    {
-      "path": "haven-realty",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
-    {
-      "path": "hotel-boutique-stay",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
   {
-    "path": "Joorchin-Template",
+    "path": "fitness-coach-website-development",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "gym-website-with-sdk-integration",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "haven-realty",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "hotel-boutique-stay",
     "framework": "react-vite",
     "joorchinAppId": null
   },
@@ -79,16 +74,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-    {
-      "path": "law-firm-website",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
-    {
-      "path": "lotka",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
+  {
+    "path": "law-firm-website",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "lotka",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
   {
     "path": "lotka-fresh-food-store",
     "framework": "react-vite",
@@ -144,18 +139,138 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-    {
-      "path": "terra-and-thread",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
-    {
-      "path": "travel-tour-operator",
-      "framework": "react-vite",
-      "joorchinAppId": null
-    },
+  {
+    "path": "terra-and-thread",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "travel-tour-operator",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
   {
     "path": "versatile-project-management-app",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "wedding-event-planner",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "news-magazine",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "podcast-website",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "nonprofit-charity",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "coworking-space",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "home-services-cleaning",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "vet-clinic",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "music-dance-school",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "photo-studio-booking",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "job-board",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "kindergarten-website",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "sports-club",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "yoga-studio",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "furniture-decor-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "jewelry-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "electronics-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "book-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "toys-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "invoice-expense-app",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "kanban-app",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "scheduling-app",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "inventory-app",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "habit-tracker-app",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "notes-app",
     "framework": "react-vite",
     "joorchinAppId": null
   }

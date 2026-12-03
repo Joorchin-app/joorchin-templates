@@ -1,0 +1,204 @@
+[
+  {
+    "name": "client",
+    "schemaDefinition": {
+      "label": "Clients / مشتری‌ها",
+      "description": "Clients / مشتری‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Client name / نام مشتری",
+          "description": "Client name / نام مشتری",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "email",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "invoice",
+    "schemaDefinition": {
+      "label": "Invoices / صورتحساب‌ها",
+      "description": "Invoices / صورتحساب‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Invoice reference / شماره صورتحساب",
+          "description": "Invoice reference / شماره صورتحساب",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "clientId": {
+          "type": "string",
+          "label": "Client / مشتری",
+          "description": "Client / مشتری",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "label": "Amount (USD) / مبلغ (دلار)",
+          "description": "Amount (USD) / مبلغ (دلار)",
+          "min": 0
+        },
+        "dueDate": {
+          "type": "string",
+          "label": "Due date / سررسید",
+          "description": "Due date / سررسید",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "label": "Status / وضعیت",
+          "description": "Status / وضعیت",
+          "maxLength": 254,
+          "minLength": 1,
+          "enum": [
+            "Draft",
+            "Sent",
+            "Paid"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "clientId",
+        "amount",
+        "dueDate",
+        "status",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "expense",
+    "schemaDefinition": {
+      "label": "Expenses / هزینه‌ها",
+      "description": "Expenses / هزینه‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Description / شرح",
+          "description": "Description / شرح",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "amount": {
+          "type": "number",
+          "label": "Amount (USD) / مبلغ (دلار)",
+          "description": "Amount (USD) / مبلغ (دلار)",
+          "min": 0
+        },
+        "date": {
+          "type": "string",
+          "label": "Date / تاریخ",
+          "description": "Date / تاریخ",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "label": "Category / دسته",
+          "description": "Category / دسته",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "amount",
+        "date",
+        "category",
+        "language"
+      ]
+    }
+  }
+]

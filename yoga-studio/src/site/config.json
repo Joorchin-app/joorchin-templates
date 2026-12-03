@@ -1,0 +1,73 @@
+{
+  "slug": "yoga-studio",
+  "brand": {
+    "en": "Soft Form",
+    "fa": "فرم آرام"
+  },
+  "title": {
+    "en": "Space to breathe. Room to move.",
+    "fa": "فرصت نفس کشیدن، جا برای حرکت."
+  },
+  "intro": {
+    "en": "Welcoming yoga and pilates, at your own pace. Explore the sample timetable and pass options. Requests do not reserve a class or process payment.",
+    "fa": "یوگا و پیلاتس با ریتم خودتان. برنامه و دوره‌های نمونه را ببینید. درخواست، رزرو قطعی کلاس یا پرداخت نیست."
+  },
+  "section": {
+    "en": "Practice with us",
+    "fa": "با ما تمرین کنید"
+  },
+  "form": {
+    "en": "Ask about a class",
+    "fa": "پرسش درباره کلاس"
+  },
+  "model": "classinquiry",
+  "accent": "#716949",
+  "cards": [
+    {
+      "id": "flow",
+      "title": {
+        "en": "Morning flow",
+        "fa": "جریان صبحگاهی"
+      },
+      "body": {
+        "en": "Monday 08:00 · Demo instructor Sara. A gentle moving practice for all levels.",
+        "fa": "دوشنبه ۰۸:۰۰ · مربی نمونه سارا؛ تمرین حرکتی ملایم برای همه سطح‌ها."
+      },
+      "category": {
+        "en": "Yoga",
+        "fa": "یوگا"
+      }
+    },
+    {
+      "id": "pilates",
+      "title": {
+        "en": "Grounded pilates",
+        "fa": "پیلاتس پایه"
+      },
+      "body": {
+        "en": "Wednesday 18:00 · Demo instructor Nima. Slow, deliberate mat work.",
+        "fa": "چهارشنبه ۱۸:۰۰ · مربی نمونه نیما؛ تمرین آرام و دقیق روی مت."
+      },
+      "category": {
+        "en": "Pilates",
+        "fa": "پیلاتس"
+      }
+    },
+    {
+      "id": "passes",
+      "title": {
+        "en": "A practice that fits",
+        "fa": "تمرینی متناسب با شما"
+      },
+      "body": {
+        "en": "Sample introductory pass: try three classes before choosing a regular rhythm. Ask the studio for current prices.",
+        "fa": "دوره آشنایی نمونه: سه جلسه برای یافتن ریتم مناسب؛ قیمت روز را از استودیو بپرسید."
+      },
+      "category": {
+        "en": "Class passes",
+        "fa": "دوره‌ها"
+      }
+    }
+  ],
+  "type": "site"
+}

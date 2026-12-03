@@ -1,0 +1,74 @@
+{
+  "slug": "music-dance-school",
+  "brand": {
+    "en": "Cadence School",
+    "fa": "آموزشگاه آهنگ"
+  },
+  "title": {
+    "en": "Find your rhythm. Make it yours.",
+    "fa": "ریتم خود را پیدا کنید."
+  },
+  "intro": {
+    "en": "Music and movement for curious beginners and returning learners. Sample classes and teachers; request a trial lesson to discuss the right fit.",
+    "fa": "موسیقی و حرکت برای نوآموزان و هنرجویان قدیمی. کلاس‌ها و مربیان نمونه‌اند؛ برای انتخاب مناسب درخواست جلسه آزمایشی بدهید."
+  },
+  "section": {
+    "en": "Learn, practice, perform",
+    "fa": "یادگیری، تمرین، اجرا"
+  },
+  "form": {
+    "en": "Request a trial lesson",
+    "fa": "درخواست جلسه آزمایشی"
+  },
+  "model": "trialrequest",
+  "accent": "#9b4c35",
+  "cards": [
+    {
+      "id": "piano",
+      "title": {
+        "en": "Piano foundations",
+        "fa": "مبانی پیانو"
+      },
+      "body": {
+        "en": "Weekly individual lessons with demo teacher Roya. Explore melody, listening and technique.",
+        "fa": "جلسه‌های انفرادی هفتگی با مربی نمونه، رؤیا؛ آشنایی با ملودی، شنیدن و تکنیک."
+      },
+      "category": {
+        "en": "Music",
+        "fa": "موسیقی"
+      }
+    },
+    {
+      "id": "movement",
+      "title": {
+        "en": "Contemporary movement",
+        "fa": "حرکت معاصر"
+      },
+      "body": {
+        "en": "Small-group classes with demo teacher Arman. Build confidence and coordination.",
+        "fa": "کلاس گروهی کوچک با مربی نمونه، آرمان؛ تقویت اعتمادبه‌نفس و هماهنگی."
+      },
+      "category": {
+        "en": "Dance",
+        "fa": "رقص"
+      }
+    },
+    {
+      "id": "recital",
+      "title": {
+        "en": "Winter student recital",
+        "fa": "اجرای زمستانی هنرجویان"
+      },
+      "body": {
+        "en": "A sample calendar entry for a shared evening of music and movement. Date is illustrative.",
+        "fa": "رویداد نمونه تقویم برای شبی از موسیقی و حرکت؛ تاریخ نمایشی است."
+      },
+      "category": {
+        "en": "Recital calendar",
+        "fa": "تقویم اجرا"
+      },
+      "date": "2027-02-12"
+    }
+  ],
+  "type": "site"
+}

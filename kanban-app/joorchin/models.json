@@ -1,0 +1,169 @@
+[
+  {
+    "name": "board",
+    "schemaDefinition": {
+      "label": "Boards / تخته‌ها",
+      "description": "Boards / تخته‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Board name / نام تخته",
+          "description": "Board name / نام تخته",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "column",
+    "schemaDefinition": {
+      "label": "Columns / ستون‌ها",
+      "description": "Columns / ستون‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Column name / نام ستون",
+          "description": "Column name / نام ستون",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "boardId": {
+          "type": "string",
+          "label": "Board / تخته",
+          "description": "Board / تخته",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "boardId",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "card",
+    "schemaDefinition": {
+      "label": "Cards / کارت‌ها",
+      "description": "Cards / کارت‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Card title / عنوان کارت",
+          "description": "Card title / عنوان کارت",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "columnId": {
+          "type": "string",
+          "label": "Column / ستون",
+          "description": "Column / ستون",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "assignee": {
+          "type": "string",
+          "label": "Assignee / مسئول",
+          "description": "Assignee / مسئول",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "label": "Details / جزئیات",
+          "description": "Details / جزئیات",
+          "maxLength": 8000,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "columnId",
+        "assignee",
+        "note",
+        "language"
+      ]
+    }
+  }
+]

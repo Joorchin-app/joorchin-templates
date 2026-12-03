@@ -1,0 +1,74 @@
+{
+  "slug": "sports-club",
+  "brand": {
+    "en": "Riverside Club",
+    "fa": "باشگاه کنار رود"
+  },
+  "title": {
+    "en": "One club. A place for everyone.",
+    "fa": "یک باشگاه، جایی برای همه."
+  },
+  "intro": {
+    "en": "Local teams, shared effort and a love of the game. Fixtures and news are sample content; membership requests are reviewed by the club.",
+    "fa": "تیم‌های محلی، تلاش مشترک و عشق به ورزش. مسابقه‌ها و خبرها نمونه‌اند؛ درخواست عضویت را باشگاه بررسی می‌کند."
+  },
+  "section": {
+    "en": "Around the club",
+    "fa": "در باشگاه چه خبر است"
+  },
+  "form": {
+    "en": "Become a member",
+    "fa": "درخواست عضویت"
+  },
+  "model": "membershiprequest",
+  "accent": "#295d48",
+  "cards": [
+    {
+      "id": "teams",
+      "title": {
+        "en": "Meet the teams",
+        "fa": "آشنایی با تیم‌ها"
+      },
+      "body": {
+        "en": "Adult recreational football and junior development sessions. All experience levels welcome.",
+        "fa": "فوتبال تفریحی بزرگسالان و جلسه‌های رشد نوجوانان؛ در هر سطحی خوش‌آمدید."
+      },
+      "category": {
+        "en": "Teams",
+        "fa": "تیم‌ها"
+      }
+    },
+    {
+      "id": "fixture",
+      "title": {
+        "en": "Riverside vs Hilltown",
+        "fa": "کنار رود در برابر تپه‌شهر"
+      },
+      "body": {
+        "en": "Sample home fixture at the community ground. Kickoff time and venue are illustrative.",
+        "fa": "مسابقه خانگی نمونه در زمین محله؛ زمان و مکان نمایشی است."
+      },
+      "category": {
+        "en": "Fixtures",
+        "fa": "مسابقه‌ها"
+      },
+      "date": "2027-01-16"
+    },
+    {
+      "id": "news",
+      "title": {
+        "en": "A new season, together",
+        "fa": "فصل تازه در کنار هم"
+      },
+      "body": {
+        "en": "Our sample community training day celebrates teamwork over results.",
+        "fa": "روز تمرین محلی نمونه؛ جشن همکاری به جای نتیجه‌گرایی."
+      },
+      "category": {
+        "en": "Club news",
+        "fa": "خبرهای باشگاه"
+      }
+    }
+  ],
+  "type": "site"
+}

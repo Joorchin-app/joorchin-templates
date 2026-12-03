@@ -1,0 +1,67 @@
+{
+  "slug": "toys-store",
+  "brand": {
+    "en": "Small Wonders",
+    "fa": "شگفتی‌های کوچک"
+  },
+  "title": {
+    "en": "More imagination. More play.",
+    "fa": "خیال بیشتر، بازی بیشتر."
+  },
+  "intro": {
+    "en": "Playful gifts for growing minds. Age bands are illustrative; verify manufacturer safety guidance before publishing products.",
+    "fa": "هدیه‌های بازیگوش برای ذهن‌های در حال رشد. رده سنی نمونه است؛ پیش از انتشار، راهنمای ایمنی سازنده بررسی شود."
+  },
+  "accent": "#996224",
+  "cards": [
+    {
+      "id": "blocks",
+      "title": {
+        "en": "Build a little world",
+        "fa": "دنیای کوچک بساز"
+      },
+      "body": {
+        "en": "Gift guide: open-ended building for curious hands. Demo product; supervision required.",
+        "fa": "راهنمای هدیه: ساخت‌وساز آزاد برای دست‌های کنجکاو؛ کالای نمونه، با نظارت بزرگسال."
+      },
+      "category": {
+        "en": "Ages 3–5",
+        "fa": "۳ تا ۵ سال"
+      },
+      "price": 28
+    },
+    {
+      "id": "puzzle",
+      "title": {
+        "en": "Forest puzzle",
+        "fa": "پازل جنگل"
+      },
+      "body": {
+        "en": "Gift guide: a quiet challenge for a rainy afternoon. Demo product.",
+        "fa": "راهنمای هدیه: چالشی آرام برای بعدازظهر بارانی؛ کالای نمونه."
+      },
+      "category": {
+        "en": "Ages 6–8",
+        "fa": "۶ تا ۸ سال"
+      },
+      "price": 19
+    },
+    {
+      "id": "kit",
+      "title": {
+        "en": "Create your own story",
+        "fa": "داستان خود را بساز"
+      },
+      "body": {
+        "en": "Gift guide: paper, color and prompts for young storytellers. Demo product.",
+        "fa": "راهنمای هدیه: کاغذ، رنگ و ایده برای قصه‌گویان کوچک؛ کالای نمونه."
+      },
+      "category": {
+        "en": "Ages 9+",
+        "fa": "۹ سال به بالا"
+      },
+      "price": 24
+    }
+  ],
+  "type": "shop"
+}

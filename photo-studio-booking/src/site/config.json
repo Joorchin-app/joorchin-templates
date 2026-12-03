@@ -1,0 +1,81 @@
+{
+  "slug": "photo-studio-booking",
+  "brand": {
+    "en": "Still Light",
+    "fa": "نور آرام"
+  },
+  "title": {
+    "en": "The moments that feel like you.",
+    "fa": "لحظه‌هایی شبیه خود شما."
+  },
+  "intro": {
+    "en": "Unhurried portrait sessions, small stories and honest connection. Browse illustrative portfolio artwork and request a session; dates require confirmation.",
+    "fa": "پرتره‌های بی‌عجله، داستان‌های کوچک و ارتباط واقعی. تصویرسازی‌های نمونه‌کار را ببینید و درخواست جلسه بدهید؛ تاریخ نیازمند تأیید است."
+  },
+  "section": {
+    "en": "Stories in the making",
+    "fa": "داستان‌های در حال شکل‌گیری"
+  },
+  "form": {
+    "en": "Request a session",
+    "fa": "درخواست جلسه عکاسی"
+  },
+  "model": "sessionrequest",
+  "accent": "#755949",
+  "cards": [
+    {
+      "id": "portrait",
+      "title": {
+        "en": "A portrait of you",
+        "fa": "پرتره شما"
+      },
+      "body": {
+        "en": "Individual portraits in gentle studio light. A sample 60-minute package.",
+        "fa": "پرتره انفرادی با نور ملایم استودیو؛ بسته نمونه ۶۰ دقیقه‌ای."
+      },
+      "category": {
+        "en": "Portraits",
+        "fa": "پرتره"
+      }
+    },
+    {
+      "id": "family",
+      "title": {
+        "en": "Together, naturally",
+        "fa": "با هم، بی‌تکلف"
+      },
+      "body": {
+        "en": "Relaxed family stories in a studio or outdoor setting.",
+        "fa": "روایت صمیمی خانواده در استودیو یا فضای باز."
+      },
+      "category": {
+        "en": "Families",
+        "fa": "خانواده"
+      }
+    },
+    {
+      "id": "brand",
+      "title": {
+        "en": "Made with intention",
+        "fa": "ساخته‌شده با دقت"
+      },
+      "body": {
+        "en": "Small-business imagery and product storytelling.",
+        "fa": "تصویرسازی کسب‌وکار کوچک و روایت محصول."
+      },
+      "category": {
+        "en": "Brand stories",
+        "fa": "روایت برند"
+      }
+    }
+  ],
+  "extra": [
+    [
+      "preferredDate",
+      "date",
+      "Preferred session date",
+      "تاریخ دلخواه جلسه"
+    ]
+  ],
+  "type": "site"
+}

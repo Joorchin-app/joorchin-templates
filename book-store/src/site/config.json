@@ -1,0 +1,71 @@
+{
+  "slug": "book-store",
+  "brand": {
+    "en": "Margin Books",
+    "fa": "کتاب حاشیه"
+  },
+  "title": {
+    "en": "Find your next good page.",
+    "fa": "صفحه خوب بعدی را پیدا کنید."
+  },
+  "intro": {
+    "en": "A neighborhood bookshop for curious readers. Fictional staff picks and a sample reading event, ready for your real catalog.",
+    "fa": "کتاب‌فروشی محله برای خوانندگان کنجکاو. پیشنهادهای ساختگی کتاب‌فروش و رویداد مطالعه نمونه؛ آماده برای کاتالوگ واقعی شما."
+  },
+  "accent": "#8e493b",
+  "note": {
+    "en": "Sample event: Sunday reading circle · ask the shop for dates and availability.",
+    "fa": "رویداد نمونه: حلقه مطالعه یکشنبه؛ تاریخ و ظرفیت را از فروشگاه بپرسید."
+  },
+  "cards": [
+    {
+      "id": "atlas",
+      "title": {
+        "en": "An Atlas of Small Things",
+        "fa": "اطلس چیزهای کوچک"
+      },
+      "body": {
+        "en": "Staff pick by Mina: essays that invite a second look at ordinary life. Fictional demo title.",
+        "fa": "پیشنهاد مینا: جستارهایی برای نگاهی دوباره به زندگی روزمره؛ عنوان نمایشی و ساختگی."
+      },
+      "category": {
+        "en": "Essays",
+        "fa": "جستار"
+      },
+      "price": 18
+    },
+    {
+      "id": "garden",
+      "title": {
+        "en": "The Night Garden",
+        "fa": "باغ شب"
+      },
+      "body": {
+        "en": "Staff pick by Arman: a quiet novel about memory and belonging. Fictional demo title.",
+        "fa": "پیشنهاد آرمان: رمانی آرام درباره خاطره و تعلق؛ عنوان نمایشی و ساختگی."
+      },
+      "category": {
+        "en": "Fiction",
+        "fa": "داستان"
+      },
+      "price": 22
+    },
+    {
+      "id": "journal",
+      "title": {
+        "en": "Everyday notebook",
+        "fa": "دفتر روزانه"
+      },
+      "body": {
+        "en": "Plain pages for notes, sketches and new beginnings.",
+        "fa": "برگ‌های ساده برای یادداشت، طرح و شروع‌های تازه."
+      },
+      "category": {
+        "en": "Stationery",
+        "fa": "نوشت‌افزار"
+      },
+      "price": 12
+    }
+  ],
+  "type": "shop"
+}

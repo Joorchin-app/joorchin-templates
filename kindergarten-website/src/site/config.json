@@ -1,0 +1,73 @@
+{
+  "slug": "kindergarten-website",
+  "brand": {
+    "en": "Little Grove",
+    "fa": "باغچه کوچک"
+  },
+  "title": {
+    "en": "Big discoveries for little people.",
+    "fa": "کشف‌های بزرگ برای آدم‌های کوچک."
+  },
+  "intro": {
+    "en": "A playful, caring start to learning. Explore sample programs and ask about enrollment. Do not share sensitive child or medical details in this form.",
+    "fa": "آغاز یادگیری با بازی و مهربانی. برنامه‌های نمونه را ببینید و درباره ثبت‌نام بپرسید. اطلاعات حساس کودک یا پزشکی را در فرم ننویسید."
+  },
+  "section": {
+    "en": "Room to grow",
+    "fa": "جا برای رشد"
+  },
+  "form": {
+    "en": "Ask about enrollment",
+    "fa": "پرسش درباره ثبت‌نام"
+  },
+  "model": "enrollmentinquiry",
+  "accent": "#b15e32",
+  "cards": [
+    {
+      "id": "discover",
+      "title": {
+        "en": "Little explorers",
+        "fa": "کاوشگران کوچک"
+      },
+      "body": {
+        "en": "Play-led mornings for ages 2–3 with stories and sensory activities.",
+        "fa": "صبح‌های پر از بازی برای ۲ تا ۳ ساله‌ها؛ قصه و فعالیت‌های حسی."
+      },
+      "category": {
+        "en": "Ages 2–3",
+        "fa": "۲ تا ۳ سال"
+      }
+    },
+    {
+      "id": "create",
+      "title": {
+        "en": "Growing together",
+        "fa": "رشد در کنار هم"
+      },
+      "body": {
+        "en": "Creative play, outdoor time and gentle routines for ages 3–5.",
+        "fa": "بازی خلاق، وقت در فضای باز و برنامه آرام برای ۳ تا ۵ ساله‌ها."
+      },
+      "category": {
+        "en": "Ages 3–5",
+        "fa": "۳ تا ۵ سال"
+      }
+    },
+    {
+      "id": "team",
+      "title": {
+        "en": "Kind hands, curious minds",
+        "fa": "دست‌های مهربان، ذهن‌های کنجکاو"
+      },
+      "body": {
+        "en": "Demo educators Leila and Noor guide small-group discovery. Replace biographies and credentials with verified staff information.",
+        "fa": "مربیان نمونه، لیلا و نور، همراه کشف گروهی هستند. شرح‌حال و مدارک را با اطلاعات تأییدشده کارکنان جایگزین کنید."
+      },
+      "category": {
+        "en": "Our educators",
+        "fa": "مربیان ما"
+      }
+    }
+  ],
+  "type": "site"
+}

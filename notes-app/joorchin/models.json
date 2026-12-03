@@ -1,0 +1,116 @@
+[
+  {
+    "name": "notebook",
+    "schemaDefinition": {
+      "label": "Notebooks / دفترها",
+      "description": "Notebooks / دفترها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Notebook name / نام دفتر",
+          "description": "Notebook name / نام دفتر",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "note",
+    "schemaDefinition": {
+      "label": "Notes / یادداشت‌ها",
+      "description": "Notes / یادداشت‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Title / عنوان",
+          "description": "Title / عنوان",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "notebookId": {
+          "type": "string",
+          "label": "Notebook / دفتر",
+          "description": "Notebook / دفتر",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "body": {
+          "type": "string",
+          "label": "Note / متن یادداشت",
+          "description": "Note / متن یادداشت",
+          "maxLength": 8000,
+          "minLength": 1
+        },
+        "tags": {
+          "type": "string",
+          "label": "Tags (comma separated) / برچسب‌ها (با ویرگول)",
+          "description": "Tags (comma separated) / برچسب‌ها (با ویرگول)",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "notebookId",
+        "body",
+        "tags",
+        "language"
+      ]
+    }
+  }
+]

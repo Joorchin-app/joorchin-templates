@@ -1,0 +1,47 @@
+[
+  {
+    "name": "subscriber",
+    "schemaDefinition": {
+      "label": "Join the reading list / عضویت در فهرست خوانندگان",
+      "description": "Join the reading list / عضویت در فهرست خوانندگان",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 254,
+          "minLength": 3
+        },
+        "language": {
+          "type": "string",
+          "label": "Language / زبان",
+          "description": "Language / زبان",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "Consent to contact / رضایت تماس",
+          "description": "Consent to contact / رضایت تماس"
+        }
+      },
+      "required": [
+        "email",
+        "language",
+        "consent"
+      ]
+    }
+  }
+]

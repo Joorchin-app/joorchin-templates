@@ -1,0 +1,104 @@
+{
+  "slug": "inventory-app",
+  "brand": {
+    "en": "Stockroom",
+    "fa": "انبارک"
+  },
+  "title": {
+    "en": "Know what is on your shelves.",
+    "fa": "بدانید در قفسه‌ها چه دارید."
+  },
+  "intro": {
+    "en": "A private stock notebook with threshold alerts. Demo counts are illustrative; this is not an ecommerce stock or order system.",
+    "fa": "دفتر خصوصی موجودی با هشدار حداقل. تعدادها نمونه‌اند؛ این برنامه سامانه موجودی یا سفارش فروشگاهی نیست."
+  },
+  "accent": "#8f582b",
+  "mode": "inventory",
+  "models": [
+    {
+      "name": "item",
+      "label": {
+        "en": "Items",
+        "fa": "اقلام"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Item name",
+            "fa": "نام کالا"
+          }
+        },
+        {
+          "key": "sku",
+          "type": "text",
+          "label": {
+            "en": "SKU",
+            "fa": "شناسه کالا"
+          }
+        },
+        {
+          "key": "quantity",
+          "type": "number",
+          "label": {
+            "en": "Quantity",
+            "fa": "تعداد"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Low-stock threshold",
+            "fa": "حداقل موجودی"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Linen notebook",
+          "sku": "LN-01",
+          "quantity": 4,
+          "threshold": 5
+        },
+        {
+          "title": "Packing boxes",
+          "sku": "BX-02",
+          "quantity": 26,
+          "threshold": 10
+        }
+      ]
+    }
+  ],
+  "type": "app",
+  "demoFa": {
+    "North Studio": "استودیو شمال",
+    "Studio rent": "اجاره استودیو",
+    "Workspace": "فضای کار",
+    "Studio launch": "آغاز استودیو",
+    "To do": "برای انجام",
+    "In progress": "در حال انجام",
+    "Done": "انجام‌شده",
+    "Prepare launch checklist": "تهیه فهرست آغاز کار",
+    "Mina": "مینا",
+    "Review the final copy.": "بازبینی متن نهایی.",
+    "Consultation": "مشاوره",
+    "Morning visit": "مراجعه صبح",
+    "Demo visitor": "مراجعه‌کننده نمونه",
+    "Linen notebook": "دفتر کتانی",
+    "Packing boxes": "جعبه بسته‌بندی",
+    "Read a few pages": "خواندن چند صفحه",
+    "Make room for a quieter evening.": "فرصتی برای عصر آرام‌تر.",
+    "Take a walk": "پیاده‌روی",
+    "A little fresh air.": "کمی هوای تازه.",
+    "Personal": "شخصی",
+    "Work": "کار",
+    "A fresh page": "صفحه تازه",
+    "Write down the ideas you want to return to.": "فکرهایی را که می‌خواهید به آن‌ها برگردید بنویسید.",
+    "Weekly review": "مرور هفتگی",
+    "What worked? What could be simpler?": "چه چیزی خوب پیش رفت؟ چه چیزی می‌تواند ساده‌تر شود؟",
+    "ideas, personal": "ایده‌ها، شخصی",
+    "planning": "برنامه‌ریزی"
+  }
+}

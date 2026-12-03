@@ -1,0 +1,87 @@
+{
+  "slug": "wedding-event-planner",
+  "brand": {
+    "en": "Ever After",
+    "fa": "همیشه با هم"
+  },
+  "title": {
+    "en": "A celebration, unmistakably yours.",
+    "fa": "جشنی به رنگ داستان شما."
+  },
+  "intro": {
+    "en": "Thoughtful planning for intimate weddings and meaningful gatherings. Explore our sample celebrations and tell us what you imagine.",
+    "fa": "برنامه‌ریزی دقیق برای عروسی‌های صمیمی و گردهمایی‌های به‌یادماندنی. نمونه جشن‌ها را ببینید و از رؤیای خود بگویید."
+  },
+  "section": {
+    "en": "Celebrations & services",
+    "fa": "جشن‌ها و خدمات"
+  },
+  "form": {
+    "en": "Plan your celebration",
+    "fa": "درباره جشن خود بگویید"
+  },
+  "model": "eventinquiry",
+  "accent": "#835b60",
+  "cards": [
+    {
+      "id": "garden",
+      "title": {
+        "en": "A garden wedding",
+        "fa": "عروسی در باغ"
+      },
+      "body": {
+        "en": "Full planning, floral direction and an intimate outdoor dinner.",
+        "fa": "برنامه‌ریزی کامل، طراحی گل‌آرایی و شام صمیمی در فضای باز."
+      },
+      "category": {
+        "en": "Full planning",
+        "fa": "برنامه‌ریزی کامل"
+      }
+    },
+    {
+      "id": "city",
+      "title": {
+        "en": "An evening in the city",
+        "fa": "شبی در شهر"
+      },
+      "body": {
+        "en": "A modern venue, considered details and seamless coordination.",
+        "fa": "فضایی مدرن، جزئیات سنجیده و هماهنگی دقیق."
+      },
+      "category": {
+        "en": "Coordination",
+        "fa": "هماهنگی روز مراسم"
+      }
+    },
+    {
+      "id": "gather",
+      "title": {
+        "en": "Gather beautifully",
+        "fa": "دورهمی دلنشین"
+      },
+      "body": {
+        "en": "Milestones, private dinners and small business celebrations.",
+        "fa": "جشن مناسبت‌ها، شام‌های خصوصی و گردهمایی‌های کاری کوچک."
+      },
+      "category": {
+        "en": "Private events",
+        "fa": "رویداد خصوصی"
+      }
+    }
+  ],
+  "extra": [
+    [
+      "eventDate",
+      "date",
+      "Event date",
+      "تاریخ مراسم"
+    ],
+    [
+      "guests",
+      "number",
+      "Guest count",
+      "تعداد مهمانان"
+    ]
+  ],
+  "type": "site"
+}

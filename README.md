@@ -4,7 +4,9 @@
 > covered yet, and the standing rule that every template must be based on
 > [Boiler-plate](./Boiler-plate/).
 
-Each project lives in its own directory at the repository root. All 32 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+Each project lives in its own directory at the repository root. All 55 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+
+The remaining 24-template backlog is implemented: 13 sites, five ecommerce storefronts and six owner-private apps. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for features, validation, export links and production setup boundaries.
 
 ## Running and validating templates
 
@@ -18,11 +20,17 @@ pnpm export:joorchin
 pnpm export:bundle
 ```
 
+For Arena browser previews, allow the proxy host without editing protected Vite files:
+
+```sh
+__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.e2b.app pnpm dev --host 0.0.0.0
+```
+
 Repository-wide contract checks (after installing `Boiler-plate` dependencies):
 
 ```sh
 node scripts/check-templates.mjs
-node --test tests/template-migrations.test.mjs
+node --test tests/*.test.mjs
 ```
 
 See [MIGRATION_REPORT.md](MIGRATION_REPORT.md), [PARITY.md](PARITY.md), and [PORT_INVENTORY.md](PORT_INVENTORY.md). Runtime migration does not mean every business feature is production-ready: unsupported simulated checkout, bookings and enrollments are explicitly unavailable pending real integration. Per-app documents list exact setup gaps.
@@ -32,6 +40,30 @@ The source default-branch commits are retained in the history of `main`. Additio
 
 | Project | Original repository | Imported commit |
 | --- | --- | --- |
+| [wedding-event-planner](./wedding-event-planner/) | new template (this repo) | created 2026-12-03 |
+| [news-magazine](./news-magazine/) | new template (this repo) | created 2026-12-03 |
+| [podcast-website](./podcast-website/) | new template (this repo) | created 2026-12-03 |
+| [nonprofit-charity](./nonprofit-charity/) | new template (this repo) | created 2026-12-03 |
+| [coworking-space](./coworking-space/) | new template (this repo) | created 2026-12-03 |
+| [home-services-cleaning](./home-services-cleaning/) | new template (this repo) | created 2026-12-03 |
+| [vet-clinic](./vet-clinic/) | new template (this repo) | created 2026-12-03 |
+| [music-dance-school](./music-dance-school/) | new template (this repo) | created 2026-12-03 |
+| [photo-studio-booking](./photo-studio-booking/) | new template (this repo) | created 2026-12-03 |
+| [job-board](./job-board/) | new template (this repo) | created 2026-12-03 |
+| [kindergarten-website](./kindergarten-website/) | new template (this repo) | created 2026-12-03 |
+| [sports-club](./sports-club/) | new template (this repo) | created 2026-12-03 |
+| [yoga-studio](./yoga-studio/) | new template (this repo) | created 2026-12-03 |
+| [furniture-decor-store](./furniture-decor-store/) | new template (this repo) | created 2026-12-03 |
+| [jewelry-store](./jewelry-store/) | new template (this repo) | created 2026-12-03 |
+| [electronics-store](./electronics-store/) | new template (this repo) | created 2026-12-03 |
+| [book-store](./book-store/) | new template (this repo) | created 2026-12-03 |
+| [toys-store](./toys-store/) | new template (this repo) | created 2026-12-03 |
+| [invoice-expense-app](./invoice-expense-app/) | new template (this repo) | created 2026-12-03 |
+| [kanban-app](./kanban-app/) | new template (this repo) | created 2026-12-03 |
+| [scheduling-app](./scheduling-app/) | new template (this repo) | created 2026-12-03 |
+| [inventory-app](./inventory-app/) | new template (this repo) | created 2026-12-03 |
+| [habit-tracker-app](./habit-tracker-app/) | new template (this repo) | created 2026-12-03 |
+| [notes-app](./notes-app/) | new template (this repo) | created 2026-12-03 |
 | [auto-service-garage](./auto-service-garage/) | new template (this repo) | created 2026-12-03 |
 | [aurora-beauty-lounge](./aurora-beauty-lounge/) | [aurora-beauty-lounge](https://github.com/Joorchin-app/aurora-beauty-lounge) | [`d394f8e76192`](https://github.com/Joorchin-app/joorchin-templates/commit/d394f8e7619234e41defec8cd9586c487a1e510f) |
 | [beauty-salon](./beauty-salon/) | [beauty-salon](https://github.com/Joorchin-app/beauty-salon) | [`d1d4febc8554`](https://github.com/Joorchin-app/joorchin-templates/commit/d1d4febc8554069296def1cb05795c3f95c263fb) |

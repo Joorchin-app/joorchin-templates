@@ -1,0 +1,201 @@
+{
+  "slug": "invoice-expense-app",
+  "brand": {
+    "en": "Ledgerly",
+    "fa": "دفترک"
+  },
+  "title": {
+    "en": "A clearer picture of your business.",
+    "fa": "تصویری روشن‌تر از کسب‌وکارتان."
+  },
+  "intro": {
+    "en": "Private clients, invoices and expenses in one calm workspace. Amounts are sample USD figures, not tax or accounting advice.",
+    "fa": "مشتری‌ها، صورتحساب‌ها و هزینه‌های خصوصی در یک فضای آرام. مبلغ‌های نمونه به دلار هستند؛ این برنامه مشاوره مالیاتی یا حسابداری نیست."
+  },
+  "accent": "#3c655d",
+  "mode": "finance",
+  "models": [
+    {
+      "name": "client",
+      "label": {
+        "en": "Clients",
+        "fa": "مشتری‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Client name",
+            "fa": "نام مشتری"
+          }
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": {
+            "en": "Email",
+            "fa": "ایمیل"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "North Studio",
+          "email": "hello@example.com"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "label": {
+        "en": "Invoices",
+        "fa": "صورتحساب‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Invoice reference",
+            "fa": "شماره صورتحساب"
+          }
+        },
+        {
+          "key": "clientId",
+          "type": "ref:client",
+          "label": {
+            "en": "Client",
+            "fa": "مشتری"
+          }
+        },
+        {
+          "key": "amount",
+          "type": "number",
+          "label": {
+            "en": "Amount (USD)",
+            "fa": "مبلغ (دلار)"
+          }
+        },
+        {
+          "key": "dueDate",
+          "type": "date",
+          "label": {
+            "en": "Due date",
+            "fa": "سررسید"
+          }
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "Status",
+            "fa": "وضعیت"
+          },
+          "choices": [
+            {
+              "en": "Draft",
+              "fa": "پیش‌نویس"
+            },
+            {
+              "en": "Sent",
+              "fa": "ارسال‌شده"
+            },
+            {
+              "en": "Paid",
+              "fa": "پرداخت‌شده"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "title": "INV-001",
+          "clientId": "demo-client-1",
+          "amount": 1250,
+          "dueDate": "2027-01-15",
+          "status": "Draft"
+        }
+      ]
+    },
+    {
+      "name": "expense",
+      "label": {
+        "en": "Expenses",
+        "fa": "هزینه‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Description",
+            "fa": "شرح"
+          }
+        },
+        {
+          "key": "amount",
+          "type": "number",
+          "label": {
+            "en": "Amount (USD)",
+            "fa": "مبلغ (دلار)"
+          }
+        },
+        {
+          "key": "date",
+          "type": "date",
+          "label": {
+            "en": "Date",
+            "fa": "تاریخ"
+          }
+        },
+        {
+          "key": "category",
+          "type": "text",
+          "label": {
+            "en": "Category",
+            "fa": "دسته"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Studio rent",
+          "amount": 420,
+          "date": "2026-12-01",
+          "category": "Workspace"
+        }
+      ]
+    }
+  ],
+  "type": "app",
+  "demoFa": {
+    "North Studio": "استودیو شمال",
+    "Studio rent": "اجاره استودیو",
+    "Workspace": "فضای کار",
+    "Studio launch": "آغاز استودیو",
+    "To do": "برای انجام",
+    "In progress": "در حال انجام",
+    "Done": "انجام‌شده",
+    "Prepare launch checklist": "تهیه فهرست آغاز کار",
+    "Mina": "مینا",
+    "Review the final copy.": "بازبینی متن نهایی.",
+    "Consultation": "مشاوره",
+    "Morning visit": "مراجعه صبح",
+    "Demo visitor": "مراجعه‌کننده نمونه",
+    "Linen notebook": "دفتر کتانی",
+    "Packing boxes": "جعبه بسته‌بندی",
+    "Read a few pages": "خواندن چند صفحه",
+    "Make room for a quieter evening.": "فرصتی برای عصر آرام‌تر.",
+    "Take a walk": "پیاده‌روی",
+    "A little fresh air.": "کمی هوای تازه.",
+    "Personal": "شخصی",
+    "Work": "کار",
+    "A fresh page": "صفحه تازه",
+    "Write down the ideas you want to return to.": "فکرهایی را که می‌خواهید به آن‌ها برگردید بنویسید.",
+    "Weekly review": "مرور هفتگی",
+    "What worked? What could be simpler?": "چه چیزی خوب پیش رفت؟ چه چیزی می‌تواند ساده‌تر شود؟",
+    "ideas, personal": "ایده‌ها، شخصی",
+    "planning": "برنامه‌ریزی"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "jewelry-store",
+  "brand": {
+    "en": "Lune Atelier",
+    "fa": "آتلیه ماه"
+  },
+  "title": {
+    "en": "Small pieces. Lasting meaning.",
+    "fa": "قطعه‌های کوچک، معنای ماندگار."
+  },
+  "intro": {
+    "en": "Modern keepsakes, illustrated for this demo collection. Choose materials and explore care notes before making an inquiry.",
+    "fa": "یادگاری‌های امروزی با تصویرسازی مجموعه نمونه. جنس را انتخاب کنید و راهنمای نگهداری را بخوانید."
+  },
+  "accent": "#946a45",
+  "cards": [
+    {
+      "id": "band",
+      "title": {
+        "en": "Everyday band",
+        "fa": "حلقه روزمره"
+      },
+      "body": {
+        "en": "Store separately in a soft pouch. Avoid perfume and household cleaners. Demo sizes: 6, 7, 8.",
+        "fa": "در کیسه نرم و جداگانه نگهداری شود؛ دور از عطر و شوینده. اندازه‌های نمونه: ۶، ۷، ۸."
+      },
+      "category": {
+        "en": "Rings",
+        "fa": "انگشتر"
+      },
+      "price": 85,
+      "variants": [
+        {
+          "en": "Silver · size 6",
+          "fa": "نقره · اندازه ۶"
+        },
+        {
+          "en": "Gold tone · size 7",
+          "fa": "طلایی · اندازه ۷"
+        }
+      ]
+    },
+    {
+      "id": "pendant",
+      "title": {
+        "en": "Arc pendant",
+        "fa": "گردنبند قوس"
+      },
+      "body": {
+        "en": "Polished finish; gently buff with a dry jewelry cloth.",
+        "fa": "پرداخت صیقلی؛ به‌آرامی با دستمال خشک زیورآلات پاک شود."
+      },
+      "category": {
+        "en": "Necklaces",
+        "fa": "گردنبند"
+      },
+      "price": 95,
+      "variants": [
+        {
+          "en": "Silver",
+          "fa": "نقره"
+        },
+        {
+          "en": "Gold tone",
+          "fa": "طلایی"
+        }
+      ]
+    },
+    {
+      "id": "studs",
+      "title": {
+        "en": "Orbit studs",
+        "fa": "گوشواره مدار"
+      },
+      "body": {
+        "en": "A simple pair for everyday wear. Remove before swimming.",
+        "fa": "جفتی ساده برای استفاده روزانه؛ پیش از شنا خارج شود."
+      },
+      "category": {
+        "en": "Earrings",
+        "fa": "گوشواره"
+      },
+      "price": 48,
+      "variants": [
+        {
+          "en": "Silver",
+          "fa": "نقره"
+        },
+        {
+          "en": "Gold tone",
+          "fa": "طلایی"
+        }
+      ]
+    }
+  ],
+  "type": "shop"
+}

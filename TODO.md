@@ -34,20 +34,21 @@ Every template in this repository ships bilingual English / Farsi content, follo
       `cd Boiler-plate && pnpm install --frozen-lockfile --ignore-scripts`, then
       `node scripts/check-templates.mjs` and `node --test tests/template-migrations.test.mjs`
       from the repo root. (The check imports `ajv` from Boiler-plate's dependencies, so the
-      install step is required first.) Last passed 2026-12-03 for 32 entries.
-- [x] Current state: all 32 entries in [templates.json](templates.json) are `framework: "react-vite"`
+      install step is required first.) Last passed 2026-12-03 for 55 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+- [x] Current state: all 55 entries in [templates.json](templates.json) are `framework: "react-vite"`
       and [PARITY.md](PARITY.md) reports the 16 non-native apps migrated onto the scaffold.
       No app is currently *not* based on `Boiler-plate`.
-- [ ] Keep it that way: if a template drifts (missing `joorchin/project.json`, edited protected
+- [x] Audit remains green (standing rule): if a template drifts (missing `joorchin/project.json`, edited protected
       scaffold files, hash mismatch), it fails the audit above — fix or revert it before adding
-      anything new. `Boiler-plate` itself and `Joorchin-Template` (second copy of the canonical
-      starter) are references, not user-facing templates.
+      anything new. `Boiler-plate` is the canonical reference, not a user-facing template. The stale
+      `Joorchin-Template` entry was removed because that directory does not exist in this checkout.
 
 ---
 
-## 1. Apps that can be useful — new templates to build
+## 1. New templates — delivered backlog
 
-Each idea fills an uncovered category (see §2), is a fresh directory based on `Boiler-plate`,
+All 24 previously open ideas below are now implemented (see [delivery details](TEMPLATE_DELIVERY.md)).
+Each fills an uncovered category (see §2), is a fresh directory based on `Boiler-plate`,
 and gets a `templates.json` entry. Priority: **P1** = highest demand / best platform showcase.
 
 ### Site templates
@@ -57,42 +58,42 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 - [x] **P1 — Travel agency / tour operator** — ✅ **done:** [travel-tour-operator](travel-tour-operator/) (2026-12-03) — bilingual EN/FA, tour booking requests via `bookingrequest` model.
 - [x] **P1 — Law firm / professional practice** — ✅ **done:** [law-firm-website](law-firm-website/) (2026-12-03) — bilingual EN/FA, consultation requests via `consultationrequest` model.
 - [x] **P1 — Auto repair garage / service center** — ✅ **done:** [auto-service-garage](auto-service-garage/) (2026-12-03) — bilingual EN/FA, sample service pricing, preferred arrival windows via private `servicerequest` inquiries, explanatory repair journey (not live status).
-- [ ] **P2 — Wedding & event planner** (`wedding-event-planner`): services, portfolio gallery, package inquiry. Fills events.
-- [ ] **P2 — News / magazine** (`news-magazine`): articles, categories, author pages, newsletter via the delivered SDK. Fills media & publishing.
-- [ ] **P2 — Podcast site** (`podcast-website`): episodes, shows, subscribe links, contact. Fills media & publishing.
-- [ ] **P2 — Nonprofit / NGO** (`nonprofit-charity`): mission, programs, volunteer sign-up (inquiry), donation drives as demo content. Fills nonprofit.
-- [ ] **P2 — Coworking space** (`coworking-space`): memberships, spaces, tour booking request. Fills workspace.
-- [ ] **P2 — Home services business** (`home-services-cleaning`): service catalog, quote request, service areas. Fills trades & home services.
-- [ ] **P2 — Veterinary clinic** (`vet-clinic`): services, team, appointment requests, pet-care guides. Fills health (pets) — complements `Petshop-store`.
-- [ ] **P3 — Music / dance school** (`music-dance-school`): classes, teachers, trial-lesson requests, recital calendar. Fills arts education.
-- [ ] **P3 — Photography studio with session booking** (`photo-studio-booking`): portfolio, packages, session-request flow. Fills creative services with real booking UX.
-- [ ] **P3 — Job board** (`job-board`): postings, filters, application form (inquiry model), employer pages. Fills jobs & recruitment.
-- [ ] **P3 — Kids / daycare / kindergarten** (`kindergarten-website`): programs, staff, enrollment inquiry. Fills kids & family.
-- [ ] **P3 — Sports club** (`sports-club`): teams, fixtures, membership, news. Fills sports & leisure.
-- [ ] **P3 — Yoga / pilates studio** (`yoga-studio`): schedule, class passes intro, instructor bios. Fills wellness (distinct tone from gym/fitness).
+- [x] **P2 — Wedding & event planner** (`wedding-event-planner`): services, portfolio gallery, package inquiry. Fills events. — ✅ [implemented](./wedding-event-planner/), 2026-12-03.
+- [x] **P2 — News / magazine** (`news-magazine`): articles, categories, author pages, newsletter via the delivered SDK. Fills media & publishing. — ✅ [implemented](./news-magazine/), 2026-12-03.
+- [x] **P2 — Podcast site** (`podcast-website`): episodes, shows, subscribe links, contact. Fills media & publishing. — ✅ [implemented](./podcast-website/), 2026-12-03.
+- [x] **P2 — Nonprofit / NGO** (`nonprofit-charity`): mission, programs, volunteer sign-up (inquiry), donation drives as demo content. Fills nonprofit. — ✅ [implemented](./nonprofit-charity/), 2026-12-03.
+- [x] **P2 — Coworking space** (`coworking-space`): memberships, spaces, tour booking request. Fills workspace. — ✅ [implemented](./coworking-space/), 2026-12-03.
+- [x] **P2 — Home services business** (`home-services-cleaning`): service catalog, quote request, service areas. Fills trades & home services. — ✅ [implemented](./home-services-cleaning/), 2026-12-03.
+- [x] **P2 — Veterinary clinic** (`vet-clinic`): services, team, appointment requests, pet-care guides. Fills health (pets) — complements `Petshop-store`. — ✅ [implemented](./vet-clinic/), 2026-12-03.
+- [x] **P3 — Music / dance school** (`music-dance-school`): classes, teachers, trial-lesson requests, recital calendar. Fills arts education. — ✅ [implemented](./music-dance-school/), 2026-12-03.
+- [x] **P3 — Photography studio with session booking** (`photo-studio-booking`): portfolio, packages, session-request flow. Fills creative services with a session-request flow (not confirmed booking). — ✅ [implemented](./photo-studio-booking/), 2026-12-03.
+- [x] **P3 — Job board** (`job-board`): postings, filters, application form (inquiry model), employer pages. Fills jobs & recruitment. — ✅ [implemented](./job-board/), 2026-12-03.
+- [x] **P3 — Kids / daycare / kindergarten** (`kindergarten-website`): programs, staff, enrollment inquiry. Fills kids & family. — ✅ [implemented](./kindergarten-website/), 2026-12-03.
+- [x] **P3 — Sports club** (`sports-club`): teams, fixtures, membership, news. Fills sports & leisure. — ✅ [implemented](./sports-club/), 2026-12-03.
+- [x] **P3 — Yoga / pilates studio** (`yoga-studio`): schedule, class passes intro, instructor bios. Fills wellness (distinct tone from gym/fitness). — ✅ [implemented](./yoga-studio/), 2026-12-03.
 
 ### Shop / e-commerce templates (exercise the `ecommerce` plugin pattern)
 
-- [ ] **P2 — Furniture & interior decor store** (`furniture-decor-store`): collections, room sets, lookbook.
-- [ ] **P2 — Jewelry store** (`jewelry-store`): collections, materials/care guides, product variants.
-- [ ] **P3 — Electronics store** (`electronics-store`): spec-driven product pages, comparisons.
-- [ ] **P3 — Book store / stationery** (`book-store`): genres, staff picks, events.
-- [ ] **P3 — Toys & kids store** (`toys-store`): age filters, gift guides.
+- [x] **P2 — Furniture & interior decor store** (`furniture-decor-store`): collections, room sets, lookbook. — ✅ [implemented](./furniture-decor-store/), 2026-12-03.
+- [x] **P2 — Jewelry store** (`jewelry-store`): collections, materials/care guides, product variants. — ✅ [implemented](./jewelry-store/), 2026-12-03.
+- [x] **P3 — Electronics store** (`electronics-store`): spec-driven product pages, comparisons. — ✅ [implemented](./electronics-store/), 2026-12-03.
+- [x] **P3 — Book store / stationery** (`book-store`): genres, staff picks, events. — ✅ [implemented](./book-store/), 2026-12-03.
+- [x] **P3 — Toys & kids store** (`toys-store`): age filters, gift guides. — ✅ [implemented](./toys-store/), 2026-12-03.
 
 ### App-style templates (productivity, no separate backend — canonical models only)
 
-- [ ] **P1 — Invoicing / expense tracker** (`invoice-expense-app`): clients, invoices, expenses; mirrors `checkovara`'s private-model pattern.
-- [ ] **P2 — Kanban board** (`kanban-app`): boards, columns, cards, team assignment; complements `versatile-project-management-app`.
-- [ ] **P2 — Appointment scheduling app** (`scheduling-app`): services, availability, booked slots; reusable booking UX for clinic/salon variants.
-- [ ] **P2 — Inventory / stock manager** (`inventory-app`): items, stock counts, low-stock alerts as demo state.
-- [ ] **P3 — Habit tracker** (`habit-tracker-app`): habits, streaks, daily check-in views.
-- [ ] **P3 — Notes app** (`notes-app`): notebooks, tags, search.
+- [x] **P1 — Invoicing / expense tracker** (`invoice-expense-app`): clients, invoices, expenses; mirrors `checkovara`'s private-model pattern. — ✅ [implemented](./invoice-expense-app/), 2026-12-03.
+- [x] **P2 — Kanban board** (`kanban-app`): boards, columns, cards, team assignment; complements `versatile-project-management-app`. — ✅ [implemented](./kanban-app/), 2026-12-03.
+- [x] **P2 — Appointment scheduling app** (`scheduling-app`): services, availability, appointment requests with duplicate checks; reusable request UX for clinic/salon variants. — ✅ [implemented](./scheduling-app/), 2026-12-03.
+- [x] **P2 — Inventory / stock manager** (`inventory-app`): items, stock counts, low-stock alerts as demo state. — ✅ [implemented](./inventory-app/), 2026-12-03.
+- [x] **P3 — Habit tracker** (`habit-tracker-app`): habits, streaks, daily check-in views. — ✅ [implemented](./habit-tracker-app/), 2026-12-03.
+- [x] **P3 — Notes app** (`notes-app`): notebooks, tags, search. — ✅ [implemented](./notes-app/), 2026-12-03.
 
 ---
 
-## 2. Categories of sites not covered yet
+## 2. Category coverage
 
-What the 32 current entries already cover (do **not** duplicate — we already have 3× pulsefit
+What the 55 current entries already cover (do **not** duplicate — we already have 3× pulsefit
 and 2× restaurant variants):
 
 | Covered category | Existing templates |
@@ -109,28 +110,43 @@ and 2× restaurant variants):
 | Education (courses) | `skillforge-academy` |
 | Portfolio / studio (5) | `juno-park`, `maya-torres`, `lotka`, `Monograph-Atelier`, `demo-repository` |
 | Business apps | `versatile-project-management-app`, `checkovara` |
-| Canonical scaffolds | `Boiler-plate`, `Joorchin-Template` |
+| Events & weddings | `wedding-event-planner` |
+| Media & publishing | `news-magazine`, `podcast-website` |
+| Nonprofit & community | `nonprofit-charity` |
+| Workspace & coworking | `coworking-space` |
+| Home services | `home-services-cleaning` |
+| Veterinary care | `vet-clinic` |
+| Arts education | `music-dance-school` |
+| Photography booking | `photo-studio-booking` |
+| Jobs & recruitment | `job-board` |
+| Kids & family | `kindergarten-website` |
+| Sports & leisure | `sports-club` |
+| Yoga & pilates | `yoga-studio` |
+| Niche retail | `furniture-decor-store`, `jewelry-store`, `electronics-store`, `book-store`, `toys-store` |
+| Additional productivity apps | `invoice-expense-app`, `kanban-app`, `scheduling-app`, `inventory-app`, `habit-tracker-app`, `notes-app` |
+| Canonical scaffold | `Boiler-plate` |
 
-Not covered — fill these before adding more variants of covered categories:
+Previously uncovered categories — the remaining templates are now implemented as bilingual, SDK-ready demos.
+Destination configuration and real persistence still require owner acceptance; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
 
-| Missing category | Status | First template idea (from §1) | Joorchin features to showcase |
+| Category | Status | Template idea (from §1) | Joorchin features showcased |
 | --- | --- | --- | --- |
 | Health & medical | ✅ [clinic-website](clinic-website/) | — | visit requests, doctor/team pages |
 | Travel & hospitality | ✅ [hotel-boutique-stay](hotel-boutique-stay/) (hotel), [travel-tour-operator](travel-tour-operator/) (tours) | — | booking requests, rich galleries |
 | Professional services (legal, accounting, insurance) | ✅ [law-firm-website](law-firm-website/) (legal) | next: accounting/insurance | consultation inquiries, team pages |
 | Automotive **services** (garage/repair) | ✅ [auto-service-garage](auto-service-garage/) | — | appointment requests, repair-process explainer |
-| Media & publishing (news, blog, podcast) | ❌ none | News / magazine | newsletter SDK, article models |
-| Events & weddings | ❌ none | Wedding planner | portfolio + package inquiries |
-| Nonprofit & community | ❌ none | NGO / charity | volunteer sign-ups, campaigns |
-| Workspace (coworking) | ❌ none | Coworking space | membership + tour requests |
-| Trades & home services | ❌ none | Cleaning / plumbing | quote requests, service areas |
-| Arts education (music, dance) | ❌ none | Music/dance school | trial-lesson requests |
-| Jobs & recruitment | ❌ none | Job board | application inquiries |
-| Kids & family | ❌ none | Kindergarten | enrollment inquiries |
-| Sports & leisure clubs | ❌ none | Sports club | membership, fixtures |
-| Wellness (yoga/pilates) | ⚠️ only gym-style fitness | Yoga studio | class schedule UX |
-| Niche retail (furniture, jewelry, electronics, books, toys) | ⚠️ only fashion/parts/pets/food | Furniture store | `ecommerce` plugin variants |
-| Productivity apps beyond PM/cheques | ⚠️ only 2 apps | Invoicing, kanban | canonical models, permissions |
+| Media & publishing (news, blog, podcast) | ✅ [news-magazine](news-magazine/), [podcast-website](podcast-website/) | News / magazine | newsletter SDK, static articles and author routes |
+| Events & weddings | ✅ [wedding-event-planner](wedding-event-planner/) | Wedding planner | portfolio + package inquiries |
+| Nonprofit & community | ✅ [nonprofit-charity](nonprofit-charity/) | NGO / charity | volunteer sign-ups, campaigns |
+| Workspace (coworking) | ✅ [coworking-space](coworking-space/) | Coworking space | membership + tour requests |
+| Trades & home services | ✅ [home-services-cleaning](home-services-cleaning/) | Cleaning / plumbing | quote requests, service areas |
+| Arts education (music, dance) | ✅ [music-dance-school](music-dance-school/) | Music/dance school | trial-lesson requests |
+| Jobs & recruitment | ✅ [job-board](job-board/) | Job board | application inquiries |
+| Kids & family | ✅ [kindergarten-website](kindergarten-website/) | Kindergarten | enrollment inquiries |
+| Sports & leisure clubs | ✅ [sports-club](sports-club/) | Sports club | membership, fixtures |
+| Wellness (yoga/pilates) | ✅ [yoga-studio](yoga-studio/) | Yoga studio | class schedule UX |
+| Niche retail (furniture, jewelry, electronics, books, toys) | ✅ [furniture-decor-store](furniture-decor-store/), [jewelry-store](jewelry-store/), [electronics-store](electronics-store/), [book-store](book-store/), [toys-store](toys-store/) | Furniture store | `ecommerce` plugin variants |
+| Productivity apps beyond PM/cheques | ✅ [invoice-expense-app](invoice-expense-app/), [kanban-app](kanban-app/), [scheduling-app](scheduling-app/), [inventory-app](inventory-app/), [habit-tracker-app](habit-tracker-app/), [notes-app](notes-app/) | Invoicing, kanban | canonical models, permissions |
 
 ---
 

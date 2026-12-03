@@ -1,0 +1,197 @@
+[
+  {
+    "name": "service",
+    "schemaDefinition": {
+      "label": "Services / خدمات",
+      "description": "Services / خدمات",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Service name / نام خدمت",
+          "description": "Service name / نام خدمت",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "minutes": {
+          "type": "number",
+          "label": "Duration (minutes) / مدت (دقیقه)",
+          "description": "Duration (minutes) / مدت (دقیقه)",
+          "min": 0
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "minutes",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "slot",
+    "schemaDefinition": {
+      "label": "Availability / بازه‌های حضور",
+      "description": "Availability / بازه‌های حضور",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Window label / عنوان بازه",
+          "description": "Window label / عنوان بازه",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "serviceId": {
+          "type": "string",
+          "label": "Service / خدمت",
+          "description": "Service / خدمت",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "label": "Date / تاریخ",
+          "description": "Date / تاریخ",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "time": {
+          "type": "string",
+          "label": "Start time / ساعت شروع",
+          "description": "Start time / ساعت شروع",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "serviceId",
+        "date",
+        "time",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "appointment",
+    "schemaDefinition": {
+      "label": "Appointments / نوبت‌ها",
+      "description": "Appointments / نوبت‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Client name / نام مراجعه‌کننده",
+          "description": "Client name / نام مراجعه‌کننده",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "slotId": {
+          "type": "string",
+          "label": "Window / بازه",
+          "description": "Window / بازه",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "label": "Status / وضعیت",
+          "description": "Status / وضعیت",
+          "maxLength": 254,
+          "minLength": 1,
+          "enum": [
+            "Requested",
+            "Reviewed",
+            "Cancelled"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "slotId",
+        "email",
+        "status",
+        "language"
+      ]
+    }
+  }
+]

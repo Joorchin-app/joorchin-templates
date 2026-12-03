@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/*
+  Theme: "paper & ink".
+  Warm off-white surfaces, near-black ink, hairline borders instead of shadows,
+  and muted earth tones used only where colour carries meaning (overdue, done,
+  priority). No brand colour — primary actions are ink.
+*/
+@theme {
+  /* Warm neutrals replace Tailwind's cool slate. */
+  --color-slate-50: #f7f6f3;
+  --color-slate-100: #efeeea;
+  --color-slate-200: #e4e2dd;
+  --color-slate-300: #d3d1cb;
+  --color-slate-400: #a5a39c;
+  --color-slate-500: #7a7871;
+  --color-slate-600: #5e5c56;
+  --color-slate-700: #46443f;
+  --color-slate-800: #2e2d2a;
+  --color-slate-900: #171715;
+  --color-slate-950: #0d0d0c;
+
+  /* Selection, focus and primary actions are ink — deliberately colourless. */
+  --color-indigo-50: #f1f0ec;
+  --color-indigo-100: #e6e4df;
+  --color-indigo-200: #d6d4ce;
+  --color-indigo-300: #bfbdb6;
+  --color-indigo-400: #9a9891;
+  --color-indigo-500: #6e6c66;
+  --color-indigo-600: #171715;
+  --color-indigo-700: #000000;
+  --color-indigo-800: #000000;
+
+  /* Muted brick — danger / overdue */
+  --color-red-50: #f7ede9;
+  --color-red-100: #f1ded8;
+  --color-red-200: #e4c6bd;
+  --color-red-300: #d0a69a;
+  --color-red-400: #bc8375;
+  --color-red-500: #b0472f;
+  --color-red-600: #983b27;
+  --color-red-700: #7c2f1f;
+  --color-red-800: #5e2418;
+
+  /* Terracotta */
+  --color-orange-50: #f8efe9;
+  --color-orange-100: #f2e1d6;
+  --color-orange-200: #e5c9b8;
+  --color-orange-300: #d3a98f;
+  --color-orange-400: #cd9270;
+  --color-orange-500: #c0603a;
+  --color-orange-600: #a5502f;
+  --color-orange-700: #874226;
+  --color-orange-800: #65321c;
+
+  /* Ochre */
+  --color-amber-50: #f7f1e3;
+  --color-amber-100: #f0e5ce;
+  --color-amber-200: #e1d0ac;
+  --color-amber-300: #cdb684;
+  --color-amber-400: #bb9d5f;
+  --color-amber-500: #a97c1f;
+  --color-amber-600: #8f6819;
+  --color-amber-700: #755414;
+  --color-amber-800: #57400f;
+
+  /* Moss — done / success */
+  --color-emerald-50: #edf3ee;
+  --color-emerald-100: #dbe7de;
+  --color-emerald-200: #bcd2c1;
+  --color-emerald-300: #97b5a0;
+  --color-emerald-400: #749a7e;
+  --color-emerald-500: #4f7a57;
+  --color-emerald-600: #436a4b;
+  --color-emerald-700: #37583e;
+  --color-emerald-800: #2a4430;
+
+  /* Sage */
+  --color-teal-50: #ecf2f1;
+  --color-teal-100: #d9e5e3;
+  --color-teal-200: #b8cdc9;
+  --color-teal-300: #94b1ac;
+  --color-teal-400: #749691;
+  --color-teal-500: #5e8b84;
+  --color-teal-600: #4f7871;
+  --color-teal-700: #42635d;
+  --color-teal-800: #334c47;
+
+  /* Dusty blue */
+  --color-blue-50: #edf1f5;
+  --color-blue-100: #dce4eb;
+  --color-blue-200: #becbd6;
+  --color-blue-300: #9aacbd;
+  --color-blue-400: #7b91a7;
+  --color-blue-500: #5b7a99;
+  --color-blue-600: #4c6885;
+  --color-blue-700: #3f566e;
+  --color-blue-800: #314356;
+
+  /* Plum */
+  --color-violet-50: #f2eef3;
+  --color-violet-100: #e6dee8;
+  --color-violet-200: #cfc2d3;
+  --color-violet-300: #b29dba;
+  --color-violet-400: #967da1;
+  --color-violet-500: #7a5f86;
+  --color-violet-600: #684f73;
+  --color-violet-700: #56415f;
+  --color-violet-800: #42334a;
+
+  /* Clay rose */
+  --color-pink-50: #f7eef1;
+  --color-pink-100: #f0dfe5;
+  --color-pink-200: #dfc3cc;
+  --color-pink-300: #c8a1ae;
+  --color-pink-400: #b18294;
+  --color-pink-500: #a8637a;
+  --color-pink-600: #8f5267;
+  --color-pink-700: #754355;
+  --color-pink-800: #5a3442;
+
+  /* Rose (used sparingly) */
+  --color-rose-50: #f7ede9;
+  --color-rose-100: #f1ded8;
+  --color-rose-200: #e4c6bd;
+  --color-rose-500: #b0472f;
+  --color-rose-600: #983b27;
+  --color-rose-700: #7c2f1f;
+
+  /* Tighter corners, quieter shadows. */
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.4375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.625rem;
+
+  --shadow-sm: 0 1px 1px rgb(23 23 21 / 0.04);
+  --shadow-md: 0 2px 6px rgb(23 23 21 / 0.06);
+  --shadow-lg: 0 8px 24px rgb(23 23 21 / 0.08);
+  --shadow-xl: 0 16px 40px rgb(23 23 21 / 0.1);
+  --shadow-2xl: 0 24px 56px rgb(23 23 21 / 0.14);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+button:not(:disabled),
+[role="button"] {
+  cursor: pointer;
+}
+
+/* Figures line up in stat blocks and tables. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin, unobtrusive scrollbars for boards and panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d3d1cb transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #d3d1cb;
+  border-radius: 999px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes slide-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.animate-fade {
+  animation: fade 0.15s ease-out;
+}
+.animate-pop {
+  animation: pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.animate-slide-in {
+  animation: slide-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.animate-slide-left {
+  animation: slide-left 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade,
+  .animate-pop,
+  .animate-slide-in,
+  .animate-slide-left {
+    animation: none;
+  }
+}
+

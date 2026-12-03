@@ -1,5 +1,1 @@
-{
-  "contractVersion": 1,
-  "runtime": "native",
-  "note": "Content contract mirrored from the J-T starter (github.com/tahalahij/J-T). The runtime here is Next.js + PostgreSQL, so models map to Drizzle tables in src/db/schema.ts; labels are bilingual with Persian as the primary language."
-}
+{"contractVersion":1,"runtime":"native","scaffoldRevision":"3a3552ba744cd27890a2d49e7772f9d05207cdb254d89d301296fb0634612528"}

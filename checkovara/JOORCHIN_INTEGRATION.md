@@ -1,0 +1,17 @@
+# checkovara — Joorchin integration
+
+Native website app. Use injected `VITE_APP_ID`; do not reuse a source/staging identity or store credentials in Vite values. `VITE_BASE` controls the deployment base. `JOORCHIN_LOCAL_API_URL` optionally proxies `/api/v1` through the standalone adapter; browser code never contacts localhost directly.
+
+## Provisioning
+Import creates declared models and ingests declared images, not seed rows, plugins or credentials. Empty `src/joorchin-assets.generated.json` is intentional and must be replaced by the importer. Once identity exists, missing/foreign asset mappings are errors (not local-image fallbacks).
+
+## Models
+- `inquiry`: `name`, `message`. Permissions: `{"create": {"public": true}, "read": {}, "update": {}, "delete": {}}`.
+- `cheque`: `direction`, `amount`, `status`, `currency`, `bank`, `number`, `counterparty`, `note`, `issueDate`, `dueDate`. Permissions: `{"create": {"owner": true}, "read": {"owner": true}, "update": {"owner": true}, "delete": {"owner": true}}`.
+
+## Plugins and feature gaps
+- Local financial fallback/seed persistence is removed. The model is private to the app owner, not a verified multi-user sharing policy. The original staging export app ID in the registry is provenance only, not an injected destination identity.
+- The old visitor route importing backoffice commerce/team APIs is replaced by guidance to the platform dashboard; inbox endpoints absent from the canonical SDK are not ported. `/admin`, `/admin/login` and `/notifications/inbox` remain explicit routes, but not a replacement staff console/inbox. Configure auth and push on Joorchin; validate real permissions and notification delivery.
+
+## Acceptance
+Follow `PARITY.md`. Builds and exports do not establish persistence, permissions, plugin setup, transactionality, email delivery or rendered hosted acceptance. No destination app was used in this migration.

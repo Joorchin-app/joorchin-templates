@@ -1,0 +1,16 @@
+import {list} from "./records";
+import {redirect} from "@/site/navigation";
+import {todayISO} from "./dates";
+export async function getWorkspace() {const row=(await list("workspace"))[0]; return row ? {...row,terms:JSON.parse(row.terms)} : null;}
+export async function requireWorkspace() {const w=await getWorkspace();if(!w)redirect("/welcome");return w;}
+export const getMembers=()=>list("member");
+export async function getCurrentMember(members,ownerId) {return members.find(m=>m.id===ownerId) ?? members[0] ?? null;}
+export async function getProjectSummaries() {const [projects,tasks,statuses]=await Promise.all([list("project"),list("task"),list("status")]);return projects.map(p=>{const rows=tasks.filter(t=>t.projectId===p.id);const done=t=>statuses.find(s=>s.id===t.statusId)?.category==="done";return {...p,total:rows.length,done:rows.filter(done).length,overdue:rows.filter(t=>!done(t)&&t.dueDate&&t.dueDate<todayISO()).length,memberIds:[...new Set(rows.map(t=>t.assigneeId).filter(Boolean))]};});}
+export async function getProjectData(id) {const [projects,statuses,labels,tasks,subtasks,comments]=await Promise.all([list("project"),list("status",{projectId:id}),list("label",{projectId:id}),list("task",{projectId:id}),list("subtask"),list("comment")]);const project=projects.find(p=>p.id===id);return project?{project,statuses:statuses.sort((a,b)=>a.position-b.position),labels,tasks:tasks.map(t=>({...t,labelIds:JSON.parse(t.labelIds||"[]"),subtasks:subtasks.filter(s=>s.taskId===t.id),commentCount:comments.filter(c=>c.taskId===t.id).length}))}:null;}
+export async function getCrossTasks() {const [tasks,projects,statuses]=await Promise.all([list("task"),list("project"),list("status")]);return tasks.map(t=>{const p=projects.find(p=>p.id===t.projectId),s=statuses.find(s=>s.id===t.statusId);return {...t,projectName:p?.name,projectIcon:p?.icon,projectColor:p?.color,projectStatus:p?.status,statusName:s?.name,statusColor:s?.color,category:s?.category};});}
+export async function getRecentActivity(limit=12,projectId) {const rows=await list("activity",projectId?{projectId}:{});return rows.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).slice(0,limit);}
+export const getTaskComments=taskId=>list("comment",{taskId});
+export const getTaskActivity=taskId=>list("activity",{taskId});
+export async function getMemberStats() {const [members,tasks]=await Promise.all([getMembers(),getCrossTasks()]);return Object.fromEntries(members.map(m=>{const rows=tasks.filter(t=>t.assigneeId===m.id);return [m.id,{open:rows.filter(t=>t.category!=="done").length,done:rows.filter(t=>t.category==="done").length,overdue:rows.filter(t=>t.category!=="done"&&t.dueDate&&t.dueDate<todayISO()).length}];}));}
+export async function searchEverything(q) {const [projects,tasks]=await Promise.all([getProjectSummaries(),getCrossTasks()]);const match=x=>String(x.name??x.title).toLowerCase().includes(q.toLowerCase());return {projects:projects.filter(match),tasks:tasks.filter(match)};}
+

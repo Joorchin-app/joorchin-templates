@@ -1,0 +1,35 @@
+{
+  "coaches_jpg": {
+    "file": "public/images/coaches.jpg"
+  },
+  "entrance_jpg": {
+    "file": "public/images/entrance.jpg"
+  },
+  "floor_detail_jpg": {
+    "file": "public/images/floor-detail.jpg"
+  },
+  "hero_floor_jpg": {
+    "file": "public/images/hero-floor.jpg"
+  },
+  "prog_conditioning_jpg": {
+    "file": "public/images/prog-conditioning.jpg"
+  },
+  "prog_hypertrophy_jpg": {
+    "file": "public/images/prog-hypertrophy.jpg"
+  },
+  "prog_olympic_jpg": {
+    "file": "public/images/prog-olympic.jpg"
+  },
+  "prog_recovery_jpg": {
+    "file": "public/images/prog-recovery.jpg"
+  },
+  "prog_strength_jpg": {
+    "file": "public/images/prog-strength.jpg"
+  },
+  "proof_jpg": {
+    "file": "public/images/proof.jpg"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

@@ -1,20 +1,59 @@
 {
-  "hero-training": { "file": "public/images/hero-training.webp" },
-  "booking-kettlebell": { "file": "public/images/booking-kettlebell.webp" },
-  "class-burn45": { "file": "public/images/class-burn45.webp" },
-  "class-boxburn": { "file": "public/images/class-boxburn.webp" },
-  "class-powerflow": { "file": "public/images/class-powerflow.webp" },
-  "class-restore": { "file": "public/images/class-restore.webp" },
-  "class-liftlab": { "file": "public/images/class-liftlab.webp" },
-  "class-ironhour": { "file": "public/images/class-ironhour.webp" },
-  "trainer-marcus": { "file": "public/images/trainer-marcus.webp" },
-  "trainer-jade": { "file": "public/images/trainer-jade.webp" },
-  "trainer-kai": { "file": "public/images/trainer-kai.webp" },
-  "trainer-sofia": { "file": "public/images/trainer-sofia.webp" },
-  "story-daniel-before": { "file": "public/images/story-daniel-before.webp" },
-  "story-daniel-after": { "file": "public/images/story-daniel-after.webp" },
-  "story-sasha-before": { "file": "public/images/story-sasha-before.webp" },
-  "story-sasha-after": { "file": "public/images/story-sasha-after.webp" },
-  "story-linda-before": { "file": "public/images/story-linda-before.webp" },
-  "story-linda-after": { "file": "public/images/story-linda-after.webp" }
+  "hero-training": {
+    "file": "public/images/hero-training.webp"
+  },
+  "booking-kettlebell": {
+    "file": "public/images/booking-kettlebell.webp"
+  },
+  "class-burn45": {
+    "file": "public/images/class-burn45.webp"
+  },
+  "class-boxburn": {
+    "file": "public/images/class-boxburn.webp"
+  },
+  "class-powerflow": {
+    "file": "public/images/class-powerflow.webp"
+  },
+  "class-restore": {
+    "file": "public/images/class-restore.webp"
+  },
+  "class-liftlab": {
+    "file": "public/images/class-liftlab.webp"
+  },
+  "class-ironhour": {
+    "file": "public/images/class-ironhour.webp"
+  },
+  "trainer-marcus": {
+    "file": "public/images/trainer-marcus.webp"
+  },
+  "trainer-jade": {
+    "file": "public/images/trainer-jade.webp"
+  },
+  "trainer-kai": {
+    "file": "public/images/trainer-kai.webp"
+  },
+  "trainer-sofia": {
+    "file": "public/images/trainer-sofia.webp"
+  },
+  "story-daniel-before": {
+    "file": "public/images/story-daniel-before.webp"
+  },
+  "story-daniel-after": {
+    "file": "public/images/story-daniel-after.webp"
+  },
+  "story-sasha-before": {
+    "file": "public/images/story-sasha-before.webp"
+  },
+  "story-sasha-after": {
+    "file": "public/images/story-sasha-after.webp"
+  },
+  "story-linda-before": {
+    "file": "public/images/story-linda-before.webp"
+  },
+  "story-linda-after": {
+    "file": "public/images/story-linda-after.webp"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
 }

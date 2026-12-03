@@ -1,0 +1,29 @@
+{
+  "images_hero_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_machines_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_roastery_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_design_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_beans_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_beans_grid_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cafe_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_training_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

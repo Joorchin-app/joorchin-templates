@@ -1,6 +1,27 @@
 # Joorchin templates
 
-Each project lives in its own directory at the repository root. See the project’s files for its setup and dependencies.
+Each project lives in its own directory at the repository root. All 27 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+
+## Running and validating templates
+
+```sh
+cd <template>
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm dev --host 0.0.0.0
+pnpm test
+pnpm build
+pnpm export:joorchin
+pnpm export:bundle
+```
+
+Repository-wide contract checks (after installing `Boiler-plate` dependencies):
+
+```sh
+node scripts/check-templates.mjs
+node --test tests/template-migrations.test.mjs
+```
+
+See [MIGRATION_REPORT.md](MIGRATION_REPORT.md), [PARITY.md](PARITY.md), and [PORT_INVENTORY.md](PORT_INVENTORY.md). Runtime migration does not mean every business feature is production-ready: unsupported simulated checkout, bookings and enrollments are explicitly unavailable pending real integration. Per-app documents list exact setup gaps.
 
 The source default-branch commits are retained in the history of `main`. Additional source branches are under
 `source/<repository>/<branch>` and source tags are under `source/<repository>/<tag>`.

@@ -1,0 +1,535 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "\u062f\u0631\u062e\u0648\u0627\u0633\u062a\u200c\u0647\u0627",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "\u0646\u0627\u0645",
+          "description": "\u0646\u0627\u0645 \u0627\u0631\u0633\u0627\u0644\u200c\u06a9\u0646\u0646\u062f\u0647 \u067e\u06cc\u0627\u0645"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "\u067e\u06cc\u0627\u0645",
+          "description": "\u0645\u062a\u0646 \u062f\u0631\u062e\u0648\u0627\u0633\u062a \u0627\u0631\u0633\u0627\u0644\u200c\u06a9\u0646\u0646\u062f\u0647"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "description": "\u067e\u06cc\u0627\u0645\u200c\u0647\u0627\u06cc \u062b\u0628\u062a\u200c\u0634\u062f\u0647 \u0627\u0632 \u0641\u0631\u0645 \u062a\u0645\u0627\u0633 \u0633\u0627\u06cc\u062a"
+    }
+  },
+  {
+    "name": "workspace",
+    "schemaDefinition": {
+      "label": "Workspace",
+      "description": "Private workspace records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "label": "name",
+          "description": "name value in the workspace",
+          "maxLength": 6000
+        },
+        "industry": {
+          "type": "string",
+          "label": "industry",
+          "description": "industry value in the workspace",
+          "maxLength": 6000
+        },
+        "terms": {
+          "type": "string",
+          "label": "terms",
+          "description": "terms value in the workspace",
+          "maxLength": 6000
+        },
+        "ownerId": {
+          "type": "string",
+          "label": "ownerId",
+          "description": "ownerId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "member"
+        }
+      }
+    }
+  },
+  {
+    "name": "member",
+    "schemaDefinition": {
+      "label": "Member",
+      "description": "Private member records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "label": "name",
+          "description": "name value in the workspace",
+          "maxLength": 6000
+        },
+        "email": {
+          "type": "string",
+          "label": "email",
+          "description": "email value in the workspace",
+          "maxLength": 6000
+        },
+        "title": {
+          "type": "string",
+          "label": "title",
+          "description": "title value in the workspace",
+          "maxLength": 6000
+        },
+        "color": {
+          "type": "string",
+          "label": "color",
+          "description": "color value in the workspace",
+          "maxLength": 6000
+        }
+      }
+    }
+  },
+  {
+    "name": "project",
+    "schemaDefinition": {
+      "label": "Project",
+      "description": "Private project records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "label": "name",
+          "description": "name value in the workspace",
+          "maxLength": 6000
+        },
+        "description": {
+          "type": "string",
+          "label": "description",
+          "description": "description value in the workspace",
+          "maxLength": 6000
+        },
+        "color": {
+          "type": "string",
+          "label": "color",
+          "description": "color value in the workspace",
+          "maxLength": 6000
+        },
+        "icon": {
+          "type": "string",
+          "label": "icon",
+          "description": "icon value in the workspace",
+          "maxLength": 6000
+        },
+        "status": {
+          "type": "string",
+          "label": "status",
+          "description": "status value in the workspace",
+          "maxLength": 6000
+        },
+        "template": {
+          "type": "string",
+          "label": "template",
+          "description": "template value in the workspace",
+          "maxLength": 6000
+        },
+        "startDate": {
+          "type": "string",
+          "label": "startDate",
+          "description": "startDate value in the workspace",
+          "maxLength": 6000
+        },
+        "dueDate": {
+          "type": "string",
+          "label": "dueDate",
+          "description": "dueDate value in the workspace",
+          "maxLength": 6000
+        },
+        "ownerId": {
+          "type": "string",
+          "label": "ownerId",
+          "description": "ownerId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "member"
+        }
+      }
+    }
+  },
+  {
+    "name": "status",
+    "schemaDefinition": {
+      "label": "Status",
+      "description": "Private status records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "label": "projectId",
+          "description": "projectId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "project"
+        },
+        "name": {
+          "type": "string",
+          "label": "name",
+          "description": "name value in the workspace",
+          "maxLength": 6000
+        },
+        "color": {
+          "type": "string",
+          "label": "color",
+          "description": "color value in the workspace",
+          "maxLength": 6000
+        },
+        "category": {
+          "type": "string",
+          "label": "category",
+          "description": "category value in the workspace",
+          "maxLength": 6000
+        },
+        "position": {
+          "type": "number",
+          "label": "position",
+          "description": "position value in the workspace"
+        }
+      }
+    }
+  },
+  {
+    "name": "label",
+    "schemaDefinition": {
+      "label": "Label",
+      "description": "Private label records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "label": "projectId",
+          "description": "projectId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "project"
+        },
+        "name": {
+          "type": "string",
+          "label": "name",
+          "description": "name value in the workspace",
+          "maxLength": 6000
+        },
+        "color": {
+          "type": "string",
+          "label": "color",
+          "description": "color value in the workspace",
+          "maxLength": 6000
+        }
+      }
+    }
+  },
+  {
+    "name": "task",
+    "schemaDefinition": {
+      "label": "Task",
+      "description": "Private task records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "label": "projectId",
+          "description": "projectId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "project"
+        },
+        "statusId": {
+          "type": "string",
+          "label": "statusId",
+          "description": "statusId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "status"
+        },
+        "title": {
+          "type": "string",
+          "label": "title",
+          "description": "title value in the workspace",
+          "maxLength": 6000
+        },
+        "description": {
+          "type": "string",
+          "label": "description",
+          "description": "description value in the workspace",
+          "maxLength": 6000
+        },
+        "priority": {
+          "type": "string",
+          "label": "priority",
+          "description": "priority value in the workspace",
+          "maxLength": 6000
+        },
+        "assigneeId": {
+          "type": "string",
+          "label": "assigneeId",
+          "description": "assigneeId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "member"
+        },
+        "startDate": {
+          "type": "string",
+          "label": "startDate",
+          "description": "startDate value in the workspace",
+          "maxLength": 6000
+        },
+        "dueDate": {
+          "type": "string",
+          "label": "dueDate",
+          "description": "dueDate value in the workspace",
+          "maxLength": 6000
+        },
+        "position": {
+          "type": "number",
+          "label": "position",
+          "description": "position value in the workspace"
+        },
+        "completedAt": {
+          "type": "string",
+          "label": "completedAt",
+          "description": "completedAt value in the workspace",
+          "maxLength": 6000
+        },
+        "labelIds": {
+          "type": "string",
+          "label": "labelIds",
+          "description": "labelIds value in the workspace",
+          "maxLength": 6000
+        }
+      }
+    }
+  },
+  {
+    "name": "subtask",
+    "schemaDefinition": {
+      "label": "Subtask",
+      "description": "Private subtask records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "label": "taskId",
+          "description": "taskId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "task"
+        },
+        "title": {
+          "type": "string",
+          "label": "title",
+          "description": "title value in the workspace",
+          "maxLength": 6000
+        },
+        "done": {
+          "type": "boolean",
+          "label": "done",
+          "description": "done value in the workspace"
+        },
+        "position": {
+          "type": "number",
+          "label": "position",
+          "description": "position value in the workspace"
+        }
+      }
+    }
+  },
+  {
+    "name": "comment",
+    "schemaDefinition": {
+      "label": "Comment",
+      "description": "Private comment records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "label": "taskId",
+          "description": "taskId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "task"
+        },
+        "authorId": {
+          "type": "string",
+          "label": "authorId",
+          "description": "authorId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "member"
+        },
+        "body": {
+          "type": "string",
+          "label": "body",
+          "description": "body value in the workspace",
+          "maxLength": 6000
+        }
+      }
+    }
+  },
+  {
+    "name": "activity",
+    "schemaDefinition": {
+      "label": "Activity",
+      "description": "Private activity records for the app owner. Shared team authority requires a separately designed role policy.",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "label": "projectId",
+          "description": "projectId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "project"
+        },
+        "taskId": {
+          "type": "string",
+          "label": "taskId",
+          "description": "taskId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "task"
+        },
+        "actorId": {
+          "type": "string",
+          "label": "actorId",
+          "description": "actorId value in the workspace",
+          "maxLength": 6000,
+          "relationTarget": "member"
+        },
+        "message": {
+          "type": "string",
+          "label": "message",
+          "description": "message value in the workspace",
+          "maxLength": 6000
+        }
+      }
+    }
+  }
+]

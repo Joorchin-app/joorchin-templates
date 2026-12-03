@@ -1,11 +1,64 @@
 [
   {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "description": "اطلاعات ارسالی بازدیدکننده؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام",
+          "description": "مقدار name ارسالی از فرم وب‌سایت"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "label": "ایمیل",
+          "description": "مقدار email ارسالی از فرم وب‌سایت"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تلفن",
+          "description": "مقدار phone ارسالی از فرم وب‌سایت"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "مقدار message ارسالی از فرم وب‌سایت"
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 6000,
+          "label": "جزئیات",
+          "description": "مقدار details ارسالی از فرم وب‌سایت"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ]
+    }
+  },
+  {
     "name": "enrollment",
     "schemaDefinition": {
       "label": "ثبت‌نام‌ها",
       "description": "ثبت‌نام هر دانشجو در یک دوره، به همراه درصد پیشرفت او",
       "permissions": {
-        "create": { "public": true },
+        "create": {
+          "public": true
+        },
         "read": {},
         "update": {},
         "delete": {}
@@ -31,7 +84,10 @@
           "description": "عددی از ۰ تا ۱۰۰ که سهم درس‌های تمام‌شده را نشان می‌دهد"
         }
       },
-      "required": ["student_name", "course_slug"]
+      "required": [
+        "student_name",
+        "course_slug"
+      ]
     }
   },
   {
@@ -40,7 +96,9 @@
       "label": "نظرهای دوره‌ها",
       "description": "نظر و امتیازی که دانشجو بعد از گذراندن یک دوره می‌نویسد",
       "permissions": {
-        "create": { "public": true },
+        "create": {
+          "public": true
+        },
         "read": {},
         "update": {},
         "delete": {}
@@ -73,7 +131,11 @@
           "description": "تجربهٔ دانشجو از دوره"
         }
       },
-      "required": ["student_name", "course_slug", "rating"]
+      "required": [
+        "student_name",
+        "course_slug",
+        "rating"
+      ]
     }
   },
   {
@@ -82,7 +144,9 @@
       "label": "مشترکان خبرنامه",
       "description": "نشانی ایمیل کسانی که عضو خبرنامه شده‌اند",
       "permissions": {
-        "create": { "public": true },
+        "create": {
+          "public": true
+        },
         "read": {},
         "update": {},
         "delete": {}
@@ -101,7 +165,41 @@
           "description": "زبان انتخابی مشترک برای دریافت خبرنامه: en یا fa"
         }
       },
-      "required": ["email"]
+      "required": [
+        "email"
+      ]
+    }
+  },
+  {
+    "name": "subscriber",
+    "schemaDefinition": {
+      "label": "خبرنامه",
+      "description": "اطلاعات ارسالی بازدیدکننده؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "label": "ایمیل",
+          "description": "مقدار email ارسالی از فرم وب‌سایت"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "منبع",
+          "description": "مقدار source ارسالی از فرم وب‌سایت"
+        }
+      },
+      "required": [
+        "email"
+      ]
     }
   }
 ]

@@ -1,12 +1,35 @@
 {
-  "hero": { "file": "public/images/hero.jpg" },
-  "path_web": { "file": "public/images/path-web.jpg" },
-  "path_data": { "file": "public/images/path-data.jpg" },
-  "path_ux": { "file": "public/images/path-ux.jpg" },
-  "course_html_css": { "file": "public/images/course-html-css.jpg" },
-  "course_javascript": { "file": "public/images/course-javascript.jpg" },
-  "course_python": { "file": "public/images/course-python.jpg" },
-  "course_sql": { "file": "public/images/course-sql.jpg" },
-  "course_ux": { "file": "public/images/course-ux.jpg" },
-  "course_figma": { "file": "public/images/course-figma.jpg" }
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "path_web": {
+    "file": "public/images/path-web.jpg"
+  },
+  "path_data": {
+    "file": "public/images/path-data.jpg"
+  },
+  "path_ux": {
+    "file": "public/images/path-ux.jpg"
+  },
+  "course_html_css": {
+    "file": "public/images/course-html-css.jpg"
+  },
+  "course_javascript": {
+    "file": "public/images/course-javascript.jpg"
+  },
+  "course_python": {
+    "file": "public/images/course-python.jpg"
+  },
+  "course_sql": {
+    "file": "public/images/course-sql.jpg"
+  },
+  "course_ux": {
+    "file": "public/images/course-ux.jpg"
+  },
+  "course_figma": {
+    "file": "public/images/course-figma.jpg"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
 }

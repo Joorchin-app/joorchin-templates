@@ -1,0 +1,35 @@
+{
+  "class_hiit_jpg": {
+    "file": "public/images/class-hiit.jpg"
+  },
+  "class_strength_jpg": {
+    "file": "public/images/class-strength.jpg"
+  },
+  "class_yoga_jpg": {
+    "file": "public/images/class-yoga.jpg"
+  },
+  "coach_darnell_jpg": {
+    "file": "public/images/coach-darnell.jpg"
+  },
+  "coach_lena_jpg": {
+    "file": "public/images/coach-lena.jpg"
+  },
+  "coach_maya_jpg": {
+    "file": "public/images/coach-maya.jpg"
+  },
+  "hero_jpg": {
+    "file": "public/images/hero.jpg"
+  },
+  "story_elena_jpg": {
+    "file": "public/images/story-elena.jpg"
+  },
+  "story_marcus_jpg": {
+    "file": "public/images/story-marcus.jpg"
+  },
+  "story_priya_jpg": {
+    "file": "public/images/story-priya.jpg"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

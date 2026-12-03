@@ -1,3 +1,5 @@
+import PortSiteMetadata from "@/components/PortSiteMetadata.jsx";
+import PortSetupNotice from "@/components/PortSetupNotice.jsx";
 /**
  * اسکلت اپ چکوارا — هدر شیشه‌ای چسبان با نشانگر متحرک، نوار پایین موبایل با
  * دکمهٔ شناور «چک جدید»، پابرگ برند و گذار نرم بین صفحات.
@@ -45,7 +47,7 @@ function useIsActive() {
   return (item) => (item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`));
 }
 
-export default function Layout({ children }) {
+function SiteLayout({ children }) {
   const location = useLocation();
   const scrolled = useScrolled();
   const isActive = useIsActive();
@@ -264,3 +266,5 @@ export default function Layout({ children }) {
     </MotionConfig>
   );
 }
+
+export default function Layout({children}) {return <><PortSiteMetadata/><PortSetupNotice/><SiteLayout>{children}</SiteLayout></>; }

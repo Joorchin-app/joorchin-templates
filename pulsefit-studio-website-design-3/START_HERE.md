@@ -6,6 +6,8 @@ application. If your builder cannot edit/use this repository, stop and report
 that limitation; do not substitute its built-in template.
 
 1. Read `README.md`, `docs/REPOSITORY_CONTRACT.md`, `JOORCHIN_INTEGRATION.md`.
+   If you were given another repository to port or migrate, also follow `docs/PORTING.md`
+   (skill: `.claude/skills/port-to-joorchin`).
 2. Keep platform files byte-for-byte unchanged. Their generated hashes are in
    `joorchin/contracts/native-scaffold.json`. This includes `src/App.jsx`,
    `src/main.jsx`, Vite/build entries, delivered SDK files, platform components,

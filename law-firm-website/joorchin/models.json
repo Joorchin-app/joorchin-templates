@@ -1,0 +1,65 @@
+[
+  {
+    "name": "consultationrequest",
+    "schemaDefinition": {
+      "label": "درخواست‌های مشاوره مؤسسه اندیشه",
+      "description": "درخواست‌های جلسه مشاوره؛ تا تأیید دفتر، وقت قطعی محسوب نمی‌شود و رابطه وکالت-موکل با قرارداد برقرار می‌شود. اطلاعات تماس خصوصی است.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام درخواست‌کننده مشاوره"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "label": "شماره تماس",
+          "description": "شماره تماس برای هماهنگی و تأیید وقت"
+        },
+        "practiceArea": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "label": "حوزه حقوقی",
+          "description": "حوزه موردنظر برای مشاوره"
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "label": "تاریخ دلخواه",
+          "description": "تاریخ دلخواه جلسه، میلادی"
+        },
+        "preferredTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "label": "ساعت دلخواه",
+          "description": "بازه ساعت دلخواه جلسه"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "خلاصه موضوع",
+          "description": "توضیح کوتاه دلخواه درباره موضوع (اختیاری)"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 2,
+          "label": "زبان",
+          "description": "زبان بازدیدکننده هنگام ثبت درخواست"
+        }
+      },
+      "required": ["name", "phone", "practiceArea", "preferredDate", "preferredTime"]
+    }
+  }
+]

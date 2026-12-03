@@ -44,11 +44,11 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "fitness-coach-website-development",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "fitness-coach-website-development",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
     {
       "path": "gym-website-with-sdk-integration",
       "framework": "react-vite",
@@ -74,11 +74,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "lotka",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "law-firm-website",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "lotka",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "lotka-fresh-food-store",
     "framework": "react-vite",
@@ -134,11 +139,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "terra-and-thread",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "terra-and-thread",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "travel-tour-operator",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "versatile-project-management-app",
     "framework": "react-vite",

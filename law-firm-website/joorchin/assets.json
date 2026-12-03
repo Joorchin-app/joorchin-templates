@@ -1,0 +1,6 @@
+{
+  "hero": { "file": "public/images/hero.jpg" },
+  "meeting": { "file": "public/images/meeting.jpg" },
+  "desk": { "file": "public/images/desk.jpg" },
+  "library": { "file": "public/images/library.jpg" }
+}

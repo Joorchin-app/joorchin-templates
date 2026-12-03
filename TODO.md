@@ -54,8 +54,8 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 
 - [x] **P1 — Hotel / boutique stay** — ✅ **done:** [hotel-boutique-stay](hotel-boutique-stay/) (2026-12-03) — bilingual EN/FA, stay requests via `stayrequest` model.
 - [ ] **P1 — Medical / dental clinic** — ✅ **done:** [clinic-website](clinic-website/) (2026-12-03) — bilingual EN/FA, visit requests via `visitrequest` model.
-- [ ] **P1 — Travel agency / tour operator** (`travel-tour-operator`): tour packages, itineraries, inquiry + booking request. Fills travel & hospitality.
-- [ ] **P1 — Law firm / professional practice** (`law-firm-website`): practice areas, team, consultations via inquiry model. Fills professional services.
+- [ ] **P1 — Travel agency / tour operator** — ✅ **done:** [travel-tour-operator](travel-tour-operator/) (2026-12-03) — bilingual EN/FA, tour booking requests via `bookingrequest` model.
+- [ ] **P1 — Law firm / professional practice** — ✅ **done:** [law-firm-website](law-firm-website/) (2026-12-03) — bilingual EN/FA, consultation requests via `consultationrequest` model.
 - [ ] **P1 — Auto repair garage / service center** (`auto-service-garage`): services & pricing, appointment slots, status-of-repair explainer. Distinct from the car-*parts* shop; fills automotive services.
 - [ ] **P2 — Wedding & event planner** (`wedding-event-planner`): services, portfolio gallery, package inquiry. Fills events.
 - [ ] **P2 — News / magazine** (`news-magazine`): articles, categories, author pages, newsletter via the delivered SDK. Fills media & publishing.
@@ -112,8 +112,8 @@ Not covered — fill these before adding more variants of covered categories:
 | Missing category | Status | First template idea (from §1) | Joorchin features to showcase |
 | --- | --- | --- | --- |
 | Health & medical | ✅ [clinic-website](clinic-website/) | — | visit requests, doctor/team pages |
-| Travel & hospitality | ✅ [hotel-boutique-stay](hotel-boutique-stay/) (hotel) | next: tour operator | booking requests, rich galleries |
-| Professional services (legal, accounting, insurance) | ❌ none | Law firm | consultation inquiries, team pages |
+| Travel & hospitality | ✅ [hotel-boutique-stay](hotel-boutique-stay/) (hotel), [travel-tour-operator](travel-tour-operator/) (tours) | — | booking requests, rich galleries |
+| Professional services (legal, accounting, insurance) | ✅ [law-firm-website](law-firm-website/) (legal) | next: accounting/insurance | consultation inquiries, team pages |
 | Automotive **services** (garage/repair) | ❌ none (only a parts *shop*) | Auto service garage | appointment requests |
 | Media & publishing (news, blog, podcast) | ❌ none | News / magazine | newsletter SDK, article models |
 | Events & weddings | ❌ none | Wedding planner | portfolio + package inquiries |

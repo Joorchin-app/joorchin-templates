@@ -275,6 +275,16 @@
     "joorchinAppId": null
   },
   {
+    "path": "accounting-firm",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "insurance-agency",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
     "path": "outdoor-gear-store",
     "framework": "react-vite",
     "joorchinAppId": null

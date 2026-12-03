@@ -34,20 +34,25 @@ Every template in this repository ships bilingual English / Farsi content, follo
       `cd Boiler-plate && pnpm install --frozen-lockfile --ignore-scripts`, then
       `node scripts/check-templates.mjs` and `node --test tests/template-migrations.test.mjs`
       from the repo root. (The check imports `ajv` from Boiler-plate's dependencies, so the
-      install step is required first.) Last passed 2026-12-03 for 65 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
-- [x] Current state: all 65 entries in [templates.json](templates.json) are `framework: "react-vite"`
+      install step is required first.) Last passed 2026-12-03 for 67 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+- [x] Current state: all 67 entries in [templates.json](templates.json) are `framework: "react-vite"`
       and [PARITY.md](PARITY.md) reports the 16 non-native apps migrated onto the scaffold.
       No app is currently *not* based on `Boiler-plate`.
 - [x] Audit remains green (standing rule): if a template drifts (missing `joorchin/project.json`, edited protected
       scaffold files, hash mismatch), it fails the audit above — fix or revert it before adding
       anything new. `Boiler-plate` is the canonical reference, not a user-facing template. The stale
       `Joorchin-Template` entry was removed because that directory does not exist in this checkout.
+- [x] Scaffold refresh (2026-12-03): `Boiler-plate` moved to native scaffold revision `031f35a1…`
+      (delivered SDK 4.0.27 / site SDK 0.2.28, ecommerce collections). All 54 derived templates were
+      still pinned to `3a3552ba…`, so the audit was red; their protected SDK/runtime files,
+      `joorchin/contracts/native-scaffold.json` and `joorchin/project.json` were refreshed byte-for-byte
+      from `Boiler-plate`, and every template's `pnpm test` + `pnpm build` was re-run.
 
 ---
 
 ## 1. New templates — delivered backlog
 
-All 24 previously open ideas below are now implemented (see [delivery details](TEMPLATE_DELIVERY.md)).
+All 24 previously open ideas below — plus the accounting/insurance follow-up — are now implemented (see [delivery details](TEMPLATE_DELIVERY.md)).
 Each fills an uncovered category (see §2), is a fresh directory based on `Boiler-plate`,
 and gets a `templates.json` entry. Priority: **P1** = highest demand / best platform showcase.
 
@@ -57,6 +62,7 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 - [x] **P1 — Medical / dental clinic** — ✅ **done:** [clinic-website](clinic-website/) (2026-12-03) — bilingual EN/FA, visit requests via `visitrequest` model.
 - [x] **P1 — Travel agency / tour operator** — ✅ **done:** [travel-tour-operator](travel-tour-operator/) (2026-12-03) — bilingual EN/FA, tour booking requests via `bookingrequest` model.
 - [x] **P1 — Law firm / professional practice** — ✅ **done:** [law-firm-website](law-firm-website/) (2026-12-03) — bilingual EN/FA, consultation requests via `consultationrequest` model.
+- [x] **P1 — Accounting & insurance (professional services, follow-up)** — ✅ **done:** [accounting-firm](accounting-firm/) and [insurance-agency](insurance-agency/) (2026-12-03) — bilingual EN/FA, introductory-call requests via `engagementrequest` and coverage-review requests via `coveragerequest`; sample packages, process, team and FAQ sections; no quotes, binders or advice claimed.
 - [x] **P1 — Auto repair garage / service center** — ✅ **done:** [auto-service-garage](auto-service-garage/) (2026-12-03) — bilingual EN/FA, sample service pricing, preferred arrival windows via private `servicerequest` inquiries, explanatory repair journey (not live status).
 - [x] **P2 — Wedding & event planner** (`wedding-event-planner`): services, portfolio gallery, package inquiry. Fills events. — ✅ [implemented](./wedding-event-planner/), 2026-12-03.
 - [x] **P2 — News / magazine** (`news-magazine`): articles, categories, author pages, newsletter via the delivered SDK. Fills media & publishing. — ✅ [implemented](./news-magazine/), 2026-12-03.
@@ -103,7 +109,7 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 
 ## 2. Category coverage
 
-What the 65 current entries already cover (do **not** duplicate — we already have 3× pulsefit
+What the 67 current entries already cover (do **not** duplicate — we already have 3× pulsefit
 and 2× restaurant variants):
 
 | Covered category | Existing templates |
@@ -114,7 +120,7 @@ and 2× restaurant variants):
 | Retail e-commerce (5) | `car-parts-e-commerce-website`, `clothing-ecommerce-with-marketing-psychology`, `morrow-and-moss`, `terra-and-thread`, `Petshop-store` |
 | Health & medical | `clinic-website` |
 | Travel & hospitality | `hotel-boutique-stay`, `travel-tour-operator` |
-| Professional services | `law-firm-website` |
+| Professional services | `law-firm-website`, `accounting-firm`, `insurance-agency` |
 | Automotive services | `auto-service-garage` |
 | Real estate | `haven-realty` |
 | Education (courses) | `skillforge-academy` |
@@ -143,7 +149,7 @@ Destination configuration and real persistence still require owner acceptance; s
 | --- | --- | --- | --- |
 | Health & medical | ✅ [clinic-website](clinic-website/) | — | visit requests, doctor/team pages |
 | Travel & hospitality | ✅ [hotel-boutique-stay](hotel-boutique-stay/) (hotel), [travel-tour-operator](travel-tour-operator/) (tours) | — | booking requests, rich galleries |
-| Professional services (legal, accounting, insurance) | ✅ [law-firm-website](law-firm-website/) (legal) | next: accounting/insurance | consultation inquiries, team pages |
+| Professional services (legal, accounting, insurance) | ✅ [law-firm-website](law-firm-website/) (legal), [accounting-firm](accounting-firm/) (accounting), [insurance-agency](insurance-agency/) (insurance) | — | consultation / introductory-call / coverage-review inquiries, team pages, FAQ |
 | Automotive **services** (garage/repair) | ✅ [auto-service-garage](auto-service-garage/) | — | appointment requests, repair-process explainer |
 | Media & publishing (news, blog, podcast) | ✅ [news-magazine](news-magazine/), [podcast-website](podcast-website/) | News / magazine | newsletter SDK, static articles and author routes |
 | Events & weddings | ✅ [wedding-event-planner](wedding-event-planner/) | Wedding planner | portfolio + package inquiries |

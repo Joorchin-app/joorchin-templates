@@ -1,0 +1,187 @@
+{
+  "slug": "accounting-firm",
+  "type": "site",
+  "brand": {
+    "en": "Tara Ledger Advisors",
+    "fa": "مشاوران مالی تارا"
+  },
+  "title": {
+    "en": "Clear books, calm tax seasons.",
+    "fa": "دفاتر شفاف، فصل مالیاتی آرام."
+  },
+  "intro": {
+    "en": "Bookkeeping, tax preparation and practical financial advice for small businesses, freelancers and households. Request an introductory call; every engagement starts with a signed letter and a written fee quote.",
+    "fa": "دفترداری، تنظیم اظهارنامه مالیاتی و مشاوره مالی کاربردی برای کسب‌وکارهای کوچک، فریلنسرها و خانواده‌ها. برای تماس آشنایی درخواست بدهید؛ هر همکاری با قرارداد امضاشده و پیش‌فاکتور مکتوب آغاز می‌شود."
+  },
+  "section": {
+    "en": "Services",
+    "fa": "خدمات"
+  },
+  "form": {
+    "en": "Request an introductory call",
+    "fa": "درخواست تماس آشنایی"
+  },
+  "model": "engagementrequest",
+  "accent": "#2f5d62",
+  "cards": [
+    {
+      "id": "bookkeeping",
+      "title": {
+        "en": "Bookkeeping & monthly close",
+        "fa": "دفترداری و بستن حساب ماهانه"
+      },
+      "body": {
+        "en": "Reconciled bank and card accounts, categorized transactions and a short monthly report you can actually read.",
+        "fa": "تطبیق حساب‌های بانکی و کارت، طبقه‌بندی تراکنش‌ها و گزارش ماهانه کوتاه و خوانا."
+      },
+      "category": {
+        "en": "Business",
+        "fa": "کسب‌وکار"
+      }
+    },
+    {
+      "id": "tax",
+      "title": {
+        "en": "Tax preparation & planning",
+        "fa": "تنظیم اظهارنامه و برنامه‌ریزی مالیاتی"
+      },
+      "body": {
+        "en": "Organized document checklists, return preparation and year-round planning conversations — reviewed with you before anything is filed.",
+        "fa": "فهرست مدارک منظم، تهیه اظهارنامه و گفت‌وگوی برنامه‌ریزی در طول سال؛ پیش از هر ارسالی با شما مرور می‌شود."
+      },
+      "category": {
+        "en": "Tax",
+        "fa": "مالیات"
+      }
+    },
+    {
+      "id": "advisory",
+      "title": {
+        "en": "Cash-flow & growth advisory",
+        "fa": "مشاوره جریان نقدی و رشد"
+      },
+      "body": {
+        "en": "Forecasts, budgets and pricing reviews that turn your numbers into decisions for the next quarter.",
+        "fa": "پیش‌بینی، بودجه‌بندی و بازبینی قیمت‌گذاری تا اعداد شما به تصمیم‌های فصل بعد تبدیل شوند."
+      },
+      "category": {
+        "en": "Advisory",
+        "fa": "مشاوره"
+      }
+    }
+  ],
+  "extra": [
+    ["clientType", "text", "Business or household type", "نوع کسب‌وکار یا خانوار"],
+    ["preferredDate", "date", "Preferred call date", "تاریخ دلخواه تماس"]
+  ],
+  "plans": {
+    "heading": {
+      "en": "Sample monthly packages",
+      "fa": "بسته‌های ماهانه نمونه"
+    },
+    "caption": {
+      "en": "Illustrative USD prices for this template. Final fees are quoted in writing after the introductory call.",
+      "fa": "قیمت‌های دلاری نمونه برای این قالب. هزینه نهایی پس از تماس آشنایی به‌صورت مکتوب اعلام می‌شود."
+    },
+    "items": [
+      {
+        "id": "essentials",
+        "name": { "en": "Essentials", "fa": "پایه" },
+        "price": 250,
+        "period": { "en": "per month", "fa": "ماهانه" },
+        "points": [
+          { "en": "Monthly bookkeeping up to 150 transactions", "fa": "دفترداری ماهانه تا ۱۵۰ تراکنش" },
+          { "en": "Quarterly summary call", "fa": "تماس جمع‌بندی فصلی" }
+        ]
+      },
+      {
+        "id": "growth",
+        "name": { "en": "Growth", "fa": "رشد" },
+        "price": 600,
+        "period": { "en": "per month", "fa": "ماهانه" },
+        "points": [
+          { "en": "Bookkeeping, payroll coordination and monthly reports", "fa": "دفترداری، هماهنگی حقوق و دستمزد و گزارش ماهانه" },
+          { "en": "Annual business return preparation", "fa": "تهیه اظهارنامه سالانه کسب‌وکار" }
+        ]
+      },
+      {
+        "id": "advisory",
+        "name": { "en": "Advisory", "fa": "مشاوره‌ای" },
+        "price": 1200,
+        "period": { "en": "per month, from", "fa": "ماهانه، از" },
+        "points": [
+          { "en": "Everything in Growth plus rolling cash-flow forecast", "fa": "همه موارد بسته رشد به‌همراه پیش‌بینی جریان نقدی" },
+          { "en": "Monthly planning meeting", "fa": "جلسه برنامه‌ریزی ماهانه" }
+        ]
+      }
+    ]
+  },
+  "steps": {
+    "heading": {
+      "en": "How an engagement starts",
+      "fa": "همکاری چگونه آغاز می‌شود"
+    },
+    "items": [
+      {
+        "title": { "en": "Introductory call", "fa": "تماس آشنایی" },
+        "body": { "en": "A short conversation about your situation, deadlines and goals.", "fa": "گفت‌وگویی کوتاه درباره وضعیت، مهلت‌ها و اهداف شما." }
+      },
+      {
+        "title": { "en": "Document checklist", "fa": "فهرست مدارک" },
+        "body": { "en": "We send a tailored checklist and a secure way to share files — never through this form.", "fa": "فهرست مدارک متناسب و راهی امن برای ارسال فایل‌ها می‌فرستیم؛ هرگز از طریق این فرم." }
+      },
+      {
+        "title": { "en": "Engagement letter & quote", "fa": "قرارداد همکاری و پیش‌فاکتور" },
+        "body": { "en": "Scope, responsibilities and fees are agreed in writing before work begins.", "fa": "دامنه کار، مسئولیت‌ها و هزینه پیش از شروع کار به‌صورت مکتوب توافق می‌شود." }
+      },
+      {
+        "title": { "en": "Ongoing reviews", "fa": "بازبینی‌های منظم" },
+        "body": { "en": "Regular check-ins so nothing surprises you at year end.", "fa": "پیگیری‌های منظم تا پایان سال مالی هیچ غافلگیری در کار نباشد." }
+      }
+    ]
+  },
+  "team": {
+    "heading": {
+      "en": "Sample team profiles",
+      "fa": "معرفی نمونه اعضای تیم"
+    },
+    "items": [
+      {
+        "name": { "en": "Tara Moradi", "fa": "تارا مرادی" },
+        "role": { "en": "Founding accountant · small-business tax", "fa": "حسابدار مؤسس · مالیات کسب‌وکارهای کوچک" }
+      },
+      {
+        "name": { "en": "Daniel Kaveh", "fa": "دانیال کاوه" },
+        "role": { "en": "Bookkeeping lead · cloud accounting", "fa": "سرپرست دفترداری · حسابداری ابری" }
+      },
+      {
+        "name": { "en": "Leila Sadr", "fa": "لیلا صدر" },
+        "role": { "en": "Advisory · forecasting and budgets", "fa": "مشاوره · پیش‌بینی و بودجه‌بندی" }
+      }
+    ]
+  },
+  "faq": {
+    "heading": {
+      "en": "Questions before you write",
+      "fa": "پرسش‌های پیش از تماس"
+    },
+    "items": [
+      {
+        "q": { "en": "Is anything on this site tax advice?", "fa": "آیا مطالب این سایت مشاوره مالیاتی است؟" },
+        "a": { "en": "No. Content here is general and illustrative. Advice is given only within a signed engagement.", "fa": "خیر. مطالب این صفحه کلی و نمونه است. مشاوره فقط در چارچوب قرارداد امضاشده ارائه می‌شود." }
+      },
+      {
+        "q": { "en": "What should I include in the request?", "fa": "در درخواست چه بنویسم؟" },
+        "a": { "en": "Your name, email, the service you need and a short description. Do not send tax IDs, bank details or documents through this form.", "fa": "نام، ایمیل، خدمت موردنیاز و توضیحی کوتاه. شناسه مالیاتی، اطلاعات بانکی یا مدارک را از طریق این فرم ارسال نکنید." }
+      },
+      {
+        "q": { "en": "Does sending a request book a call?", "fa": "آیا ارسال درخواست، تماس را قطعی می‌کند؟" },
+        "a": { "en": "No. The office reviews each request and confirms a time by email.", "fa": "خیر. دفتر هر درخواست را بررسی می‌کند و زمان را از طریق ایمیل تأیید می‌کند." }
+      }
+    ]
+  },
+  "note": {
+    "en": "Demo template: firm name, team profiles, packages and prices are fictional samples. Replace them with verified information, licences and fee schedules before publishing.",
+    "fa": "قالب نمایشی: نام مؤسسه، معرفی اعضا، بسته‌ها و قیمت‌ها نمونه و ساختگی هستند. پیش از انتشار با اطلاعات، مجوزها و تعرفه‌های تأییدشده جایگزین کنید."
+  }
+}

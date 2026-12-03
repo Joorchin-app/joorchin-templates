@@ -605,6 +605,21 @@ export interface EcommerceCategoryRow {
   slug: string;
 }
 
+/** مجموعه */
+export interface EcommerceCollectionRow {
+  _id: string;
+  created_at?: string;
+  updated_at?: string;
+  merchant_id?: string;
+  active?: boolean;
+  description?: string;
+  image?: string;
+  name: string;
+  order?: number;
+  productIds?: string[];
+  slug: string;
+}
+
 /** کوپن تخفیف */
 export interface EcommerceCouponRow {
   _id: string;
@@ -712,9 +727,11 @@ export interface EcommerceProductRow {
   active?: boolean;
   attributes?: Record<string, unknown>;
   categoryId?: string;
+  categoryIds?: string[];
   compareAtPrice?: number;
   currency?: 'IRR' | 'IRT';
   description?: string;
+  gallery?: Record<string, unknown>[];
   goodsKind?: 'physical' | 'digital';
   images?: string[];
   inventoryRestockKeys?: string[];
@@ -725,6 +742,7 @@ export interface EcommerceProductRow {
   sku?: string;
   slug?: string;
   stock?: number;
+  styleId?: string;
   tags?: string[];
   title: string;
   variants?: Record<string, unknown>[];
@@ -861,9 +879,11 @@ export interface InventoryProductRow {
   active?: boolean;
   attributes?: Record<string, unknown>;
   categoryId?: string;
+  categoryIds?: string[];
   compareAtPrice?: number;
   currency?: 'IRR' | 'IRT';
   description?: string;
+  gallery?: Record<string, unknown>[];
   goodsKind?: 'physical' | 'digital';
   images?: string[];
   inventoryRestockKeys?: string[];
@@ -874,6 +894,7 @@ export interface InventoryProductRow {
   sku?: string;
   slug?: string;
   stock?: number;
+  styleId?: string;
   tags?: string[];
   title: string;
   variants?: Record<string, unknown>[];
@@ -1515,6 +1536,7 @@ export interface PluginRowMap {
     attribute: EcommerceAttributeRow;
     cart: EcommerceCartRow;
     category: EcommerceCategoryRow;
+    collection: EcommerceCollectionRow;
     coupon: EcommerceCouponRow;
     customer: EcommerceCustomerRow;
     order: EcommerceOrderRow;

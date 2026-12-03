@@ -1,0 +1,87 @@
+[
+  {
+    "name": "engagementrequest",
+    "schemaDefinition": {
+      "label": "Introductory call requests / درخواست‌های تماس آشنایی",
+      "description": "Requests for an introductory call; not a booked meeting or an engagement. Contact details are private. / درخواست تماس آشنایی؛ وقت قطعی یا قرارداد همکاری محسوب نمی‌شود. اطلاعات تماس خصوصی است.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 254,
+          "minLength": 3
+        },
+        "language": {
+          "type": "string",
+          "label": "Language / زبان",
+          "description": "Language / زبان",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "Consent to contact / رضایت تماس",
+          "description": "Consent to contact / رضایت تماس"
+        },
+        "name": {
+          "type": "string",
+          "label": "Name / نام",
+          "description": "Name / نام",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "label": "Selected service / خدمت انتخابی",
+          "description": "Selected service / خدمت انتخابی",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "label": "Message / پیام",
+          "description": "Message / پیام",
+          "maxLength": 2000,
+          "minLength": 1
+        },
+        "clientType": {
+          "type": "string",
+          "label": "Business or household type / نوع کسب‌وکار یا خانوار",
+          "description": "Business or household type / نوع کسب‌وکار یا خانوار",
+          "maxLength": 160,
+          "minLength": 1
+        },
+        "preferredDate": {
+          "type": "string",
+          "label": "Preferred call date / تاریخ دلخواه تماس",
+          "description": "Preferred call date / تاریخ دلخواه تماس",
+          "maxLength": 160,
+          "minLength": 1
+        }
+      },
+      "required": [
+        "email",
+        "language",
+        "consent",
+        "name",
+        "subject",
+        "message",
+        "clientType",
+        "preferredDate"
+      ]
+    }
+  }
+]

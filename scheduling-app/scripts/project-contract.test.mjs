@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { readProject } from "./project-contract.mjs";
@@ -10,6 +10,8 @@ function fixture(run) {
   try {
     cpSync("joorchin", join(root, "joorchin"), { recursive: true });
     cpSync("public", join(root, "public"), { recursive: true });
+    // App templates ship no images, and Git does not keep an empty public/images directory.
+    mkdirSync(join(root, "public/images"), { recursive: true });
     // Deliberate contract fixtures, independent of this template's business models/assets.
     writeFileSync(join(root, "joorchin/models.json"), JSON.stringify([{name:"inquiry",schemaDefinition:{label:"Inquiry / درخواست",description:"Test / آزمون",permissions:{create:{public:true},read:{},update:{},delete:{}},properties:{name:{type:"string",label:"Name / نام",description:"Name / نام"}},required:["name"]}}]));
     writeFileSync(join(root, "joorchin/assets.json"), JSON.stringify({sample:{file:"public/images/sample.png"}}));

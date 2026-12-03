@@ -1,6 +1,6 @@
 # React/Vite migration parity report
 
-> Historical migration report. For the subsequent 24-template delivery and the current 55-entry registry, see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+> Historical migration report. For the subsequent 24-template delivery and the current 57-entry registry, see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
 
 ## Scope
 

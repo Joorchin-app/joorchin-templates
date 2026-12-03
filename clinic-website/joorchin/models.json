@@ -1,0 +1,71 @@
+[
+  {
+    "name": "visitrequest",
+    "schemaDefinition": {
+      "label": "درخواست‌های ویزیت کلینیک روز",
+      "description": "درخواست‌های نوبت ویزیت؛ تا تأیید تیم کلینیک، نوبت قطعی محسوب نمی‌شود. اطلاعات تماس خصوصی است.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام درخواست‌کننده ویزیت"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "label": "شماره تماس",
+          "description": "شماره تماس برای هماهنگی و تأیید نوبت"
+        },
+        "service": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "label": "خدمت موردنیاز",
+          "description": "نام خدمت یا بخش درخواست‌شده"
+        },
+        "doctor": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "پزشک",
+          "description": "پزشک موردنظر یا بدون اولویت"
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "label": "تاریخ دلخواه",
+          "description": "تاریخ دلخواه ویزیت، میلادی"
+        },
+        "preferredTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
+          "label": "ساعت دلخواه",
+          "description": "بازه ساعت دلخواه ویزیت"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "یادداشت",
+          "description": "توضیح دلخواه بیمار (اختیاری)"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 2,
+          "label": "زبان",
+          "description": "زبان بازدیدکننده هنگام ثبت درخواست"
+        }
+      },
+      "required": ["name", "phone", "service", "preferredDate", "preferredTime"]
+    }
+  }
+]

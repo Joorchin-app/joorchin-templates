@@ -19,11 +19,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "checkovara",
-    "framework": "react-vite",
-    "joorchinAppId": "6ad5f48cde9e9abe529de51b"
-  },
+    {
+      "path": "checkovara",
+      "framework": "react-vite",
+      "joorchinAppId": "6ad5f48cde9e9abe529de51b"
+    },
+    {
+      "path": "clinic-website",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "clothing-ecommerce-with-marketing-psychology",
     "framework": "react-vite",
@@ -39,21 +44,26 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "fitness-coach-website-development",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
-  {
-    "path": "gym-website-with-sdk-integration",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
-  {
-    "path": "haven-realty",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "fitness-coach-website-development",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "gym-website-with-sdk-integration",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "haven-realty",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "hotel-boutique-stay",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "Joorchin-Template",
     "framework": "react-vite",
@@ -64,11 +74,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "lotka",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "law-firm-website",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "lotka",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "lotka-fresh-food-store",
     "framework": "react-vite",
@@ -124,11 +139,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "terra-and-thread",
-    "framework": "react-vite",
-    "joorchinAppId": null
-  },
+    {
+      "path": "terra-and-thread",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
+    {
+      "path": "travel-tour-operator",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "versatile-project-management-app",
     "framework": "react-vite",

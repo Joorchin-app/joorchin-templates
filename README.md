@@ -1,5 +1,9 @@
 # Joorchin templates
 
+> **📌 Start with [TODO.md](TODO.md)** — useful apps to build next, categories of sites not
+> covered yet, and the standing rule that every template must be based on
+> [Boiler-plate](./Boiler-plate/).
+
 Each project lives in its own directory at the repository root. All 27 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
 
 ## Running and validating templates
@@ -32,12 +36,16 @@ The source default-branch commits are retained in the history of `main`. Additio
 | [beauty-salon](./beauty-salon/) | [beauty-salon](https://github.com/Joorchin-app/beauty-salon) | [`d1d4febc8554`](https://github.com/Joorchin-app/joorchin-templates/commit/d1d4febc8554069296def1cb05795c3f95c263fb) |
 | [car-parts-e-commerce-website](./car-parts-e-commerce-website/) | [car-parts-e-commerce-website](https://github.com/Joorchin-app/car-parts-e-commerce-website) | [`502affcff036`](https://github.com/Joorchin-app/joorchin-templates/commit/502affcff036aaa619cda6a5ef31e1cd3090a06e) |
 | [checkovara](./checkovara/) | [checkovara](https://github.com/Joorchin-app/checkovara) | [`ee43e56e0412`](https://github.com/Joorchin-app/joorchin-templates/commit/ee43e56e041231487e5666a14a03118821b0b19b) |
+| [clinic-website](./clinic-website/) | new template (this repo) | created 2026-12-03 |
+| [law-firm-website](./law-firm-website/) | new template (this repo) | created 2026-12-03 |
+| [travel-tour-operator](./travel-tour-operator/) | new template (this repo) | created 2026-12-03 |
 | [clothing-ecommerce-with-marketing-psychology](./clothing-ecommerce-with-marketing-psychology/) | [clothing-ecommerce-with-marketing-psychology](https://github.com/Joorchin-app/clothing-ecommerce-with-marketing-psychology) | [`9d58d46d04e5`](https://github.com/Joorchin-app/joorchin-templates/commit/9d58d46d04e5f320037d5434247234abbcfef5cf) |
 | [coffee-with-kian-website](./coffee-with-kian-website/) | [coffee-with-kian-website](https://github.com/Joorchin-app/coffee-with-kian-website) | [`c2cefa51c0ad`](https://github.com/Joorchin-app/joorchin-templates/commit/c2cefa51c0ad6a1aa074394f101bb9f57c95a5ff) |
 | [demo-repository](./demo-repository/) | [demo-repository](https://github.com/Joorchin-app/demo-repository) | [`e90726cbeb27`](https://github.com/Joorchin-app/joorchin-templates/commit/e90726cbeb2730dbee64dc06a144e8ac6a2dc6cf) |
 | [fitness-coach-website-development](./fitness-coach-website-development/) | [fitness-coach-website-development](https://github.com/Joorchin-app/fitness-coach-website-development) | [`0b7ec314d688`](https://github.com/Joorchin-app/joorchin-templates/commit/0b7ec314d688d1692f2bfbf294ecf8bf7b0bcc92) |
 | [gym-website-with-sdk-integration](./gym-website-with-sdk-integration/) | [gym-website-with-sdk-integration](https://github.com/Joorchin-app/gym-website-with-sdk-integration) | [`41c86f6af6f0`](https://github.com/Joorchin-app/joorchin-templates/commit/41c86f6af6f098e3c2ded2c2fd38fb86e54e6982) |
 | [haven-realty](./haven-realty/) | [haven-realty](https://github.com/Joorchin-app/haven-realty) | [`239b88829687`](https://github.com/Joorchin-app/joorchin-templates/commit/239b88829687d87e326933c9978cc2c1edb8c157) |
+| [hotel-boutique-stay](./hotel-boutique-stay/) | new template (this repo) | created 2026-12-03 |
 | [Joorchin-Template](./Joorchin-Template/) | [Joorchin-Template](https://github.com/Joorchin-app/Joorchin-Template) | [`5131700c2cbf`](https://github.com/Joorchin-app/joorchin-templates/commit/5131700c2cbfb9c04ee2d7f4bdb53ab3dde38419) |
 | [juno-park](./juno-park/) | [juno-park](https://github.com/Joorchin-app/juno-park) | [`9501b3920547`](https://github.com/Joorchin-app/joorchin-templates/commit/9501b39205478c55265de25348af6b5bf679cf52) |
 | [lotka](./lotka/) | [lotka](https://github.com/Joorchin-app/lotka) | [`d2ac1cf67b26`](https://github.com/Joorchin-app/joorchin-templates/commit/d2ac1cf67b2637776b871df25f893f65d288c495) |

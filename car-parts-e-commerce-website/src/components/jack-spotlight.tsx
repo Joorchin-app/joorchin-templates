@@ -1,8 +1,7 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import PartCard from "@/components/part-card";
 import { formatNumber } from "@/lib/format";
-import type { CatalogPart } from "@/lib/queries";
+import type { CatalogPart } from "@/lib/data";
 
 const CAPACITIES = ["۳ تن", "۵ تن", "۱۰ تن", "۲۰ تن", "۳۰ تن", "۵۰ تن"];
 
@@ -17,12 +16,10 @@ export default function JackSpotlight({ parts, total }: { parts: CatalogPart[]; 
   return (
     <section className="relative overflow-hidden border-b border-white/10">
       <div className="absolute inset-0">
-        <Image
+        <img
           src="/images/jacks-shop.jpg"
           alt="تجهیزات سنگین بالابر در کارگاه تعمیر کامیون"
-          fill
-          sizes="100vw"
-          className="object-cover opacity-45"
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-l from-ink via-ink/85 to-ink/40" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/70" />

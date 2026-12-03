@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { Link } from "@/lib/router";
+import { useRouter, useSearchParams } from "@/lib/router";
 import { useState } from "react";
 import { buildQuery, CONDITION_OPTIONS, PRICE_BANDS } from "@/lib/catalog-params";
 import { formatNumber } from "@/lib/format";

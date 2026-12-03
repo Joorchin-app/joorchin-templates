@@ -1,4 +1,4 @@
-import type { SortKey } from "@/lib/queries";
+import type { SortKey } from "@/lib/data";
 
 export type ParsedParams = {
   q: string;

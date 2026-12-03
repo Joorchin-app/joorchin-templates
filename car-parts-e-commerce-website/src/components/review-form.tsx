@@ -1,6 +1,5 @@
-"use client";
-
 import { useState } from "react";
+import { reviewsPost } from "@/lib/api";
 
 export default function ReviewForm({ partId, slug }: { partId: number; slug: string }) {
   const [open, setOpen] = useState(false);
@@ -23,12 +22,7 @@ export default function ReviewForm({ partId, slug }: { partId: number; slug: str
     event.preventDefault();
     setState("busy");
     try {
-      const response = await fetch("/api/reviews", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ partId, slug, author, title, body, rating }),
-      });
-      const data = (await response.json()) as { ok: boolean; message?: string; error?: string };
+      const data = reviewsPost({ partId, author, title, body, rating });
       if (data.ok) {
         setState("done");
         setMessage(data.message ?? "نظر ثبت شد.");

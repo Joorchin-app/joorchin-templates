@@ -1,10 +1,9 @@
-"use client";
-
 import { useEffect, useMemo, useState } from "react";
 
 import { RESTAURANT } from "@/data/restaurant";
 import { RESTAURANT_FA } from "@/data/menu.fa";
 import { addDays, formatClock, isValidISODate, nextOpenDate, prettyDate, slotsForDate, todayISO } from "@/lib/hours";
+import { createReservation } from "@/lib/api";
 import { getDict, num, tpl, type Locale } from "@/i18n/config";
 
 type Fields = {
@@ -98,34 +97,25 @@ export function ReservationForm({ locale }: { locale: Locale }) {
     setStatus("submitting");
     setServerMessage("");
     try {
-      const res = await fetch("/api/reservations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fields.name.trim(),
-          email: fields.email.trim(),
-          phone: fields.phone.trim(),
-          service: fields.service,
-          date: fields.date,
-          time: fields.time,
-          partySize: Number(fields.partySize),
-          occasion: fields.occasion,
-          notes: fields.notes.trim() || null,
-          locale,
-        }),
+      const data = await createReservation({
+        name: fields.name.trim(),
+        email: fields.email.trim(),
+        phone: fields.phone.trim(),
+        service: fields.service,
+        date: fields.date,
+        time: fields.time,
+        partySize: Number(fields.partySize),
+        occasion: fields.occasion,
+        notes: fields.notes.trim() || null,
+        locale,
       });
-      const data = (await res.json()) as { ok?: boolean; code?: string; error?: string; errors?: Record<string, string> };
-      if (!res.ok || !data.ok) {
-        setStatus("error");
-        setServerMessage(data.errors ? Object.values(data.errors)[0] : data.error || t.errors.generic);
-        if (data.errors) setErrors(data.errors as Errors);
-        return;
-      }
-      setConfirmed({ code: data.code ?? "" });
+      setConfirmed({ code: data.code });
       setStatus("success");
-    } catch {
+    } catch (e) {
       setStatus("error");
-      setServerMessage(t.errors.unreachable);
+      const errObj = e as Error & { errors?: Record<string, string> };
+      setServerMessage(errObj.errors ? Object.values(errObj.errors)[0] : errObj.message || t.errors.unreachable);
+      if (errObj.errors) setErrors(errObj.errors as Errors);
     }
   };
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { motion, useReducedMotion } from "framer-motion";
 
 /** ورود آرامِ عناصر: «روی پیشخوان گذاشته می‌شوند» */

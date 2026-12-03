@@ -1,6 +1,5 @@
-"use client";
-
 import { useState } from "react";
+import { newsletterPost } from "@/lib/api";
 
 export default function NewsletterForm({ source = "footer" }: { source?: string }) {
   const [email, setEmail] = useState("");
@@ -11,12 +10,7 @@ export default function NewsletterForm({ source = "footer" }: { source?: string 
     event.preventDefault();
     setState("busy");
     try {
-      const response = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, source }),
-      });
-      const data = (await response.json()) as { ok: boolean; message?: string; error?: string };
+      const data = newsletterPost(email, source);
       if (data.ok) {
         setState("done");
         setMessage(data.message ?? "Subscribed.");

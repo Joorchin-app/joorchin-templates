@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { useCart } from "@/components/cart-provider";
 import { formatMoney } from "@/lib/format";

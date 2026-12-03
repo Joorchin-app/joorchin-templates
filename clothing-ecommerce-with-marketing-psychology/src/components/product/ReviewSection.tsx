@@ -1,11 +1,10 @@
-"use client";
-
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/router";
+import { reviewPost } from "@/lib/api";
 import { Check, ThumbsUp } from "lucide-react";
 import { Stars } from "@/components/ui";
 import { cn } from "@/lib/format";
-import type { ProductFull } from "@/lib/catalog";
+import type { ProductFull } from "@/lib/data";
 
 type Review = {
   id: number;
@@ -71,15 +70,9 @@ export default function ReviewSection({
     setBusy(true);
     setError("");
     try {
-      const res = await fetch("/api/reviews", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ productId: product.id, ...form, verified: true }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Could not post the review");
+      const data = await reviewPost({ productId: product.id, ...form, verified: true });
+      if ("error" in data) throw new Error(data.error);
       setDone(true);
-      router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not post the review");
     } finally {

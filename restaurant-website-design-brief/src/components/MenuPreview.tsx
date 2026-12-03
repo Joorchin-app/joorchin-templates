@@ -1,8 +1,6 @@
-"use client";
-
-import Link from "next/link";
 import { useState } from "react";
 
+import { Link } from "@/lib/router";
 import { DIET_FILTER_KEYS, TAG_META, type MenuBundle, type MenuItem } from "@/data/menu";
 import { formatPrice } from "@/i18n/format";
 import { useI18n } from "@/i18n/I18nProvider";

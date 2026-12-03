@@ -1,5 +1,3 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { ArrowDown, Flame } from "lucide-react";
 import { stats } from "@/lib/catalog";

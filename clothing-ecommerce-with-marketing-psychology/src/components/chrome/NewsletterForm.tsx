@@ -1,5 +1,4 @@
-"use client";
-
+import { newsletterPost } from "@/lib/api";
 import { useState } from "react";
 
 export default function NewsletterForm({
@@ -17,13 +16,8 @@ export default function NewsletterForm({
     e.preventDefault();
     setState("busy");
     try {
-      const res = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, source }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong");
+      const data = await newsletterPost({ email, source });
+      if ("error" in data) throw new Error(data.error);
       setState("done");
       setMsg(`You are in — code FIRST10 is live in your bag.`);
     } catch (err) {

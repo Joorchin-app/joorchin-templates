@@ -1,7 +1,6 @@
-"use client";
-
 import { useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
+import { contactPost } from "@/lib/api";
 
 export default function ContactForm() {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -13,13 +12,8 @@ export default function ContactForm() {
     setState("sending");
     setError(null);
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "خطا");
+      const data = await contactPost(form);
+      if (!data.ok) throw new Error(data.error ?? "خطا");
       setState("done");
     } catch (err) {
       setError((err as Error).message);

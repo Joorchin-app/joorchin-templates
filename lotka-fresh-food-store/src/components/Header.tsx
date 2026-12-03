@@ -1,13 +1,11 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, usePathname } from "@/lib/router";
 import { useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
 import { Menu, ShoppingBasket, User, X, Snowflake, Phone } from "lucide-react";
 import Logo from "./Logo";
 import { useCart } from "./CartProvider";
 import { faNum } from "@/lib/format";
+import { authMe } from "@/lib/api";
 
 const NAV = [
   { href: "/", label: "خانه" },
@@ -30,9 +28,8 @@ export default function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setUser(d?.user ?? null))
+    authMe()
+      .then((d) => setUser(d.user ? { phone: d.user.phone, fullName: d.user.fullName } : null))
       .catch(() => undefined);
   }, [pathname]);
 

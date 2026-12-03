@@ -1,6 +1,6 @@
 import { IMG } from "@/data/restaurant";
 import { Reveal } from "@/components/Reveal";
-import type { Review } from "@/lib/queries";
+import type { Review } from "@/lib/data";
 import { getDict, num, type Locale } from "@/i18n/config";
 
 function Stars({ rating, className = "" }: { rating: number; className?: string }) {

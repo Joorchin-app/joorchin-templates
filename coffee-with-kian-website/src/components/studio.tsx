@@ -1,9 +1,8 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
 import { money } from "@/lib/catalog";
+import { submitLead } from "@/lib/api";
 
 const FOOTPRINTS = [
   { id: "kiosk", label: "کیوسک", seats: 4, base: 12000 },
@@ -68,26 +67,20 @@ export function Studio() {
     setError("");
     const fd = new FormData(e.currentTarget);
     try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: fd.get("name"),
-          email: fd.get("email"),
-          phone: fd.get("phone") || "",
-          project: `راه‌اندازی · ${fp.label} · ${tr.label}`,
-          message: `ظرفیت: ${seats} صندلی. افزونه‌ها: ${
-            extras.length
-              ? EXTRAS.filter((x) => extras.includes(x.id))
-                  .map((x) => x.label)
-                  .join("، ")
-              : "ندارد"
-          }. ${fd.get("message") || ""}`,
-          estimate: Math.round((estimate.low + estimate.high) / 2),
-        }),
+      await submitLead({
+        name: String(fd.get("name") ?? ""),
+        email: String(fd.get("email") ?? ""),
+        phone: String(fd.get("phone") ?? ""),
+        project: `راه‌اندازی · ${fp.label} · ${tr.label}`,
+        message: `ظرفیت: ${seats} صندلی. افزونه‌ها: ${
+          extras.length
+            ? EXTRAS.filter((x) => extras.includes(x.id))
+                .map((x) => x.label)
+                .join("، ")
+            : "ندارد"
+        }. ${fd.get("message") || ""}`,
+        estimate: Math.round((estimate.low + estimate.high) / 2),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "ارسال نشد");
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "مشکلی پیش آمد");

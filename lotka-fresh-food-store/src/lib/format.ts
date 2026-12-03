@@ -33,7 +33,7 @@ export function clamp(n: number, min: number, max: number): number {
 
 /**
  * مسیر تصویر — از `asset()` در src/lib/joorchin.ts استفاده می‌کند تا
- * هیچ مسیر ریشه‌ای هاردکد نشود (J-T rule 3) و زیر /app/<id>/ هم درست بار شود.
+ * هیچ مسیر ریشه‌ای هاردکد نشود و زیر /app/<id>/ هم درست بار شود.
  */
 export function img(src: string | null | undefined, fallback = "images/hero-catch.jpg"): string {
   if (!src) return asset(fallback);

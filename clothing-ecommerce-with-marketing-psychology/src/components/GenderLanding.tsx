@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { listProducts } from "@/lib/catalog";
+import { Link } from "@/lib/router";
+import { listProducts } from "@/lib/data";
 import { ProductCard, Eyebrow, Reveal } from "@/components/ui";
 
 export const dynamic = "force-dynamic";

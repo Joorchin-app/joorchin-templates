@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link, useRouter } from "@/lib/router";
+import { cartPatch, cartPost } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trash2, Lock, ShieldCheck, RotateCcw } from "lucide-react";
@@ -13,7 +11,7 @@ import {
   freeShippingProgress,
 } from "@/lib/commerce";
 import type { CartLine } from "@/lib/cart";
-import type { ProductCardData } from "@/lib/catalog";
+import type { ProductCardData } from "@/lib/data";
 import { Eyebrow } from "@/components/ui";
 
 export default function CartView({
@@ -42,13 +40,8 @@ export default function CartView({
   const update = async (variantId: number, qty: number) => {
     setBusy(variantId);
     try {
-      await fetch("/api/cart", {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ variantId, qty }),
-      });
+      await cartPatch({ variantId, qty });
       window.dispatchEvent(new Event("cart:changed"));
-      router.refresh();
     } finally {
       setBusy(null);
     }
@@ -57,13 +50,8 @@ export default function CartView({
   const add = async (variantId: number) => {
     setBusy(variantId);
     try {
-      await fetch("/api/cart", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ variantId, qty: 1 }),
-      });
+      await cartPost({ variantId, qty: 1 });
       window.dispatchEvent(new Event("cart:changed"));
-      router.refresh();
     } finally {
       setBusy(null);
     }

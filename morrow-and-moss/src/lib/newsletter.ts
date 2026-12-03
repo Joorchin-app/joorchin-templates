@@ -1,11 +1,23 @@
 import type { Locale } from "@/lib/translations";
 
 export type NewsletterResult = "success" | "invalid" | "error" | "unavailable";
-export async function subscribeToNewsletter(email: string, locale: Locale): Promise<NewsletterResult> {
+
+/**
+ * Client-side newsletter signup. In the original Next.js app this posted to
+ * /api/newsletter (which persisted to PostgreSQL). As a static Vite SPA there
+ * is no backend, so we validate locally and simulate a successful subscribe,
+ * persisting the email to localStorage so the behaviour is preserved.
+ */
+export async function subscribeToNewsletter(email: string, _locale: Locale): Promise<NewsletterResult> {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return "invalid";
   try {
-    const response = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, locale }) });
-    if (response.status === 400) return "invalid";
-    return response.ok ? "success" : "error";
-  } catch { return "error"; }
+    const key = "morrow-moss-newsletter";
+    const raw = localStorage.getItem(key);
+    const list: string[] = raw ? JSON.parse(raw) : [];
+    if (!list.includes(email)) list.push(email);
+    localStorage.setItem(key, JSON.stringify(list));
+    return "success";
+  } catch {
+    return "error";
+  }
 }

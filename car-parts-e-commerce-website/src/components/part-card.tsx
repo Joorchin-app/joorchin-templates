@@ -1,7 +1,4 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useState } from "react";
 import Stars from "@/components/stars";
 import { useCart } from "@/components/cart-provider";
@@ -59,12 +56,10 @@ export default function PartCard({ part }: { part: PartCardData }) {
         href={`/parts/${part.slug}`}
         className="relative block aspect-[4/3] overflow-hidden bg-surface-2"
       >
-        <Image
+        <img
           src={part.imageUrl}
           alt={part.name}
-          fill
-          sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 320px"
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
         <span className="chip absolute bottom-3 start-3 bg-ink/70 text-zinc-200 backdrop-blur">

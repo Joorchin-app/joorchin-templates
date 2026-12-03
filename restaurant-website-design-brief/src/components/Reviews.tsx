@@ -1,10 +1,8 @@
-"use client";
-
 import { Reveal } from "@/components/Reveal";
 import { IMG } from "@/data/restaurant";
 import { imageAlt } from "@/lib/images";
 import { useI18n } from "@/i18n/I18nProvider";
-import type { Review } from "@/lib/queries";
+import type { Review } from "@/lib/data";
 
 function Stars({ rating, label, className = "" }: { rating: number; label: string; className?: string }) {
   return (

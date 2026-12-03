@@ -1,10 +1,8 @@
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/lib/router";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/lib/router";
 import { useCart } from "@/components/cart-provider";
+import { ordersPost } from "@/lib/api";
 import {
   EXPRESS_SHIPPING_CENTS,
   FREE_SHIPPING_THRESHOLD_CENTS,
@@ -69,23 +67,13 @@ export default function CheckoutView() {
     setSubmitting(true);
     setTopError("");
     try {
-      const response = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, shippingMethod: method }),
-      });
-      const data = (await response.json()) as {
-        ok: boolean;
-        orderNumber?: string;
-        error?: string;
-        errors?: Record<string, string>;
-      };
+      const data = ordersPost({ ...values, shippingMethod: method });
       if (data.ok && data.orderNumber) {
         await clearCart();
         router.push(`/orders/${data.orderNumber}`);
         return;
       }
-      setErrors(data.errors ?? {});
+      setErrors((data.errors ?? {}) as Record<string, string>);
       setTopError(data.error ?? "لطفاً فیلدهای مشخص‌شده را بررسی کنید.");
     } catch {
       setTopError("خطای شبکه — لطفاً دوباره تلاش کنید.");
@@ -265,7 +253,7 @@ export default function CheckoutView() {
             {items.map((item) => (
               <li key={item.partId} className="flex gap-3">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-surface-2">
-                  <Image src={item.imageUrl} alt={item.name} fill sizes="56px" className="object-cover" />
+                  <img src={item.imageUrl} alt={item.name} className="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-white">{item.name}</p>

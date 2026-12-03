@@ -1,9 +1,15 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { ArrowLeft, Check, Loader2, LogOut, Package, ShieldCheck } from "lucide-react";
 import { fa, faNum } from "@/lib/format";
-import Link from "next/link";
+import { Link } from "@/lib/router";
+import {
+  authMe,
+  authLogout,
+  authRequestOtp,
+  authVerifyOtp,
+  joorchinStatusGet,
+  ordersList,
+} from "@/lib/api";
 
 type User = { id?: string; phone: string; fullName?: string | null };
 type Order = {
@@ -26,21 +32,23 @@ export default function AuthForm() {
   const [orders, setOrders] = useState<Order[]>([]);
 
   useEffect(() => {
-    fetch("/api/joorchin/status")
-      .then((r) => r.json())
-      .then((d) => setMode(d?.mode === "live" ? "live" : "local"))
+    joorchinStatusGet()
+      .then((d) => setMode(d.mode === "live" ? "live" : "local"))
       .catch(() => undefined);
     refresh();
   }, []);
 
   async function refresh() {
     try {
-      const res = await fetch("/api/auth/me");
-      if (!res.ok) return;
-      const data = await res.json();
-      setUser(data.user ?? null);
-      setOrders(data.orders ?? []);
-      if (data.user) setStep("in");
+      const [me, ord] = await Promise.all([authMe(), ordersList()]);
+      setUser(me.user ? { id: me.user.sub, phone: me.user.phone, fullName: me.user.fullName } : null);
+      setOrders((ord.orders ?? []).map((o) => ({
+        orderNumber: o.orderNumber,
+        total: o.total,
+        status: o.status,
+        createdAt: o.createdAt,
+      })));
+      if (me.user) setStep("in");
     } catch {
       /* نامشخص */
     }
@@ -51,15 +59,9 @@ export default function AuthForm() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/auth/request-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "ارسال کد ناموفق بود");
+      const data = await authRequestOtp({ phone });
+      if (!data.ok) throw new Error(data.error ?? "ارسال کد ناموفق بود");
       setDevCode(data.devCode ?? null);
-      setMode(data.mode === "live" ? "live" : "local");
       setStep("otp");
     } catch (err) {
       setError((err as Error).message);
@@ -73,14 +75,9 @@ export default function AuthForm() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/auth/verify-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, otp, fullName }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) throw new Error(data.error ?? "کد درست نیست");
-      setUser(data.user);
+      const data = await authVerifyOtp({ phone, otp, fullName });
+      if (!data.ok) throw new Error(data.error ?? "کد درست نیست");
+      setUser({ id: data.user.sub, phone: data.user.phone, fullName: data.user.fullName });
       setStep("in");
       await refresh();
     } catch (err) {
@@ -91,7 +88,7 @@ export default function AuthForm() {
   }
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
+    await authLogout();
     setUser(null);
     setOrders([]);
     setStep("phone");

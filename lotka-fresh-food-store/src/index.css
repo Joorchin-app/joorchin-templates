@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+@theme {
+  /* سطح: کاغذ بسته‌بندی (کرافت) */
+  --color-kraft: #f4eee2;
+  --color-kraft-2: #ece4d3;
+  --color-kraft-3: #e0d6c0;
+  --color-ink: #14201c;
+
+  /* لنگر رنگی: سبز کاج خزر */
+  --color-pine: #0f3b33;
+  --color-pine-600: #17564a;
+  --color-pine-900: #0a2621;
+
+  /* آبی دریا */
+  --color-sea: #1e5f7a;
+  --color-sea-600: #2a7797;
+
+  /* خنثیِ رنگ‌گرفته */
+  --color-sage: #8c9a8e;
+  --color-sage-2: #b9c3b6;
+
+  /* تک‌لهجه: خرمایی/کدویی برای قیمت و CTA */
+  --color-persimmon: #d9622b;
+  --color-persimmon-600: #b84e1d;
+  --color-persimmon-300: #f08b5b;
+
+  --font-display: "Lalezar", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Vazirmatn Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-kraft);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-persimmon);
+    color: #fff;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  :focus-visible {
+    outline: 2px dashed var(--color-persimmon);
+    outline-offset: 3px;
+  }
+}
+
+/* ── بافت کاغذ ─────────────────────────────────── */
+.paper-grain {
+  position: relative;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+}
+
+/* ── برچسب مُهری ───────────────────────────────── */
+.stamp {
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.stamp-dashed {
+  border-style: dashed;
+}
+
+/* ── تایپوگرافی نمایشی ────────────────────────── */
+.outline-pine {
+  -webkit-text-stroke: 2px var(--color-pine);
+  color: var(--color-pine);
+}
+.outline-kraft {
+  -webkit-text-stroke: 2px rgba(244, 238, 226, 0.9);
+  color: var(--color-kraft);
+}
+.outline-fire {
+  -webkit-text-stroke: 2px var(--color-persimmon);
+  color: var(--color-persimmon);
+}
+@supports (-webkit-text-stroke: 1px #000) {
+  .outline-pine,
+  .outline-kraft,
+  .outline-fire {
+    color: transparent;
+  }
+}
+@media (max-width: 640px) {
+  .outline-pine,
+  .outline-kraft,
+  .outline-fire {
+    -webkit-text-stroke-width: 1.4px;
+  }
+}
+.big-num {
+  font-family: var(--font-display);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+}
+.vertical-label {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ── ریبون مورب (نوار تبلیغاتی) ────────────────── */
+@keyframes marquee-rtl {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+@keyframes marquee-ltr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes lotka-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: lotka-spin 22s linear infinite;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 46s linear infinite;
+}
+.marquee-ltr {
+  animation-name: marquee-ltr;
+}
+.marquee-slow {
+  animation-duration: 70s;
+}
+.marquee-fast {
+  animation-duration: 26s;
+}
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ── نقطه‌چین / توری ───────────────────────────── */
+.dots {
+  background-image: radial-gradient(rgba(244, 238, 226, 0.35) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.dots-dark {
+  background-image: radial-gradient(rgba(15, 59, 51, 0.28) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.diag-lines {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-persimmon) 0 14px,
+    transparent 14px 28px
+  );
+}
+
+/* ── لبهٔ پاره‌کاغذی ───────────────────────────── */
+.torn-bottom {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='24' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v14l-30 4-40-6-38 8-42-6-36 6-44-8-40 7-38-5-42 7-36-7-44 6-40-7-38 6-42-6-36 7-44-7-40 6-38-6-42 7-36-6-44 7-40-7-38 6-42-6-36 6-44-7-40 7-38-6-42 6-36-7-44 7-40-6-38 6-42-7-36 6-44-6-40 7-38-7-42 6V0z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='24' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1200v14l-30 4-40-6-38 8-42-6-36 6-44-8-40 7-38-5-42 7-36-7-44 6-40-7-38 6-42-6-36 7-44-7-40 6-38-6-42 7-36-6-44 7-40-7-38 6-42-6-36 6-44-7-40 7-38-6-42 6-36-7-44 7-40-6-38 6-42-7-36 6-44-6-40 7-38-7-42 6V0z' fill='%23000'/%3E%3C/svg%3E");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ── دکمه‌ها ───────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.78rem 1.5rem;
+  border-radius: 2px;
+  transition:
+    transform 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.btn:active {
+  transform: translateY(2px);
+}
+.btn-pine {
+  background: var(--color-pine);
+  color: var(--color-kraft);
+  box-shadow: 5px 5px 0 var(--color-pine-900);
+}
+.btn-pine:hover {
+  background: var(--color-pine-600);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 var(--color-pine-900);
+}
+.btn-fire {
+  background: var(--color-persimmon);
+  color: #fff;
+  box-shadow: 5px 5px 0 #7d3413;
+}
+.btn-fire:hover {
+  background: var(--color-persimmon-600);
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #7d3413;
+}
+.btn-ghost {
+  border: 2px solid currentColor;
+  color: var(--color-pine);
+  background: transparent;
+}
+.btn-ghost:hover {
+  background: var(--color-pine);
+  color: var(--color-kraft);
+}
+.btn-lg {
+  font-size: 1.05rem;
+  padding: 1rem 2rem;
+}
+
+/* ── کارت پیشخوان ──────────────────────────────── */
+.card-counter {
+  background: #fbf7ee;
+  border: 2px solid var(--color-pine);
+  box-shadow: 6px 6px 0 rgba(15, 59, 51, 0.16);
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.7, 0.3, 1),
+    box-shadow 0.24s ease;
+}
+.card-counter:hover {
+  transform: translate(-3px, -6px);
+  box-shadow: 12px 14px 0 rgba(15, 59, 51, 0.2);
+}
+.card-fire:hover {
+  box-shadow: 12px 14px 0 rgba(217, 98, 43, 0.35);
+}
+
+.hairline {
+  background-image: repeating-linear-gradient(
+    to left,
+    var(--color-pine) 0 8px,
+    transparent 8px 16px
+  );
+  height: 1px;
+}
+
+/* ── حرکت کاهشیافته ────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .spin-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

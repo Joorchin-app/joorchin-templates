@@ -16,7 +16,7 @@
   },
   {
     "path": "car-parts-e-commerce-website",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
@@ -26,17 +26,17 @@
   },
   {
     "path": "clothing-ecommerce-with-marketing-psychology",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
     "path": "coffee-with-kian-website",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
     "path": "demo-repository",
-    "framework": "static-html",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
@@ -60,7 +60,7 @@
     "joorchinAppId": null
   },
   {
-    "path": "juno-park/joorchin-site",
+    "path": "juno-park",
     "framework": "react-vite",
     "joorchinAppId": null
   },
@@ -71,7 +71,7 @@
   },
   {
     "path": "lotka-fresh-food-store",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
@@ -85,7 +85,7 @@
     "joorchinAppId": null
   },
   {
-    "path": "morrow-and-moss/joorchin-native",
+    "path": "morrow-and-moss",
     "framework": "react-vite",
     "joorchinAppId": null
   },
@@ -111,12 +111,12 @@
   },
   {
     "path": "restaurant-website-design-brief",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
     "path": "restaurant-website-design-brief-2",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   },
   {
@@ -131,7 +131,7 @@
   },
   {
     "path": "versatile-project-management-app",
-    "framework": "nextjs",
+    "framework": "react-vite",
     "joorchinAppId": null
   }
 ]

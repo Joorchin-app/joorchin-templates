@@ -1,0 +1,11 @@
+{
+  "images_hero_feast_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_hearth_chef_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

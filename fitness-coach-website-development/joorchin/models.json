@@ -1,0 +1,85 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "description": "اطلاعات ارسالی بازدیدکننده؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام",
+          "description": "مقدار name ارسالی از فرم وب‌سایت"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "label": "ایمیل",
+          "description": "مقدار email ارسالی از فرم وب‌سایت"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تلفن",
+          "description": "مقدار phone ارسالی از فرم وب‌سایت"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "مقدار message ارسالی از فرم وب‌سایت"
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 6000,
+          "label": "جزئیات",
+          "description": "مقدار details ارسالی از فرم وب‌سایت"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "subscriber",
+    "schemaDefinition": {
+      "label": "خبرنامه",
+      "description": "اطلاعات ارسالی بازدیدکننده؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "label": "ایمیل",
+          "description": "مقدار email ارسالی از فرم وب‌سایت"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "منبع",
+          "description": "مقدار source ارسالی از فرم وب‌سایت"
+        }
+      },
+      "required": [
+        "email"
+      ]
+    }
+  }
+]

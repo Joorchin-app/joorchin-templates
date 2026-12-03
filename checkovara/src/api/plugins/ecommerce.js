@@ -232,8 +232,7 @@ export async function listAttributes(params = {}) {
 }
 
 /**
- * Faceted search: filter by text, category, collection (id or slug; members keep
- * the collection's manual order unless `q`/`sort` is given), price range, tags and dynamic
+ * Faceted search: filter by text, category, price range, tags and dynamic
  * attributes. `tags` takes one tag or an array of them; `attributes` is a
  * map like { color: 'red', size: ['L','XL'] }.
  * @param {Omit<Partial<import('./ecommerce-contracts.js').ProductSearchQuery>, 'tags'> & {tags?:string|string[],attributes?:Record<string,string|string[]>}} [params]
@@ -247,7 +246,6 @@ export async function searchProducts(params = {}) {
   const qs = new URLSearchParams();
   if (params.q) qs.set('q', params.q);
   if (params.categoryId) qs.set('categoryId', params.categoryId);
-  if (params.collectionId) qs.set('collectionId', params.collectionId);
   if (params.minPrice != null) qs.set('minPrice', String(params.minPrice));
   if (params.maxPrice != null) qs.set('maxPrice', String(params.maxPrice));
   if (params.sort) qs.set('sort', params.sort);

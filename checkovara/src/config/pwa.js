@@ -7,11 +7,11 @@
  */
 export const pwaConfig = {
   enabled: true,
-  name: 'چکوارا | انقلاب در مدیریت چک',
-  shortName: 'چکوارا',
-  description: 'دفترچهٔ چک هوشمند: ثبت و پیگیری چک‌ها، تقویم شمسی سررسید و جریان نقدی.',
-  themeColor: '#00704f',
-  backgroundColor: '#f6f8f7',
+  name: 'My Site',
+  shortName: 'Site',
+  description: 'Built with Joorchin',
+  themeColor: '#99002e',
+  backgroundColor: '#ffffff',
   display: 'standalone',
   lang: 'fa',
   dir: 'rtl',

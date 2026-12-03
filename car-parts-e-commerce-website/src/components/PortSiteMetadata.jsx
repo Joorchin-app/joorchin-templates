@@ -1,0 +1,8 @@
+import {useEffect} from "react";
+import {useLocation} from "react-router-dom";
+const initialLanguage="fa";
+if(typeof document!=="undefined"){document.documentElement.lang=initialLanguage;document.documentElement.dir="rtl";}
+const title="آپکس‌فورج | ۱۴۲٬۰۰۰ قطعه موجود در انبار";
+const titles={"/": "گروه قطعات آپکس‌فورج — ۱۴۲٬۰۰۰ قطعه موجود در انبار", "/catalog": "کاتالوگ — ۱۴۲٬۰۰۰ قطعه موجود در انبار", "/garage": "گاراژ من — جست‌وجوگر تطبیق قطعه", "/jacks": "جک و بالابر — جک‌های تعمیرگاهی ۳ تا ۵۰ تن", "/jacks/anatomy": "درون یک جک ۲۰ تن — جداسازی سه‌بعدی تعاملی", "/cart": "سبد خرید", "/checkout": "پرداخت امن", "/support": "مرکز پشتیبانی", "/track": "پیگیری سفارش", "/about": "درباره‌ی گروه قطعات آپکس‌فورج", "/brands": "خطوط سازنده‌ای که عرضه می‌کنیم", "/deals": "تخفیف‌های هفتگی — فروش مازاد انبار"};
+const metadata=[{"name": "description", "content": "آپکس‌فورج یکی از بزرگ‌ترین پخش‌کنندگان مستقل قطعات خودرو است: ترمز، جلوبندی، موتور، خنک‌کاری، برق و جک‌های ۳ تا ۵۰ تن، با ارسال یک‌روزه از ۳۸ شعبه."}, {"property": "og:title", "content": "گروه قطعات آپکس‌فورج"}, {"property": "og:description", "content": "۱۴۲٬۰۰۰ قطعه موجود در انبار. تطبیق تأییدشده. ارسال یک‌روزه."}, {"property": "og:type", "content": "website"}, {"property": "og:locale", "content": "fa_IR"}];
+export default function PortSiteMetadata(){const {pathname}=useLocation();useEffect(()=>{document.title=titles[pathname]??title;for(const entry of metadata){const kind=entry.property?"property":"name",value=entry[kind];let node=document.head.querySelector(`meta[${kind}="${value}"]`);if(!node){node=document.createElement("meta");node.setAttribute(kind,value);document.head.appendChild(node);}node.setAttribute("content",entry.content??"");}},[pathname]);return null;}

@@ -1,48 +1,19 @@
-# Generated site scaffold
+# checkovara
 
-React, Vite and Tailwind v4 template, copied into each new generated app. `src/App.jsx` finds pages in `src/pages/**/*.jsx`. Until a page exists for `/`, it shows the "Your site is being built" placeholder.
+Native React 19 + Vite template based on the unchanged `Boiler-plate` scaffold. Read `AGENTS.md`, `START_HERE.md`, `PARITY.md` and `JOORCHIN_INTEGRATION.md` before making changes.
 
-Architecture, ownership layers and the scaffold standard live in [`docs/GENERATED_SITE_ARCHITECTURE.md`](../../../docs/GENERATED_SITE_ARCHITECTURE.md). Which files the platform owns is defined in [`sdks/contracts/schemas/platform-files.ts`](../../../sdks/contracts/schemas/platform-files.ts); it is not listed here. This file is copied into every app workspace, so keep it short and factual.
-
-## Structure
-
-```
-src/
-├── App.jsx, main.jsx     # Platform entries (page discovery, providers, attribution)
-├── api/                  # Data seam (joorchin.js), auth, upload, plugin APIs
-├── lib/                  # money, cart, i18n, page routes, cn() helper
-├── platform/             # Providers and runtime-identity.json
-├── components/           # Platform UI: placeholder, skeleton, error boundary, theme toggle, attribution
-│   └── ui/               # Seeded shadcn-style primitives (Radix) and UploadProgressButton
-├── sections/booking/     # Booking flow: state machine plus replaceable views
-├── styles/               # tokens.css (@theme), base, components (shadcn bridge), utilities, site, miniapp
-├── config/               # plugins, pwa, site
-├── locales/              # en.json, fa.json
-├── seo/, pwa/            # Head/SEO components, PWA install
-├── miniapp/              # Telegram Mini App entry (second Vite entry)
-└── index.css             # Website stylesheet entry: imports + @source
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm dev --host 0.0.0.0
+pnpm test
+pnpm build
+VITE_BASE=/app/test-app/ pnpm build
+pnpm export:joorchin
+pnpm export:bundle
 ```
 
-## Rules of thumb
+Pages are discovered from `src/pages/**/*.jsx`. Authored UI/content lives in `src/site` or site-owned components/styles; platform files are protected. `pnpm preview --host 0.0.0.0` serves the most recent build.
 
-- `@/api/joorchin` is the only data seam.
-- Theme tokens in `styles/tokens.css` change only through the design tools (`update_design_decisions`, which calls `set_theme`). Site-only CSS goes to `styles/site.css`.
-- Pages, layout and visual composition are authored per site. The scaffold ships behavior and primitives, not page designs.
-- The auth plugin provides app-scoped OTP and password login plus OTP password recovery in `src/api/plugins/auth.js`. The generated visitor login page should offer both methods and recovery; the plugin owns the `/admin/login` page.
-- Upload flows use `components/ui/UploadProgressButton.jsx` with real transport progress from `api/upload.js`. Keep it at `100` while the API processes the file. Do not replace measurable progress with a spinner or a simulated timer.
+The port preserves UI/content, **not simulated backend success**. Some commerce, bookings, learning and transactional workspace features need integration work; see the explicit gap list in `PARITY.md`. Do not enable a submit/payment flow until its real destination setup and acceptance checks pass.
 
-## Dev
-
-```bash
-pnpm install
-pnpm dev
-```
-
-After changing `package.json`, template files that must be baked into the preview image, or `IMAGE_VERSION`, rebuild with `bun run build:generated-site:local` (from `be/vps`). Bump `IMAGE_VERSION` to force a new tag when the lockfile did not change.
-
-See [`docs/GENERATED_APP_DEPENDENCIES.md`](../../../docs/GENERATED_APP_DEPENDENCIES.md) for the dependency model: agent installs, plugins, validation auto-fix and production publish.
-
-Staff reports use `@/api/backoffice/data-export` (install `data-export`). Never
-implement CSV, Excel or PDF writers in app pages. `listSources`, `previewExport`,
-`downloadExport` and `createExportJob` share the platform export engine; visitor
-pages cannot import this staff client. Sensitive values are excluded by default.
+The canonical `inquiry` and `sample` declarations are retained as scaffold test fixtures; no records are seeded.

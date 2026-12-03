@@ -1,12 +1,4 @@
-/**
- * لایهٔ دادهٔ چک‌ها — تنها مرز بین صفحات و منبع داده.
- *
- * منبع اصلی، entity API جورچین است (`listEntities('Cheque')` و…). اگر بک‌اند
- * در دسترس نباشد (پیش‌نمایش محلی، بک‌اند در حال راه‌اندازی، خطای شبکه)، اپ به یک
- * فروشگاه محلی روی localStorage با دادهٔ نمونه سوییچ می‌کند تا رابط کاربری همیشه
- * قابل استفاده بماند؛ حالت فعال با `isLocalMode()` خواندنی است و در UI با
- * برچسب «داده‌های نمونه» شفاف اعلام می‌شود.
- */
+/** Cheques use the delivered visitor SDK. Failed writes never fall back to local data. */
 
 import {
   createEntity,
@@ -22,7 +14,7 @@ import {
   todayKey,
 } from "./jalali.js";
 
-const ENTITY = "Cheque";
+const ENTITY = "cheque";
 const LS_LIST_KEY = "checkovara-cheques-v1";
 const LS_SEED_KEY = "checkovara-cheques-seeded-v1";
 const MAX_ROWS = 1000;
@@ -136,153 +128,11 @@ function toServerPayload(cheque) {
 /*  تشخیص حالت داده: سرور یا فروشگاه محلی                                      */
 /* -------------------------------------------------------------------------- */
 
-let detectedMode = /** @type {'server'|'local'|null} */ (null);
-
-/** آیا داده‌ها از فروشگاه محلی (نمونه) می‌آیند؟ */
-export function isLocalMode() {
-  return detectedMode === "local";
-}
-
-async function detectMode() {
-  if (detectedMode) return detectedMode;
-  try {
-    await listEntities(ENTITY, { limit: 1 });
-    detectedMode = "server";
-  } catch (error) {
-    // ۴۰۱/۴۰۳ یعنی بک‌اند واقعی هست و فقط اجازهٔ دسترسی لازم است —
-    // در آن حالت به دادهٔ نمونه سوییچ نمی‌کنیم تا دادهٔ واقعی قربانی نشود.
-    detectedMode = error?.status === 401 || error?.status === 403 ? "server" : "local";
-  }
-  return detectedMode;
-}
-
-/* -------------------------------------------------------------------------- */
-/*  فروشگاه محلی + دادهٔ نمونه                                                  */
-/* -------------------------------------------------------------------------- */
-
-function seedList() {
-  const base = todayKey();
-  const rel = (days) => addDaysToKey(base, days);
-  const seed = [
-    { direction: "in", amount: 120000000, status: "pending", bank: "بانک تجارت", number: "554102", counterparty: "محمود رضایی", issueDate: rel(-8), dueDate: rel(1), note: "فروش کالا — چک سه‌ماهه" },
-    { direction: "out", amount: 35000000, status: "pending", bank: "بانک ملت", number: "187421", counterparty: "شرکت بازرگانی پویا", issueDate: rel(-25), dueDate: rel(2), note: "خرید مواد اولیه — قسط اول" },
-    { direction: "out", amount: 95000000, status: "pending", bank: "بانک صادرات ایران", number: "991203", counterparty: "مسکن آریا (اجارهٔ محل کار)", issueDate: rel(-40), dueDate: rel(6), note: "اجارهٔ دی‌ماه" },
-    { direction: "in", amount: 210000000, status: "pending", bank: "بانک پاسارگاد", number: "778154", counterparty: "شرکت فناوری داده‌کاوان", issueDate: rel(-15), dueDate: rel(9), note: "" },
-    { direction: "out", amount: 250000000, status: "pending", bank: "بانک شهر", number: "441090", counterparty: "شهرداری — عوارض ساخت", issueDate: rel(-5), dueDate: rel(14), note: "" },
-    { direction: "in", amount: 66000000, status: "pending", bank: "بانک مهر ایران", number: "118753", counterparty: "کافی‌شاپ درخشان", issueDate: rel(-2), dueDate: rel(21), note: "چک ۹۰ روزه" },
-    { direction: "in", amount: 40000000, status: "pending", bank: "بانک سرمایه", number: "661244", counterparty: "آرش مرادی", issueDate: rel(-1), dueDate: rel(28), note: "" },
-    { direction: "out", amount: 72000000, status: "pending", bank: "بانک تجارت", number: "990172", counterparty: "شرکت حمل‌ونقل سپیدار", issueDate: rel(-10), dueDate: rel(-1), note: "معوقه — پیگیری شود" },
-    { direction: "out", amount: 45500000, status: "bounced", bank: "بانک ملی ایران", number: "210447", counterparty: "تأمین قطعات صبا", issueDate: rel(-65), dueDate: rel(-3), note: "برگشتی به علت کسری موجودی" },
-    { direction: "in", amount: 54000000, status: "bounced", bank: "بانک آینده", number: "905512", counterparty: "شرکت پخش نگین", issueDate: rel(-55), dueDate: rel(-8), note: "نیازمند پیگیری فوری" },
-    { direction: "in", amount: 78000000, status: "cleared", bank: "بانک سامان", number: "330219", counterparty: "آقای حسینی", issueDate: rel(-45), dueDate: rel(-12), note: "" },
-    { direction: "out", amount: 12000000, status: "cleared", bank: "بانک کشاورزی", number: "612034", counterparty: "بیمه ایران — قسط خودرو", issueDate: rel(-70), dueDate: rel(-20), note: "" },
-    { direction: "out", amount: 18500000, status: "cancelled", bank: "بانک دی", number: "233871", counterparty: "فروشگاه لوازم یدکی مهر", issueDate: rel(-80), dueDate: rel(-30), note: "چک باطل شد" },
-  ];
-  return seed.map((item, index) => ({
-    ...item,
-    id: `demo-${index + 1}`,
-    currency: "IRT",
-    createdAt: new Date().toISOString(),
-  }));
-}
-
-function readLocal() {
-  let mustSeed = false;
-  let list = null;
-  try {
-    if (!localStorage.getItem(LS_SEED_KEY)) {
-      mustSeed = true;
-    } else {
-      const raw = localStorage.getItem(LS_LIST_KEY);
-      list = raw ? JSON.parse(raw) : [];
-    }
-  } catch {
-    list = [];
-  }
-  if (mustSeed || !Array.isArray(list)) {
-    list = seedList();
-    try {
-      localStorage.setItem(LS_LIST_KEY, JSON.stringify(list));
-      localStorage.setItem(LS_SEED_KEY, "1");
-    } catch {
-      /* حافظهٔ خصوصی/محدود — داده در حافظهٔ نشست باقی می‌ماند */
-    }
-  }
-  return list.map(normalizeCheque);
-}
-
-function writeLocal(list) {
-  try {
-    localStorage.setItem(LS_LIST_KEY, JSON.stringify(list));
-  } catch {
-    /* بی‌صدا — نمایش فقط خواندنی می‌شود */
-  }
-}
-
-function localSave(cheque) {
-  const list = readLocal();
-  let saved;
-  if (cheque.id && list.some((c) => c.id === cheque.id)) {
-    saved = {
-      ...normalizeCheque(cheque),
-      updatedAt: new Date().toISOString(),
-    };
-    writeLocal(list.map((c) => (c.id === saved.id ? saved : c)));
-  } else {
-    const id = cheque.id || `local-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
-    saved = {
-      ...normalizeCheque({ ...cheque, id }),
-      createdAt: new Date().toISOString(),
-    };
-    writeLocal([saved, ...list]);
-  }
-  return saved;
-}
-
-function localDelete(id) {
-  writeLocal(readLocal().filter((c) => c.id !== id));
-  return id;
-}
-
-/* -------------------------------------------------------------------------- */
-/*  API عمومی صفحات                                                            */
-/* -------------------------------------------------------------------------- */
-
-/** فهرست همهٔ چک‌ها (نرمال‌شده). */
-export async function fetchCheques() {
-  const mode = await detectMode();
-  if (mode === "server") {
-    const rows = await listEntities(ENTITY, { limit: MAX_ROWS });
-    return rows.map(normalizeCheque).filter((c) => c.id);
-  }
-  return readLocal();
-}
-
-/**
- * ثبت چک جدید یا ذخیرهٔ ویرایش‌ها (حضور `id` یعنی ویرایش).
- * @param {Record<string, unknown> & {id?: string}} cheque
- */
-export async function saveCheque(cheque) {
-  const mode = await detectMode();
-  if (mode === "server") {
-    const payload = toServerPayload(cheque);
-    const saved = cheque.id
-      ? await updateEntity(ENTITY, cheque.id, payload)
-      : await createEntity(ENTITY, payload);
-    return normalizeCheque(saved);
-  }
-  return localSave(cheque);
-}
-
-/** حذف قطعی یک چک. */
-export async function removeCheque(id) {
-  const mode = await detectMode();
-  if (mode === "server") {
-    await deleteEntity(ENTITY, id);
-    return id;
-  }
-  return localDelete(id);
-}
+export function isLocalMode() { return false; }
+function requireIdentity() { if (!import.meta.env.VITE_APP_ID) throw new Error("برای ذخیره چک، ابتدا برنامه را در جورچین راه‌اندازی کنید."); }
+export async function fetchCheques() { if (!import.meta.env.VITE_APP_ID) return []; const rows=await listEntities(ENTITY,{limit:MAX_ROWS}); return rows.map(normalizeCheque).filter(c=>c.id); }
+export async function saveCheque(cheque) { requireIdentity(); const payload=toServerPayload(cheque); const saved=cheque.id ? await updateEntity(ENTITY,cheque.id,payload) : await createEntity(ENTITY,payload); return normalizeCheque(saved); }
+export async function removeCheque(id) { requireIdentity(); await deleteEntity(ENTITY,id); return id; }
 
 /* -------------------------------------------------------------------------- */
 /*  خلاصه‌ها و مشتقات برای داشبورد                                             */

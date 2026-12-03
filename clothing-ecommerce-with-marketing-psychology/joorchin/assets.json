@@ -1,0 +1,32 @@
+{
+  "images_p_overcoat_1_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_overcoat_3_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_campaign_hero_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_merino_crew_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_linen_shirt_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_slip_dress_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_trouser_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_cardigan_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_p_tote_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

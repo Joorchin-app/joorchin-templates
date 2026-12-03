@@ -1,0 +1,41 @@
+{
+  "images_jacks_shop_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_jacks_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_brakes_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_filters_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_ignition_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_suspension_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_electrical_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_lighting_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_engine_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_cooling_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_hero_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_facility_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

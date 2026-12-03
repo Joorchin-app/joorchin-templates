@@ -1,3 +1,4 @@
+import PortSiteMetadata from "@/components/PortSiteMetadata.jsx";
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { SiteProvider, useSite } from "@/components/site/locale";
@@ -8,7 +9,7 @@ import { Footer } from "@/components/site/Footer";
  * Site layout. The platform router mounts it as a parent route and passes an <Outlet/>;
  * a children-based shell works too, so the same file runs under the preview router.
  */
-export default function Layout({ children }) {
+function SiteLayout({ children }) {
   return (
     <SiteProvider>
       <SiteShell>{children}</SiteShell>
@@ -46,3 +47,5 @@ function SiteShell({ children }) {
     </>
   );
 }
+
+export default function Layout({children}) {return <><PortSiteMetadata/><SiteLayout>{children}</SiteLayout></>; }

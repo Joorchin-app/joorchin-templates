@@ -193,19 +193,7 @@ export function Booking() {
     setStatus("loading");
     setSubmitError("");
     try {
-      await createEntity("booking", {
-        name: form.name.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        className: cls.name,
-        sessionId: form.sessionId,
-        sessionLabel: `${f.date(chosen.date)} · ${f.time(chosen.session.time)}`,
-        experience: form.experience,
-        goals: form.goals.join(", "),
-        plan: form.plan,
-        notes: form.notes.trim(),
-        language: lang,
-      });
+      throw new Error("Booking requires real bookings-plugin slots; no reservation has been made.");
       setConfirmedDate(nextOccurrence(chosen.session.day, chosen.session.time));
       setStatus("success");
     } catch (err) {

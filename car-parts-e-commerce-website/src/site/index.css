@@ -1,0 +1,211 @@
+@import "@fontsource-variable/vazirmatn";
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07080b;
+  --color-surface: #0d0f13;
+  --color-surface-2: #14171d;
+  --color-surface-3: #1c2029;
+  --color-line: #23272f;
+  --color-accent: #ff3d2e;
+  --color-accent-soft: #ff6a52;
+  --color-amber-glow: #ffb020;
+  --color-mint: #2fd6a5;
+
+  /* Vazirmatn is the only family used: it carries both Persian and Latin
+     glyphs, so headings and codes stay visually consistent. */
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Vazirmatn", ui-sans-serif, system-ui, Tahoma, sans-serif;
+  --font-mono: "Vazirmatn", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: #e8eaef;
+    font-family: var(--font-sans);
+    /* Persian needs generous leading for ascenders and descenders. */
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0b0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2f38;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a4150;
+  }
+
+  /* Arabic-script text must never be letter-spaced (it breaks glyph joining)
+     or case-transformed. Utilities still set size, weight and colour. */
+  [dir="rtl"] * {
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8;
+  }
+
+  /* Persian display headings: heavy weight, no uppercase, relaxed leading. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  /* Tabular numerals so prices and counts align in tables. */
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Standalone Latin identifiers (SKU, order number, part number). */
+  .code {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-dark,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-white shadow-[0_10px_30px_-12px_rgba(255,61,46,0.9)]
+      hover:bg-accent-soft hover:shadow-[0_14px_36px_-10px_rgba(255,61,46,0.95)] active:translate-y-px;
+  }
+
+  .btn-dark {
+    @apply bg-surface-2 text-zinc-100 ring-1 ring-white/10 hover:bg-surface-3
+      hover:ring-white/20 active:translate-y-px;
+  }
+
+  .btn-ghost {
+    @apply text-zinc-300 hover:bg-white/5 hover:text-white;
+  }
+
+  .btn-wide {
+    @apply w-full;
+  }
+
+  .card {
+    @apply rounded-2xl bg-surface ring-1 ring-white/5;
+  }
+
+  .panel {
+    @apply rounded-3xl bg-surface/80 ring-1 ring-white/5 backdrop-blur;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+
+  .field {
+    @apply w-full rounded-xl bg-surface-2 px-4 py-3 text-sm text-zinc-100 ring-1 ring-white/10
+      outline-none transition placeholder:text-zinc-500 focus:ring-2 focus:ring-accent/70;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[11px] font-semibold text-zinc-400;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-bold text-accent;
+  }
+
+  /* Small muted caption used for metadata lines. */
+  .kicker {
+    @apply text-[10px] font-medium text-zinc-500;
+  }
+
+  .link-quiet {
+    @apply text-zinc-400 transition-colors hover:text-white;
+  }
+
+  .hairline {
+    @apply border-t border-white/5;
+  }
+}
+
+@layer utilities {
+  .grid-lines {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .radial-glow {
+    background: radial-gradient(
+      60% 60% at 50% 0%,
+      rgba(255, 61, 46, 0.22) 0%,
+      rgba(255, 61, 46, 0) 70%
+    );
+  }
+
+  .fade-mask-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .animate-marquee {
+    animation: marquee 38s linear infinite;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RTL: the strip travels right-to-left, so it drifts toward +X. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}

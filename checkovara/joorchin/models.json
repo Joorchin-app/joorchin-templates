@@ -1,0 +1,124 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام ارسال‌کننده پیام"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "متن درخواست ارسال‌کننده"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ],
+      "description": "پیام‌های ثبت‌شده از فرم تماس سایت"
+    }
+  },
+  {
+    "name": "cheque",
+    "schemaDefinition": {
+      "label": "چک‌ها",
+      "description": "اسناد مالی خصوصی مالک برنامه",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "direction": {
+          "type": "string",
+          "label": "نوع چک",
+          "description": "مقدار direction سند مالی",
+          "maxLength": 2000
+        },
+        "amount": {
+          "type": "number",
+          "label": "مبلغ",
+          "description": "مقدار amount سند مالی"
+        },
+        "status": {
+          "type": "string",
+          "label": "وضعیت",
+          "description": "مقدار status سند مالی",
+          "maxLength": 2000
+        },
+        "currency": {
+          "type": "string",
+          "label": "واحد پول",
+          "description": "مقدار currency سند مالی",
+          "maxLength": 2000
+        },
+        "bank": {
+          "type": "string",
+          "label": "بانک",
+          "description": "مقدار bank سند مالی",
+          "maxLength": 2000
+        },
+        "number": {
+          "type": "string",
+          "label": "شماره چک",
+          "description": "مقدار number سند مالی",
+          "maxLength": 2000
+        },
+        "counterparty": {
+          "type": "string",
+          "label": "طرف حساب",
+          "description": "مقدار counterparty سند مالی",
+          "maxLength": 2000
+        },
+        "note": {
+          "type": "string",
+          "label": "یادداشت",
+          "description": "مقدار note سند مالی",
+          "maxLength": 2000
+        },
+        "issueDate": {
+          "type": "string",
+          "label": "تاریخ صدور",
+          "description": "مقدار issueDate سند مالی",
+          "maxLength": 2000
+        },
+        "dueDate": {
+          "type": "string",
+          "label": "سررسید",
+          "description": "مقدار dueDate سند مالی",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "amount",
+        "direction",
+        "dueDate"
+      ]
+    }
+  }
+]

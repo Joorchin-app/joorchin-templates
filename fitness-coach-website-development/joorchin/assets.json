@@ -1,0 +1,17 @@
+{
+  "chalk_detail_jpg": {
+    "file": "public/images/chalk-detail.jpg"
+  },
+  "gym_floor_jpg": {
+    "file": "public/images/gym-floor.jpg"
+  },
+  "hero_coach_jpg": {
+    "file": "public/images/hero-coach.jpg"
+  },
+  "platform_jpg": {
+    "file": "public/images/platform.jpg"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

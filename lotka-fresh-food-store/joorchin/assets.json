@@ -1,0 +1,32 @@
+{
+  "images_cat_chicken_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_meat_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_fish_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_shrimp_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_cat_salted_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_hero_catch_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_gallery_shop_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_gallery_courier_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "images_gallery_kitchen_jpg": {
+    "file": "public/images/source-image-unavailable.png"
+  },
+  "sample": {
+    "file": "public/images/sample.png"
+  }
+}

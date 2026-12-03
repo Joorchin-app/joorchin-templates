@@ -1,0 +1,335 @@
+{
+  "brand": {
+    "name": "Ember & Oak",
+    "tagline": "Live-fire kitchen",
+    "city": "Portland, Oregon",
+    "cuisine": "Wood-fired Pacific Northwest",
+    "since": "Est. 2016"
+  },
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "story": "Our Story",
+    "reviews": "Reviews",
+    "visit": "Visit",
+    "fullMenu": "Full Menu",
+    "reserve": "Reserve a Table",
+    "call": "Call",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "switch": "فارسی",
+    "switchLabel": "Switch to Persian",
+    "back": "Back to the restaurant",
+    "callUs": "Call us"
+  },
+  "hero": {
+    "eyebrow": "Live-fire kitchen · Alberta Arts District",
+    "titleTop": "Everything here",
+    "titleMid": "has been",
+    "titleEmphasis": "touched by fire",
+    "intro": "Ember & Oak is a wood-fired Pacific Northwest kitchen on Alberta Street. One hearth, one wood oven, and a menu written each morning around whatever the farms sent.",
+    "reserveCta": "Reserve a Table",
+    "menuCta": "See the Menu",
+    "facts": [
+      { "label": "Service", "value": "Dinner & brunch" },
+      { "label": "The fire", "value": "Oak & apple" },
+      { "label": "Walk-ins", "value": "Always welcome" }
+    ],
+    "ticker": [
+      "Oregon white oak & apple wood",
+      "Bread proofed 48 hours",
+      "Sauvie Island farms",
+      "58 seats · 8 at the hearth counter",
+      "Walk-ins welcome every night",
+      "Brunch Sat & Sun from 10:30"
+    ],
+    "heroAlt": "A wood-fired feast of charred flatbread, roasted branzino and blistered tomatoes on a dark oak table"
+  },
+  "welcome": {
+    "eyebrow": "Welcome to the fire",
+    "titleA": "We built a restaurant",
+    "titleB": "around a single hearth,",
+    "titleEmphasis": "and never looked back.",
+    "body1": "We cook everything over Oregon oak and apple wood, in a hearth we built ourselves. The menu changes with what the farms send, the bread is proofed for two days, and the room is built for staying a while.",
+    "body2": "Come for the bread, stay for the ribeye. Book ahead for the dining room, or walk in and take a stool at the counter where you can watch the whole thing happen.",
+    "stats": [
+      { "value": "58", "label": "Seats in the room" },
+      { "value": "900°", "label": "Stone oven, at full fire" },
+      { "value": "6", "label": "Farms we buy from" }
+    ],
+    "diningRoomAlt": "The dining room at Ember & Oak lit by candlelight and string lights",
+    "tableAlt": "A candlelit table set for two",
+    "imageQuote": "“The room is small on purpose. Everyone can see the fire.”",
+    "woodLabel": "Tonight's wood",
+    "woodValue": "Oregon white oak",
+    "pillars": [
+      {
+        "title": "One fire, all night",
+        "body": "We light the hearth at 2pm and cook on the same coals until close. Nothing is fired by gas — the oven and the grill are the whole kitchen."
+      },
+      {
+        "title": "Baked before sunrise",
+        "body": "The sourdough gets a 48-hour ferment and goes in at dawn. By the time you sit down the crumb is open, the crust is blistered, and the butter is cultured in-house."
+      },
+      {
+        "title": "Farms we can drive to",
+        "body": "Six growers within 40 miles send us everything from sungold tomatoes to whole lambs. If it isn't in season here, it isn't on the menu."
+      }
+    ]
+  },
+  "menu": {
+    "eyebrow": "Tonight's menu",
+    "titleA": "Written each morning,",
+    "titleB": "cooked over oak all night.",
+    "note": "The menu shifts with the farms, so treat this as tonight's shape rather than a promise. Prices include our kitchen's work; a 5% Portland service charge is added and shared with the whole team.",
+    "noteAlt": "A platter of charred vegetables and grilled meats",
+    "filtersAll": "Everything",
+    "searchPlaceholder": "Search dishes…",
+    "empty": "Nothing in this section matches that filter — try another one.",
+    "emptyMenu": "Tonight's menu is still on the clipboard — call the host stand and we'll read it out to you.",
+    "chefFavourite": "chef's favourite",
+    "viewFull": "View the complete menu",
+    "dietaryKey": "Dietary key",
+    "chefNote": "Tell your server about any allergy. Our kitchen handles nuts, shellfish, dairy and gluten on the same hearth.",
+    "legend": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "gluten-free": "Gluten-free",
+      "spicy": "Spicy",
+      "nut": "Contains nuts",
+      "raw": "Raw / crudo"
+    },
+    "page": {
+      "eyebrow": "The complete menu",
+      "titleA": "Everything that comes",
+      "titleB": "out of the fire.",
+      "intro": "{sections} sections, {items} dishes, one wood fire. Use the filters to narrow it down — most of the menu is naturally gluten-free.",
+      "ctaTitle": "Ready to eat it rather than read it?",
+      "ctaBody": "Tables open 60 days ahead · {phone}",
+      "ctaButton": "Reserve a Table"
+    }
+  },
+  "story": {
+    "eyebrow": "Our story",
+    "titleA": "Nine years, one fire,",
+    "titleB": "and a stubborn idea",
+    "titleC": "about how dinner should feel.",
+    "paras": [
+      "Rowan and Marisol met on the line at a pizza place that burned to the ground — literally. They spent the insurance money on a brick oven, leased the shell of a former hardware store on Alberta Street, and opened with a menu that fit on one page and a dining room of twelve tables.",
+      "The idea then was the same as it is now: buy from people whose names we know, cook over wood, and let the smoke do the talking. No gas line runs into this kitchen. When the fire is out, we are closed.",
+      "We wanted a room where you could see your dinner being cooked. Everything else — the design, the wine list, the music — came after that."
+    ],
+    "quoteBy": "Marisol Vance · Co-founder & GM",
+    "chefLabel": "Chef & co-founder",
+    "chefName": "Rowan Achebe",
+    "chefQuote": "“The fire does the seasoning. I just try not to get in its way.”",
+    "chefAlt": "A chef pulling a cast-iron pan from the embers of the wood hearth",
+    "pastaAlt": "Hands shaping fresh pasta on a flour-dusted board",
+    "breadAlt": "Charred sourdough with tomatoes and radishes",
+    "timeline": [
+      {
+        "year": "2016",
+        "title": "We stacked the stones ourselves",
+        "body": "Two cooks, a leased shell of a building on Alberta, and 4,000 bricks carried in by hand over one very long summer."
+      },
+      {
+        "year": "2018",
+        "title": "The pasta room opens",
+        "body": "A second room, a marble bench and a 48-hour sourdough starter we still feed every morning at 5am."
+      },
+      {
+        "year": "2021",
+        "title": "A cellar worth the wait",
+        "body": "Two hundred natural and classical bottles, most under $70, and a corkage policy our regulars argue about."
+      },
+      {
+        "year": "2024",
+        "title": "The second oven",
+        "body": "A taller wood oven for bread only — which is why the focaccia finally arrives before your starters."
+      }
+    ]
+  },
+  "reviews": {
+    "eyebrow": "Kind words",
+    "titleA": "What people say",
+    "titleB": "after the",
+    "titleEmphasis": "third course",
+    "intro": "We don't chase reviews — we just keep lighting the fire. These are pulled from Google, Yelp and Tripadvisor over the last year.",
+    "rating": "612 reviews",
+    "ratingMeta": "Across Google, Yelp & Tripadvisor",
+    "outOf": "{rating} out of 5 stars",
+    "verified": "Verified visit",
+    "candlesAlt": "Wooden boards and candles on a restaurant table",
+    "dessertAlt": "A chocolate dessert with raspberries on a dark plate"
+  },
+  "visit": {
+    "eyebrow": "Find us",
+    "titleA": "Alberta Street,",
+    "titleB": "two blocks east of the park.",
+    "bookingNote": "Reservations released 60 days ahead. Parties of 7+ book by phone — we'll build you a set menu.",
+    "status": {
+      "openNow": "Open now · until {time}",
+      "opensToday": "Opens today at {time}",
+      "closedNow": "Closed right now",
+      "opensLater": "Closed · opens {day} at {time}",
+      "tomorrow": "tomorrow"
+    },
+    "hoursCaption": "Opening hours",
+    "day": "Day",
+    "hours": "Hours",
+    "closed": "Closed",
+    "today": "Today",
+    "addressLabel": "Address",
+    "contactLabel": "Contact",
+    "directions": "Get directions",
+    "openMaps": "Open in Maps",
+    "callsAnswered": "Calls answered 10am–9pm daily. For same-day tables after 4pm, calling is fastest.",
+    "parkingTitle": "Parking",
+    "transitTitle": "Transit",
+    "mapEyebrow": "Map",
+    "crossStreet": "Cross street {street} · wheelchair accessible entry on Alberta",
+    "mapNote": "Illustrative map · not to scale",
+    "youAreHere": "You are here",
+    "mapLabel": "Stylised map showing {name} at {address}"
+  },
+  "reserve": {
+    "eyebrow": "Book a table",
+    "titleA": "Hold a seat",
+    "titleB": "by the fire.",
+    "intro": "Dinner service seats from 5pm, brunch on weekends from 10:30. Bookings open 60 days ahead and the hearth counter — eight stools facing the fire — is first come, first served.",
+    "goodToKnow": "Good to know",
+    "goodToKnowBody": "The kitchen can adapt almost any dish. Just tell us in the notes.",
+    "preferToTalk": "Prefer to talk it through?",
+    "pastaAlt": "Fresh pasta being made by hand in the Ember & Oak kitchen",
+    "faq": [
+      {
+        "q": "Do you take walk-ins?",
+        "a": "Yes — we hold eight seats at the hearth counter and a few bar tables every night for walk-ins. On Fridays and Saturdays the wait can run 45 minutes after 7pm."
+      },
+      {
+        "q": "How big can a party be?",
+        "a": "Our dining room seats 58. Parties of seven or more book as a group reservation: we'll confirm a set menu by email within a few hours."
+      },
+      {
+        "q": "Can you handle allergies?",
+        "a": "Tell us in the notes field and the kitchen will flag the ticket. Most of the menu is naturally gluten-free; we cook with nuts, shellfish and dairy on the same hearth."
+      },
+      {
+        "q": "Is there a corkage fee?",
+        "a": "$25 per bottle, waived on the first Tuesday of each month."
+      },
+      {
+        "q": "Do you have parking?",
+        "a": "Street parking on Alberta, plus a free lot on NE 5th Ave after 6pm. The 17 bus stops one block away."
+      }
+    ]
+  },
+  "form": {
+    "title": "Reserve a table",
+    "subtitle": "No deposit · free cancellation up to 2 hours before",
+    "step1": "When would you like to come in?",
+    "step2": "Who should we look for?",
+    "date": "Date",
+    "partySize": "Party size",
+    "time": "Seating time",
+    "name": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "occasion": "Occasion",
+    "optional": "(optional)",
+    "notes": "Allergies, seating, anything else",
+    "closedMonday": "Closed Mondays · brunch Sat & Sun from 10:30",
+    "partyHint": "9 or more? Call us.",
+    "callLink": "Call us",
+    "closedThatDay": "We're closed on {date}. Try another day — or call the host stand.",
+    "callHost": "call the host stand",
+    "summary": "Your booking",
+    "chooseDate": "choose a date",
+    "guestOne": "1 guest",
+    "guestMany": "{n} guests",
+    "submit": "Confirm reservation",
+    "submitting": "Checking the book…",
+    "legal": "By booking you agree to our 15-minute hold policy. We'll only use your details for this reservation.",
+    "callPhone": "Call {phone}",
+    "successTitle": "You're booked.",
+    "successEmphasis": "See you at the fire.",
+    "successBody": "A confirmation is on its way to {email}. We hold tables for 15 minutes — if you're running late, call {phone}.",
+    "when": "When",
+    "party": "Party",
+    "confirmation": "Confirmation",
+    "addToCalendar": "Add to calendar",
+    "bookAnother": "Book another table",
+    "noted": "Noted: {occasion}. We'll have a candle ready.",
+    "selectTime": "Choose a seating time",
+    "errors": {
+      "name": "Please tell us who the table is for.",
+      "email": "That email doesn't look right.",
+      "phone": "We need a 10-digit number in case plans change.",
+      "date": "Pick a date.",
+      "datePast": "That date has already passed.",
+      "dateHorizon": "We only take bookings 60 days out.",
+      "dateClosed": "We're closed that day — try another date.",
+      "time": "Choose one of the available seating times.",
+      "partySize": "Parties of 9+ — please call us.",
+      "notes": "Keep notes under 500 characters.",
+      "generic": "Something went wrong. Please try again.",
+      "network": "We couldn't reach the booking desk. Please call us and we'll sort it out.",
+      "server": "The booking desk is unreachable right now. Please call us and we'll hold a table."
+    }
+  },
+  "footer": {
+    "hoursHeading": "Opening hours",
+    "hoursNote": "Kitchen closes 45 minutes before the room. Last brunch seating 1:30pm.",
+    "exploreHeading": "Explore",
+    "links": ["Tonight's menu", "Complete menu", "Our story", "Reviews", "Hours & location", "Reserve a table"],
+    "cta": "Walk-ins always welcome — but weekends fill by Thursday.",
+    "reserveCta": "Reserve a Table",
+    "badges": ["Vegan options", "Gluten-free", "Wheelchair access"],
+    "rights": "© {year} Ember & Oak. Cooked over Oregon white oak since 2016.",
+    "board": "Reservations board",
+    "seats": "{price} · {seats} seats"
+  },
+  "board": {
+    "eyebrow": "Host stand · internal",
+    "title": "Reservations board",
+    "coversTonight": "Covers tonight",
+    "upcoming": "Upcoming bookings",
+    "coversAhead": "Covers booked ahead",
+    "emptyTitle": "The book is empty.",
+    "emptyBody": "No reservations have been made yet. Submit the form on the homepage and it will show up here instantly.",
+    "emptyCta": "Make the first booking",
+    "dbError": "The reservations table isn't reachable right now.",
+    "tables": "tables",
+    "table": "table",
+    "covers": "covers",
+    "headers": ["Time", "Name", "Party", "Contact", "Occasion / notes", "Code", "Status"],
+    "noSpecial": "No special occasion",
+    "backHome": "Back to the restaurant"
+  },
+  "days": {
+    "long": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "short": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "brunch": "Brunch",
+    "dinner": "Dinner"
+  },
+  "occasions": [
+    "No special occasion",
+    "Birthday",
+    "Anniversary",
+    "Date night",
+    "Business dinner",
+    "Celebration",
+    "Hearth counter (chef's table)"
+  ],
+  "meta": {
+    "title": "Ember & Oak — Live-fire kitchen in Portland, Oregon",
+    "description": "Wood-fired cooking over Oregon oak in Portland's Alberta Arts District. Browse the menu, read our story, and reserve a table online.",
+    "menuTitle": "Menu",
+    "menuDescription": "The complete wood-fired menu at Ember & Oak — hearth starters, wood-oven breads, handmade pasta, fire-roasted mains and desserts, with vegetarian, vegan and gluten-free labels.",
+    "boardTitle": "Reservations board",
+    "boardDescription": "Internal reservations board for the Ember & Oak host stand.",
+    "ogAlt": "A wood-fired feast at Ember & Oak"
+  }
+}

@@ -19,11 +19,16 @@
     "framework": "react-vite",
     "joorchinAppId": null
   },
-  {
-    "path": "checkovara",
-    "framework": "react-vite",
-    "joorchinAppId": "6ad5f48cde9e9abe529de51b"
-  },
+    {
+      "path": "checkovara",
+      "framework": "react-vite",
+      "joorchinAppId": "6ad5f48cde9e9abe529de51b"
+    },
+    {
+      "path": "clinic-website",
+      "framework": "react-vite",
+      "joorchinAppId": null
+    },
   {
     "path": "clothing-ecommerce-with-marketing-psychology",
     "framework": "react-vite",

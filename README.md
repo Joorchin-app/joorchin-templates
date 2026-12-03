@@ -4,7 +4,7 @@
 > covered yet, and the standing rule that every template must be based on
 > [Boiler-plate](./Boiler-plate/).
 
-Each project lives in its own directory at the repository root. All 27 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+Each project lives in its own directory at the repository root. All 32 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
 
 ## Running and validating templates
 
@@ -32,6 +32,7 @@ The source default-branch commits are retained in the history of `main`. Additio
 
 | Project | Original repository | Imported commit |
 | --- | --- | --- |
+| [auto-service-garage](./auto-service-garage/) | new template (this repo) | created 2026-12-03 |
 | [aurora-beauty-lounge](./aurora-beauty-lounge/) | [aurora-beauty-lounge](https://github.com/Joorchin-app/aurora-beauty-lounge) | [`d394f8e76192`](https://github.com/Joorchin-app/joorchin-templates/commit/d394f8e7619234e41defec8cd9586c487a1e510f) |
 | [beauty-salon](./beauty-salon/) | [beauty-salon](https://github.com/Joorchin-app/beauty-salon) | [`d1d4febc8554`](https://github.com/Joorchin-app/joorchin-templates/commit/d1d4febc8554069296def1cb05795c3f95c263fb) |
 | [car-parts-e-commerce-website](./car-parts-e-commerce-website/) | [car-parts-e-commerce-website](https://github.com/Joorchin-app/car-parts-e-commerce-website) | [`502affcff036`](https://github.com/Joorchin-app/joorchin-templates/commit/502affcff036aaa619cda6a5ef31e1cd3090a06e) |

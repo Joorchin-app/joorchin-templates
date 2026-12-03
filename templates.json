@@ -1,5 +1,10 @@
 [
   {
+    "path": "auto-service-garage",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
     "path": "aurora-beauty-lounge",
     "framework": "react-vite",
     "joorchinAppId": null

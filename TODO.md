@@ -30,12 +30,12 @@ Every template in this repository ships bilingual English / Farsi content, follo
 
 ### Audit — apps not based on `Boiler-plate`
 
-- [ ] Re-run the registry/contract audit and keep it green after every new template:
+- [x] Re-run the registry/contract audit and keep it green after every new template:
       `cd Boiler-plate && pnpm install --frozen-lockfile --ignore-scripts`, then
       `node scripts/check-templates.mjs` and `node --test tests/template-migrations.test.mjs`
       from the repo root. (The check imports `ajv` from Boiler-plate's dependencies, so the
-      install step is required first.)
-- [x] Current state: all 27 entries in [templates.json](templates.json) are `framework: "react-vite"`
+      install step is required first.) Last passed 2026-12-03 for 32 entries.
+- [x] Current state: all 32 entries in [templates.json](templates.json) are `framework: "react-vite"`
       and [PARITY.md](PARITY.md) reports the 16 non-native apps migrated onto the scaffold.
       No app is currently *not* based on `Boiler-plate`.
 - [ ] Keep it that way: if a template drifts (missing `joorchin/project.json`, edited protected
@@ -53,10 +53,10 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 ### Site templates
 
 - [x] **P1 — Hotel / boutique stay** — ✅ **done:** [hotel-boutique-stay](hotel-boutique-stay/) (2026-12-03) — bilingual EN/FA, stay requests via `stayrequest` model.
-- [ ] **P1 — Medical / dental clinic** — ✅ **done:** [clinic-website](clinic-website/) (2026-12-03) — bilingual EN/FA, visit requests via `visitrequest` model.
-- [ ] **P1 — Travel agency / tour operator** — ✅ **done:** [travel-tour-operator](travel-tour-operator/) (2026-12-03) — bilingual EN/FA, tour booking requests via `bookingrequest` model.
-- [ ] **P1 — Law firm / professional practice** — ✅ **done:** [law-firm-website](law-firm-website/) (2026-12-03) — bilingual EN/FA, consultation requests via `consultationrequest` model.
-- [ ] **P1 — Auto repair garage / service center** (`auto-service-garage`): services & pricing, appointment slots, status-of-repair explainer. Distinct from the car-*parts* shop; fills automotive services.
+- [x] **P1 — Medical / dental clinic** — ✅ **done:** [clinic-website](clinic-website/) (2026-12-03) — bilingual EN/FA, visit requests via `visitrequest` model.
+- [x] **P1 — Travel agency / tour operator** — ✅ **done:** [travel-tour-operator](travel-tour-operator/) (2026-12-03) — bilingual EN/FA, tour booking requests via `bookingrequest` model.
+- [x] **P1 — Law firm / professional practice** — ✅ **done:** [law-firm-website](law-firm-website/) (2026-12-03) — bilingual EN/FA, consultation requests via `consultationrequest` model.
+- [x] **P1 — Auto repair garage / service center** — ✅ **done:** [auto-service-garage](auto-service-garage/) (2026-12-03) — bilingual EN/FA, sample service pricing, preferred arrival windows via private `servicerequest` inquiries, explanatory repair journey (not live status).
 - [ ] **P2 — Wedding & event planner** (`wedding-event-planner`): services, portfolio gallery, package inquiry. Fills events.
 - [ ] **P2 — News / magazine** (`news-magazine`): articles, categories, author pages, newsletter via the delivered SDK. Fills media & publishing.
 - [ ] **P2 — Podcast site** (`podcast-website`): episodes, shows, subscribe links, contact. Fills media & publishing.
@@ -92,7 +92,7 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 
 ## 2. Categories of sites not covered yet
 
-What the 27 current entries already cover (do **not** duplicate — we already have 3× pulsefit
+What the 32 current entries already cover (do **not** duplicate — we already have 3× pulsefit
 and 2× restaurant variants):
 
 | Covered category | Existing templates |
@@ -101,6 +101,10 @@ and 2× restaurant variants):
 | Fitness & gym (5) | `fitness-coach-website-development`, `gym-website-with-sdk-integration`, `pulsefit-studio-website-design` ×3 |
 | Food & drink (4) | `coffee-with-kian-website`, `restaurant-website-design-brief` ×2, `lotka-fresh-food-store` |
 | Retail e-commerce (5) | `car-parts-e-commerce-website`, `clothing-ecommerce-with-marketing-psychology`, `morrow-and-moss`, `terra-and-thread`, `Petshop-store` |
+| Health & medical | `clinic-website` |
+| Travel & hospitality | `hotel-boutique-stay`, `travel-tour-operator` |
+| Professional services | `law-firm-website` |
+| Automotive services | `auto-service-garage` |
 | Real estate | `haven-realty` |
 | Education (courses) | `skillforge-academy` |
 | Portfolio / studio (5) | `juno-park`, `maya-torres`, `lotka`, `Monograph-Atelier`, `demo-repository` |
@@ -114,7 +118,7 @@ Not covered — fill these before adding more variants of covered categories:
 | Health & medical | ✅ [clinic-website](clinic-website/) | — | visit requests, doctor/team pages |
 | Travel & hospitality | ✅ [hotel-boutique-stay](hotel-boutique-stay/) (hotel), [travel-tour-operator](travel-tour-operator/) (tours) | — | booking requests, rich galleries |
 | Professional services (legal, accounting, insurance) | ✅ [law-firm-website](law-firm-website/) (legal) | next: accounting/insurance | consultation inquiries, team pages |
-| Automotive **services** (garage/repair) | ❌ none (only a parts *shop*) | Auto service garage | appointment requests |
+| Automotive **services** (garage/repair) | ✅ [auto-service-garage](auto-service-garage/) | — | appointment requests, repair-process explainer |
 | Media & publishing (news, blog, podcast) | ❌ none | News / magazine | newsletter SDK, article models |
 | Events & weddings | ❌ none | Wedding planner | portfolio + package inquiries |
 | Nonprofit & community | ❌ none | NGO / charity | volunteer sign-ups, campaigns |

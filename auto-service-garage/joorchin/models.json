@@ -1,0 +1,84 @@
+[
+  {
+    "name": "servicerequest",
+    "schemaDefinition": {
+      "label": "Service requests / درخواست‌های تعمیرگاه",
+      "description": "Appointment inquiries, not confirmed bookings. Private contact details. / درخواست مراجعه، نه نوبت قطعی؛ اطلاعات تماس خصوصی است.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "Full name / نام کامل",
+          "description": "Visitor name / نام درخواست‌کننده"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "label": "Phone / شماره تماس",
+          "description": "Contact for confirmation / تماس برای تأیید"
+        },
+        "vehicle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "label": "Vehicle / خودرو",
+          "description": "Make, model and year / برند، مدل و سال ساخت"
+        },
+        "service": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "label": "Service / خدمت",
+          "description": "Stable service key / شناسه ثابت خدمت"
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "label": "Preferred date / تاریخ دلخواه",
+          "description": "Gregorian YYYY-MM-DD, request only / تاریخ میلادی؛ صرفاً درخواست"
+        },
+        "preferredTime": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30,
+          "label": "Arrival window / بازه مراجعه",
+          "description": "Requested window, not availability / بازه درخواستی، نه ظرفیت قطعی"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 2000,
+          "label": "Note / توضیح",
+          "description": "Optional vehicle concern / مشکل خودرو، اختیاری"
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2,
+          "label": "Language / زبان",
+          "description": "Visitor language en or fa / زبان بازدیدکننده"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "vehicle",
+        "service",
+        "preferredDate",
+        "preferredTime",
+        "language"
+      ]
+    }
+  }
+]

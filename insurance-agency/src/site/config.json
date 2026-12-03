@@ -1,0 +1,145 @@
+{
+  "slug": "insurance-agency",
+  "type": "site",
+  "brand": {
+    "en": "Harbor Lane Insurance",
+    "fa": "کارگزاری بیمه لنگرگاه"
+  },
+  "title": {
+    "en": "Coverage explained in plain language.",
+    "fa": "پوشش بیمه‌ای، به زبان ساده."
+  },
+  "intro": {
+    "en": "An independent agency helping households and small businesses compare home, auto and business coverage. Request a coverage review; it is not a quote and does not start or change any policy.",
+    "fa": "کارگزاری مستقلی که به خانواده‌ها و کسب‌وکارهای کوچک در مقایسه بیمه خانه، خودرو و کسب‌وکار کمک می‌کند. درخواست بررسی پوشش بدهید؛ این درخواست استعلام قیمت نیست و هیچ بیمه‌نامه‌ای را صادر یا تغییر نمی‌دهد."
+  },
+  "section": {
+    "en": "Coverage we review",
+    "fa": "پوشش‌هایی که بررسی می‌کنیم"
+  },
+  "form": {
+    "en": "Request a coverage review",
+    "fa": "درخواست بررسی پوشش"
+  },
+  "model": "coveragerequest",
+  "accent": "#1f4e79",
+  "cards": [
+    {
+      "id": "home",
+      "title": {
+        "en": "Home & renters",
+        "fa": "بیمه خانه و مستأجر"
+      },
+      "body": {
+        "en": "Dwelling, belongings and liability options compared side by side, with deductibles and common exclusions explained.",
+        "fa": "مقایسه گزینه‌های ساختمان، اثاثیه و مسئولیت در کنار هم، همراه با توضیح فرانشیز و استثناهای رایج."
+      },
+      "category": {
+        "en": "Personal",
+        "fa": "شخصی"
+      }
+    },
+    {
+      "id": "auto",
+      "title": {
+        "en": "Auto",
+        "fa": "بیمه خودرو"
+      },
+      "body": {
+        "en": "Liability, collision and comprehensive choices reviewed for how you actually drive — plus what to do after an accident.",
+        "fa": "بررسی گزینه‌های شخص ثالث، بدنه و پوشش‌های تکمیلی متناسب با نحوه رانندگی شما؛ و اینکه پس از حادثه چه باید کرد."
+      },
+      "category": {
+        "en": "Personal",
+        "fa": "شخصی"
+      }
+    },
+    {
+      "id": "business",
+      "title": {
+        "en": "Small business",
+        "fa": "بیمه کسب‌وکارهای کوچک"
+      },
+      "body": {
+        "en": "General liability, property and professional coverage questions for shops, studios and service businesses.",
+        "fa": "پرسش‌های مسئولیت عمومی، اموال و مسئولیت حرفه‌ای برای فروشگاه‌ها، استودیوها و کسب‌وکارهای خدماتی."
+      },
+      "category": {
+        "en": "Business",
+        "fa": "کسب‌وکار"
+      }
+    }
+  ],
+  "extra": [
+    ["city", "text", "City or region", "شهر یا منطقه"],
+    ["coverageStart", "date", "Ideal coverage start date", "تاریخ دلخواه شروع پوشش"]
+  ],
+  "steps": {
+    "heading": {
+      "en": "From question to policy",
+      "fa": "از پرسش تا بیمه‌نامه"
+    },
+    "items": [
+      {
+        "title": { "en": "Tell us what to protect", "fa": "بگویید چه چیزی را بیمه کنیم" },
+        "body": { "en": "Send a short request. A licensed agent follows up to understand your needs.", "fa": "درخواست کوتاهی بفرستید. یک کارگزار دارای مجوز برای شناخت نیازتان پیگیری می‌کند." }
+      },
+      {
+        "title": { "en": "Compare carrier options", "fa": "مقایسه گزینه‌های بیمه‌گران" },
+        "body": { "en": "We gather options from carriers we are appointed with and explain the differences.", "fa": "گزینه‌ها را از بیمه‌گرانی که با آن‌ها همکاری داریم جمع‌آوری و تفاوت‌ها را توضیح می‌دهیم." }
+      },
+      {
+        "title": { "en": "Review terms & exclusions", "fa": "مرور شرایط و استثناها" },
+        "body": { "en": "Limits, deductibles and exclusions are walked through before you decide anything.", "fa": "سقف تعهد، فرانشیز و استثناها پیش از هر تصمیمی با شما مرور می‌شود." }
+      },
+      {
+        "title": { "en": "Coverage only when confirmed", "fa": "پوشش فقط پس از تأیید" },
+        "body": { "en": "A policy starts only after a signed application and written confirmation from the carrier.", "fa": "بیمه‌نامه فقط پس از امضای درخواست‌نامه و تأیید مکتوب بیمه‌گر آغاز می‌شود." }
+      }
+    ]
+  },
+  "team": {
+    "heading": {
+      "en": "Sample agent profiles",
+      "fa": "معرفی نمونه کارگزاران"
+    },
+    "items": [
+      {
+        "name": { "en": "Maryam Nouri", "fa": "مریم نوری" },
+        "role": { "en": "Principal agent · home and auto", "fa": "کارگزار ارشد · خانه و خودرو" }
+      },
+      {
+        "name": { "en": "Arash Behzadi", "fa": "آرش بهزادی" },
+        "role": { "en": "Commercial lines · small business", "fa": "بیمه‌های تجاری · کسب‌وکارهای کوچک" }
+      },
+      {
+        "name": { "en": "Sofia Haddad", "fa": "سوفیا حداد" },
+        "role": { "en": "Client care · claims guidance", "fa": "امور مشتریان · راهنمایی خسارت" }
+      }
+    ]
+  },
+  "faq": {
+    "heading": {
+      "en": "Before you send a request",
+      "fa": "پیش از ارسال درخواست"
+    },
+    "items": [
+      {
+        "q": { "en": "Is this a quote or a binder?", "fa": "آیا این استعلام قیمت یا تأییدیه موقت است؟" },
+        "a": { "en": "No. Submitting the form never starts, changes or cancels coverage. Prices depend on underwriting by the carrier.", "fa": "خیر. ارسال فرم هرگز پوششی را آغاز، تغییر یا لغو نمی‌کند. قیمت به ارزیابی بیمه‌گر بستگی دارد." }
+      },
+      {
+        "q": { "en": "What information should I leave out?", "fa": "چه اطلاعاتی را نباید بفرستم؟" },
+        "a": { "en": "Do not send policy numbers, national ID or social security numbers, driver’s licence numbers, payment details or medical information through this form.", "fa": "شماره بیمه‌نامه، کد ملی، شماره گواهینامه، اطلاعات پرداخت یا اطلاعات پزشکی را از طریق این فرم ارسال نکنید." }
+      },
+      {
+        "q": { "en": "I need to report a claim — can I use this form?", "fa": "می‌خواهم خسارت اعلام کنم؛ از این فرم استفاده کنم؟" },
+        "a": { "en": "Report claims directly to your carrier’s claims line first. We can help you with next steps afterwards.", "fa": "ابتدا خسارت را مستقیماً به مرکز اعلام خسارت بیمه‌گر خود گزارش دهید. پس از آن در مراحل بعدی کمکتان می‌کنیم." }
+      }
+    ]
+  },
+  "note": {
+    "en": "Demo template: agency name, agent profiles and coverage descriptions are fictional samples, not offers of insurance. Replace them with verified licence numbers, carrier appointments and state disclosures before publishing.",
+    "fa": "قالب نمایشی: نام کارگزاری، معرفی کارگزاران و توضیح پوشش‌ها نمونه و ساختگی هستند و پیشنهاد بیمه محسوب نمی‌شوند. پیش از انتشار با شماره مجوز، بیمه‌گران طرف قرارداد و اطلاعیه‌های قانونی تأییدشده جایگزین کنید."
+  }
+}

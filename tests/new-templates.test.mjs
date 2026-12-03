@@ -73,12 +73,12 @@ for (const entry of addedTemplates) {
   });
 }
 test("the remaining template backlog is registered exactly once", () => {
-  assert.equal(addedTemplates.length, 24);
+  assert.equal(addedTemplates.length, 26);
   assert.equal(
     addedTemplates.filter(
       (t) => JSON.parse(read(`${t.path}/src/site/config.json`)).type === "site",
     ).length,
-    13,
+    15,
   );
   assert.equal(
     addedTemplates.filter(

@@ -1,0 +1,128 @@
+/* Professional-services sections (packages, process, team, FAQ). Scoped to .template. */
+.template .pro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.template .pro-caption {
+  max-width: 720px;
+  margin-bottom: 24px;
+  color: #4a5753;
+}
+.template .pro-plan,
+.template .pro-step-list > li,
+.template .pro-team > li {
+  background: #fffefa;
+  border: 1px solid #263b3425;
+  border-radius: 8px;
+  padding: 26px;
+}
+.template .pro-plan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.template .pro-plan ul {
+  margin: 0;
+  padding-inline-start: 1.2em;
+  display: grid;
+  gap: 6px;
+  flex: 1;
+}
+.template .pro-price strong {
+  font-family: Georgia, Vazirmatn, serif;
+  font-size: 2rem;
+  color: var(--accent);
+}
+.template .pro-price span {
+  font-size: 0.9rem;
+  color: #4a5753;
+}
+.template .pro-step-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.template .pro-step-list > li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.template .pro-step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+.template .pro-step-list h3,
+.template .pro-team h3 {
+  font-size: 1.2rem;
+}
+.template .pro-team > li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.template .pro-team p {
+  color: #4a5753;
+  font-size: 0.95rem;
+}
+.template .pro-avatar {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--accent) 16%, #fffefa);
+  color: var(--accent);
+  font-family: Georgia, Vazirmatn, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.template .pro-faq {
+  display: grid;
+  gap: 12px;
+  max-width: 860px;
+}
+.template .pro-faq details {
+  background: #fffefa;
+  border: 1px solid #263b3425;
+  border-radius: 8px;
+  padding: 18px 22px;
+}
+.template .pro-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.template .pro-faq details p {
+  margin-top: 10px;
+  color: #4a5753;
+}
+.template.is-fa .pro-price strong,
+.template.is-fa .pro-avatar {
+  font-family: Vazirmatn, Tahoma, sans-serif;
+}
+@media (max-width: 900px) {
+  .template .pro-grid,
+  .template .pro-step-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .template .pro-grid,
+  .template .pro-step-list {
+    grid-template-columns: 1fr;
+  }
+  .template .pro-plan,
+  .template .pro-step-list > li,
+  .template .pro-team > li {
+    padding: 20px;
+  }
+}

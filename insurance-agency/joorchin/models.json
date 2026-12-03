@@ -1,0 +1,87 @@
+[
+  {
+    "name": "coveragerequest",
+    "schemaDefinition": {
+      "label": "Coverage review requests / درخواست‌های بررسی پوشش",
+      "description": "Requests for a coverage review; not a quote, binder or policy change. Contact details are private. / درخواست بررسی پوشش؛ استعلام قیمت، تأییدیه موقت یا تغییر بیمه‌نامه نیست. اطلاعات تماس خصوصی است.",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 254,
+          "minLength": 3
+        },
+        "language": {
+          "type": "string",
+          "label": "Language / زبان",
+          "description": "Language / زبان",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "Consent to contact / رضایت تماس",
+          "description": "Consent to contact / رضایت تماس"
+        },
+        "name": {
+          "type": "string",
+          "label": "Name / نام",
+          "description": "Name / نام",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "label": "Selected service / خدمت انتخابی",
+          "description": "Selected service / خدمت انتخابی",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "label": "Message / پیام",
+          "description": "Message / پیام",
+          "maxLength": 2000,
+          "minLength": 1
+        },
+        "city": {
+          "type": "string",
+          "label": "City or region / شهر یا منطقه",
+          "description": "City or region / شهر یا منطقه",
+          "maxLength": 160,
+          "minLength": 1
+        },
+        "coverageStart": {
+          "type": "string",
+          "label": "Ideal coverage start date / تاریخ دلخواه شروع پوشش",
+          "description": "Ideal coverage start date / تاریخ دلخواه شروع پوشش",
+          "maxLength": 160,
+          "minLength": 1
+        }
+      },
+      "required": [
+        "email",
+        "language",
+        "consent",
+        "name",
+        "subject",
+        "message",
+        "city",
+        "coverageStart"
+      ]
+    }
+  }
+]

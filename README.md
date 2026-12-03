@@ -4,9 +4,9 @@
 > covered yet, and the standing rule that every template must be based on
 > [Boiler-plate](./Boiler-plate/).
 
-Each project lives in its own directory at the repository root. All 55 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+Each project lives in its own directory at the repository root. All 57 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
 
-The remaining 24-template backlog is implemented: 13 sites, five ecommerce storefronts and six owner-private apps. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for features, validation, export links and production setup boundaries.
+The remaining 24-template backlog is implemented: 13 sites, five ecommerce storefronts and six owner-private apps. Professional-services coverage now also includes [accounting-firm](./accounting-firm/) and [insurance-agency](./insurance-agency/) (2026-12-03), and every template is refreshed to the current `Boiler-plate` scaffold revision. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for features, validation, export links and production setup boundaries.
 
 ## Running and validating templates
 
@@ -71,6 +71,8 @@ The source default-branch commits are retained in the history of `main`. Additio
 | [checkovara](./checkovara/) | [checkovara](https://github.com/Joorchin-app/checkovara) | [`ee43e56e0412`](https://github.com/Joorchin-app/joorchin-templates/commit/ee43e56e041231487e5666a14a03118821b0b19b) |
 | [clinic-website](./clinic-website/) | new template (this repo) | created 2026-12-03 |
 | [law-firm-website](./law-firm-website/) | new template (this repo) | created 2026-12-03 |
+| [accounting-firm](./accounting-firm/) | new template (this repo) | created 2026-12-03 |
+| [insurance-agency](./insurance-agency/) | new template (this repo) | created 2026-12-03 |
 | [travel-tour-operator](./travel-tour-operator/) | new template (this repo) | created 2026-12-03 |
 | [clothing-ecommerce-with-marketing-psychology](./clothing-ecommerce-with-marketing-psychology/) | [clothing-ecommerce-with-marketing-psychology](https://github.com/Joorchin-app/clothing-ecommerce-with-marketing-psychology) | [`9d58d46d04e5`](https://github.com/Joorchin-app/joorchin-templates/commit/9d58d46d04e5f320037d5434247234abbcfef5cf) |
 | [coffee-with-kian-website](./coffee-with-kian-website/) | [coffee-with-kian-website](https://github.com/Joorchin-app/coffee-with-kian-website) | [`c2cefa51c0ad`](https://github.com/Joorchin-app/joorchin-templates/commit/c2cefa51c0ad6a1aa074394f101bb9f57c95a5ff) |

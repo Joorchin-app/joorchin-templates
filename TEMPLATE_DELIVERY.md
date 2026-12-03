@@ -1,6 +1,22 @@
 # Remaining-template delivery
 
-Implemented on 2026-12-03: **24 independently installable native React/Vite templates** (13 sites, five shops, six apps). All use unchanged protected `Boiler-plate` platform files and the delivered visitor SDK. The registry now contains **55 real directories**: 31 existing entries plus 24 new templates. The pre-existing `Joorchin-Template` entry referenced a nonexistent directory and was removed; `Boiler-plate` remains the canonical reference.
+## Update — professional services follow-up and scaffold refresh (2026-12-03)
+
+- **New templates:** [accounting-firm](accounting-firm/) (Tara Ledger Advisors / مشاوران مالی تارا) and [insurance-agency](insurance-agency/) (Harbor Lane Insurance / کارگزاری بیمه لنگرگاه) close the last open TODO item, *Professional services — next: accounting/insurance*. Both are fresh copies of the current `Boiler-plate` (no `starters/`), reuse the shared bilingual site engine (`Chrome`, `Inquiry`, `persistence`, `shared`, `template.css`) and add a config-driven professional-services layout (`src/site/Site.jsx`, `src/site/professional.css`): searchable service cards, sample packages with localized USD prices (accounting only — no premiums are shown for insurance), a four-step process, sample team profiles and an FAQ. Requests use private-read, public-create models `engagementrequest` and `coveragerequest` with consent and submission language. Copy states that requests are not advice, quotes, binders or policy changes, and asks visitors not to send tax IDs, bank, policy, licence, payment or medical details.
+- **Scaffold refresh:** `Boiler-plate` had moved to native scaffold revision `031f35a1…` (SDK 4.0.27 / site SDK 0.2.28, ecommerce collections), while all 54 derived templates still declared `3a3552ba…`, so `node scripts/check-templates.mjs` failed for every template. The protected files (`src/api/plugin-models.d.ts`, `src/api/plugin-rules.js`, `src/api/plugins/ecommerce*.{js,d.ts}`, `src/platform/runtime-identity.json`), `joorchin/contracts/native-scaffold.json` and the `scaffoldRevision` in `joorchin/project.json` were copied byte-for-byte from `Boiler-plate`. No validators or hashes were edited.
+- **Test fix:** the six app templates' `scripts/project-contract.test.mjs` wrote a fixture into `public/images/`, which Git does not keep for image-less apps, so the test failed on a clean checkout. The fixture now creates the directory first.
+- **Validation run:** `node scripts/check-templates.mjs` — 57/57 pass; `node --test tests/*.test.mjs` — 35/35 pass (two new template contracts). All 56 non-reference templates: frozen install + `pnpm test` pass (the two new templates have 23 tests each, including a professional-services section/model test); the 30 older templates pass `pnpm build`; the 26 backlog templates pass `pnpm export:joorchin` + `pnpm export:bundle` (archives regenerated, checksums refreshed in [TEMPLATE_EXPORTS.sha256](TEMPLATE_EXPORTS.sha256)); Chromium smoke `node tests/browser-new-templates.mjs` — 26/26 PASS.
+
+| Template | Implemented features | Source archive | Website bundle |
+| --- | --- | --- | --- |
+| [accounting-firm](accounting-firm/) | Bookkeeping/tax/advisory services, sample monthly packages, engagement steps, team, FAQ and introductory-call requests. | [source](accounting-firm/joorchin-source.tar.gz) | [bundle](accounting-firm/joorchin-app.tar.gz) |
+| [insurance-agency](insurance-agency/) | Home/auto/business coverage cards, question-to-policy steps, agents, FAQ (quotes, sensitive data, claims) and coverage-review requests. | [source](insurance-agency/joorchin-source.tar.gz) | [bundle](insurance-agency/joorchin-app.tar.gz) |
+
+---
+
+## Original 24-template delivery
+
+Implemented on 2026-12-03: **24 independently installable native React/Vite templates** (13 sites, five shops, six apps). All use unchanged protected `Boiler-plate` platform files and the delivered visitor SDK. The registry then contained **55 real directories**: 31 existing entries plus 24 new templates (57 after the professional-services update above). The pre-existing `Joorchin-Template` entry referenced a nonexistent directory and was removed; `Boiler-plate` remains the canonical reference.
 
 ## Shared implementation
 

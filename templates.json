@@ -273,5 +273,15 @@
     "path": "notes-app",
     "framework": "react-vite",
     "joorchinAppId": null
+  },
+  {
+    "path": "accounting-firm",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
+    "path": "insurance-agency",
+    "framework": "react-vite",
+    "joorchinAppId": null
   }
 ]

@@ -1,0 +1,38 @@
+{
+  "name": "@joorchin/site-ui",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "version": "0.1.8",
+  "type": "module",
+  "description": "Reusable generated-site interface components",
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.jsx"
+    },
+    "./telegram": {
+      "types": "./src/telegram.d.ts",
+      "default": "./src/telegram.jsx"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "publishConfig": {
+    "registry": "https://gitlab.inorth.ir/api/v4/projects/inorth%2Fjoorchin-monorepo/packages/npm/"
+  },
+  "scripts": {
+    "typecheck": "tsrs --noEmit"
+  },
+  "devDependencies": {
+    "tsrs": "0.18.0-ts7.1.0-dev.20260929",
+    "@types/react": "^19"
+  }
+}

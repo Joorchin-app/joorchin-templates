@@ -1,0 +1,116 @@
+[
+  {
+    "name": "habit",
+    "schemaDefinition": {
+      "label": "Habits / عادت‌ها",
+      "description": "Habits / عادت‌ها",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Habit / عادت",
+          "description": "Habit / عادت",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "label": "Why it matters / چرا مهم است",
+          "description": "Why it matters / چرا مهم است",
+          "maxLength": 8000,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "note",
+        "language"
+      ]
+    }
+  },
+  {
+    "name": "checkin",
+    "schemaDefinition": {
+      "label": "Check-ins / ثبت روزانه",
+      "description": "Check-ins / ثبت روزانه",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "Note / یادداشت",
+          "description": "Note / یادداشت",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "habitId": {
+          "type": "string",
+          "label": "Habit / عادت",
+          "description": "Habit / عادت",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "date": {
+          "type": "string",
+          "label": "Date / تاریخ",
+          "description": "Date / تاریخ",
+          "maxLength": 254,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Record language / زبان ثبت",
+          "description": "Record language / زبان ثبت",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "habitId",
+        "date",
+        "language"
+      ]
+    }
+  }
+]

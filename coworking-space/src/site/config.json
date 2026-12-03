@@ -1,0 +1,81 @@
+{
+  "slug": "coworking-space",
+  "brand": {
+    "en": "Second Space",
+    "fa": "فضای دوم"
+  },
+  "title": {
+    "en": "Make room for your best work.",
+    "fa": "برای بهترین کارتان جا باز کنید."
+  },
+  "intro": {
+    "en": "Quiet focus, useful connections and a welcoming desk. Browse sample memberships and request a tour; availability is confirmed by the team.",
+    "fa": "تمرکز آرام، ارتباط‌های مفید و میزی برای شروع. عضویت‌های نمونه را ببینید و درخواست بازدید بدهید؛ ظرفیت را تیم تأیید می‌کند."
+  },
+  "section": {
+    "en": "Find your space",
+    "fa": "فضای خود را پیدا کنید"
+  },
+  "form": {
+    "en": "Request a tour",
+    "fa": "درخواست بازدید"
+  },
+  "model": "tourrequest",
+  "accent": "#a4572a",
+  "cards": [
+    {
+      "id": "flex",
+      "title": {
+        "en": "A desk for the day",
+        "fa": "میز روزانه"
+      },
+      "body": {
+        "en": "Flexible seating, shared lounge and reliable space to focus.",
+        "fa": "میز منعطف، سالن مشترک و فضایی مناسب تمرکز."
+      },
+      "category": {
+        "en": "Flexible",
+        "fa": "منعطف"
+      }
+    },
+    {
+      "id": "dedicated",
+      "title": {
+        "en": "Your own corner",
+        "fa": "گوشه مخصوص شما"
+      },
+      "body": {
+        "en": "A dedicated desk for a steady working rhythm.",
+        "fa": "میز اختصاصی برای ریتم کاری منظم."
+      },
+      "category": {
+        "en": "Resident",
+        "fa": "ثابت"
+      }
+    },
+    {
+      "id": "team",
+      "title": {
+        "en": "Room to collaborate",
+        "fa": "جا برای همکاری"
+      },
+      "body": {
+        "en": "Private team rooms and meeting spaces by request.",
+        "fa": "اتاق خصوصی تیم و فضای جلسه با درخواست قبلی."
+      },
+      "category": {
+        "en": "Teams",
+        "fa": "تیم‌ها"
+      }
+    }
+  ],
+  "extra": [
+    [
+      "preferredDate",
+      "date",
+      "Preferred tour date",
+      "تاریخ دلخواه بازدید"
+    ]
+  ],
+  "type": "site"
+}

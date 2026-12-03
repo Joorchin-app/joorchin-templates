@@ -1,5 +1,7 @@
 # React/Vite migration parity report
 
+> Historical migration report. For the subsequent 24-template delivery and the current 55-entry registry, see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+
 ## Scope
 
 16 non-canonical applications were moved onto `Boiler-plate`; Juno Park’s already-native nested site was promoted to its app root and its missing protected fonts restored from the canonical copy. All 27 registry entries now identify real React/Vite app roots. The other 9 already-native apps and `Boiler-plate` itself were not rewritten.

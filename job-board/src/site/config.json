@@ -1,0 +1,85 @@
+{
+  "slug": "job-board",
+  "brand": {
+    "en": "Good Work",
+    "fa": "کار خوب"
+  },
+  "title": {
+    "en": "Your next chapter starts here.",
+    "fa": "فصل بعدی کار شما از اینجا شروع می‌شود."
+  },
+  "intro": {
+    "en": "Thoughtful opportunities from sample employers. These are demo listings, not verified vacancies. Applications go privately to the site owner.",
+    "fa": "فرصت‌های کاری از کارفرمایان نمونه. این آگهی‌ها نمایشی‌اند، نه موقعیت‌های تأییدشده. درخواست‌ها به صورت خصوصی برای مالک سایت ثبت می‌شوند."
+  },
+  "section": {
+    "en": "Explore opportunities",
+    "fa": "جست‌وجوی فرصت‌ها"
+  },
+  "form": {
+    "en": "Apply for a role",
+    "fa": "درخواست همکاری"
+  },
+  "model": "application",
+  "accent": "#3c5ec1",
+  "kind": "jobs",
+  "cards": [
+    {
+      "id": "designer",
+      "title": {
+        "en": "Product designer",
+        "fa": "طراح محصول"
+      },
+      "body": {
+        "en": "Shape accessible digital tools with a small multidisciplinary team. Sample role at North Studio.",
+        "fa": "طراحی ابزارهای دیجیتال دسترس‌پذیر در تیمی چندتخصصی؛ موقعیت نمونه در استودیو شمال."
+      },
+      "category": {
+        "en": "Remote",
+        "fa": "دورکاری"
+      },
+      "employer": "north"
+    },
+    {
+      "id": "editor",
+      "title": {
+        "en": "Editorial associate",
+        "fa": "همکار تحریریه"
+      },
+      "body": {
+        "en": "Research, edit and help bring clear stories to life. Sample role at Field Press.",
+        "fa": "پژوهش، ویرایش و همراهی در تولید روایت‌های روشن؛ موقعیت نمونه در نشر میدان."
+      },
+      "category": {
+        "en": "Hybrid",
+        "fa": "ترکیبی"
+      },
+      "employer": "field"
+    },
+    {
+      "id": "coordinator",
+      "title": {
+        "en": "Community coordinator",
+        "fa": "هماهنگ‌کننده جامعه"
+      },
+      "body": {
+        "en": "Help organize programs and welcome new members. Sample role at North Studio.",
+        "fa": "کمک به برگزاری برنامه‌ها و استقبال از اعضای تازه؛ موقعیت نمونه در استودیو شمال."
+      },
+      "category": {
+        "en": "On-site",
+        "fa": "حضوری"
+      },
+      "employer": "north"
+    }
+  ],
+  "extra": [
+    [
+      "portfolio",
+      "url",
+      "Portfolio / résumé link (optional)",
+      "نشانی نمونه‌کار / رزومه (اختیاری)"
+    ]
+  ],
+  "type": "site"
+}

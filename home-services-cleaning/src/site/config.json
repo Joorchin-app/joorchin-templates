@@ -1,0 +1,85 @@
+{
+  "slug": "home-services-cleaning",
+  "brand": {
+    "en": "Bright Nest",
+    "fa": "خانه روشن"
+  },
+  "title": {
+    "en": "A little help. A brighter home.",
+    "fa": "کمی همراهی، خانه‌ای روشن‌تر."
+  },
+  "intro": {
+    "en": "Considered care for busy homes. Explore our services and request a tailored quote; no price or visit is confirmed online.",
+    "fa": "رسیدگی دقیق برای خانه‌های پرمشغله. خدمات را ببینید و پیشنهاد قیمت بخواهید؛ قیمت یا زمان مراجعه آنلاین قطعی نمی‌شود."
+  },
+  "section": {
+    "en": "Care for every corner",
+    "fa": "رسیدگی به هر گوشه"
+  },
+  "form": {
+    "en": "Request a quote",
+    "fa": "درخواست قیمت"
+  },
+  "model": "quoterequest",
+  "accent": "#356976",
+  "cards": [
+    {
+      "id": "regular",
+      "title": {
+        "en": "Everyday refresh",
+        "fa": "نظافت دوره‌ای"
+      },
+      "body": {
+        "en": "Routine kitchen, bathroom and living-space cleaning.",
+        "fa": "نظافت منظم آشپزخانه، حمام و فضای نشیمن."
+      },
+      "category": {
+        "en": "Recurring",
+        "fa": "دوره‌ای"
+      }
+    },
+    {
+      "id": "deep",
+      "title": {
+        "en": "A deeper clean",
+        "fa": "نظافت عمیق"
+      },
+      "body": {
+        "en": "Detailed care for overlooked corners and seasonal resets.",
+        "fa": "رسیدگی دقیق به گوشه‌های فراموش‌شده و نظافت فصلی."
+      },
+      "category": {
+        "en": "One-off",
+        "fa": "یک‌باره"
+      }
+    },
+    {
+      "id": "move",
+      "title": {
+        "en": "A fresh start",
+        "fa": "شروع تازه"
+      },
+      "body": {
+        "en": "Move-in and move-out cleaning for an empty home.",
+        "fa": "نظافت خانه خالی پیش از اسباب‌کشی یا پس از آن."
+      },
+      "category": {
+        "en": "Moving",
+        "fa": "اسباب‌کشی"
+      }
+    }
+  ],
+  "extra": [
+    [
+      "area",
+      "text",
+      "Service area / neighborhood",
+      "محدوده خدمت / محله"
+    ]
+  ],
+  "note": {
+    "en": "Demo service areas: Central, North and Riverside neighborhoods. Confirm coverage with the team.",
+    "fa": "محدوده‌های نمونه: مرکز، شمال و محله کنار رود. پوشش واقعی را از تیم بپرسید."
+  },
+  "type": "site"
+}

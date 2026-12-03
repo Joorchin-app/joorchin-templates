@@ -1,0 +1,14 @@
+{
+  "hero": {
+    "file": "public/images/hero.png"
+  },
+  "card0": {
+    "file": "public/images/card0.png"
+  },
+  "card1": {
+    "file": "public/images/card1.png"
+  },
+  "card2": {
+    "file": "public/images/card2.png"
+  }
+}

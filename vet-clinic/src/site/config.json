@@ -1,0 +1,87 @@
+{
+  "slug": "vet-clinic",
+  "brand": {
+    "en": "Kindred Vet",
+    "fa": "دامپزشکی همدم"
+  },
+  "title": {
+    "en": "Gentle care for your closest companion.",
+    "fa": "مراقبتی مهربان برای همراه شما."
+  },
+  "intro": {
+    "en": "Preventive care, clear advice and time for your questions. Appointment requests are not emergency care; contact a local emergency vet for urgent concerns.",
+    "fa": "پیشگیری، راهنمایی روشن و فرصت پرسیدن. درخواست نوبت جایگزین اورژانس نیست؛ در موارد فوری با مرکز اورژانس دامپزشکی تماس بگیرید."
+  },
+  "section": {
+    "en": "Care throughout their life",
+    "fa": "مراقبت در تمام مراحل زندگی"
+  },
+  "form": {
+    "en": "Request an appointment",
+    "fa": "درخواست نوبت"
+  },
+  "model": "petappointment",
+  "accent": "#537263",
+  "cards": [
+    {
+      "id": "wellness",
+      "title": {
+        "en": "Wellness visits",
+        "fa": "معاینه دوره‌ای"
+      },
+      "body": {
+        "en": "Routine checks and preventive-care conversations.",
+        "fa": "معاینه منظم و مشاوره مراقبت پیشگیرانه."
+      },
+      "category": {
+        "en": "Services",
+        "fa": "خدمات"
+      }
+    },
+    {
+      "id": "team",
+      "title": {
+        "en": "A patient, caring team",
+        "fa": "تیمی صبور و دلسوز"
+      },
+      "body": {
+        "en": "Meet our demo team: Dr. Sara, companion-animal care, and Mina, veterinary nursing. Replace with verified staff before launch.",
+        "fa": "تیم نمونه: دکتر سارا، مراقبت حیوانات خانگی، و مینا، پرستار دامپزشکی. پیش از انتشار با کارکنان واقعی جایگزین شود."
+      },
+      "category": {
+        "en": "Team",
+        "fa": "تیم"
+      }
+    },
+    {
+      "id": "guide",
+      "title": {
+        "en": "Preparing for a visit",
+        "fa": "آمادگی برای مراجعه"
+      },
+      "body": {
+        "en": "Bring prior records, a secure carrier or lead, and your questions. This guide is general information, not a diagnosis.",
+        "fa": "سوابق پزشکی، باکس ایمن یا قلاده و پرسش‌های خود را همراه بیاورید. این راهنما اطلاعات عمومی است، نه تشخیص."
+      },
+      "category": {
+        "en": "Pet-care guides",
+        "fa": "راهنمای مراقبت"
+      }
+    }
+  ],
+  "extra": [
+    [
+      "petName",
+      "text",
+      "Pet name and species",
+      "نام و گونه حیوان"
+    ],
+    [
+      "preferredDate",
+      "date",
+      "Preferred date",
+      "تاریخ دلخواه"
+    ]
+  ],
+  "type": "site"
+}

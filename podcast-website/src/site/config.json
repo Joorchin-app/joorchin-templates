@@ -1,0 +1,103 @@
+{
+  "slug": "podcast-website",
+  "brand": {
+    "en": "Open Frequency",
+    "fa": "موج آزاد"
+  },
+  "title": {
+    "en": "Good questions. Unhurried conversations.",
+    "fa": "پرسش‌های خوب، گفت‌وگوهای بی‌عجله."
+  },
+  "intro": {
+    "en": "Stories from people building a more thoughtful world. Explore sample episodes; audio and subscription feeds must be supplied by the publisher.",
+    "fa": "روایت آدم‌هایی که دنیایی آگاهانه‌تر می‌سازند. قسمت‌ها نمونه‌اند؛ فایل صوتی و نشانی اشتراک را ناشر اضافه می‌کند."
+  },
+  "section": {
+    "en": "Episodes & shows",
+    "fa": "قسمت‌ها و برنامه‌ها"
+  },
+  "form": {
+    "en": "Start a conversation",
+    "fa": "گفت‌وگو را آغاز کنید"
+  },
+  "model": "contact",
+  "accent": "#6d54a4",
+  "kind": "episodes",
+  "cards": [
+    {
+      "id": "beginnings",
+      "title": {
+        "en": "Starting small",
+        "fa": "شروع کوچک"
+      },
+      "body": {
+        "en": "A conversation about taking the first step in creative work.",
+        "fa": "گفت‌وگویی درباره برداشتن اولین قدم در کار خلاق."
+      },
+      "category": {
+        "en": "Making Space",
+        "fa": "جا برای ساختن"
+      },
+      "minutes": 32,
+      "audioUrl": ""
+    },
+    {
+      "id": "listening",
+      "title": {
+        "en": "The art of listening",
+        "fa": "هنر شنیدن"
+      },
+      "body": {
+        "en": "What happens when we make room for another perspective?",
+        "fa": "وقتی برای دیدگاه دیگری جا باز می‌کنیم چه اتفاقی می‌افتد؟"
+      },
+      "category": {
+        "en": "Human Stories",
+        "fa": "روایت آدم‌ها"
+      },
+      "minutes": 41,
+      "audioUrl": ""
+    },
+    {
+      "id": "rhythms",
+      "title": {
+        "en": "Everyday rhythms",
+        "fa": "ریتم زندگی"
+      },
+      "body": {
+        "en": "Finding sustainable routines without chasing perfection.",
+        "fa": "پیدا کردن عادت‌های پایدار، بدون دنبال کردن کمال."
+      },
+      "category": {
+        "en": "Making Space",
+        "fa": "جا برای ساختن"
+      },
+      "minutes": 27,
+      "audioUrl": ""
+    }
+  ],
+  "type": "site",
+  "subscribeLinks": [
+    {
+      "label": {
+        "en": "Apple Podcasts",
+        "fa": "اپل پادکست"
+      },
+      "url": ""
+    },
+    {
+      "label": {
+        "en": "Spotify",
+        "fa": "اسپاتیفای"
+      },
+      "url": ""
+    },
+    {
+      "label": {
+        "en": "RSS feed",
+        "fa": "خوراک آر‌اس‌اس"
+      },
+      "url": ""
+    }
+  ]
+}

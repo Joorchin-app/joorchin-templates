@@ -1,0 +1,67 @@
+{
+  "slug": "furniture-decor-store",
+  "brand": {
+    "en": "Form & Home",
+    "fa": "فرم و خانه"
+  },
+  "title": {
+    "en": "Objects for a well-lived home.",
+    "fa": "اشیایی برای خانه‌ای پر از زندگی."
+  },
+  "intro": {
+    "en": "Quiet forms, warm materials and rooms that feel like you. Explore our illustrated demo lookbook.",
+    "fa": "فرم‌های آرام، متریال گرم و اتاق‌هایی شبیه شما. دفترچه تصویری نمونه را ببینید."
+  },
+  "accent": "#80573c",
+  "cards": [
+    {
+      "id": "oak",
+      "title": {
+        "en": "Oak lounge chair",
+        "fa": "صندلی راحتی بلوط"
+      },
+      "body": {
+        "en": "Living room set · Solid oak, linen upholstery. Sample dimensions: 75 × 80 cm.",
+        "fa": "چیدمان نشیمن · بلوط و پارچه کتان؛ ابعاد نمونه: ۷۵ × ۸۰ سانتی‌متر."
+      },
+      "category": {
+        "en": "Living",
+        "fa": "نشیمن"
+      },
+      "price": 240
+    },
+    {
+      "id": "lamp",
+      "title": {
+        "en": "Paper table light",
+        "fa": "چراغ رومیزی کاغذی"
+      },
+      "body": {
+        "en": "Reading corner set · Soft shade and a compact base.",
+        "fa": "چیدمان گوشه مطالعه · سایه‌بان نرم و پایه جمع‌وجور."
+      },
+      "category": {
+        "en": "Lighting",
+        "fa": "روشنایی"
+      },
+      "price": 68
+    },
+    {
+      "id": "vase",
+      "title": {
+        "en": "Everyday ceramic",
+        "fa": "گلدان سفالی روزمره"
+      },
+      "body": {
+        "en": "Dining room set · Hand-finished texture; wipe with a soft cloth.",
+        "fa": "چیدمان غذاخوری · بافت دست‌ساز؛ با دستمال نرم پاک شود."
+      },
+      "category": {
+        "en": "Decor",
+        "fa": "دکور"
+      },
+      "price": 35
+    }
+  ],
+  "type": "shop"
+}

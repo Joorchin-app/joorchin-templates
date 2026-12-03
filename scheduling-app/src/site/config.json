@@ -1,0 +1,192 @@
+{
+  "slug": "scheduling-app",
+  "brand": {
+    "en": "Timewell",
+    "fa": "وقت‌یار"
+  },
+  "title": {
+    "en": "Make time work for you.",
+    "fa": "زمان را با خود همراه کنید."
+  },
+  "intro": {
+    "en": "Manage services, availability windows and appointment requests. Slots are planning records, not guaranteed capacity; resolve conflicts with the team before confirmation.",
+    "fa": "خدمات، بازه‌های حضور و درخواست نوبت را مدیریت کنید. بازه‌ها سوابق برنامه‌ریزی‌اند، نه ظرفیت قطعی؛ پیش از تأیید، تداخل‌ها را با تیم بررسی کنید."
+  },
+  "accent": "#346a7c",
+  "mode": "schedule",
+  "models": [
+    {
+      "name": "service",
+      "label": {
+        "en": "Services",
+        "fa": "خدمات"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Service name",
+            "fa": "نام خدمت"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Duration (minutes)",
+            "fa": "مدت (دقیقه)"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Consultation",
+          "minutes": 30
+        }
+      ]
+    },
+    {
+      "name": "slot",
+      "label": {
+        "en": "Availability",
+        "fa": "بازه‌های حضور"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Window label",
+            "fa": "عنوان بازه"
+          }
+        },
+        {
+          "key": "serviceId",
+          "type": "ref:service",
+          "label": {
+            "en": "Service",
+            "fa": "خدمت"
+          }
+        },
+        {
+          "key": "date",
+          "type": "date",
+          "label": {
+            "en": "Date",
+            "fa": "تاریخ"
+          }
+        },
+        {
+          "key": "time",
+          "type": "time",
+          "label": {
+            "en": "Start time",
+            "fa": "ساعت شروع"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Morning visit",
+          "serviceId": "demo-service-1",
+          "date": "2027-01-12",
+          "time": "09:00"
+        }
+      ]
+    },
+    {
+      "name": "appointment",
+      "label": {
+        "en": "Appointments",
+        "fa": "نوبت‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Client name",
+            "fa": "نام مراجعه‌کننده"
+          }
+        },
+        {
+          "key": "slotId",
+          "type": "ref:slot",
+          "label": {
+            "en": "Window",
+            "fa": "بازه"
+          }
+        },
+        {
+          "key": "email",
+          "type": "email",
+          "label": {
+            "en": "Email",
+            "fa": "ایمیل"
+          }
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": {
+            "en": "Status",
+            "fa": "وضعیت"
+          },
+          "choices": [
+            {
+              "en": "Requested",
+              "fa": "درخواست‌شده"
+            },
+            {
+              "en": "Reviewed",
+              "fa": "بررسی‌شده"
+            },
+            {
+              "en": "Cancelled",
+              "fa": "لغوشده"
+            }
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "title": "Demo visitor",
+          "slotId": "demo-slot-1",
+          "email": "visitor@example.com",
+          "status": "Requested"
+        }
+      ]
+    }
+  ],
+  "type": "app",
+  "demoFa": {
+    "North Studio": "استودیو شمال",
+    "Studio rent": "اجاره استودیو",
+    "Workspace": "فضای کار",
+    "Studio launch": "آغاز استودیو",
+    "To do": "برای انجام",
+    "In progress": "در حال انجام",
+    "Done": "انجام‌شده",
+    "Prepare launch checklist": "تهیه فهرست آغاز کار",
+    "Mina": "مینا",
+    "Review the final copy.": "بازبینی متن نهایی.",
+    "Consultation": "مشاوره",
+    "Morning visit": "مراجعه صبح",
+    "Demo visitor": "مراجعه‌کننده نمونه",
+    "Linen notebook": "دفتر کتانی",
+    "Packing boxes": "جعبه بسته‌بندی",
+    "Read a few pages": "خواندن چند صفحه",
+    "Make room for a quieter evening.": "فرصتی برای عصر آرام‌تر.",
+    "Take a walk": "پیاده‌روی",
+    "A little fresh air.": "کمی هوای تازه.",
+    "Personal": "شخصی",
+    "Work": "کار",
+    "A fresh page": "صفحه تازه",
+    "Write down the ideas you want to return to.": "فکرهایی را که می‌خواهید به آن‌ها برگردید بنویسید.",
+    "Weekly review": "مرور هفتگی",
+    "What worked? What could be simpler?": "چه چیزی خوب پیش رفت؟ چه چیزی می‌تواند ساده‌تر شود؟",
+    "ideas, personal": "ایده‌ها، شخصی",
+    "planning": "برنامه‌ریزی"
+  }
+}

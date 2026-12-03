@@ -1,0 +1,82 @@
+{
+  "slug": "electronics-store",
+  "brand": {
+    "en": "Signal Supply",
+    "fa": "سیگنال"
+  },
+  "title": {
+    "en": "Useful tech. Clear choices.",
+    "fa": "فناوری کاربردی، انتخاب روشن."
+  },
+  "intro": {
+    "en": "Compare specifications, not hype. All products and prices in the demo catalog are illustrative.",
+    "fa": "مشخصات را مقایسه کنید، نه تبلیغات را. کالاها و قیمت‌های کاتالوگ نمونه، نمایشی هستند."
+  },
+  "accent": "#3654b0",
+  "compare": true,
+  "cards": [
+    {
+      "id": "air",
+      "title": {
+        "en": "Air notebook",
+        "fa": "رایانه همراه سبک"
+      },
+      "body": {
+        "en": "Portable everyday computing. Demo specification, not a real branded product.",
+        "fa": "رایانش روزمره قابل حمل؛ مشخصات نمونه، نه محصول یک برند واقعی."
+      },
+      "category": {
+        "en": "Computers",
+        "fa": "رایانه"
+      },
+      "price": 799,
+      "specs": {
+        "Memory / حافظه": "16 GB",
+        "Storage / ذخیره‌سازی": "512 GB",
+        "Weight / وزن": "1.3 kg"
+      }
+    },
+    {
+      "id": "pro",
+      "title": {
+        "en": "Pro notebook",
+        "fa": "رایانه همراه حرفه‌ای"
+      },
+      "body": {
+        "en": "More room for demanding creative projects.",
+        "fa": "فضای بیشتر برای پروژه‌های خلاق سنگین."
+      },
+      "category": {
+        "en": "Computers",
+        "fa": "رایانه"
+      },
+      "price": 1199,
+      "specs": {
+        "Memory / حافظه": "32 GB",
+        "Storage / ذخیره‌سازی": "1 TB",
+        "Weight / وزن": "1.6 kg"
+      }
+    },
+    {
+      "id": "sound",
+      "title": {
+        "en": "Studio headphones",
+        "fa": "هدفون استودیویی"
+      },
+      "body": {
+        "en": "Over-ear listening with replaceable cushions.",
+        "fa": "شنیدن با هدفون دورگوشی و بالشتک قابل تعویض."
+      },
+      "category": {
+        "en": "Audio",
+        "fa": "صوتی"
+      },
+      "price": 129,
+      "specs": {
+        "Connection / اتصال": "USB-C",
+        "Weight / وزن": "240 g"
+      }
+    }
+  ],
+  "type": "shop"
+}

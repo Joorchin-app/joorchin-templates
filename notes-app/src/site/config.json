@@ -1,0 +1,129 @@
+{
+  "slug": "notes-app",
+  "brand": {
+    "en": "Papertrail",
+    "fa": "کاغذک"
+  },
+  "title": {
+    "en": "A little space for your thoughts.",
+    "fa": "کمی فضا برای فکرهایتان."
+  },
+  "intro": {
+    "en": "Notebooks, searchable notes and tags in a private owner workspace. Demo edits last for this session only.",
+    "fa": "دفترها، یادداشت‌های جست‌وجوپذیر و برچسب‌ها در فضای خصوصی مالک. ویرایش‌های نمایشی فقط در همین نشست می‌مانند."
+  },
+  "accent": "#5b6384",
+  "mode": "notes",
+  "models": [
+    {
+      "name": "notebook",
+      "label": {
+        "en": "Notebooks",
+        "fa": "دفترها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Notebook name",
+            "fa": "نام دفتر"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Personal"
+        },
+        {
+          "title": "Work"
+        }
+      ]
+    },
+    {
+      "name": "note",
+      "label": {
+        "en": "Notes",
+        "fa": "یادداشت‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Title",
+            "fa": "عنوان"
+          }
+        },
+        {
+          "key": "notebookId",
+          "type": "ref:notebook",
+          "label": {
+            "en": "Notebook",
+            "fa": "دفتر"
+          }
+        },
+        {
+          "key": "body",
+          "type": "textarea",
+          "label": {
+            "en": "Note",
+            "fa": "متن یادداشت"
+          }
+        },
+        {
+          "key": "tags",
+          "type": "text",
+          "label": {
+            "en": "Tags (comma separated)",
+            "fa": "برچسب‌ها (با ویرگول)"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "A fresh page",
+          "notebookId": "demo-notebook-1",
+          "body": "Write down the ideas you want to return to.",
+          "tags": "ideas, personal"
+        },
+        {
+          "title": "Weekly review",
+          "notebookId": "demo-notebook-2",
+          "body": "What worked? What could be simpler?",
+          "tags": "planning"
+        }
+      ]
+    }
+  ],
+  "type": "app",
+  "demoFa": {
+    "North Studio": "استودیو شمال",
+    "Studio rent": "اجاره استودیو",
+    "Workspace": "فضای کار",
+    "Studio launch": "آغاز استودیو",
+    "To do": "برای انجام",
+    "In progress": "در حال انجام",
+    "Done": "انجام‌شده",
+    "Prepare launch checklist": "تهیه فهرست آغاز کار",
+    "Mina": "مینا",
+    "Review the final copy.": "بازبینی متن نهایی.",
+    "Consultation": "مشاوره",
+    "Morning visit": "مراجعه صبح",
+    "Demo visitor": "مراجعه‌کننده نمونه",
+    "Linen notebook": "دفتر کتانی",
+    "Packing boxes": "جعبه بسته‌بندی",
+    "Read a few pages": "خواندن چند صفحه",
+    "Make room for a quieter evening.": "فرصتی برای عصر آرام‌تر.",
+    "Take a walk": "پیاده‌روی",
+    "A little fresh air.": "کمی هوای تازه.",
+    "Personal": "شخصی",
+    "Work": "کار",
+    "A fresh page": "صفحه تازه",
+    "Write down the ideas you want to return to.": "فکرهایی را که می‌خواهید به آن‌ها برگردید بنویسید.",
+    "Weekly review": "مرور هفتگی",
+    "What worked? What could be simpler?": "چه چیزی خوب پیش رفت؟ چه چیزی می‌تواند ساده‌تر شود؟",
+    "ideas, personal": "ایده‌ها، شخصی",
+    "planning": "برنامه‌ریزی"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "slug": "kanban-app",
+  "brand": {
+    "en": "Flowboard",
+    "fa": "کارروان"
+  },
+  "title": {
+    "en": "Less juggling. More moving forward.",
+    "fa": "آشفتگی کمتر، پیشرفت بیشتر."
+  },
+  "intro": {
+    "en": "Organize boards, columns and assigned cards. Private owner workspace; assignments are labels, not invitations or access grants.",
+    "fa": "تخته‌ها، ستون‌ها و کارت‌های واگذارشده را مرتب کنید. فضای خصوصی مالک؛ نام مسئول دعوت‌نامه یا مجوز دسترسی نیست."
+  },
+  "accent": "#6552a0",
+  "mode": "kanban",
+  "models": [
+    {
+      "name": "board",
+      "label": {
+        "en": "Boards",
+        "fa": "تخته‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Board name",
+            "fa": "نام تخته"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Studio launch"
+        }
+      ]
+    },
+    {
+      "name": "column",
+      "label": {
+        "en": "Columns",
+        "fa": "ستون‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Column name",
+            "fa": "نام ستون"
+          }
+        },
+        {
+          "key": "boardId",
+          "type": "ref:board",
+          "label": {
+            "en": "Board",
+            "fa": "تخته"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "To do",
+          "boardId": "demo-board-1"
+        },
+        {
+          "title": "In progress",
+          "boardId": "demo-board-1"
+        },
+        {
+          "title": "Done",
+          "boardId": "demo-board-1"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "label": {
+        "en": "Cards",
+        "fa": "کارت‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Card title",
+            "fa": "عنوان کارت"
+          }
+        },
+        {
+          "key": "columnId",
+          "type": "ref:column",
+          "label": {
+            "en": "Column",
+            "fa": "ستون"
+          }
+        },
+        {
+          "key": "assignee",
+          "type": "text",
+          "label": {
+            "en": "Assignee",
+            "fa": "مسئول"
+          }
+        },
+        {
+          "key": "note",
+          "type": "textarea",
+          "label": {
+            "en": "Details",
+            "fa": "جزئیات"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Prepare launch checklist",
+          "columnId": "demo-column-1",
+          "assignee": "Mina",
+          "note": "Review the final copy."
+        }
+      ]
+    }
+  ],
+  "type": "app",
+  "demoFa": {
+    "North Studio": "استودیو شمال",
+    "Studio rent": "اجاره استودیو",
+    "Workspace": "فضای کار",
+    "Studio launch": "آغاز استودیو",
+    "To do": "برای انجام",
+    "In progress": "در حال انجام",
+    "Done": "انجام‌شده",
+    "Prepare launch checklist": "تهیه فهرست آغاز کار",
+    "Mina": "مینا",
+    "Review the final copy.": "بازبینی متن نهایی.",
+    "Consultation": "مشاوره",
+    "Morning visit": "مراجعه صبح",
+    "Demo visitor": "مراجعه‌کننده نمونه",
+    "Linen notebook": "دفتر کتانی",
+    "Packing boxes": "جعبه بسته‌بندی",
+    "Read a few pages": "خواندن چند صفحه",
+    "Make room for a quieter evening.": "فرصتی برای عصر آرام‌تر.",
+    "Take a walk": "پیاده‌روی",
+    "A little fresh air.": "کمی هوای تازه.",
+    "Personal": "شخصی",
+    "Work": "کار",
+    "A fresh page": "صفحه تازه",
+    "Write down the ideas you want to return to.": "فکرهایی را که می‌خواهید به آن‌ها برگردید بنویسید.",
+    "Weekly review": "مرور هفتگی",
+    "What worked? What could be simpler?": "چه چیزی خوب پیش رفت؟ چه چیزی می‌تواند ساده‌تر شود؟",
+    "ideas, personal": "ایده‌ها، شخصی",
+    "planning": "برنامه‌ریزی"
+  }
+}

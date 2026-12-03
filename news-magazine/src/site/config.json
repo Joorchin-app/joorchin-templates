@@ -1,0 +1,77 @@
+{
+  "slug": "news-magazine",
+  "brand": {
+    "en": "Fieldnotes",
+    "fa": "روزنگار"
+  },
+  "title": {
+    "en": "A closer look at everyday life.",
+    "fa": "نگاهی تازه به زندگی روزمره."
+  },
+  "intro": {
+    "en": "An independent magazine about design, culture and the places we share. Sample editorial stories, not a live newsroom.",
+    "fa": "مجله‌ای مستقل درباره طراحی، فرهنگ و فضاهای مشترک ما. مطالب این نسخه نمونه هستند، نه خبر زنده."
+  },
+  "section": {
+    "en": "The latest stories",
+    "fa": "تازه‌ترین روایت‌ها"
+  },
+  "form": {
+    "en": "Join the reading list",
+    "fa": "عضویت در فهرست خوانندگان"
+  },
+  "model": "subscriber",
+  "accent": "#b7432d",
+  "kind": "articles",
+  "cards": [
+    {
+      "id": "public-spaces",
+      "title": {
+        "en": "Room for everyone",
+        "fa": "جایی برای همه"
+      },
+      "body": {
+        "en": "How a neighborhood reading room becomes a place to belong. A well-lit table and a welcoming door can change a street.",
+        "fa": "چطور یک اتاق مطالعه محلی به جایی برای تعلق تبدیل می‌شود؟ یک میز روشن و دری باز می‌تواند حال یک خیابان را عوض کند."
+      },
+      "category": {
+        "en": "Culture",
+        "fa": "فرهنگ"
+      },
+      "author": "neda"
+    },
+    {
+      "id": "repair",
+      "title": {
+        "en": "The beauty of repair",
+        "fa": "زیبایی تعمیر"
+      },
+      "body": {
+        "en": "Meet the makers choosing repair over replacement. Keeping a favorite object can preserve a family story, too.",
+        "fa": "با سازندگانی آشنا شوید که تعمیر را به جای تعویض انتخاب می‌کنند. نگه داشتن یک وسیله محبوب، گاهی حفظ داستان یک خانواده است."
+      },
+      "category": {
+        "en": "Design",
+        "fa": "طراحی"
+      },
+      "author": "sam"
+    },
+    {
+      "id": "slow-city",
+      "title": {
+        "en": "The slow city",
+        "fa": "شهر آرام"
+      },
+      "body": {
+        "en": "An invitation to rediscover your neighborhood on foot. Take a familiar route and notice what you usually miss.",
+        "fa": "دعوتی برای کشف دوباره محله با پای پیاده. مسیر همیشگی را بروید و این بار به چیزهایی که ندیده‌اید توجه کنید."
+      },
+      "category": {
+        "en": "Places",
+        "fa": "مکان‌ها"
+      },
+      "author": "neda"
+    }
+  ],
+  "type": "site"
+}

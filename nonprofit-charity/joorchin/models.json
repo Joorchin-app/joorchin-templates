@@ -1,0 +1,78 @@
+[
+  {
+    "name": "volunteer",
+    "schemaDefinition": {
+      "label": "Volunteer with us / داوطلب شوید",
+      "description": "Volunteer with us / داوطلب شوید",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 254,
+          "minLength": 3
+        },
+        "language": {
+          "type": "string",
+          "label": "Language / زبان",
+          "description": "Language / زبان",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "Consent to contact / رضایت تماس",
+          "description": "Consent to contact / رضایت تماس"
+        },
+        "name": {
+          "type": "string",
+          "label": "Name / نام",
+          "description": "Name / نام",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "subject": {
+          "type": "string",
+          "label": "Selected service / topic / خدمت / موضوع انتخابی",
+          "description": "Selected service / topic / خدمت / موضوع انتخابی",
+          "maxLength": 80,
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "label": "Message / پیام",
+          "description": "Message / پیام",
+          "maxLength": 2000,
+          "minLength": 1
+        },
+        "availability": {
+          "type": "string",
+          "label": "Your availability / زمان همکاری",
+          "description": "Your availability / زمان همکاری",
+          "maxLength": 160
+        }
+      },
+      "required": [
+        "email",
+        "language",
+        "consent",
+        "name",
+        "subject",
+        "message",
+        "availability"
+      ]
+    }
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "slug": "habit-tracker-app",
+  "brand": {
+    "en": "Little Steps",
+    "fa": "قدم کوچک"
+  },
+  "title": {
+    "en": "Small steps, day by day.",
+    "fa": "قدم‌های کوچک، روز به روز."
+  },
+  "intro": {
+    "en": "A private place for habits and daily check-ins. Streaks use calendar dates, not a promise of perfect progress.",
+    "fa": "جایی خصوصی برای عادت‌ها و ثبت روزانه. زنجیره‌ها بر اساس روز تقویمی‌اند، نه وعده پیشرفت بی‌نقص."
+  },
+  "accent": "#57743c",
+  "mode": "habits",
+  "models": [
+    {
+      "name": "habit",
+      "label": {
+        "en": "Habits",
+        "fa": "عادت‌ها"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Habit",
+            "fa": "عادت"
+          }
+        },
+        {
+          "key": "note",
+          "type": "textarea",
+          "label": {
+            "en": "Why it matters",
+            "fa": "چرا مهم است"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "title": "Read a few pages",
+          "note": "Make room for a quieter evening."
+        },
+        {
+          "title": "Take a walk",
+          "note": "A little fresh air."
+        }
+      ]
+    },
+    {
+      "name": "checkin",
+      "label": {
+        "en": "Check-ins",
+        "fa": "ثبت روزانه"
+      },
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": {
+            "en": "Note",
+            "fa": "یادداشت"
+          }
+        },
+        {
+          "key": "habitId",
+          "type": "ref:habit",
+          "label": {
+            "en": "Habit",
+            "fa": "عادت"
+          }
+        },
+        {
+          "key": "date",
+          "type": "date",
+          "label": {
+            "en": "Date",
+            "fa": "تاریخ"
+          }
+        }
+      ],
+      "rows": []
+    }
+  ],
+  "type": "app",
+  "demoFa": {
+    "North Studio": "استودیو شمال",
+    "Studio rent": "اجاره استودیو",
+    "Workspace": "فضای کار",
+    "Studio launch": "آغاز استودیو",
+    "To do": "برای انجام",
+    "In progress": "در حال انجام",
+    "Done": "انجام‌شده",
+    "Prepare launch checklist": "تهیه فهرست آغاز کار",
+    "Mina": "مینا",
+    "Review the final copy.": "بازبینی متن نهایی.",
+    "Consultation": "مشاوره",
+    "Morning visit": "مراجعه صبح",
+    "Demo visitor": "مراجعه‌کننده نمونه",
+    "Linen notebook": "دفتر کتانی",
+    "Packing boxes": "جعبه بسته‌بندی",
+    "Read a few pages": "خواندن چند صفحه",
+    "Make room for a quieter evening.": "فرصتی برای عصر آرام‌تر.",
+    "Take a walk": "پیاده‌روی",
+    "A little fresh air.": "کمی هوای تازه.",
+    "Personal": "شخصی",
+    "Work": "کار",
+    "A fresh page": "صفحه تازه",
+    "Write down the ideas you want to return to.": "فکرهایی را که می‌خواهید به آن‌ها برگردید بنویسید.",
+    "Weekly review": "مرور هفتگی",
+    "What worked? What could be simpler?": "چه چیزی خوب پیش رفت؟ چه چیزی می‌تواند ساده‌تر شود؟",
+    "ideas, personal": "ایده‌ها، شخصی",
+    "planning": "برنامه‌ریزی"
+  }
+}

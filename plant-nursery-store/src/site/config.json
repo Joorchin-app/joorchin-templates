@@ -1,0 +1,97 @@
+{
+  "slug": "plant-nursery-store",
+  "brand": {
+    "en": "Sprout House",
+    "fa": "خانه جوانه"
+  },
+  "title": {
+    "en": "Bring the outside in.",
+    "fa": "طبیعت را به خانه بیاور."
+  },
+  "intro": {
+    "en": "Houseplants and pots for bright corners. Demo specimens; verify care tags before publishing.",
+    "fa": "گیاهان آپارتمانی و گلدان‌ها برای گوشه‌های روشن. نمونه‌ها نمایشی‌اند؛ پیش از انتشار برچسب نگهداری بررسی شود."
+  },
+  "accent": "#6f9b2f",
+  "cards": [
+    {
+      "id": "monstera",
+      "title": {
+        "en": "Split-leaf monstera",
+        "fa": "مونسترا برگ‌شکاف"
+      },
+      "body": {
+        "en": "Demo specimen for indirect light. Watering notes are illustrative.",
+        "fa": "نمونه برای نور غیرمستقیم؛ یادداشت‌های آبیاری نمایشی است."
+      },
+      "category": {
+        "en": "Foliage",
+        "fa": "برگ‌دار"
+      },
+      "price": 54,
+      "variants": [
+        {
+          "en": "Ø 14 cm pot",
+          "fa": "گلدان ۱۴ سانتی"
+        },
+        {
+          "en": "Ø 18 cm pot",
+          "fa": "گلدان ۱۸ سانتی"
+        }
+      ]
+    },
+    {
+      "id": "snake",
+      "title": {
+        "en": "Snake plant",
+        "fa": "گیاه ماری"
+      },
+      "body": {
+        "en": "Tolerant demo plant for low-light rooms. Care guidance is illustrative.",
+        "fa": "گیاه نمونه مقاوم برای اتاق‌های کم‌نور؛ راهنمای نگهداری نمایشی است."
+      },
+      "category": {
+        "en": "Foliage",
+        "fa": "برگ‌دار"
+      },
+      "price": 36,
+      "variants": [
+        {
+          "en": "Ø 12 cm pot",
+          "fa": "گلدان ۱۲ سانتی"
+        },
+        {
+          "en": "Ø 16 cm pot",
+          "fa": "گلدان ۱۶ سانتی"
+        }
+      ]
+    },
+    {
+      "id": "pot",
+      "title": {
+        "en": "Glazed stoneware pot",
+        "fa": "گلدان سنگی لعابی"
+      },
+      "body": {
+        "en": "Demo pot with a drainage tray. Measurements are illustrative.",
+        "fa": "گلدان نمونه با زیرگلدانی؛ ابعاد نمایشی است."
+      },
+      "category": {
+        "en": "Pots",
+        "fa": "گلدان"
+      },
+      "price": 41,
+      "variants": [
+        {
+          "en": "Small",
+          "fa": "کوچک"
+        },
+        {
+          "en": "Medium",
+          "fa": "متوسط"
+        }
+      ]
+    }
+  ],
+  "type": "shop"
+}

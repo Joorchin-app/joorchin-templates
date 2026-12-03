@@ -1,0 +1,83 @@
+{
+  "slug": "kitchenware-store",
+  "brand": {
+    "en": "Kettle & Copper",
+    "fa": "کتری و مس"
+  },
+  "title": {
+    "en": "Tools that earn their drawer.",
+    "fa": "ابزارهایی که جای‌شان در کشو محفوظ است."
+  },
+  "intro": {
+    "en": "Cookware and prep tools for weeknight kitchens. Demo products and USD sample prices.",
+    "fa": "ظروف پخت‌وپز و ابزار آماده‌سازی برای آشپزخانه‌های هفته‌ای. کالاهای نمونه و قیمت‌های نمونه به دلار."
+  },
+  "accent": "#b26a28",
+  "compare": true,
+  "cards": [
+    {
+      "id": "skillet",
+      "title": {
+        "en": "Cast-iron skillet",
+        "fa": "ته‌تابه چدنی"
+      },
+      "body": {
+        "en": "Demo skillet; the pre-seasoning story is illustrative — verify real care guidance.",
+        "fa": "ته‌تابه نمونه؛ داستان پیش‌چربی نمایشی است — راهنمای نگهداری واقعی بررسی شود."
+      },
+      "category": {
+        "en": "Cookware",
+        "fa": "ظروف پخت"
+      },
+      "price": 72,
+      "specs": {
+        "Diameter / قطر": "26 cm",
+        "Weight / وزن": "2.8 kg",
+        "Oven / فرن": "Up to 260°C"
+      }
+    },
+    {
+      "id": "knife",
+      "title": {
+        "en": "Chef's knife",
+        "fa": "چاقوی سرآشپز"
+      },
+      "body": {
+        "en": "Demo stainless blade for everyday prep. Edge and sharpening notes are illustrative.",
+        "fa": "تیغه استیل نمونه برای آماده‌سازی روزمره؛ یادداشت تیزی و تیزکاری نمایشی است."
+      },
+      "category": {
+        "en": "Prep",
+        "fa": "آماده‌سازی"
+      },
+      "price": 88,
+      "specs": {
+        "Blade / تیغه": "20 cm",
+        "Steel / فولاد": "Stainless",
+        "Weight / وزن": "180 g"
+      }
+    },
+    {
+      "id": "saucepan",
+      "title": {
+        "en": "Saucepan with lid",
+        "fa": "قابلمه با درپوش"
+      },
+      "body": {
+        "en": "Demo tri-ply saucepan for sauces and grains. Capacity notes are illustrative.",
+        "fa": "قابلمه نمونه سه‌لایه برای سس‌ها و غلات؛ یادداشت گنجایش نمایشی است."
+      },
+      "category": {
+        "en": "Cookware",
+        "fa": "ظروف پخت"
+      },
+      "price": 64,
+      "specs": {
+        "Capacity / گنجایش": "2.5 L",
+        "Base / کف": "Tri-ply",
+        "Handle / دسته": "Bakelite"
+      }
+    }
+  ],
+  "type": "shop"
+}

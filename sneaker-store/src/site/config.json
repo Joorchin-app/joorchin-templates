@@ -1,0 +1,109 @@
+{
+  "slug": "sneaker-store",
+  "brand": {
+    "en": "Sole District",
+    "fa": "میدان کفش"
+  },
+  "title": {
+    "en": "Lace up. Step out.",
+    "fa": "بند را ببند، قدم بزن."
+  },
+  "intro": {
+    "en": "Sneakers for daily miles and weekend courts. Demo sizes, colors and prices — no real brands.",
+    "fa": "کتانی برای مایل‌های روزانه و زمین‌های آخر هفته. اندازه، رنگ و قیمت نمونه — بدون برند واقعی."
+  },
+  "accent": "#d0452a",
+  "cards": [
+    {
+      "id": "runner",
+      "title": {
+        "en": "Daily runner",
+        "fa": "دونده روزمره"
+      },
+      "body": {
+        "en": "Cushioned demo trainer for everyday mileage. Sample size run below.",
+        "fa": "کفش تمرینی نمونه با کوسن برای مایل‌های روزمره؛ رده اندازه نمونه در ادامه."
+      },
+      "category": {
+        "en": "Running",
+        "fa": "دویدن"
+      },
+      "price": 118,
+      "variants": [
+        {
+          "en": "US 8 · EU 41",
+          "fa": "۸ آمریکا · ۴۱ اروپا"
+        },
+        {
+          "en": "US 9 · EU 42",
+          "fa": "۹ آمریکا · ۴۲ اروپا"
+        },
+        {
+          "en": "US 10 · EU 43",
+          "fa": "۱۰ آمریکا · ۴۳ اروپا"
+        }
+      ]
+    },
+    {
+      "id": "court",
+      "title": {
+        "en": "Court low",
+        "fa": "کورت لو"
+      },
+      "body": {
+        "en": "Flat-soled demo sneaker for court days. Sample size run below.",
+        "fa": "کتانی نمونه با کف صاف برای روزهای زمین بازی؛ رده اندازه نمونه در ادامه."
+      },
+      "category": {
+        "en": "Lifestyle",
+        "fa": "سبک زندگی"
+      },
+      "price": 94,
+      "variants": [
+        {
+          "en": "US 7 · EU 40",
+          "fa": "۷ آمریکا · ۴۰ اروپا"
+        },
+        {
+          "en": "US 8 · EU 41",
+          "fa": "۸ آمریکا · ۴۱ اروپا"
+        },
+        {
+          "en": "US 9 · EU 42",
+          "fa": "۹ آمریکا · ۴۲ اروپا"
+        }
+      ]
+    },
+    {
+      "id": "trail",
+      "title": {
+        "en": "Trail gripper",
+        "fa": "چنگ‌زن مسیر"
+      },
+      "body": {
+        "en": "Lugged demo trail shoe for wet paths. Sample size run below.",
+        "fa": "کفش مسیر نمونه با آج عمیق برای مسیرهای خیس؛ رده اندازه نمونه در ادامه."
+      },
+      "category": {
+        "en": "Trail",
+        "fa": "مسیر"
+      },
+      "price": 132,
+      "variants": [
+        {
+          "en": "US 9 · EU 42",
+          "fa": "۹ آمریکا · ۴۲ اروپا"
+        },
+        {
+          "en": "US 10 · EU 43",
+          "fa": "۱۰ آمریکا · ۴۳ اروپا"
+        },
+        {
+          "en": "US 11 · EU 44",
+          "fa": "۱۱ آمریکا · ۴۴ اروپا"
+        }
+      ]
+    }
+  ],
+  "type": "shop"
+}

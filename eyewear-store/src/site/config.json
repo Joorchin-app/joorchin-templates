@@ -1,0 +1,103 @@
+{
+  "slug": "eyewear-store",
+  "brand": {
+    "en": "Frame & Focus",
+    "fa": "قاب و تمرکز"
+  },
+  "title": {
+    "en": "See clearly, look twice.",
+    "fa": "روشن ببین، دوباره نگاه کن."
+  },
+  "intro": {
+    "en": "Sunglasses and optical frames in a demo edit. Measurements are illustrative — get fitted in person.",
+    "fa": "عینک آفتابی و فریم طبی در انتخاب نمونه. ابعاد نمایشی است — اندازه‌گیری حضوری انجام شود."
+  },
+  "accent": "#333a45",
+  "compare": true,
+  "cards": [
+    {
+      "id": "sun",
+      "title": {
+        "en": "Round sunglasses",
+        "fa": "عینک آفتابی گرد"
+      },
+      "body": {
+        "en": "Demo metal frame with UV400 story. Lens claims are illustrative.",
+        "fa": "فریم فلزی نمونه با روایت UV400؛ ادعاهای عدسی نمایشی است."
+      },
+      "category": {
+        "en": "Sun",
+        "fa": "آفتابی"
+      },
+      "price": 78,
+      "specs": {
+        "Lens / عدسی": "UV400",
+        "Width / عرض": "50 mm",
+        "Frame / فریم": "Metal"
+      },
+      "variants": [
+        {
+          "en": "Tortoise",
+          "fa": "لاکی"
+        },
+        {
+          "en": "Matte black",
+          "fa": "مشکی مات"
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "title": {
+        "en": "Square optical frame",
+        "fa": "فریم طبی مربعی"
+      },
+      "body": {
+        "en": "Demo acetate frame shown without prescription lenses. Get fitted in person.",
+        "fa": "فریم استات نمونه بدون عدسی طبی نمایش داده شده؛ اندازه‌گیری حضوری انجام شود."
+      },
+      "category": {
+        "en": "Optical",
+        "fa": "طبی"
+      },
+      "price": 96,
+      "specs": {
+        "Lens / عدسی": "No prescription",
+        "Width / عرض": "52 mm",
+        "Frame / فریم": "Acetate"
+      },
+      "variants": [
+        {
+          "en": "Clear",
+          "fa": "شفاف"
+        },
+        {
+          "en": "Smoke",
+          "fa": "دودی"
+        }
+      ]
+    },
+    {
+      "id": "clip",
+      "title": {
+        "en": "Magnetic sun clip",
+        "fa": "کلیپس آفتابی مغناطیسی"
+      },
+      "body": {
+        "en": "Demo clip-on for round frames. Compatibility notes are illustrative.",
+        "fa": "کلیپس نمونه برای فریم‌های گرد؛ یادداشت سازگاری نمایشی است."
+      },
+      "category": {
+        "en": "Accessories",
+        "fa": "لوازم"
+      },
+      "price": 39,
+      "specs": {
+        "Fit / سازگاری": "Round frames",
+        "Lens / عدسی": "UV400",
+        "Weight / وزن": "18 g"
+      }
+    }
+  ],
+  "type": "shop"
+}

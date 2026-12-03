@@ -1,0 +1,97 @@
+{
+  "slug": "art-supplies-store",
+  "brand": {
+    "en": "Pigment Studio",
+    "fa": "استودیو رنگ"
+  },
+  "title": {
+    "en": "Make a mark.",
+    "fa": "ردی بر جا بگذار."
+  },
+  "intro": {
+    "en": "Papers, pigments and brushes for studio hours. Demo supplies with illustrative prices.",
+    "fa": "کاغذ، رنگ و قلمو برای ساعت‌های استودیو. لوازم نمونه با قیمت‌های نمایشی."
+  },
+  "accent": "#6a4bab",
+  "cards": [
+    {
+      "id": "gouache",
+      "title": {
+        "en": "Gouache set",
+        "fa": "ست گواش"
+      },
+      "body": {
+        "en": "Demo set with an opaque, matte finish. Lightfast ratings are illustrative.",
+        "fa": "ست نمونه با پوشش مات و اوپک؛ رتبه ثبات نوری نمایشی است."
+      },
+      "category": {
+        "en": "Color",
+        "fa": "رنگ"
+      },
+      "price": 46,
+      "variants": [
+        {
+          "en": "6 colors",
+          "fa": "۶ رنگ"
+        },
+        {
+          "en": "12 colors",
+          "fa": "۱۲ رنگ"
+        }
+      ]
+    },
+    {
+      "id": "paper",
+      "title": {
+        "en": "Cotton sketch pad",
+        "fa": "دفتر طراحی پنبه‌ای"
+      },
+      "body": {
+        "en": "Demo acid-free pad for dry media. Grammage notes are illustrative.",
+        "fa": "دفتر نمونه بدون اسید برای رسانه‌های خشک؛ یادداشت گرماژ نمایشی است."
+      },
+      "category": {
+        "en": "Paper",
+        "fa": "کاغذ"
+      },
+      "price": 27,
+      "variants": [
+        {
+          "en": "A4",
+          "fa": "A4"
+        },
+        {
+          "en": "A3",
+          "fa": "A3"
+        }
+      ]
+    },
+    {
+      "id": "brush",
+      "title": {
+        "en": "Round brush trio",
+        "fa": "سه‌تایی قلمو گرد"
+      },
+      "body": {
+        "en": "Demo natural-hair story with synthetic option. Sizes are illustrative.",
+        "fa": "روایت نمونه موی طبیعی با گزینه مصنوعی؛ اندازه‌ها نمایشی است."
+      },
+      "category": {
+        "en": "Tools",
+        "fa": "ابزار"
+      },
+      "price": 19,
+      "variants": [
+        {
+          "en": "Sizes 2 · 6 · 10",
+          "fa": "اندازه ۲ · ۶ · ۱۰"
+        },
+        {
+          "en": "Sizes 4 · 8 · 12",
+          "fa": "اندازه ۴ · ۸ · ۱۲"
+        }
+      ]
+    }
+  ],
+  "type": "shop"
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "music-instrument-store",
+  "brand": {
+    "en": "Resonance",
+    "fa": "طنین"
+  },
+  "title": {
+    "en": "Find your frequency.",
+    "fa": "فرکانس خودت را پیدا کن."
+  },
+  "intro": {
+    "en": "Instruments and accessories for first songs and hundredth gigs. Demo gear, sample prices.",
+    "fa": "ساز و لوازم برای اولین ترانه‌ها و صدمین اجراها. تجهیزات نمونه، قیمت‌های نمایشی."
+  },
+  "accent": "#1f6f8b",
+  "compare": true,
+  "cards": [
+    {
+      "id": "guitar",
+      "title": {
+        "en": "Acoustic guitar",
+        "fa": "گیتار آکوستیک"
+      },
+      "body": {
+        "en": "Demo guitar with a warm midrange story — not a real branded instrument.",
+        "fa": "گیتار نمونه با روایت میدرنگ گرم — ساز برند واقعی نیست."
+      },
+      "category": {
+        "en": "Strings",
+        "fa": "سازهای زهی"
+      },
+      "price": 349,
+      "specs": {
+        "Scale / مقیاس": "64 cm",
+        "Top / صفحه": "Spruce",
+        "Strings / سیم‌ها": "6 steel"
+      }
+    },
+    {
+      "id": "keys",
+      "title": {
+        "en": "Compact synth keys",
+        "fa": "کیبورد سنتزایزر فشرده"
+      },
+      "body": {
+        "en": "Demo 49-key controller story with built-in sounds. Preset counts are illustrative.",
+        "fa": "روایت نمونه کنترلر ۴۸ کلاویه با صداهای داخلی؛ تعداد پریست‌ها نمایشی است."
+      },
+      "category": {
+        "en": "Keys",
+        "fa": "کلاویه"
+      },
+      "price": 429,
+      "specs": {
+        "Keys / کلاویه‌ها": "49",
+        "Voices / صداها": "128",
+        "Out / خروجی": "USB-C"
+      }
+    },
+    {
+      "id": "mic",
+      "title": {
+        "en": "Studio dynamic mic",
+        "fa": "میکروفون دینامیک استودیویی"
+      },
+      "body": {
+        "en": "Demo cardioid microphone for vocals and amps. Frequency notes are illustrative.",
+        "fa": "میکروفون نمونه کاردیوئید برای صدا و آمپلی‌فایر؛ یادداشت فرکانس نمایشی است."
+      },
+      "category": {
+        "en": "Mics",
+        "fa": "میکروفون"
+      },
+      "price": 119,
+      "specs": {
+        "Pattern / الگو": "Cardioid",
+        "Range / دامنه": "50 Hz–15 kHz",
+        "Mount / پایه": "Desk"
+      }
+    }
+  ],
+  "type": "shop"
+}

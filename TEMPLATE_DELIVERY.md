@@ -85,6 +85,54 @@ On Linux hosts without NSS/NSPR libraries, install Chromium's OS dependencies or
 
 Preview examples are running for invoicing/expenses (port 5173), wedding/event planning (5174) and electronics (5175). Arena proxy hosts are enabled through the process environment, with no edits to protected Vite configuration. See the root README for the preview launch command.
 
+## Second wave — 10 ecommerce shops (2026-12-03)
+
+Ten additional native `ecommerce`-plugin storefronts were added, each in its own root directory on
+the canonical `Boiler-plate` scaffold, reusing the shared config-driven shop implementation of the
+first five shops (`src/site/Shop.jsx` + `src/site/config.json`). Every shop ships bilingual EN/FA
+copy with a persistent language toggle, a distinct accent theme, original procedural PNG
+illustrations declared in `joorchin/assets.json` and rendered via `image()`, a browser-local demo
+bag separate from the server cart, an explicit live-catalog mode through the delivered
+`ecommerce` SDK, and no generic commerce models or checkout. Editorial products, prices, sizes,
+origins and measurements are illustrative demo content labeled as such.
+
+| Template | Implemented features | Source archive | Website bundle |
+| --- | --- | --- | --- |
+| [outdoor-gear-store](outdoor-gear-store/) | Shelter/pack/light catalog with side-by-side spec comparison, category filters and detail routes. | [source](outdoor-gear-store/joorchin-source.tar.gz) | [bundle](outdoor-gear-store/joorchin-app.tar.gz) |
+| [sneaker-store](sneaker-store/) | Running/lifestyle/trail categories with sample size-run variants and detail routes. | [source](sneaker-store/joorchin-source.tar.gz) | [bundle](sneaker-store/joorchin-app.tar.gz) |
+| [cosmetics-store](cosmetics-store/) | Lip/skincare categories, shade and size variants, demo safety caveats. | [source](cosmetics-store/joorchin-source.tar.gz) | [bundle](cosmetics-store/joorchin-app.tar.gz) |
+| [plant-nursery-store](plant-nursery-store/) | Foliage/pot categories, pot-size variants, illustrative care notes. | [source](plant-nursery-store/joorchin-source.tar.gz) | [bundle](plant-nursery-store/joorchin-app.tar.gz) |
+| [kitchenware-store](kitchenware-store/) | Cookware/prep tools with material and capacity specs in a comparison table. | [source](kitchenware-store/joorchin-source.tar.gz) | [bundle](kitchenware-store/joorchin-app.tar.gz) |
+| [art-supplies-store](art-supplies-store/) | Color/paper/tools categories with set-size and sheet-size variants. | [source](art-supplies-store/joorchin-source.tar.gz) | [bundle](art-supplies-store/joorchin-app.tar.gz) |
+| [music-instrument-store](music-instrument-store/) | Strings/keys/mics catalog with side-by-side spec comparison. | [source](music-instrument-store/joorchin-source.tar.gz) | [bundle](music-instrument-store/joorchin-app.tar.gz) |
+| [wellness-supplements-store](wellness-supplements-store/) | Vitamin/essential/hydration categories with count variants and explicit non-medical disclaimers. | [source](wellness-supplements-store/joorchin-source.tar.gz) | [bundle](wellness-supplements-store/joorchin-app.tar.gz) |
+| [coffee-roastery-store](coffee-roastery-store/) | Single-origin beans with roast/origin/process specs, size variants and brew gear. | [source](coffee-roastery-store/joorchin-source.tar.gz) | [bundle](coffee-roastery-store/joorchin-app.tar.gz) |
+| [eyewear-store](eyewear-store/) | Sun/optical/accessories with frame measurements, color variants and comparison table. | [source](eyewear-store/joorchin-source.tar.gz) | [bundle](eyewear-store/joorchin-app.tar.gz) |
+
+Validation actually run for this wave:
+
+| Check | Result |
+| --- | --- |
+| Frozen pnpm install, scripts ignored | 10/10 passed |
+| `pnpm test` | 22 tests per shop: **220 passing** |
+| `pnpm build` | 10/10 passed, including canonical compatibility and type checks |
+| `pnpm export:joorchin` | 10/10 passed |
+| `pnpm export:bundle` | 10/10 passed; checksums appended to [TEMPLATE_EXPORTS.sha256](TEMPLATE_EXPORTS.sha256) |
+| `node scripts/check-templates.mjs` | **67/67** registered roots passed trusted scaffold/model/asset checks (final merged registry) |
+| `node --test tests/*.test.mjs` | **45/45** passed (registry, migration regressions and per-template feature contracts, final merged state) |
+
+Two repo-health fixes ride along with this wave:
+
+- The 54 pre-existing templates were refreshed onto the canonical scaffold revision
+  (`native-scaffold.json` plus the six protected platform files copied byte-for-byte from
+  `Boiler-plate`, `joorchin/project.json` revision updated). Before this branch the registry audit
+  was red for every template because `Boiler-plate` had moved ahead of them; it is green again.
+- The six owner-app contract-test fixtures now create `public/images/` inside their temporary
+  copies, so `pnpm test` passes for image-less apps (it previously threw ENOENT at base).
+
+Post-refresh spot checks: `wedding-event-planner` (23 tests), `car-parts-e-commerce-website` and
+all six app templates (22 tests each) pass `pnpm test` and `pnpm build`.
+
 ## Production boundaries — intentionally not claimed complete
 
 These are reusable bilingual templates, not deployed businesses or verified production integrations. Every new registry app ID remains `null`.

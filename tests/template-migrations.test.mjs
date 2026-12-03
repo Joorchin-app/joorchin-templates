@@ -7,7 +7,7 @@ import { pageRoutePath } from '../Boiler-plate/src/lib/page-routes.js';
 const read = p => readFileSync(resolve(root,p),'utf8');
 test('every registered app satisfies the canonical contracts, not its own forged hashes',()=> {
   assert.deepEqual(checkTemplates(),[]);
-  assert.equal(templates.length,57);
+  assert.equal(templates.length,67);
 });
 test('nested preview wrappers are replaced by real, independently installable app roots',()=> {
   for (const path of ['juno-park','morrow-and-moss']) {

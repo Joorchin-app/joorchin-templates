@@ -1,0 +1,103 @@
+{
+  "slug": "coffee-roastery-store",
+  "brand": {
+    "en": "Slow Roast",
+    "fa": "برشته‌کاری آهسته"
+  },
+  "title": {
+    "en": "Roasted this week, brewed by you.",
+    "fa": "این هفته برشته شده، تو دم می‌کشی."
+  },
+  "intro": {
+    "en": "Single-origin demo beans and brew gear. Roast dates and origins are illustrative.",
+    "fa": "دانه‌های تک‌خاستگاه نمونه و لوازم دم‌آوری. تاریخ برشته و خاستگاه نمایشی است."
+  },
+  "accent": "#4e342e",
+  "compare": true,
+  "cards": [
+    {
+      "id": "ethiopia",
+      "title": {
+        "en": "Ethiopia natural",
+        "fa": "اتیوپی طبیعی"
+      },
+      "body": {
+        "en": "Demo lot with a berry story — flavor notes are illustrative, not a lab report.",
+        "fa": "لات نمونه با روایت توته — یادداشت طعم نمایشی است، نه آزمایشگاهی."
+      },
+      "category": {
+        "en": "Single origin",
+        "fa": "تک‌خاستگاه"
+      },
+      "price": 19,
+      "specs": {
+        "Roast / برشته": "Light",
+        "Origin / خاستگاه": "Guji",
+        "Process / فرآوری": "Natural"
+      },
+      "variants": [
+        {
+          "en": "250 g · whole bean",
+          "fa": "۲۵۰ گرم · دانه کامل"
+        },
+        {
+          "en": "500 g · whole bean",
+          "fa": "۵۰۰ گرم · دانه کامل"
+        }
+      ]
+    },
+    {
+      "id": "colombia",
+      "title": {
+        "en": "Colombia washed",
+        "fa": "کلمبیا شسته‌شده"
+      },
+      "body": {
+        "en": "Demo lot with a caramel story. Harvest details are illustrative.",
+        "fa": "لات نمونه با روایت کارامل. جزئیات برداشت نمایشی است."
+      },
+      "category": {
+        "en": "Single origin",
+        "fa": "تک‌خاستگاه"
+      },
+      "price": 17,
+      "specs": {
+        "Roast / برشته": "Medium",
+        "Origin / خاستگاه": "Huila",
+        "Process / فرآوری": "Washed"
+      },
+      "variants": [
+        {
+          "en": "250 g · whole bean",
+          "fa": "۲۵۰ گرم · دانه کامل"
+        },
+        {
+          "en": "500 g · whole bean",
+          "fa": "۵۰۰ گرم · دانه کامل"
+        }
+      ]
+    },
+    {
+      "id": "dripper",
+      "title": {
+        "en": "Ceramic dripper",
+        "fa": "قطره‌چکان سرامیکی"
+      },
+      "body": {
+        "en": "Demo pour-over dripper. Fit notes: standard one to two cups.",
+        "fa": "قطره‌چکان نمونه؛ یادداشت اندازه: استاندارد یک تا دو فنجان."
+      },
+      "category": {
+        "en": "Brew gear",
+        "fa": "لوازم دم‌آوری"
+      },
+      "price": 34,
+      "specs": {
+        "Material / جنس": "Ceramic",
+        "Cups / فنجان": "1–2",
+        "Filter / فیلتر": "Paper"
+      }
+    }
+  ],
+  "type": "shop"
+}

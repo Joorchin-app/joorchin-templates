@@ -34,8 +34,8 @@ Every template in this repository ships bilingual English / Farsi content, follo
       `cd Boiler-plate && pnpm install --frozen-lockfile --ignore-scripts`, then
       `node scripts/check-templates.mjs` and `node --test tests/template-migrations.test.mjs`
       from the repo root. (The check imports `ajv` from Boiler-plate's dependencies, so the
-      install step is required first.) Last passed 2026-12-03 for 57 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
-- [x] Current state: all 57 entries in [templates.json](templates.json) are `framework: "react-vite"`
+      install step is required first.) Last passed 2026-12-03 for 67 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+- [x] Current state: all 67 entries in [templates.json](templates.json) are `framework: "react-vite"`
       and [PARITY.md](PARITY.md) reports the 16 non-native apps migrated onto the scaffold.
       No app is currently *not* based on `Boiler-plate`.
 - [x] Audit remains green (standing rule): if a template drifts (missing `joorchin/project.json`, edited protected
@@ -85,6 +85,16 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 - [x] **P3 — Electronics store** (`electronics-store`): spec-driven product pages, comparisons. — ✅ [implemented](./electronics-store/), 2026-12-03.
 - [x] **P3 — Book store / stationery** (`book-store`): genres, staff picks, events. — ✅ [implemented](./book-store/), 2026-12-03.
 - [x] **P3 — Toys & kids store** (`toys-store`): age filters, gift guides. — ✅ [implemented](./toys-store/), 2026-12-03.
+- [x] **P3 — Outdoor & camping gear store** (`outdoor-gear-store`): shelter/pack/light catalog, spec comparison. — ✅ [implemented](./outdoor-gear-store/), 2026-12-03.
+- [x] **P3 — Sneaker / footwear store** (`sneaker-store`): size-run variants, running/lifestyle/trail categories. — ✅ [implemented](./sneaker-store/), 2026-12-03.
+- [x] **P3 — Cosmetics & skincare store** (`cosmetics-store`): shade variants, demo shade/care disclaimers. — ✅ [implemented](./cosmetics-store/), 2026-12-03.
+- [x] **P3 — Plant nursery store** (`plant-nursery-store`): foliage/pot categories, pot-size variants, care caveats. — ✅ [implemented](./plant-nursery-store/), 2026-12-03.
+- [x] **P3 — Kitchenware store** (`kitchenware-store`): cookware/prep specs with side-by-side comparison. — ✅ [implemented](./kitchenware-store/), 2026-12-03.
+- [x] **P3 — Art supplies store** (`art-supplies-store`): color/paper/tools, set-size variants. — ✅ [implemented](./art-supplies-store/), 2026-12-03.
+- [x] **P3 — Musical instrument store** (`music-instrument-store`): strings/keys/mics spec comparison. — ✅ [implemented](./music-instrument-store/), 2026-12-03.
+- [x] **P3 — Wellness supplements store** (`wellness-supplements-store`): count variants, non-medical disclaimers. — ✅ [implemented](./wellness-supplements-store/), 2026-12-03.
+- [x] **P3 — Coffee roastery store** (`coffee-roastery-store`): single-origin beans with roast/origin specs, brew gear. — ✅ [implemented](./coffee-roastery-store/), 2026-12-03.
+- [x] **P3 — Eyewear store** (`eyewear-store`): sun/optical/accessories, frame-size specs and comparison. — ✅ [implemented](./eyewear-store/), 2026-12-03.
 
 ### App-style templates (productivity, no separate backend — canonical models only)
 
@@ -99,7 +109,7 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 
 ## 2. Category coverage
 
-What the 57 current entries already cover (do **not** duplicate — we already have 3× pulsefit
+What the 67 current entries already cover (do **not** duplicate — we already have 3× pulsefit
 and 2× restaurant variants):
 
 | Covered category | Existing templates |
@@ -128,7 +138,7 @@ and 2× restaurant variants):
 | Kids & family | `kindergarten-website` |
 | Sports & leisure | `sports-club` |
 | Yoga & pilates | `yoga-studio` |
-| Niche retail | `furniture-decor-store`, `jewelry-store`, `electronics-store`, `book-store`, `toys-store` |
+| Niche retail | `furniture-decor-store`, `jewelry-store`, `electronics-store`, `book-store`, `toys-store`, `outdoor-gear-store`, `sneaker-store`, `cosmetics-store`, `plant-nursery-store`, `kitchenware-store`, `art-supplies-store`, `music-instrument-store`, `wellness-supplements-store`, `coffee-roastery-store`, `eyewear-store` |
 | Additional productivity apps | `invoice-expense-app`, `kanban-app`, `scheduling-app`, `inventory-app`, `habit-tracker-app`, `notes-app` |
 | Canonical scaffold | `Boiler-plate` |
 
@@ -151,7 +161,7 @@ Destination configuration and real persistence still require owner acceptance; s
 | Kids & family | ✅ [kindergarten-website](kindergarten-website/) | Kindergarten | enrollment inquiries |
 | Sports & leisure clubs | ✅ [sports-club](sports-club/) | Sports club | membership, fixtures |
 | Wellness (yoga/pilates) | ✅ [yoga-studio](yoga-studio/) | Yoga studio | class schedule UX |
-| Niche retail (furniture, jewelry, electronics, books, toys) | ✅ [furniture-decor-store](furniture-decor-store/), [jewelry-store](jewelry-store/), [electronics-store](electronics-store/), [book-store](book-store/), [toys-store](toys-store/) | Furniture store | `ecommerce` plugin variants |
+| Niche retail — 15 shops (furniture, jewelry, electronics, books, toys, outdoor, sneakers, cosmetics, plants, kitchenware, art supplies, instruments, supplements, coffee, eyewear) | ✅ [furniture-decor-store](furniture-decor-store/), [jewelry-store](jewelry-store/), [electronics-store](electronics-store/), [book-store](book-store/), [toys-store](toys-store/), plus the ten second-wave shops | Furniture store | `ecommerce` plugin variants |
 | Productivity apps beyond PM/cheques | ✅ [invoice-expense-app](invoice-expense-app/), [kanban-app](kanban-app/), [scheduling-app](scheduling-app/), [inventory-app](inventory-app/), [habit-tracker-app](habit-tracker-app/), [notes-app](notes-app/) | Invoicing, kanban | canonical models, permissions |
 
 ---

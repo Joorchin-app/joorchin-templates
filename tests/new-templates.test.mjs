@@ -73,7 +73,8 @@ for (const entry of addedTemplates) {
   });
 }
 test("the remaining template backlog is registered exactly once", () => {
-  assert.equal(addedTemplates.length, 26);
+  // 24 backlog templates + 2 professional-services sites + 10 second-wave ecommerce shops.
+  assert.equal(addedTemplates.length, 36);
   assert.equal(
     addedTemplates.filter(
       (t) => JSON.parse(read(`${t.path}/src/site/config.json`)).type === "site",
@@ -84,7 +85,7 @@ test("the remaining template backlog is registered exactly once", () => {
     addedTemplates.filter(
       (t) => JSON.parse(read(`${t.path}/src/site/config.json`)).type === "shop",
     ).length,
-    5,
+    15,
   );
   assert.equal(
     addedTemplates.filter(

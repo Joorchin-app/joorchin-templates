@@ -45,6 +45,11 @@
     "joorchinAppId": null
   },
   {
+    "path": "danjeh-home-design",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
     "path": "demo-repository",
     "framework": "react-vite",
     "joorchinAppId": null

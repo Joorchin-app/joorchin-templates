@@ -1,5 +1,9 @@
 # Joorchin templates
 
+> **📌 Start with [TODO.md](TODO.md)** — useful apps to build next, categories of sites not
+> covered yet, and the standing rule that every template must be based on
+> [Boiler-plate](./Boiler-plate/).
+
 Each project lives in its own directory at the repository root. All 27 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
 
 ## Running and validating templates

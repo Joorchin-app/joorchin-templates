@@ -52,8 +52,8 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 
 ### Site templates
 
-- [ ] **P1 — Hotel / boutique stay** (`hotel-boutique-stay`): rooms, gallery, location, booking-request form (inquiry model), seasonal rates as demo content. Fills travel & hospitality.
-- [ ] **P1 — Medical / dental clinic** (`clinic-website`): services, doctors, appointment-request flow, opening hours, FAQ. Fills health & medical.
+- [x] **P1 — Hotel / boutique stay** — ✅ **done:** [hotel-boutique-stay](hotel-boutique-stay/) (2026-12-03) — bilingual EN/FA, stay requests via `stayrequest` model.
+- [ ] **P1 — Medical / dental clinic** — ✅ **done:** [clinic-website](clinic-website/) (2026-12-03) — bilingual EN/FA, visit requests via `visitrequest` model.
 - [ ] **P1 — Travel agency / tour operator** (`travel-tour-operator`): tour packages, itineraries, inquiry + booking request. Fills travel & hospitality.
 - [ ] **P1 — Law firm / professional practice** (`law-firm-website`): practice areas, team, consultations via inquiry model. Fills professional services.
 - [ ] **P1 — Auto repair garage / service center** (`auto-service-garage`): services & pricing, appointment slots, status-of-repair explainer. Distinct from the car-*parts* shop; fills automotive services.
@@ -111,8 +111,8 @@ Not covered — fill these before adding more variants of covered categories:
 
 | Missing category | Status | First template idea (from §1) | Joorchin features to showcase |
 | --- | --- | --- | --- |
-| Health & medical | ❌ none | Clinic website | appointment inquiries, private staff models |
-| Travel & hospitality | ❌ none | Hotel / tour operator | booking requests, rich galleries |
+| Health & medical | ✅ [clinic-website](clinic-website/) | — | visit requests, doctor/team pages |
+| Travel & hospitality | ✅ [hotel-boutique-stay](hotel-boutique-stay/) (hotel) | next: tour operator | booking requests, rich galleries |
 | Professional services (legal, accounting, insurance) | ❌ none | Law firm | consultation inquiries, team pages |
 | Automotive **services** (garage/repair) | ❌ none (only a parts *shop*) | Auto service garage | appointment requests |
 | Media & publishing (news, blog, podcast) | ❌ none | News / magazine | newsletter SDK, article models |

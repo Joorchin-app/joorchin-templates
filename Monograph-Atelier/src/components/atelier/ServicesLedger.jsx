@@ -1,4 +1,5 @@
-import { SERVICES } from "@/data/artworks";
+import { Link } from "react-router-dom";
+import { ALL_SERVICES, SERVICES } from "@/data/artworks";
 
 function bookService(service) {
   const event = new CustomEvent("monograph:prefill-booking", {
@@ -11,19 +12,52 @@ function bookService(service) {
   document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export default function ServicesLedger() {
+export default function ServicesLedger({ standalone = false }) {
+  const items = standalone ? ALL_SERVICES : SERVICES;
+
   return (
-    <section id="services" className="atelier-section">
+    <section
+      id="services"
+      className="atelier-section"
+      style={standalone ? { paddingTop: "3rem" } : undefined}
+    >
       <div className="atelier-container">
-        <div className="services-head">
-          <span className="section-kicker">06 — COMMISSION LEDGER</span>
-          <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
-            دفتر خدمات <strong>آتلیه</strong>
-          </h2>
-        </div>
+        {!standalone && (
+          <div
+            className="services-head"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <span className="section-kicker">06 — COMMISSION LEDGER</span>
+              <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
+                دفتر خدمات <strong>آتلیه</strong>
+              </h2>
+            </div>
+            <Link
+              to="/services-ledger"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                letterSpacing: "0.18em",
+                color: "var(--accent)",
+                textDecoration: "none",
+                borderBottom: "1px solid var(--hairline)",
+                paddingBottom: "0.25rem",
+              }}
+            >
+              OPEN FULL SERVICES LEDGER ←
+            </Link>
+          </div>
+        )}
 
         <div className="services-ledger">
-          {SERVICES.map((service) => (
+          {items.map((service) => (
             <div key={service.id} className="service-row">
               <span className="srv-num">{service.num}</span>
               <div className="srv-title">

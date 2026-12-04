@@ -78,7 +78,15 @@ Three font families work in harmony:
 
 ---
 
-## 5. Complete Photography Asset Manifest (Unsplash URLs)
+## 5. Loading State & Suspense Skeleton
+Defined globally in `src/styles/site.css` (loaded via `src/index.css` prior to lazy route chunks) so the Suspense fallback (`[data-testid="loading-state"]`) and root canvas never flash unstyled white or neutral gray:
+- **Theme-Grounded Canvas:** `html`, `body`, and `[data-testid="loading-state"]` inherit `--bg-main` (`#0C0C0C` in `noir`, `#F8F7F4` in `swiss`, `#EAE3D9` in `monograph`) and `--text-main` across all three themes.
+- **Zero-Card Brutalism:** All skeleton placeholders strip rounded corners (`border-radius: 0`) and use `1px solid var(--hairline)` borders.
+- **Archival Surfaces & Shimmer:** Text/heading bars use `--bg-subtle` (`#141414` / `#F0EFEA` / `#E1D8CA`) with a subtle `--accent` bottom hairline on the heading bar, while grid plate placeholders use `--mat-surface` (`#161513` / `#EFECE6` / `#F4EFE8`). Motion uses a restrained `2.2s` diagonal `--accent` shimmer (`10%` opacity) and disables animation under `prefers-reduced-motion: reduce`.
+
+---
+
+## 6. Complete Photography Asset Manifest (Unsplash URLs)
 
 All photography assets used in the landing page, hero switcher, portfolio wall, darkroom, and print gallery:
 

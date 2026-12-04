@@ -7,7 +7,7 @@ const NAV_LINKS = [
   { to: "/#series-index", label: "سری‌ها", index: "02" },
   { to: "/#darkroom", label: "دارک‌روم", index: "03" },
   { to: "/#prints", label: "نسخه‌های محدود", index: "04" },
-  { to: "/#services", label: "خدمات", index: "05" },
+  { to: "/services-ledger", label: "خدمات", index: "05" },
   { to: "/#booking", label: "تماس", index: "06" },
 ];
 

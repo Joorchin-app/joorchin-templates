@@ -1,17 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createEntity } from "@/api/joorchin";
+import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
-
-const PROJECT_TYPES = [
-  "عکاسی معماری",
-  "پرتره ادیتوریال",
-  "کمپین مد و لوکس",
-  "طبیعت بی‌جان و محصول",
-  "چاپ نسخه محدود",
-  "استعلام خرید نسخه محدود",
-  "همکاری و پروژه ویژه",
-];
 
 const INITIAL = {
   name: "",

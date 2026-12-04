@@ -5,7 +5,7 @@ const FOOTER_LINKS = [
   { to: "/portfolio-wall", label: "منتخب آثار" },
   { to: "/#series-index", label: "سری‌های روایی" },
   { to: "/#prints", label: "نسخه‌های محدود" },
-  { to: "/#services", label: "خدمات آتلیه" },
+  { to: "/services-ledger", label: "خدمات آتلیه" },
 ];
 
 export default function SiteFooter() {

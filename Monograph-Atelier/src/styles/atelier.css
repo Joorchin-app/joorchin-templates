@@ -1128,7 +1128,7 @@ body.atelier-body {
 .series-panel .series-cover {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   border: 1px solid var(--hairline);
   background: var(--bg-main);

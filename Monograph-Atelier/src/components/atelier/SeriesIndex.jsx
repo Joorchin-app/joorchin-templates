@@ -47,21 +47,15 @@ export default function SeriesIndex() {
               <div
                 key={series.id}
                 className={`series-row ${open ? "is-open" : ""}`}
-                onMouseEnter={(event) => {
-                  setPreview(series);
-                  positionPreview(event);
-                }}
-                onMouseMove={(event) => {
-                  if (preview?.id === series.id) positionPreview(event);
-                  else setPreview(series);
-                }}
-                onMouseLeave={() => setPreview(null)}
               >
                 <button
                   type="button"
                   className="series-trigger"
                   aria-expanded={open}
-                  onClick={() => setOpenId(open ? null : series.id)}
+                  onClick={() => {
+                    if (open && preview?.id === series.id) setPreview(null);
+                    setOpenId(open ? null : series.id);
+                  }}
                 >
                   <span className="series-num">{series.num}</span>
                   <span className="series-name">
@@ -83,6 +77,17 @@ export default function SeriesIndex() {
                       alt={series.title}
                       loading="lazy"
                       onError={handleImageError}
+                      onMouseEnter={(event) => {
+                        if (!open) return;
+                        setPreview(series);
+                        positionPreview(event);
+                      }}
+                      onMouseMove={(event) => {
+                        if (!open) return;
+                        if (preview?.id === series.id) positionPreview(event);
+                        else setPreview(series);
+                      }}
+                      onMouseLeave={() => setPreview(null)}
                     />
                     <div>
                       <p className="series-story">{series.story}</p>

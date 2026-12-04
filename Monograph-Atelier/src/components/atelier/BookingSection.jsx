@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, track } from "@/api/joorchin";
 import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
@@ -95,8 +95,13 @@ export default function BookingSection() {
       } else {
         await createEntity("inquiry", {
           name: values.name.trim().slice(0, 120),
+          phone: values.phone.trim().slice(0, 24),
+          projectType: values.type.slice(0, 120),
+          ...(values.date ? { preferredDate: values.date.slice(0, 80) } : {}),
+          trackingCode: code,
           message: composedMessage.slice(0, 2000),
         });
+        track("inquiry_submitted", { projectType: values.type });
       }
       setConfirmation(code);
       setStatus("success");

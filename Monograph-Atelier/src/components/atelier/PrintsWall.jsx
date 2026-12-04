@@ -1,7 +1,10 @@
+import { useEffect, useState } from "react";
+import { listEntities, track } from "@/api/joorchin";
 import { PRINTS } from "@/data/artworks";
-import { handleImageError, resolveImageKey } from "./artUtils";
+import { handleImageError, resolveArtworkImage } from "./artUtils";
 
 function requestPrint(print) {
+  track("print_inquiry_click", { frame: String(print.frame || "") });
   const event = new CustomEvent("monograph:prefill-booking", {
     detail: {
       type: "استعلام خرید نسخه محدود",
@@ -13,6 +16,35 @@ function requestPrint(print) {
 }
 
 export default function PrintsWall() {
+  const [prints, setPrints] = useState(PRINTS);
+
+  useEffect(() => {
+    if (!import.meta.env.VITE_APP_ID) return;
+    let active = true;
+    listEntities("print_edition", { sort: "sortOrder", limit: 50 })
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        setPrints(
+          rows.map((row, index) => ({
+            ...row,
+            id: row._id || row.id || `print-${index}`,
+            frame: row.frame || `${String(index + 1).padStart(2, "0")}A`,
+            edition: row.edition || "EDITION 01 / 10",
+            size: row.size || "60 × 90 CM",
+            paper: row.paper || "HAHNEMÜHLE BARYTA",
+            year: row.year || "۱۴۰۵",
+            currency: row.currency || "تومان",
+          })),
+        );
+      })
+      .catch(() => {
+        /* keep static PRINTS fallback */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <section id="prints" className="atelier-section">
       <div className="atelier-container">
@@ -28,10 +60,10 @@ export default function PrintsWall() {
         </div>
 
         <div className="prints-grid">
-          {PRINTS.map((print) => (
+          {prints.map((print) => (
             <article key={print.id} className="print-card">
               <div className="print-image-wrap">
-                <img src={resolveImageKey(print.imageKey)} alt={print.title} loading="lazy" onError={handleImageError} />
+                <img src={resolveArtworkImage(print)} alt={print.title} loading="lazy" onError={handleImageError} />
                 <span className="print-edition">{print.edition}</span>
                 <span className="print-frame-id">FRAME {print.frame}</span>
               </div>

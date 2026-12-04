@@ -1,10 +1,13 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { listEntities, track } from "@/api/joorchin";
 import { ALL_SERVICES, SERVICES } from "@/data/artworks";
 
 function bookService(service) {
+  track("service_booking_click", { service: String(service.num || service.title || "") });
   const event = new CustomEvent("monograph:prefill-booking", {
     detail: {
-      type: service.bookingType,
+      type: service.bookingType || "عکاسی معماری و فضا",
       message: `درخواست رزرو «${service.title}» — بازه تحویل ${service.time} — ${service.price}`,
     },
   });
@@ -13,7 +16,35 @@ function bookService(service) {
 }
 
 export default function ServicesLedger({ standalone = false }) {
-  const items = standalone ? ALL_SERVICES : SERVICES;
+  const fallbackItems = standalone ? ALL_SERVICES : SERVICES;
+  const [backendItems, setBackendItems] = useState(null);
+  const items = backendItems ?? fallbackItems;
+
+  useEffect(() => {
+    if (!import.meta.env.VITE_APP_ID) return;
+    let active = true;
+    listEntities("service", {
+      ...(standalone ? {} : { filter: { featured: true } }),
+      sort: "sortOrder",
+      limit: 50,
+    })
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        setBackendItems(
+          rows.map((row, index) => ({
+            ...row,
+            id: row._id || row.id || `service-${index}`,
+            num: row.num || String(index + 1).padStart(2, "0"),
+          })),
+        );
+      })
+      .catch(() => {
+        /* keep static services fallback */
+      });
+    return () => {
+      active = false;
+    };
+  }, [standalone]);
 
   return (
     <section

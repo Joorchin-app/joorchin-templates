@@ -38,7 +38,22 @@ const EMPTY_FORM = {
 };
 
 export default function CmsDrawer() {
-  const { artworks, counts, cmsOpen, setCmsOpen, addArtwork, deleteArtwork, resetArtworks, notify, toast } = useArtworks();
+  const {
+    artworks,
+    counts,
+    cmsOpen,
+    setCmsOpen,
+    addArtwork,
+    deleteArtwork,
+    resetArtworks,
+    refreshArtworks,
+    notify,
+    toast,
+    configured,
+    usingFallback,
+    isLoadingArtworks,
+    isSavingArtwork,
+  } = useArtworks();
   const [form, setForm] = useState(EMPTY_FORM);
   const [useCustomUrl, setUseCustomUrl] = useState(false);
 
@@ -57,7 +72,7 @@ export default function CmsDrawer() {
   }, [cmsOpen, setCmsOpen]);
 
   const nextFrame = useMemo(() => {
-    const next = artworks.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+    const next = artworks.reduce((max, item) => Math.max(max, Number(item.id) || 0), artworks.length) + 1;
     return `${String(next).padStart(2, "0")}A`;
   }, [artworks]);
 
@@ -65,30 +80,42 @@ export default function CmsDrawer() {
     setForm((current) => ({ ...current, [field]: value }));
   }
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
+    if (isSavingArtwork) return;
     if (!form.title.trim()) {
       notify("عنوان اثر را وارد کنید.");
       return;
     }
-    addArtwork({
+    const result = await addArtwork({
       ...form,
       frame: form.frame.trim() || nextFrame,
       imageKey: useCustomUrl ? undefined : form.imageKey,
       imageUrl: useCustomUrl ? form.imageUrl.trim() : undefined,
     });
-    notify(`«${form.title.trim()}» به مجموعه اضافه شد.`);
-    setForm({ ...EMPTY_FORM, frame: nextFrame });
+    if (result?.ok) {
+      notify(`«${form.title.trim()}» به مجموعه اضافه شد.`);
+      setForm({ ...EMPTY_FORM, frame: nextFrame });
+    }
   }
 
-  function remove(artwork) {
+  async function remove(artwork) {
+    if (isSavingArtwork) return;
     if (artworks.length <= 1) {
       notify("حذف آخرین اثر ممکن نیست.");
       return;
     }
-    deleteArtwork(artwork.id);
-    notify(`«${artwork.title}» حذف شد.`);
+    const result = await deleteArtwork(artwork.id);
+    if (result?.ok) {
+      notify(`«${artwork.title}» حذف شد.`);
+    }
   }
+
+  const statusText = configured
+    ? usingFallback
+      ? "متصل به جورچین (در حال نمایش نمونه پیش‌فرض — با افزودن اولین اثر، مجموعه اختصاصی شما در دیتابیس ذخیره می‌شود)."
+      : "متصل به دیتابیس جورچین؛ تغییرات شما به‌صورت زنده در مجموعه آتلیه ذخیره می‌شود."
+    : "حالت پیش‌نمایش محلی؛ تغییرات در مرورگر ذخیره می‌شود و با اتصال VITE_APP_ID به جورچین منتقل می‌گردد.";
 
   return (
     <div id="studio-cms-drawer" className={`cms-drawer ${cmsOpen ? "is-open" : ""}`} aria-hidden={!cmsOpen}>
@@ -97,7 +124,7 @@ export default function CmsDrawer() {
         <div className="cms-head">
           <div className="cms-title">
             مدیریت آثار آتلیه
-            <small>STUDIO CMS · LOCAL CURATION</small>
+            <small>{configured ? "STUDIO CMS · JOORCHIN BACKEND" : "STUDIO CMS · LOCAL CURATION"}</small>
           </div>
           <button type="button" className="cms-close" onClick={() => setCmsOpen(false)} aria-label="بستن">
             ×
@@ -106,7 +133,7 @@ export default function CmsDrawer() {
 
         <div className="cms-body">
           <div className="cms-status">
-            <span>تغییرات به‌صورت محلی در مرورگر شما ذخیره می‌شود و دیوار آثار بلافاصله به‌روز می‌شود.</span>
+            <span>{isLoadingArtworks ? "در حال همگام‌سازی با سرور جورچین..." : statusText}</span>
             <span className="status-count">{String(counts.all || 0).padStart(2, "0")} PLATES</span>
           </div>
 
@@ -280,18 +307,24 @@ export default function CmsDrawer() {
             </div>
 
             <div className="cms-form-actions">
-              <button type="submit" className="btn-solid">
-                + افزودن به دیوار آثار
+              <button type="submit" className="btn-solid" disabled={isSavingArtwork}>
+                {isSavingArtwork ? "در حال ذخیره..." : "+ افزودن به دیوار آثار"}
               </button>
               <button
                 type="button"
                 className="btn-ghost"
+                disabled={isSavingArtwork}
                 onClick={() => {
-                  resetArtworks();
-                  notify("مجموعه به ۱۶ اثر پیش‌فرض بازگردانی شد.");
+                  if (configured) {
+                    refreshArtworks();
+                    notify("مجموعه از سرور جورچین بازخوانی شد.");
+                  } else {
+                    resetArtworks();
+                    notify("مجموعه به ۱۶ اثر پیش‌فرض بازگردانی شد.");
+                  }
                 }}
               >
-                بازنشانی
+                {configured ? "به‌روزرسانی از سرور" : "بازنشانی"}
               </button>
             </div>
           </form>
@@ -321,9 +354,9 @@ export default function CmsDrawer() {
           </div>
 
           <p className="cms-note">
-            یادداشت: این CMS برای کیوریت محلی مجموعه در مرورگر شماست و تغییری در backend یا مدل‌های
-            جورچین ایجاد نمی‌کند. برای انتشار دائمی آثار در نسخه production، تصاویر را در
-            joorchin/assets.json اعلام و داده‌های مجموعه را در سورس به‌روز کنید.
+            {configured
+              ? "مدیریت آثار به مدل artwork در جورچین متصل است (دسترسی افزودن و حذف فقط برای مالک استودیو فعال است)."
+              : "یادداشت: در نبود VITE_APP_ID این بخش به‌صورت محلی در مرورگر ذخیره می‌شود."}
           </p>
         </div>
       </div>

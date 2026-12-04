@@ -64,5 +64,32 @@
   },
   "team-4": {
     "file": "public/images/team-4.jpg"
+  },
+  "drawing-plan": {
+    "file": "public/images/drawing-plan.jpg"
+  },
+  "sketch-concept": {
+    "file": "public/images/sketch-concept.jpg"
+  },
+  "render-3d": {
+    "file": "public/images/render-3d.jpg"
+  },
+  "construction": {
+    "file": "public/images/construction.jpg"
+  },
+  "moodboard": {
+    "file": "public/images/moodboard.jpg"
+  },
+  "before-room": {
+    "file": "public/images/before-room.jpg"
+  },
+  "studio": {
+    "file": "public/images/studio.jpg"
+  },
+  "curtain-sheer": {
+    "file": "public/images/curtain-sheer.jpg"
+  },
+  "curtain-blackout": {
+    "file": "public/images/curtain-blackout.jpg"
   }
 }

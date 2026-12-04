@@ -1,19 +1,70 @@
 # Destination setup
 
-No plugin or separate backend required. Records are provisioned from `joorchin/models.json`; no demo records are imported.
+No plugin or separate backend is required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
 
-Public forms are disabled without app identity, require consent, record the selected language and acknowledge only SDK-persisted rows. Contact details are create-only for visitors; reads, updates and deletes are denied. Consultation and curtain-measurement requests are requests, not confirmed bookings.
+## Visitor requests: `consult_request`
 
-Model names: `consult_request`.
+**Permissions:** `create: public`. Read, update and delete are denied, so visitor contact details are never publicly readable.
 
-Fields submitted by the consultation form and the curtain measurement modal:
+**Where requests come from:**
 
-- `name` — visitor name (required)
-- `phone` — visitor phone (required)
-- `kind` — request kind: architecture consultation, interior design, renovation, design & build, bespoke curtains, or the curtain measurement request (required)
-- `subject` / `location` / `area` — optional project context
-- `message` — visitor description (required for consultations)
-- `language` — the selected form language (`fa` | `en`), required
-- `consent` — visitor consent, required
+- The contact page.
+- The consultation modal (header and floating buttons, plus each service).
+- The curtain measurement modal.
+
+**Fields:**
+
+- `name`, `phone`: required.
+- `kind`: required. One of «مشاوره معماری», «درخواست اندازه‌گیری پرده» or «استعلام قیمت پرده».
+- `subject`, `location`, `area`, `budget`: optional project context.
+- `services[]`: the requested services.
+- `message`: required. Short forms send a generated summary.
+- `attachments[]`: **file names only**. The files themselves are sent over WhatsApp with the tracking code.
+- `language` (`fa` | `en`) and `consent`: both required.
+
+**Success and failure:**
+
+- The form shows success only after the platform returns a persisted row id. Failures show an error and a WhatsApp fallback.
+- Without `VITE_APP_ID` (local preview), requests stay in `localStorage` and the UI says so.
+- These are requests, not confirmed bookings.
+
+## Editorial content
+
+**Shared settings:**
+
+- Writes are owner-only, and public reads return only rows where `published: true`.
+- Text fields are bilingual `{en, fa}`.
+- Image fields hold a key from `joorchin/assets.json` or a full URL.
+- Ordering uses `sortOrder`.
+
+**Models:**
+
+- `project`
+  - Core fields: slug, title, category, tags, location, status, year, area.
+  - Story and specs: overview, concept, specs, materials, progress (`{label, pct}`).
+  - Images: image, heroImage, gallery, drawings, moodboard, renders, beforeImage/afterImage plus their `before`/`after` labels.
+  - `featured` puts the project on the homepage. `isSample` marks sample content.
+- `project_category`: portfolio filters (slug, label).
+- `curtain`: slug, name, collection, style, fabric, opacity / opacityPct, colors (`{en, fa, hex}`), features, tags, gallery, description, `isSample`.
+- `curtain_collection`: boutique filters (slug, label, description, image).
+- `fabric`: fabric and texture library (slug, name, texture, image, colors).
+- `service`: slug, title, summary, scope, image, icon.
+- `team_member`: name, role, bio, image, `isSample`.
+- `timeline_step`: title, desc, image.
+- `instagram_post`: image, caption, url (a direct post link).
+- `studio_settings`
+  - One published row holds: phone, whatsapp (international digits), email, instagramUrl, address, addressConfirmed, hours, mapLat, mapLng.
+  - It is publicly readable on purpose: these are the studio's own public channels.
+
+**How pages use the content (`src/site/content.js`):**
+
+- In a hosted site, published rows replace the sample catalog in `src/site/data.js`, one model at a time.
+- A model with no published rows keeps showing its labelled samples.
+
+## Before going live
+
+- Replace the sample records.
+- Set real contact details in `studio_settings`. The phone and WhatsApp numbers shipped in `data.js` are placeholders.
+- Confirm the address «لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه» and the map pin, then set `addressConfirmed: true`.
 
 All app IDs are intentionally unmapped. Import into the confirmed destination, verify permissions, authenticate through the platform, and test real persistence there. Local tests and exports do not prove server acceptance.

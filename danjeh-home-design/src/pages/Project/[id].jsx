@@ -1,230 +1,200 @@
 /**
- * Danjeh Home — project detail page.
- * Hero, gallery with a lightbox, project facts, materials moodboard,
- * progress stages and a consultation CTA.
+ * Danjeh Home — project story page.
+ * Full-width hero → overview → concept & philosophy → specifications →
+ * architectural drawings → moodboard & materials → 3D visualisations →
+ * execution progress → interactive before/after → final photography (with a
+ * full-screen lightbox) → consultation CTA and the next project.
  */
-import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Check, MessageCircle, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { text, img, numText } from "@/site/shared";
-import { PROJECTS } from "@/site/data";
-import ConsultModal from "@/components/danjeh/ConsultModal";
+import { img, numText, text } from "@/site/shared";
+import { useProjects } from "@/site/content";
+import { BeforeAfter, Gallery, SampleBadge, SectionHead, useConsult, usePageMeta } from "@/components/danjeh/kit";
+
+const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const { locale, t } = useLang();
-  const [lightbox, setLightbox] = useState(null);
-  const [consultOpen, setConsultOpen] = useState(false);
-
-  const project = useMemo(() => PROJECTS.find((p) => p.id === id), [id]);
+  const { locale, t, dir } = useLang();
+  const { open } = useConsult();
+  const { items, isLoading } = useProjects();
+  const index = items.findIndex((p) => p.id === id);
+  const project = items[index];
+  const title = project ? text(project.title, locale) : t("project.notFoundT");
+  usePageMeta(
+    project ? `${title} | ${t("brand.full")}` : t("project.notFoundT"),
+    project ? text(project.overview, locale).slice(0, 160) : t("project.notFoundP"),
+    project ? img(project.heroImage || project.image) : undefined,
+  );
+  const Back = dir === "rtl" ? ArrowRight : ArrowLeft;
+  const Forward = dir === "rtl" ? ArrowLeft : ArrowRight;
 
   if (!project) {
+    if (isLoading) return <div className="dj-loading" aria-busy="true" />;
     return (
-      <section className="danjeh-notfound">
-        <div className="container">
-          <h1>{t("project.notFoundT")}</h1>
-          <p>{t("project.notFoundP")}</p>
-          <Link to="/projects" className="btn btn-primary mt-6">
-            {t("project.notFoundBtn")}
-          </Link>
+      <section className="dj-notfound">
+        <div className="dj-container">
+          <h1 className="dj-h1">{t("project.notFoundT")}</h1>
+          <p className="dj-lead">{t("project.notFoundP")}</p>
+          <Link to="/projects" className="dj-btn dj-btn-primary">{t("project.notFoundBtn")}</Link>
         </div>
       </section>
     );
   }
 
-  const gallery = project.gallery?.length ? project.gallery : [project.image];
-  const nextProject = PROJECTS.find((p) => p.id !== project.id && p.featured) ?? PROJECTS[0];
+  const gallery = list(project.gallery).length ? list(project.gallery) : [project.image];
+  const drawings = list(project.drawings);
+  const moodboard = list(project.moodboard);
+  const renders = list(project.renders);
+  const materials = list(project.materials);
+  const progress = list(project.progress);
+  const next = items[(index + 1) % items.length];
 
   return (
-    <>
-      <section className="danjeh-hero-sm">
-        <img src={img(project.image)} alt={text(project.title, locale)} />
-        <div className="danjeh-hero-sm-cap">
-          <div className="container">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm text-white/75 hover:text-white"
-            >
-              <ArrowLeft className="h-4 w-4" /> {t("project.back")}
-            </Link>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <span className="danjeh-tag !bg-white/15 !text-white">
-                {text(project.category, locale)}
-              </span>
-              {project.tags?.map((tag, i) => (
-                <span className="danjeh-tag !bg-white/15 !text-white" key={i}>
-                  {text(tag, locale)}
-                </span>
+    <article>
+      <header className="dj-story-hero">
+        <div className="dj-story-hero-media">
+          <img src={img(project.heroImage || project.image, { width: 2000 })} alt={title} data-parallax="0.06" fetchPriority="high" />
+        </div>
+        <div className="dj-container dj-story-hero-cap">
+          <Link to="/projects" className="dj-back"><Back className="h-4 w-4" /> {t("project.back")}</Link>
+          <div className="dj-story-tags">
+            <span>{text(project.category, locale)}</span>
+            {list(project.tags).map((tag, i) => <span key={i}>{text(tag, locale)}</span>)}
+            <SampleBadge show={project.isSample} />
+          </div>
+          <h1 className="dj-story-title">{title}</h1>
+          <p className="dj-story-meta">{[text(project.location, locale), text(project.status, locale)].filter(Boolean).join(" · ")}</p>
+        </div>
+      </header>
+
+      <section className="dj-section">
+        <div className="dj-container dj-story-intro">
+          <div data-reveal>
+            <span className="dj-eyebrow">{t("project.overview")}</span>
+            <p className="dj-story-lead">{text(project.overview, locale)}</p>
+          </div>
+          <div data-reveal>
+            <span className="dj-eyebrow">{t("project.concept")}</span>
+            <p className="dj-lead">{text(project.concept, locale)}</p>
+            <button type="button" className="dj-btn dj-btn-primary" onClick={() => open({ type: text(project.category, locale), subject: title })}>
+              {t("project.startSimilar")}
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {list(project.specs).length ? (
+        <section className="dj-section dj-pt-0" aria-labelledby="dj-specs">
+          <div className="dj-container">
+            <h2 id="dj-specs" className="dj-h3">{t("project.specs")}</h2>
+            <dl className="dj-specs">
+              {project.specs.map((s, i) => (
+                <div key={i} data-reveal>
+                  <dt>{text(s.label, locale)}</dt>
+                  <dd>{text(s.value, locale)}</dd>
+                </div>
               ))}
+            </dl>
+          </div>
+        </section>
+      ) : null}
+
+      {drawings.length ? (
+        <section className="dj-section dj-section-cream">
+          <div className="dj-container">
+            <SectionHead eyebrow="01" title={t("project.drawings")} lead={t("project.drawingsLead")} />
+            <Gallery images={drawings} alt={`${title} — ${t("project.drawings")}`} className="dj-gallery dj-gallery-drawings" />
+          </div>
+        </section>
+      ) : null}
+
+      {moodboard.length || materials.length ? (
+        <section className="dj-section">
+          <div className="dj-container dj-mood">
+            <div>
+              <SectionHead eyebrow="02" title={t("project.moodboard")} lead={t("project.moodboardLead")} />
+              {materials.length ? (
+                <ul className="dj-materials">
+                  {materials.map((m, i) => <li key={i}>{text(m.name ?? m, locale)}</li>)}
+                </ul>
+              ) : null}
             </div>
-            <h1 className="mt-3 max-w-3xl">{text(project.title, locale)}</h1>
-            <p className="mt-2 text-sm text-white/80">
-              {text(project.location, locale)} · {text(project.status, locale)}
-            </p>
+            <Gallery images={moodboard} alt={`${title} — ${t("project.moodboard")}`} className="dj-gallery dj-gallery-single" />
+          </div>
+        </section>
+      ) : null}
+
+      {renders.length ? (
+        <section className="dj-section dj-section-cream">
+          <div className="dj-container">
+            <SectionHead eyebrow="03" title={t("project.renders")} lead={t("project.rendersLead")} />
+            <Gallery images={renders} alt={`${title} — ${t("project.renders")}`} className="dj-gallery dj-gallery-wide" />
+          </div>
+        </section>
+      ) : null}
+
+      {progress.length ? (
+        <section className="dj-section">
+          <div className="dj-container">
+            <SectionHead eyebrow="04" title={t("project.progress")} lead={t("project.progressLead")} />
+            <ol className="dj-progress">
+              {progress.map((s, i) => {
+                const pct = Math.max(0, Math.min(100, Number(s.pct) || 0));
+                return (
+                  <li key={i} className={pct >= 100 ? "is-done" : pct > 0 ? "is-active" : ""} data-reveal>
+                    <span className="dj-progress-num">{pct >= 100 ? <Check className="h-4 w-4" /> : String(i + 1).padStart(2, "0")}</span>
+                    <span className="dj-progress-label">{text(s.label, locale)}</span>
+                    <span className="dj-progress-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label={text(s.label, locale)}>
+                      <i style={{ width: `${pct}%` }} />
+                    </span>
+                    <span className="dj-progress-pct">{numText(pct, locale)}{locale === "fa" ? "٪" : "%"}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      ) : null}
+
+      {project.beforeImage && project.afterImage ? (
+        <section className="dj-section dj-section-cream">
+          <div className="dj-container">
+            <SectionHead eyebrow="05" title={t("project.beforeAfter")} lead={t("project.beforeAfterLead")} />
+            <BeforeAfter before={project.beforeImage} after={project.afterImage} alt={title} />
+          </div>
+        </section>
+      ) : null}
+
+      <section className="dj-section">
+        <div className="dj-container">
+          <SectionHead eyebrow="06" title={t("project.final")} lead={t("project.finalLead")} />
+          <Gallery images={gallery} alt={title} className="dj-gallery dj-gallery-final" />
+          {project.isSample ? <p className="dj-note">{t("common.sampleNote")}</p> : null}
+        </div>
+      </section>
+
+      <section className="dj-final">
+        <div className="dj-container dj-final-inner" data-reveal>
+          <h2 className="dj-final-title">{t("cta.title")}</h2>
+          <div className="dj-actions">
+            <button type="button" className="dj-btn dj-btn-primary" onClick={() => open({ type: text(project.category, locale), subject: title })}>
+              {t("project.startSimilar")}
+            </button>
           </div>
         </div>
       </section>
 
-      <section className="danjeh-section pt-10">
-        <div className="container">
-          <div className="danjeh-split">
-            <div>
-              <span className="danjeh-eyebrow-ink">{text(project.status, locale)}</span>
-              <h2 className="mt-2">{t("project.galleryTitle")}</h2>
-              <p className="danjeh-muted mt-4 leading-relaxed">{text(project.overview, locale)}</p>
-              <p className="mt-4 leading-relaxed">{text(project.concept, locale)}</p>
-              <button
-                type="button"
-                className="btn btn-primary mt-7"
-                onClick={() => setConsultOpen(true)}
-              >
-                <MessageCircle className="h-4 w-4" /> {t("project.startSimilar")}
-              </button>
-            </div>
-            <div>
-              <div className="danjeh-gallery">
-                {gallery.map((key, i) => (
-                  <figure key={i}>
-                    <button
-                      type="button"
-                      onClick={() => setLightbox(i)}
-                      className="block w-full text-left"
-                      aria-label={t("project.photo", { n: i + 1, total: gallery.length })}
-                    >
-                      <img src={img(key)} alt={text(project.title, locale)} loading="lazy" />
-                    </button>
-                  </figure>
-                ))}
-              </div>
-              <p className="mt-3 text-sm text-muted-foreground">{t("project.viewGallery")}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="danjeh-section danjeh-section-alt">
-        <div className="container">
-          <h2 className="mb-6">{t("project.specs")}</h2>
-          <dl className="danjeh-specs">
-            {project.specs?.map((spec, i) => (
-              <div className="danjeh-spec" key={i}>
-                <dt>{text(spec.label, locale)}</dt>
-                <dd>{text(spec.value, locale)}</dd>
-              </div>
-            ))}
-          </dl>
-
-          {project.materials?.length > 0 && (
-            <div className="mt-12">
-              <h3 className="mb-4">{t("project.materialsTitle")}</h3>
-              <div className="danjeh-chips">
-                {project.materials.map((material, i) => (
-                  <span className="danjeh-chip !cursor-default" key={i}>
-                    {text(material.name, locale)}
-                  </span>
-                ))}
-              </div>
-              <p className="danjeh-sample-note mt-4">{t("project.materialsNote")}</p>
-            </div>
-          )}
-
-          {project.progress?.length > 0 && (
-            <div className="mt-12">
-              <h3 className="mb-4">{t("project.progressTitle")}</h3>
-              <div className="danjeh-progress">
-                {project.progress.map((stage, i) => (
-                  <div className="danjeh-progress-row" key={i}>
-                    <div className="flex items-center gap-2.5">
-                      {stage.pct >= 100 ? (
-                        <Check className="h-4 w-4 text-[var(--stone)]" />
-                      ) : null}
-                      <span className="text-sm font-medium">{text(stage.label, locale)}</span>
-                    </div>
-                    <div className="w-full max-w-xs">
-                      <div className="danjeh-progress-bar">
-                        <i style={{ width: `${Math.max(0, Math.min(100, stage.pct))}%` }} />
-                      </div>
-                      <p className="mt-1 text-right text-xs text-muted-foreground">
-                        {numText(stage.pct, locale)}%
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      <section className="danjeh-section">
-        <div className="container">
-          <div className="danjeh-cta">
-            <h2>{t("cta.title")}</h2>
-            <p>{t("cta.lead")}</p>
-            <div className="danjeh-hero-actions">
-              <button type="button" className="btn btn-primary" onClick={() => setConsultOpen(true)}>
-                <MessageCircle className="h-4 w-4" />
-                {t("project.requestSimilar")}
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="danjeh-section pt-0">
-        <div className="container">
-          <Link
-            to={`/projects/${nextProject.id}`}
-            className="danjeh-card inline-flex w-full items-center gap-4"
-          >
-            <img
-              src={img(nextProject.image)}
-              alt={text(nextProject.title, locale)}
-              className="h-20 w-28 shrink-0 rounded-lg object-cover"
-            />
-            <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">
-                {t("project.nextProject")}
-              </p>
-              <h3 className="mt-1">{text(nextProject.title, locale)}</h3>
-            </div>
-            <ArrowRight className="ml-auto h-5 w-5 text-muted-foreground" />
-          </Link>
-        </div>
-      </section>
-
-      {lightbox !== null && (
-        <div
-          className="danjeh-lightbox"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setLightbox(null)}
-        >
-          <img
-            src={img(gallery[lightbox])}
-            alt={text(project.title, locale)}
-            onClick={(e) => e.stopPropagation()}
-          />
-          <button
-            type="button"
-            onClick={() => setLightbox((v) => (v + 1) % gallery.length)}
-            className="danjeh-lightbox-next"
-          >
-            <ArrowRight className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setLightbox(null)}
-            aria-label={t("consult.close")}
-            className="absolute inset-block-start-4 inset-inline-end-4 rounded-md bg-black/40 p-2 text-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-      )}
-
-      <ConsultModal open={consultOpen} onClose={() => setConsultOpen(false)} />
-    </>
+      {next && next.id !== project.id ? (
+        <Link to={`/project/${next.id}`} className="dj-next">
+          <img src={img(next.image, { width: 1600 })} alt="" loading="lazy" />
+          <span className="dj-container dj-next-inner">
+            <span className="dj-eyebrow dj-eyebrow-light">{t("project.next")}</span>
+            <span className="dj-next-title">{text(next.title, locale)} <Forward className="h-6 w-6" /></span>
+          </span>
+        </Link>
+      ) : null}
+    </article>
   );
 }

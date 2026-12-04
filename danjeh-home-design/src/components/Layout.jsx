@@ -1,18 +1,27 @@
 /**
- * Danjeh Home layout — platform-discovered via src/components Layout.jsx.
- * Wraps every page in the site chrome: brand header with bilingual navigation,
- * a language toggle, a consultation CTA, and the studio footer. Renders
- * <Outlet/> for the active page route.
+ * Danjeh Home layout — platform-discovered via src/components/Layout.jsx.
+ * Sticky editorial header with the six-item navigation and the «درخواست مشاوره»
+ * CTA, a floating consultation button on mobile, smooth page transitions,
+ * scroll-reveal and subtle parallax (both disabled for reduced motion), and
+ * the studio footer. Renders <Outlet/> for the active page route.
  */
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Instagram, MessageCircle, Menu, Phone, X } from "lucide-react";
+import { Instagram, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { DanjehI18nProvider, useLang } from "@/lib/danjeh-i18n";
-import { text } from "@/site/shared";
+import { telLink, text, whatsappLink } from "@/site/shared";
+import { useStudio } from "@/site/content";
 import config from "@/site/config.json";
+import ConsultModal from "@/components/danjeh/ConsultModal";
+import { ConsultProvider, useConsult } from "@/components/danjeh/kit";
 
 const NAV = config.nav;
+// Detail routes are singular (/project/:id, /curtain/:id) — keep their list item lit.
+const isSection = (pathname, path) => path !== "/" && path.endsWith("s") && pathname.startsWith(`${path.slice(0, -1)}/`);
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
+/** Scroll to top on route change. */
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -21,218 +30,240 @@ function ScrollToTop() {
   return null;
 }
 
-function Header() {
-  const { locale, dir, setLocale, t } = useLang();
-  const [open, setOpen] = useState(false);
-
+/** Reveal [data-reveal] elements as they enter the viewport. */
+function useRevealObserver() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    setOpen(false);
-  }, [dir]);
+    const root = document.documentElement;
+    if (reducedMotion() || !("IntersectionObserver" in window)) {
+      root.classList.remove("dj-motion");
+      return undefined;
+    }
+    root.classList.add("dj-motion");
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    const scan = () => document.querySelectorAll("[data-reveal]:not(.is-in)").forEach((el) => io.observe(el));
+    scan();
+    const mo = new MutationObserver(scan);
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+    };
+  }, [pathname]);
+}
 
-  const linkClass = ({ isActive }) =>
-    "text-sm font-medium transition-colors " +
-    (isActive
-      ? "text-primary"
-      : "text-muted-foreground hover:text-foreground");
+/** Refined parallax for [data-parallax] images (translate only, rAF-throttled). */
+function useParallax() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (reducedMotion()) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      document.querySelectorAll("[data-parallax]").forEach((el) => {
+        const r = el.parentElement?.getBoundingClientRect();
+        if (!r || r.bottom < 0 || r.top > vh) return;
+        const factor = Number(el.dataset.parallax) || 0.12;
+        const offset = (r.top + r.height / 2 - vh / 2) * -factor;
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.08)`;
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
+}
+
+function Wordmark({ light = false }) {
+  const { t } = useLang();
+  return (
+    <Link to="/" className={`dj-wordmark ${light ? "is-light" : ""}`} aria-label={t("brand.full")}>
+      <span className="dj-wordmark-mark" aria-hidden="true">د</span>
+      <span className="dj-wordmark-text">
+        <span className="dj-wordmark-fa">{t("brand.name")}</span>
+        <span className="dj-wordmark-en">{t("brand.sub")}</span>
+      </span>
+    </Link>
+  );
+}
+
+function Header() {
+  const { locale, setLocale, t } = useLang();
+  const { pathname } = useLocation();
+  const { open: openConsult } = useConsult();
+  const studio = useStudio();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const overHero = pathname === "/" && !scrolled && !menuOpen;
+
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary font-semibold text-primary-foreground">
-            دانژه
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold text-foreground">
-              {text(config.brand, locale)}
-            </span>
-            <span className="text-[10px] tracking-[0.18em] text-muted-foreground">
-              {t("brand.sub")}
-            </span>
-          </span>
-        </Link>
+    <header className={`dj-header ${pathname === "/" ? "is-home" : ""} ${overHero ? "is-over-hero" : ""} ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="dj-container dj-header-inner">
+        <Wordmark light={overHero} />
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="dj-nav" aria-label={t("nav.menu")}>
           {NAV.map((item) => (
-            <NavLink key={item.slug} to={item.path} end={item.path === "/"} className={linkClass}>
+            <NavLink key={item.slug} to={item.path} end={item.path === "/"} className={({ isActive }) => `dj-nav-link${isActive || isSection(pathname, item.path) ? " active" : ""}`}>
               {text(item.label, locale)}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="dj-header-actions">
           <button
             type="button"
             onClick={() => setLocale(locale === "fa" ? "en" : "fa")}
-            className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="dj-lang"
+            lang={locale === "fa" ? "en" : "fa"}
           >
-            {locale === "fa" ? "EN" : "FA"}
+            {locale === "fa" ? "EN" : "فا"}
           </button>
-          <a
-            href={config.studio.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="hidden rounded-md border border-border px-2.5 py-1.5 text-muted-foreground transition-colors hover:text-foreground sm:block"
-            aria-label={t("nav.contact")}
-          >
-            <Instagram className="h-4 w-4" />
-          </a>
-          <Link
-            to="/contact"
-            className="hidden rounded-md bg-primary px-3.5 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:block"
-          >
+          <button type="button" className="dj-btn dj-btn-primary dj-header-cta" onClick={() => openConsult()}>
             {t("nav.consult")}
-          </Link>
+          </button>
           <button
             type="button"
-            className="rounded-md border border-border p-2 text-muted-foreground lg:hidden"
+            className="dj-menu-btn"
             aria-label={t("nav.menu")}
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-controls="dj-mobile-nav"
+            onClick={() => setMenuOpen((v) => !v)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {open && (
-        <div className="border-t border-border bg-background lg:hidden">
-          <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-3 sm:px-6">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.slug}
-                to={item.path}
-                end={item.path === "/"}
-                className={({ isActive }) =>
-                  "rounded-md px-3 py-2 text-sm " +
-                  (isActive
-                    ? "bg-accent text-foreground"
-                    : "text-muted-foreground")
-                }
-              >
-                {text(item.label, locale)}
-              </NavLink>
-            ))}
-            <a
-              href={config.studio.instagramUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground"
-            >
-              <Instagram className="h-4 w-4" /> {t("footer.studio")} Instagram
-            </a>
-            <a
-              href={`https://wa.me/${config.studio.whatsapp}`}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground"
-            >
-              <Phone className="h-4 w-4" /> {t("contact.whatsapp")}
-            </a>
-          </nav>
-        </div>
-      )}
+      <div id="dj-mobile-nav" className={`dj-mobile-nav ${menuOpen ? "is-open" : ""}`} hidden={!menuOpen}>
+        <nav className="dj-container">
+          {NAV.map((item, i) => (
+            <NavLink key={item.slug} to={item.path} end={item.path === "/"} className={({ isActive }) => `dj-mobile-link${isActive || isSection(pathname, item.path) ? " active" : ""}`}>
+              <span className="dj-mobile-index">{String(i + 1).padStart(2, "0")}</span>
+              {text(item.label, locale)}
+            </NavLink>
+          ))}
+          <div className="dj-mobile-meta">
+            <a href={studio.instagramUrl} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" /> @{studio.instagramHandle}</a>
+            <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" /> {t("contact.whatsapp")}</a>
+          </div>
+        </nav>
+      </div>
     </header>
+  );
+}
+
+function FloatingConsult() {
+  const { t } = useLang();
+  const { open } = useConsult();
+  const { pathname } = useLocation();
+  if (pathname === "/contact") return null;
+  return (
+    <button type="button" className="dj-fab" onClick={() => open()}>
+      <MessageCircle className="h-4 w-4" />
+      {t("nav.consult")}
+    </button>
   );
 }
 
 function Footer() {
   const { locale, t } = useLang();
-  const year = new Date().getFullYear();
-
+  const studio = useStudio();
   return (
-    <footer className="border-t border-border bg-background">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary font-semibold text-primary-foreground">
-              دانژه
-            </span>
-            <span className="text-sm font-semibold">{text(config.brand, locale)}</span>
-          </div>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            {t("footer.about")}
-          </p>
-          <a
-            href={config.studio.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-          >
-            <Instagram className="h-4 w-4" /> {config.studio.instagramHandle}
-          </a>
+    <footer className="dj-footer">
+      <div className="dj-container dj-footer-grid">
+        <div className="dj-footer-brand">
+          <Wordmark light />
+          <p>{t("footer.about")}</p>
         </div>
-
         <div>
-          <h3 className="text-sm font-semibold text-foreground">{t("footer.quick")}</h3>
-          <ul className="mt-3 space-y-2 text-sm">
+          <h2 className="dj-footer-title">{t("footer.explore")}</h2>
+          <ul>
             {NAV.map((item) => (
-              <li key={item.slug}>
-                <Link
-                  to={item.path}
-                  className="text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {text(item.label, locale)}
-                </Link>
-              </li>
+              <li key={item.slug}><Link to={item.path}>{text(item.label, locale)}</Link></li>
             ))}
           </ul>
         </div>
-
         <div>
-          <h3 className="text-sm font-semibold text-foreground">{t("footer.services")}</h3>
-          <ul className="mt-3 space-y-2 text-sm">
-            {[
-              { label: t("services.title") },
-              { label: t("curtainsPage.eyebrow") },
-              { label: t("about.eyebrow") },
-            ].map((x, i) => (
-              <li key={i} className="text-muted-foreground">
-                {x.label}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-semibold text-foreground">{t("footer.studio")}</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li>{text(config.studio.address, locale)}</li>
-            <li className="flex items-center gap-2">
-              <Phone className="h-4 w-4" />
-              <a href={`https://wa.me/${config.studio.whatsapp}`} target="_blank" rel="noreferrer">
-                {t("contact.whatsapp")}
-              </a>
+          <h2 className="dj-footer-title">{t("footer.contact")}</h2>
+          <ul>
+            <li>
+              {text(studio.address, locale)}
+              {!studio.addressConfirmed ? <small className="block opacity-70">{t("contact.addressPending")}</small> : null}
             </li>
-            <li className="flex items-center gap-2">
-              <MessageCircle className="h-4 w-4" />
-              <span>{config.studio.phone.en}</span>
-            </li>
+            <li><a href={telLink(studio.phone)} dir="ltr"><Phone className="inline h-3.5 w-3.5" /> {studio.phone}</a></li>
+            <li><a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></li>
+            <li><a href={studio.instagramUrl} target="_blank" rel="noreferrer" dir="ltr">@{studio.instagramHandle}</a></li>
           </ul>
         </div>
       </div>
-
-      <div className="border-t border-border">
-        <div className="mx-auto max-w-7xl px-4 py-5 text-xs text-muted-foreground sm:px-6">
-          <p>{t("footer.rights").replace("{year}", String(year))}</p>
-          <p className="mt-1">{t("footer.sampleNote")}</p>
-        </div>
+      <div className="dj-container dj-footer-bottom">
+        <p>{t("footer.rights", { year: new Date().toLocaleDateString(locale === "fa" ? "fa-IR-u-ca-persian" : "en-US", { year: "numeric" }) })}</p>
+        <p>{t("common.sampleNote")}</p>
       </div>
     </footer>
+  );
+}
+
+function Shell() {
+  const { t } = useLang();
+  const { pathname } = useLocation();
+  useRevealObserver();
+  useParallax();
+  return (
+    <ConsultProvider render={(props) => <ConsultModal {...props} />}>
+      <div className="dj-site">
+        <a href="#main" className="dj-skip">{t("common.skip")}</a>
+        <ScrollToTop />
+        <Header />
+        <main id="main" className="dj-main">
+          <div key={pathname} className="dj-page">
+            <Outlet />
+          </div>
+        </main>
+        <Footer />
+        <FloatingConsult />
+      </div>
+    </ConsultProvider>
   );
 }
 
 export default function Layout() {
   return (
     <DanjehI18nProvider>
-      <div className="flex min-h-screen flex-col bg-background text-foreground">
-        <ScrollToTop />
-        <Header />
-        <main className="flex-1">
-          <Outlet />
-        </main>
-        <Footer />
-      </div>
+      <Shell />
     </DanjehI18nProvider>
   );
 }

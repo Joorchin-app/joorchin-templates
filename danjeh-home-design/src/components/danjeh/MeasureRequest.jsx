@@ -1,180 +1,122 @@
 /**
  * Danjeh Home — on-site curtain measurement request modal.
- * Submits through the persistence seam (consult_request model with the
- * curtain-measurement kind), with the same public validation as the
- * consultation form.
+ * Saves a consult_request with the measurement kind; hosted errors are shown
+ * to the visitor together with a WhatsApp alternative.
  */
-import { useEffect, useState } from "react";
-import { X, Check } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { createEntity } from "@/api/joorchin";
-import { createRequestSubmitter } from "@/site/persistence";
+import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
+import { whatsappLink } from "@/site/shared";
+import { useStudio } from "@/site/content";
 
 const submit = createRequestSubmitter(createEntity);
 
-export default function MeasureRequest({ open, onClose }) {
+export default function MeasureRequest({ open, onClose, model = "", size = "" }) {
   const { locale, t } = useLang();
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("");
-  const [area, setArea] = useState("");
+  const studio = useStudio();
+  const first = useRef(null);
+  const [form, setForm] = useState({ name: "", phone: "", city: "", windows: "" });
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle");
-  const [code, setCode] = useState("");
-  const [error, setError] = useState("");
+  const [result, setResult] = useState(null);
 
   useEffect(() => {
-    if (open) {
-      setStatus("idle");
-      setCode("");
-      setError("");
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
+    if (!open) return undefined;
+    setStatus("idle");
+    setResult(null);
+    setForm((f) => ({ ...f, windows: size || f.windows }));
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const id = window.setTimeout(() => first.current?.focus(), 30);
+    const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open, onClose, size]);
 
   if (!open) return null;
+  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
-    setError("");
     try {
-      const recordId = await submit(
+      const res = await submit(
         {
-          name,
-          phone,
-          kind: "درخواست اندازه‌گیری پرده",
-          subject: t("curtainsPage.measureTitle"),
-          location: city,
-          area,
-          message: "",
+          name: form.name,
+          phone: form.phone,
+          kind: KINDS.measure,
+          subject: model,
+          location: form.city,
+          area: form.windows,
+          services: ["طراحی و اجرای پرده‌های خاص"],
+          message: [t("measure.title"), model, form.windows].filter(Boolean).join(" — "),
           consent,
         },
         locale,
       );
-      setCode(String(recordId).slice(-6).toUpperCase() || "ok");
+      setResult(res);
       setStatus("done");
-    } catch (err) {
-      setError(err?.message || "The request could not be saved.");
+    } catch {
       setStatus("error");
     }
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-background shadow-lg"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("curtainsPage.measureTitle")}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <h2 className="text-base font-semibold">{t("curtainsPage.measureTitle")}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
-            aria-label={t("consult.close")}
-          >
+    <div className="dj-modal-backdrop" onClick={onClose}>
+      <div className="dj-modal" role="dialog" aria-modal="true" aria-labelledby="dj-measure-title" onClick={(e) => e.stopPropagation()}>
+        <div className="dj-modal-head">
+          <h2 id="dj-measure-title">{t("measure.title")}</h2>
+          <button type="button" onClick={onClose} className="dj-icon-btn" aria-label={t("common.close")}>
             <X className="h-5 w-5" />
           </button>
         </div>
-
         {status === "done" ? (
-          <div className="px-5 py-8 text-center">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-primary/10 text-primary">
-              <Check className="h-6 w-6" />
-            </span>
-            <h3 className="mt-4 text-base font-semibold">{t("consult.successTitle")}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {t("curtainsPage.measureSuccess", { code })}
-            </p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-5 w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
-            >
-              {t("consult.close")}
-            </button>
+          <div className="dj-modal-body dj-success" role="status">
+            <span className="dj-success-mark"><Check className="h-6 w-6" /></span>
+            <h3>{t(result?.local ? "contact.localTitle" : "consult.successTitle")}</h3>
+            {result?.local ? <p className="dj-note">{t("contact.sentLocal")}</p> : <p>{t("measure.success", { code: trackingCode(result?.id) })}</p>}
+            <button type="button" onClick={onClose} className="dj-btn dj-btn-primary w-full">{t("common.close")}</button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 px-5 py-5">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium">{t("consult.name")}</span>
-                <input
-                  required
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="danjeh-input"
-                />
+          <form onSubmit={handleSubmit} className="dj-modal-body dj-form">
+            <p className="dj-muted text-sm">{t("measure.lead")}</p>
+            {model ? <p className="dj-chip-static">{t("measure.model")}: {model}</p> : null}
+            <div className="dj-form-row">
+              <label className="dj-field">
+                <span>{t("consult.name")} *</span>
+                <input ref={first} required autoComplete="name" value={form.name} onChange={set("name")} />
               </label>
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium">{t("consult.phone")}</span>
-                <input
-                  required
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  className="danjeh-input"
-                />
+              <label className="dj-field">
+                <span>{t("consult.phone")} *</span>
+                <input required type="tel" inputMode="tel" dir="ltr" autoComplete="tel" value={form.phone} onChange={set("phone")} />
               </label>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium">{t("consult.city")}</span>
-                <input
-                  type="text"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  className="danjeh-input"
-                />
-              </label>
-              <label className="block">
-                <span className="mb-1.5 block text-sm font-medium">{t("consult.area")}</span>
-                <input
-                  type="text"
-                  value={area}
-                  onChange={(e) => setArea(e.target.value)}
-                  className="danjeh-input"
-                />
-              </label>
-            </div>
-            <label className="danjeh-checkbox">
-              <input
-                type="checkbox"
-                required
-                checked={consent}
-                onChange={(e) => setConsent(e.target.checked)}
-              />
-              {t("consult.consent")}
+            <label className="dj-field">
+              <span>{t("consult.city")}</span>
+              <input value={form.city} onChange={set("city")} placeholder={t("contact.locationPh")} />
             </label>
-
-            {error && (
-              <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                {error}
+            <label className="dj-field">
+              <span>{t("measure.windows")}</span>
+              <input value={form.windows} onChange={set("windows")} />
+            </label>
+            <label className="dj-check">
+              <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+              <span>{t("consult.consent")}</span>
+            </label>
+            {status === "error" ? (
+              <p className="dj-error" role="alert">
+                {t("contact.error")}{" "}
+                <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a>
               </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={status === "submitting"}
-              className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity disabled:opacity-60"
-            >
-              {status === "submitting" ? "…" : t("curtain.order")}
+            ) : null}
+            <button type="submit" disabled={status === "submitting"} className="dj-btn dj-btn-primary w-full">
+              {status === "submitting" ? t("contact.sending") : t("measure.submit")}
             </button>
           </form>
         )}

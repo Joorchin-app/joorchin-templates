@@ -67,22 +67,22 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-4 sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 backdrop-blur-sm sm:items-center"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[color:var(--color-bg)] shadow-lg"
+        className="w-full max-w-lg overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label={t("consult.title")}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="text-base font-semibold">{t("consult.title")}</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-[var(--color-muted-foreground)] hover:bg-[var(--color-accent)] hover:text-[var(--color-foreground)]"
+            className="rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
             aria-label={t("consult.close")}
           >
             <X className="h-5 w-5" />
@@ -91,17 +91,17 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
 
         {status === "done" ? (
           <div className="px-5 py-8 text-center">
-            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[var(--color-primary)]/10 text-[var(--color-primary)]">
+            <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-primary/10 text-primary">
               <Check className="h-6 w-6" />
             </span>
             <h3 className="mt-4 text-base font-semibold">{t("consult.successTitle")}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted-foreground)]">
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               {t("consult.successLead", { code })}
             </p>
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 w-full rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[var(--color-primary-foreground)]"
+              className="mt-5 w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
             >
               {t("consult.close")}
             </button>
@@ -116,7 +116,7 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
                 />
               </label>
               <label className="block">
@@ -126,7 +126,7 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
                 />
               </label>
             </div>
@@ -136,7 +136,7 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
               <select
                 value={kind}
                 onChange={(e) => setKind(e.target.value)}
-                className="w-full rounded-lg border border-[var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+                className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
               >
                 <option value="">—</option>
                 {CONSULT_TYPES.map((opt) => (
@@ -154,7 +154,7 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
                 />
               </label>
               <label className="block">
@@ -163,7 +163,7 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
                   type="text"
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
-                  className="w-full rounded-lg border border-[var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+                  className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
                 />
               </label>
             </div>
@@ -174,23 +174,23 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
                 rows={3}
                 value={desc}
                 onChange={(e) => setDesc(e.target.value)}
-                className="w-full resize-y rounded-lg border border-[var(--color-border)] bg-[color:var(--color-card)] px-3 py-2 text-sm outline-none focus:border-[var(--color-primary)]"
+                className="w-full resize-y rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary"
               />
             </label>
 
-            <label className="flex items-start gap-2 text-xs leading-relaxed text-[var(--color-muted-foreground)]">
+            <label className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
               <input
                 type="checkbox"
                 required
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[var(--color-primary)]"
+                className="mt-0.5 h-4 w-4 accent-primary"
               />
               <span>{t("consult.consent")}</span>
             </label>
 
             {error && (
-              <p className="rounded-lg bg-[color:var(--color-destructive)]/10 px-3 py-2 text-xs text-[color:var(--color-destructive)]">
+              <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 {error}
               </p>
             )}
@@ -198,7 +198,7 @@ export default function ConsultModal({ open, onClose, defaultKind = "" }) {
             <button
               type="submit"
               disabled={status === "submitting"}
-              className="w-full rounded-lg bg-[var(--color-primary)] px-4 py-2.5 text-sm font-medium text-[var(--color-primary-foreground)] transition-opacity disabled:opacity-60"
+              className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity disabled:opacity-60"
             >
               {status === "submitting" ? "…" : t("consult.submit")}
             </button>

@@ -1,0 +1,294 @@
+/* ============================================================================
+   DANJEH HOME — site theme + stylesheet (EN/FA, RTL/LTR)
+   Appended after tokens.css: this second @theme block overrides the
+   scaffold's teal defaults with the Danjeh Home brand — warm stone,
+   cream and deep brown, the palette of a Gilan interior studio. Fonts:
+   headings "Sahel" (self-hosted), body "Vazirmatn" — both carry full
+   Persian glyphs, so RTL needs no font swap.
+   ========================================================================== */
+
+@theme {
+  /* warm stone ramp */
+  --color-brand-50: #faf6f0;
+  --color-brand-100: #f3ece1;
+  --color-brand-200: #e6d7c4;
+  --color-brand-300: #d3bc9d;
+  --color-brand-400: #b89a6d;
+  --color-brand-500: #9c7c52;
+  --color-brand-600: #7c5d39;
+  --color-brand-700: #5e442b;
+  --color-brand-800: #402e1e;
+  --color-brand-900: #281c11;
+  --color-brand-950: #150d07;
+
+  /* warm neutrals */
+  --color-neutral-50: #fbf9f5;
+  --color-neutral-100: #f5f1ea;
+  --color-neutral-200: #e9e1d5;
+  --color-neutral-250: #ddd5c8;
+  --color-neutral-300: #cbc0ac;
+  --color-neutral-400: #a89c85;
+  --color-neutral-500: #8a8069;
+  --color-neutral-600: #6d6452;
+  --color-neutral-700: #524b3d;
+  --color-neutral-800: #383329;
+  --color-neutral-900: #242018;
+  --color-neutral-950: #120f0a;
+
+  /* semantic roles */
+  --color-accent: #9c7c52;
+  --color-secondary: #5e442b;
+  --color-surface: #ffffff;
+  --color-ink: #242018;
+  --color-muted: #6d6452;
+
+  --color-on-brand: #ffffff;
+  --color-on-brand-500: #150d07;
+  --color-on-accent: #242018;
+  --color-on-secondary: #ffffff;
+  --color-on-surface: #242018;
+
+  --font-heading: "Sahel", "Vazirmatn", Georgia, serif;
+  --font-body: "Vazirmatn", system-ui, Tahoma, sans-serif;
+
+  --radius-button: 2px;
+  --radius-lg: 14px;
+  --shadow-md: 0 10px 30px rgb(36 32 24 / 0.10);
+  --shadow-lg: 0 24px 60px rgb(36 32 24 / 0.16);
+}
+
+/* Danjeh local palette */
+:root {
+  --stone: #7c5d39;
+  --stone-deep: #5e442b;
+  --stone-soft: #b89a6d;
+  --stone-faint: #f3ece1;
+  --cream: #fbf9f5;
+  --line: #e9e1d5;
+  --ink-soft: #6d6452;
+  --shadow-card: 0 14px 34px rgb(36 32 24 / 0.10);
+  --shadow-pop: 0 24px 60px rgb(36 32 24 / 0.22);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------------ shell */
+html { scroll-padding-top: 84px; }
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.container { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 44px); }
+
+.serif, h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.16; }
+h3 { font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.25; }
+
+/* ------------------------------------------------------------------ hero */
+.danjeh-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 72px);
+  background:
+    linear-gradient(180deg, rgb(36 32 24 / 0.55) 0%, rgb(36 32 24 / 0.12) 55%, rgb(36 32 24 / 0.62) 100%),
+    radial-gradient(120% 90% at 80% 10%, rgb(184 154 109 / 0.25), transparent 60%),
+    var(--stone-deep);
+  color: #fff;
+}
+.danjeh-hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.danjeh-hero-inner { position: relative; z-index: 1; }
+.danjeh-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.3);
+  padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.04em; color: #fff;
+}
+.danjeh-hero h1 { margin-top: 1.25rem; max-width: 18ch; }
+.danjeh-hero h1 .em { color: var(--stone-soft); }
+.danjeh-hero-sub { margin-top: 1.5rem; max-width: 52ch; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.75; color: rgba(255, 255, 255, 0.88); }
+.danjeh-hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+.danjeh-hero-meta { display: flex; flex-wrap: wrap; column-gap: 1.5rem; row-gap: 0.5rem; margin-top: 3rem; font-size: 0.75rem; color: rgb(255 255 255 / 0.75); }
+.danjeh-scroll { position: absolute; inset-inline-end: clamp(18px, 4vw, 44px); bottom: 1.25rem; z-index: 1; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); display: flex; align-items: center; gap: 0.5rem; }
+.danjeh-scroll::after { content: ""; width: 1px; height: 2rem; background: rgba(255, 255, 255, 0.5); animation: danjeh-pulse 2.2s ease-in-out infinite; }
+@keyframes danjeh-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ------------------------------------------------------------------ buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  border-radius: 10px; padding: 0.625rem 1.25rem; font-size: 0.875rem; font-weight: 500; transition: all 200ms ease;
+}
+.btn-primary { background: var(--stone); color: #fff; }
+.btn-primary:hover { background: var(--stone-deep); }
+.btn-ghost { border: 1px solid rgba(255, 255, 255, 0.5); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.btn-outline { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+.btn-outline:hover { border-color: var(--stone-soft); }
+.btn-sm { padding: 0.6rem 1.1rem; font-size: 0.8rem; }
+
+/* ------------------------------------------------------------------ sections */
+.danjeh-section { padding: clamp(48px, 6vw, 88px) 0; }
+.danjeh-section-alt { background: var(--cream); }
+.danjeh-section-head { max-width: 720px; }
+.danjeh-eyebrow-ink {
+  display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--stone);
+}
+.danjeh-section-head h2 { margin-top: 0.75rem; }
+.danjeh-section-head .lead { margin-top: 1rem; font-size: 1.05rem; line-height: 1.75; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------------ cards */
+.danjeh-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  overflow: hidden; transition: all 300ms var(--ease);
+}
+.danjeh-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-card); border-color: var(--stone-soft); }
+.danjeh-card-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--stone-faint); }
+.danjeh-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
+.danjeh-card:hover .danjeh-card-media img { transform: scale(1.04); }
+.danjeh-card-body { padding: 1.15rem 1.25rem 1.4rem; }
+.danjeh-tag {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  border-radius: 999px; background: var(--stone-faint); padding: 0.2rem 0.65rem; font-size: 0.6875rem; font-weight: 500; color: var(--stone-deep);
+}
+.danjeh-grid { display: grid; gap: 1.5rem; }
+.danjeh-grid-3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+.danjeh-grid-2 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+
+/* ------------------------------------------------------------------ chips / filters */
+.danjeh-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.danjeh-chip {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  padding: 0.55rem 1.15rem; border-radius: 999px; font-size: 0.85rem;
+  transition: all 200ms ease;
+}
+.danjeh-chip:hover { border-color: var(--stone-soft); color: var(--ink); }
+.danjeh-chip.active { background: var(--stone); border-color: var(--stone); color: #fff; }
+
+/* ------------------------------------------------------------------ intro split */
+.danjeh-split { display: grid; gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
+.danjeh-split-media { position: relative; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-card); }
+.danjeh-split-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 5 / 4; }
+.danjeh-split-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgb(36 32 24 / 0.35)); }
+.danjeh-points { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.danjeh-point { display: flex; gap: 1rem; align-items: flex-start; }
+.danjeh-point-dot { min-width: 2.75rem; height: 2.75rem; padding-inline: 0.5rem; border-radius: 999px; background: var(--stone-faint); color: var(--stone-deep); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; }
+.danjeh-point h4 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; }
+.danjeh-point p { font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------------ timeline */
+.danjeh-timeline { display: grid; gap: 1.5rem; }
+.danjeh-step {
+  position: relative; border: 1px solid var(--line); border-radius: var(--radius-lg);
+  overflow: hidden; background: #fff; display: grid;
+  grid-template-columns: 1fr;
+}
+.danjeh-step-media { aspect-ratio: 16 / 9; overflow: hidden; background: var(--stone-faint); }
+.danjeh-step-media img { width: 100%; height: 100%; object-fit: cover; }
+.danjeh-step-body { padding: 1.4rem 1.5rem; }
+.danjeh-step-num { font-family: var(--font-heading); font-size: 2.5rem; color: var(--stone-soft); line-height: 1; }
+
+/* ------------------------------------------------------------------ fabrics */
+.danjeh-fabrics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); gap: 1.25rem; }
+.danjeh-fabric { border-radius: var(--radius-lg); overflow: hidden; background: #fff; border: 1px solid var(--line); }
+.danjeh-fabric img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.danjeh-fabric figcaption { padding: 0.75rem 0.9rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+/* ------------------------------------------------------------------ instagram */
+.danjeh-ig { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 0.9rem; }
+.danjeh-ig-tile { position: relative; aspect-ratio: 1; border-radius: var(--radius-lg); overflow: hidden; background: var(--stone-faint); }
+.danjeh-ig-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
+.danjeh-ig-tile:hover img { transform: scale(1.05); }
+
+/* ------------------------------------------------------------------ forms */
+.danjeh-form { display: grid; gap: 1.1rem; }
+.danjeh-field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+.danjeh-input, .danjeh-select, .danjeh-textarea {
+  width: 100%; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 10px; padding: 0.7rem 0.9rem; font-size: 0.9rem; outline: none;
+  transition: border-color 200ms;
+  font-family: var(--font-body);
+}
+.danjeh-input:focus, .danjeh-select:focus, .danjeh-textarea:focus { border-color: var(--stone); }
+.danjeh-textarea { resize: vertical; }
+.danjeh-checkbox { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.85rem; color: var(--ink-soft); }
+.danjeh-checkbox input { margin-top: 0.2rem; accent-color: var(--stone); }
+
+/* ------------------------------------------------------------------ project detail */
+.danjeh-hero-sm { position: relative; overflow: hidden; }
+.danjeh-hero-sm img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
+.danjeh-hero-sm-cap {
+  position: absolute; inset-block-end: 0; inset-inline: 0; padding: clamp(1rem, 3vw, 2.5rem);
+  background: linear-gradient(180deg, transparent, rgb(36 32 24 / 0.8));
+  color: #fff;
+}
+.danjeh-specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
+.danjeh-spec { border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; background: #fff; }
+.danjeh-spec dt { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.danjeh-spec dd { margin-top: 0.35rem; font-weight: 600; }
+.danjeh-progress { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.25rem; background: #fff; }
+.danjeh-progress-row { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: center; padding: 0.6rem 0; }
+.danjeh-progress-row + .danjeh-progress-row { border-top: 1px solid var(--line); }
+.danjeh-progress-bar { width: 100%; height: 6px; border-radius: 999px; background: var(--stone-faint); overflow: hidden; }
+.danjeh-progress-bar i { display: block; height: 100%; border-radius: 999px; background: var(--stone); }
+
+.danjeh-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0.9rem; }
+.danjeh-gallery figure { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--stone-faint); }
+.danjeh-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.danjeh-lightbox {
+  position: fixed; inset: 0; z-index: 60; background: rgb(18 15 10 / 0.9);
+  display: grid; place-items: center; padding: 1.5rem;
+}
+.danjeh-lightbox img { max-width: 100%; max-height: 82vh; border-radius: 10px; }
+.danjeh-lightbox button {
+  position: absolute; inset-block-end: 1.25rem; inset-inline-end: 1.25rem;
+  border: none; background: rgba(255, 255, 255, 0.14); color: #fff;
+  padding: 0.6rem 1.2rem; border-radius: 999px; cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ curtain detail */
+.danjeh-size-calc { display: grid; gap: 1.1rem; }
+.danjeh-size-row { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+.danjeh-size-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.9rem; margin-top: 1.25rem; }
+.danjeh-size-cell { border: 1px dashed var(--stone-soft); border-radius: 12px; padding: 0.9rem 1rem; background: var(--stone-faint); text-align: center; }
+.danjeh-size-cell b { display: block; font-size: 1.35rem; font-family: var(--font-heading); color: var(--stone-deep); }
+.danjeh-color-chip { display: inline-block; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid var(--line); margin-inline-end: 0.5rem; vertical-align: middle; }
+.danjeh-opacity-track { height: 8px; border-radius: 999px; background: linear-gradient(90deg, rgb(36 32 24), rgb(255, 255 255)); position: relative; }
+.danjeh-opacity-track i { position: absolute; inset-block-start: 0; inset-inline-end: 0; background: var(--stone); border-radius: 999px; }
+
+/* ------------------------------------------------------------------ misc */
+.danjeh-cta {
+  position: relative; overflow: hidden; border-radius: var(--radius-lg);
+  padding: clamp(2.5rem, 5vw, 4.5rem);
+  background: linear-gradient(120deg, var(--stone-deep), var(--stone));
+  color: #fff; text-align: center;
+}
+.danjeh-cta h2 { color: #fff; }
+.danjeh-cta p { margin-top: 1rem; color: rgba(255, 255, 255, 0.85); }
+.danjeh-cta .danjeh-hero-actions { justify-content: center; }
+
+.danjeh-empty { padding: 3rem 1.5rem; text-align: center; color: var(--ink-soft); border: 1px dashed var(--line); border-radius: var(--radius-lg); }
+.danjeh-notfound { min-height: 55vh; display: grid; place-items: center; text-align: center; padding: 2rem; }
+.danjeh-notfound h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.danjeh-notfound p { margin-top: 1rem; color: var(--ink-soft); max-width: 46ch; }
+
+.danjeh-muted { color: var(--ink-soft); }
+.danjeh-sample-note {
+  margin-top: 1.25rem; font-size: 0.8rem; color: var(--ink-soft);
+  background: var(--stone-faint); border-radius: 10px; padding: 0.75rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .danjeh-split { grid-template-columns: 1fr 1fr; }
+  .danjeh-step { grid-template-columns: 1.4fr 1fr; }
+  .danjeh-step-media { aspect-ratio: auto; }
+  .danjeh-hero-sm { display: block; }
+}

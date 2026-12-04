@@ -1,0 +1,89 @@
+[
+  {
+    "name": "consult_request",
+    "schemaDefinition": {
+      "label": "درخواست‌های مشاوره و اندازه‌گیری",
+      "description": "درخواست‌های ثبت‌شده از فرم مشاوره معماری، تماس با استودیو و فرم اندازه‌گیری پرده دانژه هوم",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام درخواست‌دهنده برای پیگیری درخواست"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 40,
+          "label": "شماره تماس",
+          "description": "شماره تماس درخواست‌دهنده برای پاسخ و هماهنگی"
+        },
+        "kind": {
+          "type": "string",
+          "label": "نوع درخواست",
+          "description": "مدل درخواست: مشاوره معماری یا اندازه‌گیری پرده",
+          "enum": [
+            "مشاوره معماری",
+            "درخواست اندازه‌گیری پرده"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "خدمت / موضوع انتخابی",
+          "description": "خدمت یا موضوعی که در فرم انتخاب شده (اختیاری)"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "شهر پروژه",
+          "description": "شهر یا منطقه پروژه (اختیاری)"
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "متراژ / ابعاد",
+          "description": "متراژ تقریبی پروژه یا ابعاد پنجره برای پرده (اختیاری)"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "توضیحات درخواست",
+          "description": "توضیح درخواست‌دهنده درباره پروژه یا سفارش پرده"
+        },
+        "language": {
+          "type": "string",
+          "label": "زبان درخواست",
+          "description": "زبانی که درخواست از آن زبان ثبت شده",
+          "enum": [
+            "fa",
+            "en"
+          ]
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "رضایت تماس",
+          "description": "موافقت درخواست‌دهنده با ثبت و تماس برای پیگیری درخواست"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "kind",
+        "message",
+        "language",
+        "consent"
+      ]
+    }
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "slug": "danjeh-home-design",
+  "brand": {
+    "en": "Danjeh Home",
+    "fa": "دانژه هوم"
+  },
+  "title": {
+    "en": "Danjeh Home Design — Architecture & Interior Design, Lahijan",
+    "fa": "دانژه هوم | گروه معماری و طراحی داخلی لاهیجان"
+  },
+  "intro": {
+    "en": "Architecture, interior design and bespoke curtains for a life well designed in Lahijan, Gilan.",
+    "fa": "معماری، طراحی داخلی و پرده‌های خاص، برای یک زندگی با طراحی، در لاهیجان، گیلان."
+  },
+  "language": "fa",
+  "studio": {
+    "name": {
+      "en": "Danjeh Home",
+      "fa": "دانژه هوم"
+    },
+    "email": "studio@danjeh-home.example.com",
+    "phone": {
+      "en": "+98 911 900 00 00",
+      "fa": "۹۸۹۱۱۹۰۰۰۰۰۰"
+    },
+    "whatsapp": "989000000000",
+    "instagramHandle": "danjeh.home.design",
+    "instagramUrl": "https://www.instagram.com/danjeh.home.design/",
+    "address": {
+      "en": "Lahijan, Kamrbandi, corner of Golestan 17",
+      "fa": "لاهیجان، کمربندی، نبش گلستان ۱۷"
+    }
+  },
+  "nav": [
+    { "slug": "home", "path": "/", "label": { "en": "Home", "fa": "صفحه اصلی" } },
+    { "slug": "projects", "path": "/projects", "label": { "en": "Projects", "fa": "پروژه‌ها" } },
+    { "slug": "services", "path": "/services", "label": { "en": "Services", "fa": "خدمات معماری" } },
+    { "slug": "curtains", "path": "/curtains", "label": { "en": "Curtains", "fa": "پرده‌های خاص" } },
+    { "slug": "about", "path": "/about", "label": { "en": "About", "fa": "درباره ما" } },
+    { "slug": "contact", "path": "/contact", "label": { "en": "Contact", "fa": "تماس با ما" } }
+  ]
+}

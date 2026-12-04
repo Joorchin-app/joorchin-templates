@@ -1,0 +1,309 @@
+{
+  "common": {
+    "welcome": "Welcome",
+    "contact": "Contact",
+    "sample": "Sample content",
+    "sampleNote": "Sample content: the projects and images in this section are placeholders that show the portfolio structure until the studio's official assets are received. After approval they are replaced with Danjeh Home's real projects."
+  },
+  "brand": {
+    "name": "Danjeh Home",
+    "sub": "DANJEH HOME DESIGN"
+  },
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "services": "Architecture services",
+    "curtains": "Bespoke curtains",
+    "about": "About",
+    "contact": "Contact",
+    "consult": "Request a consultation",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Danjeh Home Architecture Studio — Lahijan, Gilan",
+    "titleA": "From imagination to reality,",
+    "titleEm": "life",
+    "titleB": "from design to",
+    "subtitle": "Designing and building spaces that reflect your personality, lifestyle and taste.",
+    "ctaProjects": "View projects",
+    "ctaConsult": "Start a project",
+    "scroll": "Scroll",
+    "address": "Lahijan, Kamrbandi, corner of Golestan 17",
+    "instagram": "danjeh.home.design"
+  },
+  "sections": {
+    "intro": "About the studio",
+    "portfolio": "Portfolio",
+    "services": "Architecture services",
+    "timeline": "From design to execution",
+    "curtains": "Danjeh Home curtain boutique",
+    "instagram": "From our Instagram",
+    "cta": "Start a collaboration"
+  },
+  "intro": {
+    "title": "We don't just design spaces; we build living experiences.",
+    "lead": "Danjeh Home is a professional architecture and interior-design studio in Lahijan — a place where architectural design, interior design and execution come together in one integrated path. From the first sketch to the last curtain, every detail is designed with care by one team, to create a space that reflects your personality and lifestyle.",
+    "point1": {
+      "title": "Integrated design",
+      "desc": "Architecture, interiors and execution in one team"
+    },
+    "point2": {
+      "title": "Bespoke curtain detail",
+      "desc": "The exclusive Danjeh Home curtain boutique"
+    },
+    "point3": {
+      "title": "Direct supervision",
+      "desc": "Visual progress reports through execution"
+    },
+    "more": "Learn more about the studio"
+  },
+  "portfolio": {
+    "title": "Selected projects",
+    "viewAll": "All projects",
+    "note": "Sample content: the projects and images in this section are placeholders that show the portfolio structure until the studio's official assets are received."
+  },
+  "services": {
+    "title": "From idea to keys, beside you",
+    "viewAll": "View all services",
+    "request": "Request this service"
+  },
+  "timeline": {
+    "stepOf": "Step {n} of {total}",
+    "prev": "Previous step",
+    "next": "Next step",
+    "viewLarge": "View large",
+    "title": "The path from design to handover"
+  },
+  "curtains": {
+    "lead": "A curtain is the last layer that shapes the light and completes a space's signature. In the Danjeh Home curtain boutique, every curtain is measured, sewn and installed for your window — from soft silks to classic burgundy velvets.",
+    "features": [
+      "On-site measurement at the project location",
+      "Fabric and color chosen up close, with real samples",
+      "Custom sewing in any size and height",
+      "Final installation and drape adjustment"
+    ],
+    "viewAll": "View the curtain collection",
+    "fabricTitle": "Feel the weave up close",
+    "fabricLead": "Before ordering you see real fabric samples in the studio or on site — under your home's real light, next to the wall color and furniture."
+  },
+  "instagram": {
+    "title": "A new idea every day",
+    "follow": "Follow on Instagram",
+    "note": "For the latest projects, curtain collection and behind-the-scenes execution, follow Danjeh Home's official Instagram page."
+  },
+  "cta": {
+    "title": "Your dream space starts with a conversation.",
+    "lead": "All it takes is a few minutes talking about your home or work space. The first consultation clarifies the right project path and an initial estimate.",
+    "consult": "Request a consultation",
+    "whatsapp": "Message on WhatsApp"
+  },
+  "projects": {
+    "eyebrow": "Danjeh Home architecture portfolio",
+    "title": "The story of spaces we have built",
+    "desc": "Every project is a story from an idea to a life. Pick the category you like and read the full story of each space.",
+    "filtersAll": "All projects",
+    "search": "Search projects",
+    "count": "{n} projects shown",
+    "emptyT": "No project matches this search",
+    "emptyP": "Try another filter or term."
+  },
+  "project": {
+    "back": "Back to projects",
+    "gallery": "Photo gallery",
+    "galleryTitle": "The finished space",
+    "viewGallery": "View full gallery",
+    "requestSimilar": "I want a similar project",
+    "specs": "Project facts",
+    "startSimilar": "Start a similar project",
+    "materialsTitle": "Moodboard and materials",
+    "materialsNote": "Material combinations are reviewed and touched up close in the studio's material room before the final order, so the weave and color are exactly what you saw in the 3D design.",
+    "drawingsTitle": "Drawings and 3D design",
+    "drawing1": "Plans and technical drawings",
+    "drawing2": "Execution details",
+    "drawing3": "Sketches and 3D design",
+    "progressTitle": "Progress stages",
+    "beforeAfterTitle": "Before and after",
+    "nextProject": "Next project",
+    "notFoundT": "Project not found",
+    "notFoundP": "Check the link or return to the portfolio.",
+    "notFoundBtn": "Back to projects",
+    "photo": "Photo {n} of {total}",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "viewFullscreen": "View full size"
+  },
+  "curtainsPage": {
+    "eyebrow": "The exclusive Danjeh Home curtain boutique",
+    "title": "The curtain is the final signature of every space",
+    "desc": "A collection of selected silk, linen, satin and velvet fabrics; every curtain is sewn and installed to your exact window dimensions. Because each order is bespoke, we offer consultation and precise quotations instead of fixed prices.",
+    "filtersAll": "All collections",
+    "count": "{n} models in this collection",
+    "empty": "No model found in this collection; new models are added soon.",
+    "processTitle": "The curtain order path",
+    "processTitle2": "From fabric choice to final installation",
+    "process": [
+      {
+        "title": "Consultation and model choice",
+        "desc": "We choose the model, fabric and color for the light and use of the space."
+      },
+      {
+        "title": "Precise on-site measurement",
+        "desc": "Our team visits the site and measures every window exactly."
+      },
+      {
+        "title": "Custom sewing",
+        "desc": "The curtain is sewn in the workshop with your custom pleats and height."
+      },
+      {
+        "title": "Installation and delivery",
+        "desc": "Final installation, drape adjustment and a clean, flawless handover."
+      }
+    ],
+    "measureTitle": "Request an on-site measurement",
+    "measureLead": "Fill in the form; we will contact you to coordinate the visit. Measurements are taken in Lahijan and surrounding cities.",
+    "measureSuccess": "Your request was saved with code {code}; we will contact you soon.",
+    "orConsult": "Or get a curtain consultation directly"
+  },
+  "curtain": {
+    "back": "Back to the curtain boutique",
+    "fabric": "Fabric",
+    "opacity": "Light transmission",
+    "style": "Style",
+    "colors": "Selected color",
+    "sizeTitle": "Rough custom size calculation",
+    "sizeW": "Window width (cm)",
+    "sizeH": "Height (cm)",
+    "area": "Approximate area",
+    "meters": "Suggested fabric with pleats",
+    "sizeNote": "The estimate above is approximate; the final price is announced after precise measurement and the final fabric choice.",
+    "inquiry": "Price inquiry on WhatsApp",
+    "order": "Request measurement and order",
+    "relatedTitle": "Coordination in decor",
+    "relatedLead": "If you want curtains for several spaces, the Danjeh Home team proposes a unified fabric and color combination.",
+    "notFoundT": "Curtain model not found",
+    "notFoundP": "Check the link or return to the curtain boutique.",
+    "notFoundBtn": "Back to the curtain boutique",
+    "photo": "Photo {n} of {total}"
+  },
+  "servicesPage": {
+    "eyebrow": "Danjeh Home architecture services",
+    "title": "Every service your space needs",
+    "desc": "From the first consultation and sketch to key handover and curtain installation; seven specialized services in one transparent, integrated path.",
+    "request": "Request {title}",
+    "noStartTitle": "Not sure where to start?",
+    "noStartLead": "In one consultation session we define the right path for your project.",
+    "book": "Book a consultation"
+  },
+  "about": {
+    "eyebrow": "About Danjeh Home architecture group",
+    "title": "A studio in the green heart of Gilan",
+    "desc": "Danjeh Home was born in Lahijan — a city where forest and sea, light and humidity inspire every design of ours.",
+    "philosophyTitle": "Our philosophy",
+    "philosophy": "Good architecture starts from people's lives; not from form.",
+    "philosophy1": "We believe every space must tell its residents' story. That is why, before a single line on paper, we listen: how does your morning begin? Where do your guests sit? How do you like the evening light? The answer to these questions is the concept of every Danjeh Home project.",
+    "philosophy2": "Our experience spans villa and house architectural design, residential and commercial interior design, and integrated renovation and execution — alongside the bespoke curtain boutique that adds the last layer of light and calm to every space.",
+    "valuesTitle": "Our way of working",
+    "value1": {
+      "title": "Listening before design",
+      "desc": "Every project starts with conversation and understanding the lifestyle."
+    },
+    "value2": {
+      "title": "Honest materials",
+      "desc": "Wood, stone and fabric must be what they appear to be; without pretense."
+    },
+    "value3": {
+      "title": "Light is the star",
+      "desc": "We manage Gilan's natural light layer by layer, with design and curtains."
+    },
+    "value4": {
+      "title": "Commitment to handover",
+      "desc": "From idea to keys, one team owns the whole path."
+    },
+    "teamTitle": "The studio team",
+    "teamLead": "The names and images below are samples and will be updated with the studio's real team members after official approval; the structure and roles are the real framework of our collaboration.",
+    "sampleImg": "Sample image",
+    "methodTitle": "Our way of working is simple: transparent, step by step, no surprises.",
+    "methodLead": "At every stage you know what happens, when it finishes and how the costs are spent. Visual progress reports are part of our commitment.",
+    "viewServices": "See the execution method",
+    "contactStudio": "Contact the studio"
+  },
+  "contact": {
+    "eyebrow": "Contact Danjeh Home",
+    "title": "Let's start the conversation",
+    "desc": "Project description",
+    "whatsapp": "Studio WhatsApp",
+    "whatsappSub": "Fast replies for consultation and curtain inquiries",
+    "instagram": "Instagram",
+    "phone": "Studio phone",
+    "phoneSub": "(sample number)",
+    "address": "Studio address",
+    "hours": "For in-person visits, coordinate before coming.",
+    "formTitle": "Consultation request form",
+    "formLead": "The more precisely you write, the more precise our proposal will be.",
+    "fullName": "Full name",
+    "phoneField": "Phone number",
+    "projectType": "Project type",
+    "projectTypeOptions": [
+      "Residential — villa",
+      "Residential — apartment",
+      "Commercial",
+      "Renovation",
+      "Curtains and decor",
+      "Other"
+    ],
+    "location": "Project location",
+    "area": "Approximate area (sqm)",
+    "budget": "Approximate budget",
+    "budgetOptions": [
+      "Under 200 million tomans",
+      "200 to 500 million tomans",
+      "500 million to 1 billion tomans",
+      "Over 1 billion tomans",
+      "Not decided yet"
+    ],
+    "services": "Needed services",
+    "files": "Upload photos or plans (optional)",
+    "filesNote": "Image and PDF formats — in this sample version, file names are recorded",
+    "filesSelected": "{n} files selected",
+    "send": "Send consultation request",
+    "sentTitle": "Your request was saved",
+    "sentLead": "Tracking code {code} is yours. The Danjeh Home team will contact you after review.",
+    "newRequest": "New request",
+    "followUp": "Follow up on WhatsApp"
+  },
+  "consult": {
+    "title": "Request a consultation",
+    "curtainTitle": "Request a curtain order",
+    "name": "Full name",
+    "phone": "Phone number",
+    "type": "Request type",
+    "typeOptions": [
+      "Architecture consultation",
+      "Interior design",
+      "Renovation and remodeling",
+      "Project design and execution",
+      "Bespoke curtains",
+      "Other"
+    ],
+    "city": "Project city",
+    "area": "Approximate area",
+    "desc": "Tell us about your project",
+    "submit": "Save consultation request",
+    "successTitle": "Your request was saved",
+    "successLead": "Your tracking code is {code}. The Danjeh Home team will contact you soon.",
+    "close": "Close",
+    "consent": "By saving the request, the Danjeh Home team contacts you at the first opportunity.",
+    "setup": "To activate the form, import the template into Joorchin and set the model permissions."
+  },
+  "toast": {
+    "consultSent": "Consultation request saved"
+  },
+  "footer": {
+    "about": "An architecture and interior-design group in Lahijan, Gilan. From imagination to reality, from design to life.",
+    "quick": "Quick access",
+    "services": "Services",
+    "studio": "Studio",
+    "rights": "© Danjeh Home Architecture Group — Lahijan, Gilan",
+    "sampleNote": "The project images and details in this version are samples and are updated with the studio's official assets."
+  }
+}

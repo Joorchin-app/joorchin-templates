@@ -25,7 +25,10 @@ export default function Hero() {
   const { openLightbox } = useArtworks();
 
   const frame = HERO_FRAMES[activeIndex];
-  const plateArtwork = ARTWORKS.find((item) => item.frame === frame.code) || ARTWORKS[0];
+  const plateArtwork =
+    ARTWORKS.find((item) => item.imageKey === frame.imageKey) ||
+    ARTWORKS.find((item) => item.frame === frame.code) ||
+    ARTWORKS[0];
 
   useEffect(() => {
     const hero = heroRef.current;

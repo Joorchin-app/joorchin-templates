@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import SeoHead from "@/seo/SeoHead";
 import "@/styles/atelier.css";
 import { ArtworksProvider } from "@/components/atelier/ArtworksContext";
@@ -18,6 +19,17 @@ import Lightbox from "@/components/atelier/Lightbox";
 import CmsDrawer from "@/components/atelier/CmsDrawer";
 
 export default function Home() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [hash]);
+
   useEffect(() => {
     const stored = window.localStorage.getItem("monograph_theme");
     const theme = stored === "swiss" || stored === "monograph" ? stored : "noir";

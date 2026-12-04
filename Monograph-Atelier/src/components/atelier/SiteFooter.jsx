@@ -1,10 +1,11 @@
+import { Link } from "react-router-dom";
 import { triggerShutter } from "./Hero";
 
 const FOOTER_LINKS = [
-  { href: "#portfolio", label: "منتخب آثار" },
-  { href: "#series-index", label: "سری‌های روایی" },
-  { href: "#prints", label: "نسخه‌های محدود" },
-  { href: "#services", label: "خدمات آتلیه" },
+  { to: "/portfolio-wall", label: "منتخب آثار" },
+  { to: "/#series-index", label: "سری‌های روایی" },
+  { to: "/#prints", label: "نسخه‌های محدود" },
+  { to: "/#services", label: "خدمات آتلیه" },
 ];
 
 export default function SiteFooter() {
@@ -31,9 +32,9 @@ export default function SiteFooter() {
           <div>
             <div className="footer-col-title">NAVIGATE</div>
             {FOOTER_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.to} to={link.to}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
           <div>

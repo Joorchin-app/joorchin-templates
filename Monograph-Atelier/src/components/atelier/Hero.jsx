@@ -184,7 +184,9 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-scroll-hint">SCROLL TO EXPLORE — 001 / 016</div>
+      <div className="hero-scroll-hint">
+        SCROLL TO EXPLORE — 001 / {String(ARTWORKS.length).padStart(3, "0")}
+      </div>
 
       <div className="hero-contact-strip">
         <div className="hero-contact-inner">

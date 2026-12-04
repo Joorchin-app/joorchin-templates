@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useArtworks } from "./ArtworksContext";
 
 const NAV_LINKS = [
-  { href: "#portfolio", label: "آثار", index: "01" },
-  { href: "#series-index", label: "سری‌ها", index: "02" },
-  { href: "#darkroom", label: "دارک‌روم", index: "03" },
-  { href: "#prints", label: "نسخه‌های محدود", index: "04" },
-  { href: "#services", label: "خدمات", index: "05" },
-  { href: "#booking", label: "تماس", index: "06" },
+  { to: "/portfolio-wall", label: "آثار", index: "01" },
+  { to: "/#series-index", label: "سری‌ها", index: "02" },
+  { to: "/#darkroom", label: "دارک‌روم", index: "03" },
+  { to: "/#prints", label: "نسخه‌های محدود", index: "04" },
+  { to: "/#services", label: "خدمات", index: "05" },
+  { to: "/#booking", label: "تماس", index: "06" },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ overHero = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { setCmsOpen, artworks } = useArtworks();
@@ -39,20 +40,20 @@ export default function SiteHeader() {
 
   return (
     <>
-      <header className={`site-header is-over-hero ${scrolled ? "is-scrolled" : ""}`}>
+      <header className={`site-header ${overHero ? "is-over-hero" : ""} ${scrolled ? "is-scrolled" : ""}`}>
         <div className="header-inner">
-          <a className="header-brand" href="#top" aria-label="آتلیه مونوگراف — صفحه اصلی">
+          <Link className="header-brand" to="/" aria-label="آتلیه مونوگراف — صفحه اصلی">
             <span className="brand-fa">آتلیه مونوگراف</span>
             <span className="brand-slash">//</span>
             <span className="brand-en">MONOGRAPH</span>
-          </a>
+          </Link>
 
           <nav className="header-nav" aria-label="ناوبری اصلی">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href}>
+              <Link key={link.to} to={link.to}>
                 <span className="nav-index">{link.index}</span>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -92,10 +93,10 @@ export default function SiteHeader() {
           </div>
           <nav className="mobile-drawer-nav">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} onClick={closeMenu}>
+              <Link key={link.to} to={link.to} onClick={closeMenu}>
                 <span>{link.index}</span>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="mobile-drawer-foot">

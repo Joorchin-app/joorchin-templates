@@ -1,9 +1,10 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { CATEGORIES } from "@/data/artworks";
 import { useArtworks } from "./ArtworksContext";
 import { handleImageError, resolveArtworkImage, toFaDigits } from "./artUtils";
 
-export default function PortfolioWall() {
+export default function PortfolioWall({ standalone = false }) {
   const {
     artworks,
     counts,
@@ -18,20 +19,42 @@ export default function PortfolioWall() {
   const visible = useMemo(() => filtered, [filtered]);
 
   return (
-    <section id="portfolio" className="atelier-section">
+    <section
+      id="portfolio"
+      className="atelier-section"
+      style={standalone ? { paddingTop: "3rem" } : undefined}
+    >
       <div className="atelier-container">
-        <div className="portfolio-head">
-          <div>
-            <span className="section-kicker">02 — CURATED PORTFOLIO WALL</span>
-            <h2 className="section-title">
-              دیوار منتخب <strong>آثار</strong>
-            </h2>
+        {!standalone && (
+          <div className="portfolio-head">
+            <div>
+              <span className="section-kicker">02 — CURATED PORTFOLIO WALL</span>
+              <h2 className="section-title">
+                دیوار منتخب <strong>آثار</strong>
+              </h2>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.75rem" }}>
+              <p style={{ maxWidth: "36ch", fontSize: 13, lineHeight: 2, color: "var(--text-muted)" }}>
+                گزیده‌ای از {toFaDigits(artworks.length)} قاب در چهار خانواده بصری؛
+                هر اثر با شناسنامه فنی و نسخه چاپی قابل سفارش است.
+              </p>
+              <Link
+                to="/portfolio-wall"
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "11px",
+                  letterSpacing: "0.18em",
+                  color: "var(--accent)",
+                  textDecoration: "none",
+                  borderBottom: "1px solid var(--hairline)",
+                  paddingBottom: "0.25rem",
+                }}
+              >
+                OPEN DEDICATED PORTFOLIO WALL ←
+              </Link>
+            </div>
           </div>
-          <p style={{ maxWidth: "36ch", fontSize: 13, lineHeight: 2, color: "var(--text-muted)" }}>
-            گزیده‌ای از {toFaDigits(artworks.length)} قاب در چهار خانواده بصری؛
-            هر اثر با شناسنامه فنی و نسخه چاپی قابل سفارش است.
-          </p>
-        </div>
+        )}
 
         <div className="portfolio-controls">
           <div className="filter-tabs" role="tablist" aria-label="دسته‌بندی آثار">

@@ -1,148 +1,156 @@
 /**
- * Danjeh Home — bespoke curtain boutique listing page.
- * Collection filters, fabric samples and the measurement request CTA.
+ * Danjeh Home — exclusive curtain boutique.
+ * A self-contained luxury catalog: collections (sheer / blackout / modern /
+ * classic / linen), style & light guide, product grid, fabric & texture
+ * gallery with colour variations, the ordering process and quotation / on-site
+ * measuring / WhatsApp ordering. No fixed prices — every order is bespoke.
  */
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
+import { MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { text, img, filterLabel, matchesQuery } from "@/site/shared";
-import { CURTAINS, CURTAIN_FILTERS } from "@/site/data";
+import { filterLabel, img, matchesFilter, numText, text, whatsappLink } from "@/site/shared";
+import { useCurtainFilters, useCurtains, useFabrics, useStudio } from "@/site/content";
+import { SectionHead, usePageMeta } from "@/components/danjeh/kit";
+import { CurtainCard } from "@/components/danjeh/sections";
 import MeasureRequest from "@/components/danjeh/MeasureRequest";
 
 export default function Curtains() {
   const { locale, t, tArray } = useLang();
-  const [filter, setFilter] = useState(0);
-  const [query, setQuery] = useState("");
+  usePageMeta(t("seo.curtains"), t("seo.curtainsDesc"), img("curtain-hero"));
+  const studio = useStudio();
+  const { items } = useCurtains();
+  const { items: fabrics } = useFabrics();
+  const filters = useCurtainFilters();
+  const [params, setParams] = useSearchParams();
   const [measureOpen, setMeasureOpen] = useState(false);
+  const active = filters.find((f) => f.slug === params.get("collection")) || filters[0];
+  const visible = useMemo(() => items.filter((c) => matchesFilter(c, active, "collection")), [items, active]);
 
-  const visible = useMemo(() => {
-    const label = filterLabel(CURTAIN_FILTERS[filter], locale);
-    const byCollection =
-      label === filterLabel(CURTAIN_FILTERS[0], locale)
-        ? CURTAINS
-        : CURTAINS.filter((c) => text(c.collection, locale) === label);
-    return byCollection.filter((c) => matchesQuery(c, query, locale));
-  }, [filter, query, locale]);
+  const choose = (slug) => {
+    const next = new URLSearchParams(params);
+    if (slug === "all") next.delete("collection");
+    else next.set("collection", slug);
+    setParams(next, { replace: true });
+    document.getElementById("dj-catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
-    <>
-      <section className="danjeh-hero-sm" style={{ background: "var(--stone-deep)" }}>
-        <div className="container py-16 text-white">
-          <span className="danjeh-eyebrow !border-white/30">{t("curtainsPage.eyebrow")}</span>
-          <h1 className="mt-3 max-w-3xl">{t("curtainsPage.title")}</h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/80">{t("curtainsPage.desc")}</p>
+    <div className="dj-boutique">
+      <header className="dj-boutique-hero">
+        <div className="dj-boutique-hero-media">
+          <img src={img("curtain-hero", { width: 2000 })} alt="" aria-hidden="true" data-parallax="0.06" fetchPriority="high" />
         </div>
-      </section>
+        <div className="dj-container dj-boutique-hero-inner">
+          <span className="dj-eyebrow dj-eyebrow-light">{t("curtainsPage.eyebrow")}</span>
+          <h1 className="dj-hero-title">{t("curtainsPage.title")}</h1>
+          <p className="dj-hero-sub">{t("curtainsPage.desc")}</p>
+          <div className="dj-actions">
+            <a href="#dj-catalog" className="dj-btn dj-btn-light">{t("curtainsPage.browse")}</a>
+            <button type="button" className="dj-btn dj-btn-outline-light" onClick={() => setMeasureOpen(true)}>{t("curtainsPage.measureCta")}</button>
+          </div>
+        </div>
+      </header>
 
-      <section className="danjeh-section pt-10">
-        <div className="container">
-          <div className="danjeh-chips mb-6">
-            {CURTAIN_FILTERS.map((entry, i) => (
-              <button
-                type="button"
-                key={i}
-                className={"danjeh-chip" + (i === filter ? " active" : "")}
-                onClick={() => setFilter(i)}
-              >
-                {filterLabel(entry, locale)}
+      <section className="dj-section dj-section-cream">
+        <div className="dj-container">
+          <SectionHead eyebrow={t("curtainsPage.stylesEyebrow")} title={t("curtainsPage.stylesTitle")} />
+          <div className="dj-styles">
+            {tArray("curtainsPage.styles").map((s) => (
+              <button type="button" key={s.slug} className="dj-style" onClick={() => choose(s.slug)} data-reveal>
+                <img
+                  src={img({ modern: "fabric-linen", classic: "fabric-velvet", sheer: "curtain-sheer", blackout: "curtain-blackout" }[s.slug], { width: 700 })}
+                  alt=""
+                  loading="lazy"
+                />
+                <span className="dj-style-body"><strong>{s.title}</strong><small>{s.desc}</small></span>
               </button>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="mb-8 max-w-sm">
-            <label className="danjeh-field block">
-              <span className="text-sm font-medium">{t("projects.search")}</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="danjeh-input mt-1.5"
-                placeholder={t("projects.search")}
-              />
-            </label>
-          </div>
-
-          <p className="mb-6 text-sm text-muted-foreground">
-            {t("curtainsPage.count", { n: visible.length })}
-          </p>
-
-          {visible.length === 0 ? (
-            <div className="danjeh-empty">{t("curtainsPage.empty")}</div>
-          ) : (
-            <div className="danjeh-grid danjeh-grid-3">
-              {visible.map((curtain) => (
-                <Link to={`/curtains/${curtain.id}`} className="danjeh-card" key={curtain.id}>
-                  <div className="danjeh-card-media">
-                    <img src={img(curtain.image)} alt={text(curtain.name, locale)} loading="lazy" />
-                  </div>
-                  <div className="danjeh-card-body">
-                    <span className="danjeh-tag">{text(curtain.collection, locale)}</span>
-                    <h3 className="mt-2.5">{text(curtain.name, locale)}</h3>
-                    <p className="mt-1.5 text-sm text-muted-foreground">
-                      {text(curtain.fabric, locale)} · {text(curtain.style, locale)}
-                    </p>
-                  </div>
-                </Link>
+      <section className="dj-section" id="dj-catalog">
+        <div className="dj-container">
+          <div className="dj-toolbar">
+            <div className="dj-filters" role="group" aria-label={t("curtainsPage.collections")}>
+              {filters.map((f) => (
+                <button
+                  type="button"
+                  key={f.slug}
+                  className={`dj-filter ${f.slug === active.slug ? "is-active" : ""}`}
+                  aria-pressed={f.slug === active.slug}
+                  onClick={() => choose(f.slug)}
+                >
+                  {filterLabel(f, locale)}
+                </button>
               ))}
             </div>
+            <p className="dj-count" aria-live="polite">{t("curtainsPage.count", { n: numText(visible.length, locale) })}</p>
+          </div>
+          {visible.length ? (
+            <div className="dj-products">
+              {visible.map((c) => <CurtainCard key={c.id} curtain={c} />)}
+            </div>
+          ) : (
+            <div className="dj-empty"><p>{t("curtainsPage.empty")}</p></div>
           )}
         </div>
       </section>
 
-      <section className="danjeh-section danjeh-section-alt">
-        <div className="container">
-          <div className="danjeh-section-head">
-            <span className="danjeh-eyebrow-ink">{t("curtains.fabricTitle")}</span>
-            <h2>{t("curtains.fabricTitle")}</h2>
-            <p className="lead">{t("curtains.fabricLead")}</p>
-          </div>
-          <div className="danjeh-fabrics mt-10">
-            {["fabric-satin", "fabric-linen", "fabric-silk", "fabric-velvet"].map((key) => {
-              const sample = CURTAINS.find((c) => c.image === key);
-              return (
-                <figure className="danjeh-fabric" key={key}>
-                  <img src={img(key)} alt={sample ? text(sample.fabric, locale) : t("curtains.fabricTitle")} loading="lazy" />
-                  <figcaption>{sample ? text(sample.fabric, locale) : t("curtains.fabricTitle")}</figcaption>
-                </figure>
-              );
-            })}
+      <section className="dj-section dj-section-ink">
+        <div className="dj-container">
+          <SectionHead eyebrow={t("curtainsPage.fabricsEyebrow")} title={t("curtainsPage.fabricsTitle")} lead={t("curtainsPage.fabricsLead")} />
+          <div className="dj-fabrics">
+            {fabrics.map((f) => (
+              <figure key={f.id} className="dj-fabric" data-reveal>
+                <div className="dj-fabric-media"><img src={img(f.image, { width: 700 })} alt={text(f.name, locale)} loading="lazy" /></div>
+                <figcaption>
+                  <strong>{text(f.name, locale)}</strong>
+                  <small>{text(f.texture, locale)}</small>
+                  {Array.isArray(f.colors) ? (
+                    <span className="dj-swatches" aria-label={t("curtainsPage.colors")}>
+                      {f.colors.map((c, i) => <i key={i} style={{ background: c.hex || "#D0C2B4" }} title={text(c, locale)} />)}
+                    </span>
+                  ) : null}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="danjeh-section">
-        <div className="container">
-          <div className="danjeh-section-head">
-            <span className="danjeh-eyebrow-ink">{t("curtainsPage.processTitle")}</span>
-            <h2>{t("curtainsPage.processTitle2")}</h2>
-          </div>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="dj-section">
+        <div className="dj-container">
+          <SectionHead eyebrow={t("curtainsPage.processEyebrow")} title={t("curtainsPage.processTitle")} />
+          <ol className="dj-process">
             {tArray("curtainsPage.process").map((step, i) => (
-              <li key={i} className="danjeh-card p-5">
-                <span className="danjeh-step-num">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-base">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
+              <li key={i} data-reveal>
+                <span className="dj-step-num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section className="danjeh-section danjeh-section-alt">
-        <div className="container">
-          <div className="danjeh-cta">
-            <h2>{t("curtainsPage.measureTitle")}</h2>
-            <p>{t("curtainsPage.measureLead")}</p>
-            <div className="danjeh-hero-actions">
-              <button type="button" className="btn btn-primary" onClick={() => setMeasureOpen(true)}>
-                {t("curtainsPage.measureTitle")}
-              </button>
-            </div>
+      <section className="dj-section dj-curtains-band">
+        <div className="dj-container dj-quote" data-reveal>
+          <div>
+            <h2 className="dj-h2">{t("curtainsPage.priceTitle")}</h2>
+            <p className="dj-lead">{t("curtainsPage.priceLead")}</p>
+          </div>
+          <div className="dj-actions">
+            <button type="button" className="dj-btn dj-btn-light" onClick={() => setMeasureOpen(true)}>{t("curtain.measure")}</button>
+            <a className="dj-btn dj-btn-outline-light" href={whatsappLink(studio.whatsapp, t("curtain.waGeneral"))} target="_blank" rel="noreferrer">
+              <MessageCircle className="h-4 w-4" /> {t("curtain.whatsapp")}
+            </a>
           </div>
         </div>
       </section>
 
       <MeasureRequest open={measureOpen} onClose={() => setMeasureOpen(false)} />
-    </>
+    </div>
   );
 }

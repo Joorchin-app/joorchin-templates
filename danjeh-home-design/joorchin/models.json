@@ -30,22 +30,23 @@
         "kind": {
           "type": "string",
           "label": "نوع درخواست",
-          "description": "مدل درخواست: مشاوره معماری یا اندازه‌گیری پرده",
+          "description": "مسیر درخواست: مشاوره معماری، اندازه‌گیری حضوری پرده یا استعلام قیمت پرده",
           "enum": [
             "مشاوره معماری",
-            "درخواست اندازه‌گیری پرده"
+            "درخواست اندازه‌گیری پرده",
+            "استعلام قیمت پرده"
           ]
         },
         "subject": {
           "type": "string",
-          "maxLength": 120,
+          "maxLength": 200,
           "label": "خدمت / موضوع انتخابی",
-          "description": "خدمت یا موضوعی که در فرم انتخاب شده (اختیاری)"
+          "description": "نوع پروژه، خدمت یا مدل پرده‌ای که درخواست درباره آن است (اختیاری)"
         },
         "location": {
           "type": "string",
           "maxLength": 160,
-          "label": "شهر پروژه",
+          "label": "موقعیت پروژه",
           "description": "شهر یا منطقه پروژه (اختیاری)"
         },
         "area": {
@@ -54,12 +55,30 @@
           "label": "متراژ / ابعاد",
           "description": "متراژ تقریبی پروژه یا ابعاد پنجره برای پرده (اختیاری)"
         },
+        "budget": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "بودجه تقریبی",
+          "description": "بازه بودجه انتخاب‌شده در فرم مشاوره (اختیاری)"
+        },
+        "services": {
+          "type": "array",
+          "itemType": "string",
+          "label": "خدمات موردنیاز",
+          "description": "خدماتی که درخواست‌دهنده در فرم مشاوره انتخاب کرده است (اختیاری)"
+        },
         "message": {
           "type": "string",
           "minLength": 1,
           "maxLength": 2000,
           "label": "توضیحات درخواست",
           "description": "توضیح درخواست‌دهنده درباره پروژه یا سفارش پرده"
+        },
+        "attachments": {
+          "type": "array",
+          "itemType": "string",
+          "label": "نام فایل‌های پیوست",
+          "description": "نام تصاویر یا نقشه‌هایی که بازدیدکننده انتخاب کرده؛ خود فایل‌ها از طریق واتس‌اپ ارسال می‌شوند (اختیاری)"
         },
         "language": {
           "type": "string",
@@ -84,6 +103,1126 @@
         "language",
         "consent"
       ]
+    }
+  },
+  {
+    "name": "project",
+    "schemaDefinition": {
+      "label": "پروژه‌های نمونه‌کار",
+      "description": "پروژه‌های معماری و طراحی داخلی استودیو دانژه هوم برای صفحه نمونه‌کار و بخش نمونه‌کار صفحه اصلی",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "slug",
+          "title",
+          "category",
+          "tags",
+          "location",
+          "status",
+          "year",
+          "area",
+          "areaValue",
+          "image",
+          "gallery",
+          "before",
+          "after",
+          "overview",
+          "concept",
+          "specs",
+          "materials",
+          "progress",
+          "featured",
+          "heroImage",
+          "drawings",
+          "moodboard",
+          "renders",
+          "beforeImage",
+          "afterImage",
+          "isSample",
+          "sortOrder",
+          "published"
+        ]
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "unique": true,
+          "label": "شناسه نمایشی",
+          "description": "کلید یکتای پروژه در نشانی /projects/[slug] مانند villa-hayat"
+        },
+        "title": {
+          "type": "object",
+          "label": "عنوان پروژه",
+          "description": "عنوان دوزبانه پروژه با ساختار {en, fa}"
+        },
+        "category": {
+          "type": "object",
+          "label": "دسته‌بندی",
+          "description": "دسته اصلی پروژه — برای فیلتر، از عنوان‌های مدل «دسته‌بندی پروژه‌ها» استفاده کنید؛ متن دوزبانه با ساختار {en, fa}"
+        },
+        "tags": {
+          "type": "array",
+          "itemType": "object",
+          "label": "برچسب‌ها",
+          "description": "برچسب‌های دوزبانه پروژه؛ هر برچسب ساختار {en, fa} دارد"
+        },
+        "location": {
+          "type": "object",
+          "label": "موقعیت",
+          "description": "شهر یا منطقه پروژه به دو زبان فارسی و انگلیسی"
+        },
+        "status": {
+          "type": "object",
+          "label": "وضعیت نمایشی",
+          "description": "وضعیت نمایشی پروژه مانند تحویل‌شده یا در حال اجرا، به دو زبان"
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16,
+          "label": "سال اجرا",
+          "description": "سال اجرای پروژه به شمسی، مانند 1403"
+        },
+        "area": {
+          "type": "object",
+          "label": "متراژ (متن)",
+          "description": "متراژ با واحد به دو زبان برای نمایش در کارت و جزئیات پروژه"
+        },
+        "areaValue": {
+          "type": "number",
+          "min": 0,
+          "label": "متراژ (عدد)",
+          "description": "متراژ تقریبی پروژه به متر مربع برای محاسبه و مرتب‌سازی"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "تصویر شاخص",
+          "description": "کلید تصویر شاخص از joorchin/assets.json که با image() نمایش داده می‌شود"
+        },
+        "gallery": {
+          "type": "array",
+          "itemType": "string",
+          "label": "عکس‌های نهایی",
+          "description": "گالری عکاسی نهایی پروژه؛ فهرست کلیدهای تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "before": {
+          "type": "object",
+          "label": "برچسب قبل",
+          "description": "برچسب دوزبانه تصویر قبل از اجرا"
+        },
+        "after": {
+          "type": "object",
+          "label": "برچسب بعد",
+          "description": "برچسب دوزبانه تصویر بعد از اجرا"
+        },
+        "overview": {
+          "type": "object",
+          "label": "معرفی پروژه",
+          "description": "خلاصه دوزبانه پروژه برای بالای صفحه جزئیات"
+        },
+        "concept": {
+          "type": "object",
+          "label": "کانسپت طراحی",
+          "description": "توضیح دوزبانه ایده و مفهوم طراحی پروژه"
+        },
+        "specs": {
+          "type": "array",
+          "itemType": "object",
+          "label": "مشخصات فنی",
+          "description": "فهرست مشخصات فنی؛ هر مورد برچسب و مقدار دوزبانه دارد"
+        },
+        "materials": {
+          "type": "array",
+          "itemType": "object",
+          "label": "متریال‌ها",
+          "description": "فهرست متریال‌های پروژه؛ هر مورد نام دوزبانه دارد"
+        },
+        "progress": {
+          "type": "array",
+          "itemType": "object",
+          "label": "مراحل اجرا",
+          "description": "مراحل پیشرفت پروژه با درصد پیشرفت صفر تا صد"
+        },
+        "featured": {
+          "type": "boolean",
+          "default": false,
+          "label": "نمایش در صفحه اصلی",
+          "description": "اگر روشن باشد، پروژه در بخش «پروژه‌های منتخب» صفحه اصلی نمایش داده می‌شود"
+        },
+        "heroImage": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "تصویر تمام‌عرض",
+          "description": "تصویر بزرگ بالای صفحه جزئیات پروژه (اگر خالی باشد از تصویر اصلی استفاده می‌شود)؛ کلید تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "drawings": {
+          "type": "array",
+          "itemType": "string",
+          "label": "نقشه‌ها و اسکیس‌ها",
+          "description": "پلان‌ها، نقشه‌های فنی و اسکیس‌های معماری پروژه؛ فهرست کلیدهای تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "moodboard": {
+          "type": "array",
+          "itemType": "string",
+          "label": "مودبرد",
+          "description": "تصاویر مودبرد و نمونه متریال‌های انتخاب‌شده؛ فهرست کلیدهای تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "renders": {
+          "type": "array",
+          "itemType": "string",
+          "label": "تصاویر سه‌بعدی",
+          "description": "تصاویر طراحی سه‌بعدی و رندرهای پروژه؛ فهرست کلیدهای تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "beforeImage": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "تصویر قبل",
+          "description": "تصویر فضا پیش از اجرا یا بازسازی برای مقایسه قبل و بعد؛ کلید تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "afterImage": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "تصویر بعد",
+          "description": "تصویر همان فضا پس از اجرا برای مقایسه قبل و بعد؛ کلید تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "isSample": {
+          "type": "boolean",
+          "default": false,
+          "label": "محتوای نمونه",
+          "description": "اگر روشن باشد، روی سایت برچسب «نمونه» نمایش داده می‌شود تا با پروژه یا محصول واقعی اشتباه گرفته نشود"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش پروژه در فهرست؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا پروژه برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "slug",
+        "title"
+      ],
+      "exampleRecord": {
+        "slug": "villa-hayat",
+        "title": {
+          "en": "Hayat Villa",
+          "fa": "ویلا حیات"
+        },
+        "image": "project-villa",
+        "gallery": [
+          "project-villa",
+          "project-house"
+        ],
+        "featured": true,
+        "published": true,
+        "drawings": [
+          "drawing-plan",
+          "sketch-concept"
+        ],
+        "moodboard": [
+          "moodboard"
+        ],
+        "renders": [
+          "render-3d"
+        ],
+        "beforeImage": "before-room",
+        "afterImage": "project-living",
+        "isSample": true
+      }
+    }
+  },
+  {
+    "name": "curtain",
+    "schemaDefinition": {
+      "label": "پرده‌های بوتیک",
+      "description": "پرده‌های سفارشی بوتیک پرده دانژه هوم برای صفحه پرده‌ها و پیش‌نمایش صفحه اصلی",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "slug",
+          "name",
+          "collection",
+          "style",
+          "fabric",
+          "opacity",
+          "opacityPct",
+          "image",
+          "gallery",
+          "description",
+          "colors",
+          "features",
+          "tags",
+          "isSample",
+          "sortOrder",
+          "published"
+        ]
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "unique": true,
+          "label": "شناسه نمایشی",
+          "description": "کلید یکتای پرده در نشانی /curtains/[slug] مانند silk-sheer"
+        },
+        "name": {
+          "type": "object",
+          "label": "نام پرده",
+          "description": "نام دوزبانه پرده با ساختار {en, fa}"
+        },
+        "collection": {
+          "type": "object",
+          "label": "مجموعه",
+          "description": "مجموعه دوزبانه پرده برای فیلترهای صفحه پرده‌ها"
+        },
+        "style": {
+          "type": "object",
+          "label": "سبک",
+          "description": "سبک دوزبانه پرده، مانند مدرن و شیک"
+        },
+        "fabric": {
+          "type": "object",
+          "label": "جنس پارچه",
+          "description": "جنس پارچه پرده به دو زبان فارسی و انگلیسی"
+        },
+        "opacity": {
+          "type": "object",
+          "label": "شفافیت (متن)",
+          "description": "شرح دوزبانه میزان شفافیت پرده"
+        },
+        "opacityPct": {
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "label": "شفافیت (درصد)",
+          "description": "درصد شفافیت پرده از صفر (کاملاً تیره) تا صد (کاملاً شفاف)"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "تصویر شاخص",
+          "description": "کلید تصویر شاخص از joorchin/assets.json که با image() نمایش داده می‌شود"
+        },
+        "gallery": {
+          "type": "array",
+          "itemType": "string",
+          "label": "گالری تصاویر",
+          "description": "کلیدهای تصاویر گالری پرده از joorchin/assets.json به ترتیب نمایش"
+        },
+        "description": {
+          "type": "object",
+          "label": "توضیحات",
+          "description": "معرفی دوزبانه پرده برای صفحه جزئیات"
+        },
+        "colors": {
+          "type": "array",
+          "itemType": "object",
+          "label": "رنگ‌بندی",
+          "description": "تنوع رنگ قابل سفارش؛ آرایه‌ای از {en, fa, hex} که hex رنگ نمونه را نشان می‌دهد"
+        },
+        "features": {
+          "type": "array",
+          "itemType": "object",
+          "label": "ویژگی‌ها",
+          "description": "فهرست ویژگی‌های پرده؛ هر مورد ساختار {en, fa} دارد"
+        },
+        "tags": {
+          "type": "array",
+          "itemType": "object",
+          "label": "برچسب‌های فیلتر",
+          "description": "برچسب‌های دوزبانه {en, fa} برای فیلترهای بوتیک، مثل مدرن، کلاسیک، حریر یا بلک‌اوت"
+        },
+        "isSample": {
+          "type": "boolean",
+          "default": false,
+          "label": "محتوای نمونه",
+          "description": "اگر روشن باشد، روی سایت برچسب «نمونه» نمایش داده می‌شود تا با پروژه یا محصول واقعی اشتباه گرفته نشود"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش پرده در فهرست؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا پرده برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "slug",
+        "name"
+      ],
+      "exampleRecord": {
+        "slug": "silk-sheer",
+        "name": {
+          "en": "Silk Sheer",
+          "fa": "حریر شفاف"
+        },
+        "image": "fabric-silk",
+        "opacityPct": 70,
+        "published": true
+      }
+    }
+  },
+  {
+    "name": "service",
+    "schemaDefinition": {
+      "label": "خدمات استودیو",
+      "description": "کاتالوگ خدمات معماری، طراحی داخلی، بازسازی و پرده استودیو دانژه هوم",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "slug",
+          "title",
+          "summary",
+          "scope",
+          "image",
+          "icon",
+          "sortOrder",
+          "published"
+        ]
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "unique": true,
+          "label": "شناسه نمایشی",
+          "description": "کلید یکتای خدمت مانند architecture یا renovation"
+        },
+        "title": {
+          "type": "object",
+          "label": "عنوان خدمت",
+          "description": "عنوان دوزبانه خدمت با ساختار {en, fa}"
+        },
+        "summary": {
+          "type": "object",
+          "label": "خلاصه خدمت",
+          "description": "توضیح کوتاه دوزبانه خدمت برای کارت خدمات"
+        },
+        "scope": {
+          "type": "array",
+          "itemType": "object",
+          "label": "دامنه خدمت",
+          "description": "فهرست دوزبانه کارهایی که این خدمت شامل می‌شود؛ هر مورد به شکل {en, fa}"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "تصویر شاخص",
+          "description": "کلید تصویر شاخص از joorchin/assets.json که با image() نمایش داده می‌شود"
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 60,
+          "label": "آیکون",
+          "description": "نام آیکون lucide مانند drafting-compass یا armchair"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش خدمت در فهرست؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا خدمت برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "slug",
+        "title"
+      ],
+      "exampleRecord": {
+        "slug": "architecture",
+        "title": {
+          "en": "Architecture design",
+          "fa": "طراحی معماری"
+        },
+        "image": "service-architecture",
+        "icon": "drafting-compass",
+        "published": true
+      }
+    }
+  },
+  {
+    "name": "team_member",
+    "schemaDefinition": {
+      "label": "اعضای تیم",
+      "description": "پروفایل اعضای تیم استودیو دانژه هوم برای بخش تیم صفحه درباره ما",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "name",
+          "role",
+          "bio",
+          "image",
+          "isSample",
+          "sortOrder",
+          "published"
+        ]
+      },
+      "properties": {
+        "name": {
+          "type": "object",
+          "label": "نام عضو تیم",
+          "description": "نام دوزبانه عضو تیم با ساختار {en, fa}"
+        },
+        "role": {
+          "type": "object",
+          "label": "سمت",
+          "description": "سمت یا نقش دوزبانه عضو تیم"
+        },
+        "bio": {
+          "type": "object",
+          "label": "معرفی",
+          "description": "معرفی کوتاه دوزبانه عضو تیم"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "تصویر پروفایل",
+          "description": "کلید تصویر پروفایل از joorchin/assets.json که با image() نمایش داده می‌شود"
+        },
+        "isSample": {
+          "type": "boolean",
+          "default": false,
+          "label": "محتوای نمونه",
+          "description": "اگر روشن باشد، روی سایت برچسب «نمونه» نمایش داده می‌شود تا با پروژه یا محصول واقعی اشتباه گرفته نشود"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش عضو تیم؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا عضو تیم برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "exampleRecord": {
+        "name": {
+          "en": "Studio Lead",
+          "fa": "سرپرست استودیو"
+        },
+        "image": "team-1",
+        "published": true
+      }
+    }
+  },
+  {
+    "name": "timeline_step",
+    "schemaDefinition": {
+      "label": "مراحل اجرا",
+      "description": "گام‌های فرایند اجرای پروژه از شنیدن تا تحویل برای خط زمانی صفحه اصلی و صفحه درباره ما",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "title",
+          "desc",
+          "image",
+          "sortOrder",
+          "published"
+        ]
+      },
+      "properties": {
+        "title": {
+          "type": "object",
+          "label": "عنوان مرحله",
+          "description": "عنوان دوزبانه مرحله با ساختار {en, fa}"
+        },
+        "desc": {
+          "type": "object",
+          "label": "توضیح مرحله",
+          "description": "توضیح کوتاه دوزبانه مرحله"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "تصویر مرحله",
+          "description": "کلید تصویر مرحله از joorchin/assets.json که با image() نمایش داده می‌شود"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش مرحله در خط زمانی؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا مرحله برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "exampleRecord": {
+        "title": {
+          "en": "Listening and concept",
+          "fa": "شنیدن و کانسپت"
+        },
+        "image": "intro-main",
+        "published": true
+      }
+    }
+  },
+  {
+    "name": "instagram_post",
+    "schemaDefinition": {
+      "label": "پست‌های اینستاگرام",
+      "description": "پست‌های گالری اینستاگرام استودیو برای بخش اینستاگرام صفحه اصلی",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "image",
+          "caption",
+          "url",
+          "sortOrder",
+          "published"
+        ]
+      },
+      "properties": {
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "تصویر پست",
+          "description": "کلید تصویر پست از joorchin/assets.json که با image() نمایش داده می‌شود"
+        },
+        "caption": {
+          "type": "object",
+          "label": "کپشن",
+          "description": "متن دوزبانه کپشن پست با ساختار {en, fa}"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "لینک پست",
+          "description": "نشانی مستقیم پست در اینستاگرام؛ اگر خالی باشد به صفحه اصلی اینستاگرام لینک می‌شود"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش پست در گالری؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا پست برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "image"
+      ],
+      "exampleRecord": {
+        "image": "project-villa",
+        "caption": {
+          "en": "Villa delivered — light, garden and calm.",
+          "fa": "ویلا تحویل شد — نور، باغ و آرامش."
+        },
+        "published": true
+      }
+    }
+  },
+  {
+    "name": "project_category",
+    "schemaDefinition": {
+      "label": "دسته‌بندی پروژه‌ها",
+      "description": "فیلترهای پورتفولیو مثل معماری، طراحی داخلی، مسکونی، تجاری، بازسازی و طراحی و اجرا",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "unique": true,
+          "label": "شناسه",
+          "description": "شناسه لاتین یکتا برای دسته"
+        },
+        "label": {
+          "type": "object",
+          "label": "عنوان دسته",
+          "description": "عنوان نمایشی فیلتر که باید با دسته یا برچسب پروژه‌ها یکسان باشد — متن دوزبانه با ساختار {en, fa}"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا این ردیف برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "slug",
+        "label"
+      ],
+      "exampleRecord": {
+        "slug": "architecture",
+        "label": {
+          "en": "Architecture",
+          "fa": "معماری"
+        },
+        "sortOrder": 1,
+        "published": true
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "slug",
+          "label",
+          "sortOrder",
+          "published"
+        ]
+      }
+    }
+  },
+  {
+    "name": "curtain_collection",
+    "schemaDefinition": {
+      "label": "مجموعه‌های پرده",
+      "description": "مجموعه‌ها و فیلترهای بوتیک پرده مثل حریر، مدرن، کلاسیک، بلک‌اوت و لینن طبیعی",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "unique": true,
+          "label": "شناسه",
+          "description": "شناسه لاتین یکتا برای مجموعه"
+        },
+        "label": {
+          "type": "object",
+          "label": "عنوان مجموعه",
+          "description": "عنوان نمایشی که باید با مجموعه یا برچسب پرده‌ها یکسان باشد — متن دوزبانه با ساختار {en, fa}"
+        },
+        "description": {
+          "type": "object",
+          "label": "توضیح مجموعه",
+          "description": "معرفی کوتاه مجموعه — متن دوزبانه با ساختار {en, fa}"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "تصویر مجموعه",
+          "description": "تصویر شاخص مجموعه؛ کلید تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا این ردیف برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "slug",
+        "label"
+      ],
+      "exampleRecord": {
+        "slug": "sheer",
+        "label": {
+          "en": "Sheer",
+          "fa": "حریر و شفاف"
+        },
+        "image": "curtain-sheer",
+        "sortOrder": 1,
+        "published": true
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "slug",
+          "label",
+          "description",
+          "image",
+          "sortOrder",
+          "published"
+        ]
+      }
+    }
+  },
+  {
+    "name": "fabric",
+    "schemaDefinition": {
+      "label": "پارچه‌ها و رنگ‌ها",
+      "description": "گالری پارچه و بافت بوتیک پرده با جنس، میزان عبور نور و تنوع رنگ",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "unique": true,
+          "label": "شناسه",
+          "description": "شناسه لاتین یکتا برای پارچه"
+        },
+        "name": {
+          "type": "object",
+          "label": "نام پارچه",
+          "description": "نام نمایشی پارچه — متن دوزبانه با ساختار {en, fa}"
+        },
+        "texture": {
+          "type": "object",
+          "label": "بافت و ویژگی",
+          "description": "توضیح کوتاه بافت، وزن و حس پارچه — متن دوزبانه با ساختار {en, fa}"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "تصویر نزدیک بافت",
+          "description": "عکس نزدیک از بافت پارچه؛ کلید تصویر از joorchin/assets.json یا نشانی کامل تصویر"
+        },
+        "colors": {
+          "type": "array",
+          "itemType": "object",
+          "label": "رنگ‌ها",
+          "description": "رنگ‌های موجود؛ آرایه‌ای از {en, fa, hex}"
+        },
+        "sortOrder": {
+          "type": "number",
+          "min": 0,
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش؛ عدد کوچک‌تر اول نمایش داده می‌شود"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا این ردیف برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "required": [
+        "slug",
+        "name"
+      ],
+      "exampleRecord": {
+        "slug": "velvet",
+        "name": {
+          "en": "Velvet",
+          "fa": "مخمل"
+        },
+        "image": "fabric-velvet",
+        "colors": [
+          {
+            "en": "Burgundy",
+            "fa": "زرشکی",
+            "hex": "#601D32"
+          }
+        ],
+        "published": true
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "slug",
+          "name",
+          "texture",
+          "image",
+          "colors",
+          "sortOrder",
+          "published"
+        ]
+      }
+    }
+  },
+  {
+    "name": "studio_settings",
+    "schemaDefinition": {
+      "label": "اطلاعات تماس استودیو",
+      "description": "اطلاعات تماس، نشانی، نقشه و لینک‌های شبکه اجتماعی استودیو؛ فقط ردیف منتشرشده اول استفاده می‌شود",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تلفن",
+          "description": "شماره تلفن عمومی استودیو برای تماس مستقیم"
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "شماره واتس‌اپ",
+          "description": "شماره واتس‌اپ با کد کشور و بدون صفر و علامت، مثل 98911…"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "ایمیل",
+          "description": "ایمیل عمومی استودیو (اختیاری)"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "لینک اینستاگرام",
+          "description": "نشانی صفحه رسمی اینستاگرام استودیو"
+        },
+        "address": {
+          "type": "object",
+          "label": "نشانی",
+          "description": "نشانی استودیو — متن دوزبانه با ساختار {en, fa}"
+        },
+        "addressConfirmed": {
+          "type": "boolean",
+          "default": false,
+          "label": "نشانی تأیید شده",
+          "description": "تا زمانی که خاموش است، کنار نشانی عبارت «در انتظار تأیید» نمایش داده می‌شود"
+        },
+        "hours": {
+          "type": "object",
+          "label": "ساعات کاری",
+          "description": "ساعات پاسخ‌گویی یا بازدید حضوری — متن دوزبانه با ساختار {en, fa}"
+        },
+        "mapLat": {
+          "type": "number",
+          "min": -90,
+          "max": 90,
+          "label": "عرض جغرافیایی",
+          "description": "عرض جغرافیایی نشانگر نقشه"
+        },
+        "mapLng": {
+          "type": "number",
+          "min": -180,
+          "max": 180,
+          "label": "طول جغرافیایی",
+          "description": "طول جغرافیایی نشانگر نقشه"
+        },
+        "published": {
+          "type": "boolean",
+          "default": false,
+          "label": "منتشر شده",
+          "description": "آیا این ردیف برای بازدیدکنندگان منتشر شده است؛ ردیف‌های منتشرنشده فقط برای مدیر دیده می‌شوند"
+        }
+      },
+      "exampleRecord": {
+        "phone": "+98 911 000 0000",
+        "whatsapp": "989110000000",
+        "instagramUrl": "https://www.instagram.com/danjeh.home.design/",
+        "address": {
+          "en": "Lahijan, Kamarbandi, corner of Golestan 17, Khaneh Danjeh Building",
+          "fa": "لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه"
+        },
+        "addressConfirmed": false,
+        "mapLat": 37.2072,
+        "mapLng": 50.0035,
+        "published": true
+      },
+      "publicRead": {
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "phone",
+          "whatsapp",
+          "email",
+          "instagramUrl",
+          "address",
+          "addressConfirmed",
+          "hours",
+          "mapLat",
+          "mapLng",
+          "published"
+        ]
+      }
     }
   }
 ]

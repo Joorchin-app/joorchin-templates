@@ -1,702 +1,703 @@
 /**
- * Danjeh Home content — the studio's catalog data for the architecture and
- * interior-design site. Image fields reference declared assets (see
- * joorchin/assets.json) through the image() helper; text is bilingual
- * ({en, fa}) so the i18n provider can render either language.
+ * Danjeh Home content — the built-in fallback catalog for the architecture,
+ * interior-design and curtain-boutique site.
  *
- * Note: project and fabric details below are sample content that shows the
- * portfolio structure; they are replaced with the studio's official assets
- * once received.
+ * When the template runs inside Joorchin and the studio has published rows in
+ * the editorial models (joorchin/models.json), pages render those rows instead
+ * (see src/site/content.js). This file keeps the site complete before that.
+ *
+ * IMPORTANT: every project, team profile and Instagram tile below is SAMPLE
+ * content (isSample: true) that demonstrates the structure. It is labelled as
+ * such on the site and must be replaced with the studio's authentic material.
+ * No completed projects, testimonials, awards, credentials or statistics are
+ * claimed here.
+ *
+ * Image fields are asset keys from joorchin/assets.json, resolved by image().
+ * Text fields are bilingual ({en, fa}); the site is Persian-first (RTL).
  */
 
-/** Bilingual label helper: pass {en, fa} or a plain string. */
+/** Bilingual label helper. */
 export const L = (en, fa) => ({ en, fa });
 
-export const INSTAGRAM_HANDLE = "danjeh.home.design";
-export const INSTAGRAM_URL = "https://www.instagram.com/danjeh.home.design/";
-export const WHATSAPP_NUMBER = "989000000000";
-export const PHONE_DISPLAY = "98 911 900 00 00";
-export const STUDIO_ADDRESS = {
-  fa: "لاهیجان، کمربندی، نبش گلستان ۱۷",
-  en: "Lahijan, Kamrbandi, corner of Golestan 17",
+/* ------------------------------------------------------------------ studio */
+
+/** Studio contact defaults (overridable by the studio_settings model). */
+export const STUDIO = {
+  phone: "+98 911 000 0000",
+  phoneIsSample: true,
+  whatsapp: "989110000000",
+  email: "",
+  instagramHandle: "danjeh.home.design",
+  instagramUrl: "https://www.instagram.com/danjeh.home.design/",
+  address: L(
+    "Lahijan, Kamarbandi, corner of Golestan 17, Khaneh Danjeh Building",
+    "لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه",
+  ),
+  addressConfirmed: false,
+  hours: L("Visits by appointment — please call ahead.", "بازدید حضوری با هماهنگی قبلی"),
+  // Approximate centre of Lahijan until the studio confirms its exact pin.
+  mapLat: 37.2072,
+  mapLng: 50.0035,
 };
+
+// Backwards-compatible named exports used across the site.
+export const INSTAGRAM_HANDLE = STUDIO.instagramHandle;
+export const INSTAGRAM_URL = STUDIO.instagramUrl;
+export const WHATSAPP_NUMBER = STUDIO.whatsapp;
+export const PHONE_DISPLAY = STUDIO.phone;
+export const STUDIO_ADDRESS = STUDIO.address;
+
+/* ------------------------------------------------------------------ filters */
+
 export const PROJECT_FILTERS = [
-  L("All projects", "همه پروژه‌ها"),
-  L("Architecture", "معماری"),
-  L("Interior design", "طراحی داخلی"),
-  L("Residential", "مسکونی"),
-  L("Commercial", "تجاری"),
-  L("Renovation", "بازسازی"),
-  L("Design & build", "طراحی و اجرا"),
-];
-export const CURTAIN_FILTERS = [
-  L("All collections", "همه مجموعه‌ها"),
-  L("Silk & sheer", "حریر و شفاف"),
-  L("Modern", "مدرن"),
-  L("Classic", "کلاسیک"),
-  L("Blackout", "بلک‌اوت"),
-  L("Natural linen", "لینن طبیعی"),
+  { slug: "all", label: L("All projects", "همه پروژه‌ها") },
+  { slug: "architecture", label: L("Architecture", "معماری") },
+  { slug: "interior", label: L("Interior design", "طراحی داخلی") },
+  { slug: "residential", label: L("Residential", "مسکونی") },
+  { slug: "commercial", label: L("Commercial", "تجاری") },
+  { slug: "renovation", label: L("Renovation", "بازسازی") },
+  { slug: "design-build", label: L("Design & build", "طراحی و اجرا") },
 ];
 
-/** Declared local image keys, resolved with the image() helper. */
-const img = {
-  hero: "hero",
-  introMain: "intro-main",
-  introSmall: "intro-small",
-  curtainHero: "curtain-hero",
-  fabricSatin: "fabric-satin",
-  fabricLinen: "fabric-linen",
-  fabricSilk: "fabric-silk",
-  fabricVelvet: "fabric-velvet",
-  projectVilla: "project-villa",
-  projectLiving: "project-living",
-  projectKitchen: "project-kitchen",
-  projectBedroom: "project-bedroom",
-  projectCafe: "project-cafe",
-  projectHouse: "project-house",
-  serviceArchitecture: "service-architecture",
-  serviceInterior: "service-interior",
-  serviceRenovation: "service-renovation",
-  serviceCurtain: "service-curtain",
-  team1: "team-1",
-  team2: "team-2",
-  team3: "team-3",
-  team4: "team-4",
+export const CURTAIN_FILTERS = [
+  { slug: "all", label: L("All collections", "همه مجموعه‌ها") },
+  { slug: "sheer", label: L("Sheer", "حریر و شفاف") },
+  { slug: "blackout", label: L("Blackout", "بلک‌اوت") },
+  { slug: "modern", label: L("Modern", "مدرن") },
+  { slug: "classic", label: L("Classic", "کلاسیک") },
+  { slug: "linen", label: L("Natural linen", "لینن طبیعی") },
+];
+
+const F = Object.fromEntries(PROJECT_FILTERS.map((f) => [f.slug, f.label]));
+const C = Object.fromEntries(CURTAIN_FILTERS.map((f) => [f.slug, f.label]));
+
+/* ------------------------------------------------------------------ projects */
+
+const STATUS = {
+  done: L("Completed (sample)", "تکمیل‌شده (نمونه)"),
+  building: L("Under construction (sample)", "در حال اجرا (نمونه)"),
+  design: L("In design (sample)", "در مرحله طراحی (نمونه)"),
 };
 
-/** Featured portfolio projects. */
+const progress = (pcts) =>
+  [
+    L("Consultation & brief", "مشاوره و شناخت نیازها"),
+    L("Concept design", "طراحی مفهومی"),
+    L("3D design", "طراحی سه‌بعدی"),
+    L("Material selection", "انتخاب متریال"),
+    L("Execution & supervision", "اجرا و نظارت"),
+    L("Handover", "تحویل پروژه"),
+  ].map((label, i) => ({ label, pct: pcts[i] ?? 0 }));
+
+const specs = (area, type, scope) => [
+  { label: L("Approximate area", "متراژ تقریبی"), value: area },
+  { label: L("Location", "موقعیت"), value: L("Lahijan, Gilan", "لاهیجان، گیلان") },
+  { label: L("Project type", "نوع پروژه"), value: type },
+  { label: L("Scope", "دامنه خدمات"), value: scope },
+];
+
 export const PROJECTS = [
   {
     id: "villa-hayat",
-    title: { en: "Hayat Villa", fa: "ویلا حیات" },
-    category: L("Architecture", "معماری"),
-    tags: [L("Residential", "مسکونی"), L("Design & build", "طراحی و اجرا")],
-    location: { en: "Lahijan, Gilan", fa: "لاهیجان، گیلان" },
-    status: { en: "Delivered 2024", fa: "تحویل ۱۳۰۳" },
-    year: "1403",
-    area: { en: "420 m²", fa: "۴۲۰ متر مربع" },
+    title: L("Courtyard Villa", "ویلای حیاط مرکزی"),
+    category: F.architecture,
+    tags: [F.residential, F["design-build"]],
+    location: L("Lahijan, Gilan", "لاهیجان، گیلان"),
+    status: STATUS.done,
+    area: L("about 420 m²", "حدود ۴۲۰ متر مربع"),
     areaValue: 420,
-    image: img.projectVilla,
-    gallery: [img.projectVilla, img.projectHouse, img.introMain],
-    before: { en: "Before renovation", fa: "قبل از بازسازی" },
-    after: { en: "After", fa: "بعد از" },
-    overview: {
-      en: "A family villa around an inner courtyard: light, privacy and the green of Gilan meet in one composition, with the living hall opening onto the garden.",
-      fa: "ویلای خانوادگی با حیاط میانی: نور، حریم و طراوت گیلان در یک ترکیب به هم می‌رسند و سالون در روی باغ باز می‌شود.",
-    },
-    concept: {
-      en: "The design connects the villa's rooms around a central courtyard so every room gets cross-ventilation and natural light; wood and cream tones keep the architecture calm.",
-      fa: "طراحیห้องพัก‌های ویلایรอบ حیاط میانی را به هم متصل می‌کند تا هر فضا، تهویه و نور طبیعی داشته باشد؛ چوب و رنگ‌های کرم، معماری را آرام نگه می‌دارند.",
-    },
-    specs: [
-      { label: { en: "Area", fa: "متراژ" }, value: { en: "420 m²", fa: "۴۲۰ متر مربع" } },
-      { label: { en: "Year", fa: "سال اجرا" }, value: { en: "1403", fa: "۱۴۰۳" } },
-      { label: { en: "Location", fa: "موقعیت" }, value: { en: "Lahijan", fa: "لاهیجان" } },
-      { label: { en: "Category", fa: "دسته" }, value: { en: "Architecture & build", fa: "معماری و اجرا" } },
-    ],
+    image: "project-villa",
+    heroImage: "project-villa",
+    gallery: ["project-villa", "project-house", "intro-main", "hero"],
+    drawings: ["drawing-plan", "sketch-concept"],
+    moodboard: ["moodboard"],
+    renders: ["render-3d"],
+    beforeImage: "construction",
+    afterImage: "project-villa",
+    overview: L(
+      "A family villa organised around a central courtyard, where daylight, privacy and the greenery of Gilan meet. The living spaces open towards the garden while the private rooms keep their distance.",
+      "ویلایی خانوادگی که حول یک حیاط مرکزی شکل گرفته است؛ جایی که نور روز، حریم خصوصی و سرسبزی گیلان به هم می‌رسند. فضاهای نشیمن رو به باغ گشوده می‌شوند و اتاق‌های خصوصی فاصله آرام خود را حفظ می‌کنند.",
+    ),
+    concept: L(
+      "The courtyard is the heart of the plan: every room borrows light and cross-ventilation from it, answering the humid climate of the north. Warm timber, travertine and cream plaster keep the architecture calm and timeless.",
+      "حیاط، قلب پلان است؛ هر فضا نور و کوران هوا را از آن وام می‌گیرد تا پاسخی به اقلیم مرطوب شمال باشد. چوب گرم، سنگ تراورتن و گچ کرم، معماری را آرام و ماندگار نگه می‌دارند.",
+    ),
+    specs: specs(L("about 420 m²", "حدود ۴۲۰ متر مربع"), L("Residential villa", "ویلای مسکونی"), L("Architecture, interior, execution", "معماری، داخلی و اجرا")),
     materials: [
-      { name: { en: "Engineered wood panels", fa: "پانل‌های چوب کارگذاری" } },
-      { name: { en: "Travertine stone", fa: "سنگ تراورتن" } },
-      { name: { en: "Warm ceramic floor", fa: "سرامیک رومی گرم" } },
-      { name: { en: "Cream plaster and varnish", fa: "پلاستر کرم و ورنيش" } },
+      { name: L("Travertine stone", "سنگ تراورتن") },
+      { name: L("Oak timber", "چوب بلوط") },
+      { name: L("Cream lime plaster", "گچ آهکی کرم") },
+      { name: L("Linen sheers", "حریر لینن") },
     ],
-    progress: [
-      { label: { en: "Concept & drawings", fa: "کانسپت و نقشه‌ها" }, pct: 100 },
-      { label: { en: "Architectural execution", fa: "اجرای معماری" }, pct: 100 },
-      { label: { en: "Interior design", fa: "طراحی داخلی" }, pct: 100 },
-      { label: { en: "Delivered", fa: "تحویل نهایی" }, pct: 100 },
-    ],
+    progress: progress([100, 100, 100, 100, 100, 100]),
     featured: true,
+    isSample: true,
   },
   {
     id: "interior-aram",
-    title: { en: "Aram Interior", fa: "طراحی داخلی آرامش" },
-    category: L("Interior design", "طراحی داخلی"),
-    tags: [L("Residential", "مسکونی"), L("Interior design", "طراحی داخلی")],
-    location: { en: "Lahijan, Gilan", fa: "لاهیجان، گیلان" },
-    status: { en: "Delivered 2024", fa: "تحویل ۱۳۰۳" },
-    year: "1403",
+    title: L("Calm Apartment", "آپارتمان آرامش"),
+    category: F.interior,
+    tags: [F.residential],
+    location: L("Lahijan, Gilan", "لاهیجان، گیلان"),
+    status: STATUS.done,
+    area: L("about 180 m²", "حدود ۱۸۰ متر مربع"),
     areaValue: 180,
-    image: img.projectLiving,
-    gallery: [img.projectLiving, img.introMain, img.projectBedroom],
-    before: { en: "Before", fa: "قبل از" },
-    after: { en: "After", fa: "بعد از" },
-    overview: {
-      en: "A calm apartment interior where cream, wood and warm light turn a shared living room into a quiet, private living scene.",
-      fa: "طراحی داخلی آپارتمان آرام، جایی که کرم، چوب و نور گرم، سالن را به یک صحنه زندگی آرام و خصوصی تبدیل می‌کنند.",
-    },
-    concept: {
-      en: "The interior uses a warm, quiet palette with hidden storage, so life and clutter stay out of each other's way.",
-      fa: "طراحی داخلی از پالت گرم و آرام با ذخیره‌سازی مخفی استفاده می‌کند، تا زندگی و وسایل بر هم نشینند.",
-    },
-    specs: [
-      { label: { en: "Area", fa: "متراژ" }, value: { en: "180 m²", fa: "۱۸۰ متر مربع" } },
-      { label: { en: "Year", fa: "سال اجرا" }, value: { en: "1403", fa: "۱۴۰۳" } },
-      { label: { en: "Location", fa: "موقعیت" }, value: { en: "Lahijan", fa: "لاهیجان" } },
-      { label: { en: "Category", fa: "دسته" }, value: { en: "Interior design", fa: "طراحی داخلی" } },
-    ],
+    image: "project-living",
+    heroImage: "project-living",
+    gallery: ["project-living", "project-bedroom", "intro-main"],
+    drawings: ["drawing-plan"],
+    moodboard: ["moodboard"],
+    renders: ["render-3d"],
+    beforeImage: "before-room",
+    afterImage: "project-living",
+    overview: L(
+      "The interior of a family apartment where cream tones, timber and warm light turn the living room into a quiet, private stage for everyday life.",
+      "طراحی داخلی یک آپارتمان خانوادگی که در آن رنگ‌های کرم، چوب و نور گرم، نشیمن را به صحنه‌ای آرام و خصوصی برای زندگی روزمره تبدیل می‌کنند.",
+    ),
+    concept: L(
+      "A restrained palette and concealed storage keep the rooms uncluttered, so furniture, light and texture can speak for themselves.",
+      "پالت رنگی محدود و فضاهای ذخیره‌سازی پنهان، اتاق‌ها را خلوت نگه می‌دارند تا مبلمان، نور و بافت‌ها خودشان سخن بگویند.",
+    ),
+    specs: specs(L("about 180 m²", "حدود ۱۸۰ متر مربع"), L("Apartment", "آپارتمان"), L("Interior design & execution", "طراحی و اجرای داخلی")),
     materials: [
-      { name: { en: "Cream wall covering", fa: "پوشش دیوار کرم" } },
-      { name: { en: "Walnut wood", fa: "چوب برزیلی" } },
-      { name: { en: "Warm fabric sofa", fa: "مبل پارچه‌ای گرم" } },
-      { name: { en: "Wool rug", fa: "کنسول و فرش پشمی" } },
+      { name: L("Walnut veneer", "روکش چوب گردو") },
+      { name: L("Bouclé upholstery", "پارچه بوکله") },
+      { name: L("Wool rug", "فرش پشمی") },
+      { name: L("Burgundy velvet accents", "جزئیات مخمل زرشکی") },
     ],
-    progress: [
-      { label: { en: "Concept & drawings", fa: "کانسپت و نقشه‌ها" }, pct: 100 },
-      { label: { en: "Interior design", fa: "طراحی داخلی" }, pct: 100 },
-      { label: { en: "Delivered", fa: "تحویل نهایی" }, pct: 100 },
-    ],
+    progress: progress([100, 100, 100, 100, 100, 100]),
     featured: true,
+    isSample: true,
   },
   {
     id: "cafe-sabz",
-    title: { en: "Sabz Cafe", fa: "کافه سبز" },
-    category: L("Commercial", "تجاری"),
-    tags: [L("Commercial", "تجاری"), L("Interior design", "طراحی داخلی")],
-    location: { en: "Lahijan, Gilan", fa: "لاهیجان، گیلان" },
-    status: { en: "Delivered 2023", fa: "تحویل ۱۳۰۲" },
-    year: "1402",
+    title: L("Garden Café", "کافه باغ"),
+    category: F.commercial,
+    tags: [F.interior, F["design-build"]],
+    location: L("Lahijan, Gilan", "لاهیجان، گیلان"),
+    status: STATUS.done,
+    area: L("about 220 m²", "حدود ۲۲۰ متر مربع"),
     areaValue: 220,
-    image: img.projectCafe,
-    gallery: [img.projectCafe, img.projectHouse, img.projectLiving],
-    before: { en: "Before", fa: "قبل از" },
-    after: { en: "After", fa: "بعد از" },
-    overview: {
-      en: "A commercial cafe whose interior balances greenery, natural light and quiet social zones for a space people stay in.",
-      fa: "کافه‌ای تجاری که طراحی داخلی، گیاه، نور طبیعی وZoneهای اجتماعی آرام را متعادل می‌کند، جایی که آدم‌ها در آن بمانند.",
-    },
-    concept: {
-      en: "A light palette, green wall and wooden screens keep the space warm and lively, with a window bar that faces the street.",
-      fa: "پالت روشن، دیوار سبز و سپرهای چوبی، فضا را گرم و زنده نگه می‌دارند، با یک دکه که رو به خیابان است.",
-    },
-    specs: [
-      { label: { en: "Area", fa: "متراژ" }, value: { en: "220 m²", fa: "۲۲۰ متر مربع" } },
-      { label: { en: "Year", fa: "سال اجرا" }, value: { en: "1402", fa: "۱۴۰۲" } },
-      { label: { en: "Location", fa: "موقعیت" }, value: { en: "Lahijan", fa: "لاهیجان" } },
-      { label: { en: "Category", fa: "دسته" }, value: { en: "Commercial", fa: "تجاری" } },
-    ],
+    image: "project-cafe",
+    heroImage: "project-cafe",
+    gallery: ["project-cafe", "project-house", "project-living"],
+    drawings: ["drawing-plan", "sketch-concept"],
+    moodboard: ["moodboard"],
+    renders: ["render-3d"],
+    beforeImage: "before-room",
+    afterImage: "project-cafe",
+    overview: L(
+      "A café interior that balances planting, daylight and quiet seating zones — a commercial space designed for people to stay.",
+      "طراحی داخلی کافه‌ای که گیاه، نور روز و فضاهای نشستن آرام را در تعادل قرار می‌دهد؛ فضایی تجاری که برای ماندن طراحی شده است.",
+    ),
+    concept: L(
+      "A light palette, a planted wall and slatted timber screens keep the room warm and lively, with a window counter facing the street.",
+      "پالت روشن، دیوار سبز و جداکننده‌های چوبی، فضا را گرم و زنده نگه می‌دارند و پیشخوانی کنار پنجره، کافه را با خیابان پیوند می‌دهد.",
+    ),
+    specs: specs(L("about 220 m²", "حدود ۲۲۰ متر مربع"), L("Commercial — café", "تجاری — کافه"), L("Design & build", "طراحی و اجرا")),
     materials: [
-      { name: { en: "Light ceramic tile", fa: "سرامیک روشن" } },
-      { name: { en: "Green wall", fa: "دیوار سبز" } },
-      { name: { en: "Oak wood screens", fa: "سپرهای چوب بلوط" } },
-      { name: { en: "Warm lighting", fa: "نور گرم" } },
+      { name: L("Light ceramic tile", "کاشی روشن") },
+      { name: L("Planted wall", "دیوار سبز") },
+      { name: L("Oak slat screens", "جداکننده چوب بلوط") },
+      { name: L("Warm lighting", "نورپردازی گرم") },
     ],
-    progress: [
-      { label: { en: "Concept & drawings", fa: "کانسپت و نقشه‌ها" }, pct: 100 },
-      { label: { en: "Interior design", fa: "طراحی داخلی" }, pct: 100 },
-      { label: { en: "Delivered", fa: "تحویل نهایی" }, pct: 100 },
-    ],
-    featured: false,
+    progress: progress([100, 100, 100, 100, 100, 100]),
+    featured: true,
+    isSample: true,
   },
   {
     id: "kitchen-marble",
-    title: { en: "Marble Kitchen", fa: "آشپزخانه 玛格丽特" },
-    category: L("Renovation", "بازسازی"),
-    tags: [L("Renovation", "بازسازی"), L("Interior design", "طراحی داخلی")],
-    location: { en: "Lahijan, Gilan", fa: "لاهیجان، گیلان" },
-    status: { en: "In progress", fa: "در حال اجرا" },
-    year: "1403",
+    title: L("Stone Kitchen", "آشپزخانه سنگی"),
+    category: F.renovation,
+    tags: [F.residential, F.interior],
+    location: L("Lahijan, Gilan", "لاهیجان، گیلان"),
+    status: STATUS.building,
+    area: L("about 65 m²", "حدود ۶۵ متر مربع"),
     areaValue: 65,
-    image: img.projectKitchen,
-    gallery: [img.projectKitchen, img.projectLiving, img.projectBedroom],
-    before: { en: "Before", fa: "قبل از" },
-    after: { en: "After", fa: "بعد از" },
-    overview: {
-      en: "A kitchen renovation that turns a dark, closed room into a bright, functional space with marble and wood in one quiet composition.",
-      fa: "بازسازی آشپزخانه، جایی که یک فضا تاریک و بسته به یک فضای روشن و کاربردی با سنگ مارمر و چوب در یک ترکیب آرام تبدیل می‌شود.",
-    },
-    concept: {
-      en: "Dark marble island, wood cabinets and warm lighting make the kitchen a place where cooking and family life share the same scene.",
-      fa: "جزره سنگ مارمر تیره، کابینت‌های چوبی و نور گرم، آشپزخانه را جایی تبدیل می‌کنند که آشپزی و زندگی خانوادگی یک صحنه را شریک شوند.",
-    },
-    specs: [
-      { label: { en: "Area", fa: "متراژ" }, value: { en: "65 m²", fa: "۶۵ متر مربع" } },
-      { label: { en: "Year", fa: "سال اجرا" }, value: { en: "1403", fa: "۱۴۰۳" } },
-      { label: { en: "Location", fa: "موقعیت" }, value: { en: "Lahijan", fa: "لاهیجان" } },
-      { label: { en: "Category", fa: "دسته" }, value: { en: "Renovation", fa: "بازسازی" } },
-    ],
+    image: "project-kitchen",
+    heroImage: "project-kitchen",
+    gallery: ["project-kitchen", "project-living"],
+    drawings: ["drawing-plan"],
+    moodboard: ["moodboard"],
+    renders: ["render-3d"],
+    beforeImage: "before-room",
+    afterImage: "project-kitchen",
+    overview: L(
+      "Renovating a dark, closed kitchen into a bright and practical space where stone and timber sit together in one quiet composition.",
+      "بازسازی آشپزخانه‌ای تاریک و بسته و تبدیل آن به فضایی روشن و کاربردی که در آن سنگ و چوب در ترکیبی آرام کنار هم قرار می‌گیرند.",
+    ),
+    concept: L(
+      "A stone island, timber cabinetry and layered lighting make the kitchen a place where cooking and family life share the same scene.",
+      "جزیره سنگی، کابینت چوبی و نورپردازی لایه‌لایه، آشپزخانه را به جایی تبدیل می‌کنند که آشپزی و زندگی خانوادگی در یک صحنه جریان دارند.",
+    ),
+    specs: specs(L("about 65 m²", "حدود ۶۵ متر مربع"), L("Kitchen renovation", "بازسازی آشپزخانه"), L("Renovation & supervision", "بازسازی و نظارت")),
     materials: [
-      { name: { en: "Black marble", fa: "مارمر تیره" } },
-      { name: { en: "Walnut wood", fa: "چوب برزیلی" } },
-      { name: { en: "Soft laminate", fa: "لامینیت ملایم" } },
-      { name: { en: "Warm task lighting", fa: "نور گرم کاري" } },
+      { name: L("Honed stone worktop", "صفحه سنگ مات") },
+      { name: L("Oak cabinetry", "کابینت چوب بلوط") },
+      { name: L("Brushed brass fittings", "یراق برنجی مات") },
     ],
-    progress: [
-      { label: { en: "Concept & drawings", fa: "کانسپت و نقشه‌ها" }, pct: 100 },
-      { label: { en: "Execution", fa: "اجرای کابینت‌ها" }, pct: 70 },
-      { label: { en: "Delivered", fa: "تحویل نهایی" }, pct: 0 },
-    ],
-    featured: true,
+    progress: progress([100, 100, 100, 100, 60, 0]),
+    featured: false,
+    isSample: true,
   },
   {
     id: "bedroom-aramesh",
-    title: { en: "Aramesh Bedroom", fa: "اتاق آرامش" },
-    category: L("Interior design", "طراحی داخلی"),
-    tags: [L("Residential", "مسکونی"), L("Interior design", "طراحی داخلی")],
-    location: { en: "Lahijan, Gilan", fa: "لاهیجان، گیلان" },
-    status: { en: "Delivered 2024", fa: "تحویل ۱۳۰۳" },
-    year: "1403",
+    title: L("Quiet Bedroom Suite", "سوئیت خواب آرام"),
+    category: F.interior,
+    tags: [F.residential, F.renovation],
+    location: L("Lahijan, Gilan", "لاهیجان، گیلان"),
+    status: STATUS.done,
+    area: L("about 40 m²", "حدود ۴۰ متر مربع"),
     areaValue: 40,
-    image: img.projectBedroom,
-    gallery: [img.projectBedroom, img.projectLiving, img.introMain],
-    before: { en: "Before", fa: "قبل از" },
-    after: { en: "After", fa: "بعد از" },
-    overview: {
-      en: "A serene bedroom with a warm, calm palette, soft lighting and a bed that becomes the center of rest.",
-      fa: "اتاقی آرام با پالت گرم و آرام، نور ملایم و یک تخت که می‌شود مرکز استراحت.",
-    },
-    concept: {
-      en: "Soft fabrics, warm wood and layered curtains shape the evening light into a quiet, restful room.",
-      fa: "پارچه‌های ملایم، چوب گرم و پرده‌های لایه‌لایه، نور شب را به یک فضایی آرام و استواری شکل می‌دهند.",
-    },
-    specs: [
-      { label: { en: "Area", fa: "متراژ" }, value: { en: "40 m²", fa: "۴۰ متر مربع" } },
-      { label: { en: "Year", fa: "سال اجرا" }, value: { en: "1403", fa: "۱۴۰۳" } },
-      { label: { en: "Location", fa: "موقعیت" }, value: { en: "Lahijan", fa: "لاهیجان" } },
-      { label: { en: "Category", fa: "دسته" }, value: { en: "Interior design", fa: "طراحی داخلی" } },
-    ],
+    image: "project-bedroom",
+    heroImage: "project-bedroom",
+    gallery: ["project-bedroom", "curtain-hero", "curtain-sheer"],
+    drawings: ["drawing-plan"],
+    moodboard: ["moodboard"],
+    renders: ["render-3d"],
+    beforeImage: "before-room",
+    afterImage: "project-bedroom",
+    overview: L(
+      "A master bedroom reworked around rest: soft textiles, filtered daylight and bespoke curtains from the Danjeh Home boutique.",
+      "اتاق خواب اصلی که حول مفهوم آسایش بازطراحی شده است: منسوجات نرم، نور روز فیلترشده و پرده‌های سفارشی بوتیک دانژه هوم.",
+    ),
+    concept: L(
+      "Layered sheer and blackout curtains let the room move from bright morning to complete darkness, while timber and linen keep it warm.",
+      "ترکیب پرده حریر و بلک‌اوت به اتاق اجازه می‌دهد از نور صبحگاهی تا تاریکی کامل تغییر کند و چوب و لینن، گرمای فضا را حفظ می‌کنند.",
+    ),
+    specs: specs(L("about 40 m²", "حدود ۴۰ متر مربع"), L("Bedroom suite", "سوئیت خواب"), L("Interior & curtains", "طراحی داخلی و پرده")),
     materials: [
-      { name: { en: "Soft fabric headboard", fa: "سر تخت پارچه‌ای ملایم" } },
-      { name: { en: "Warm wood floor", fa: " کف چوب گرم" } },
-      { name: { en: "Blackout curtain", fa: "پرده بلک‌اوت" } },
-      { name: { en: "Warm bedside lighting", fa: "نور گرم کنار تخت" } },
+      { name: L("Linen bedding", "منسوجات لینن") },
+      { name: L("Sheer + blackout curtain layers", "پرده دولایه حریر و بلک‌اوت") },
+      { name: L("Upholstered headboard", "تاج تخت پارچه‌ای") },
     ],
-    progress: [
-      { label: { en: "Concept & drawings", fa: "کانسپت و نقشه‌ها" }, pct: 100 },
-      { label: { en: "Interior design", fa: "طراحی داخلی" }, pct: 100 },
-      { label: { en: "Delivered", fa: "تحویل نهایی" }, pct: 100 },
-    ],
+    progress: progress([100, 100, 100, 100, 100, 100]),
     featured: false,
+    isSample: true,
   },
   {
     id: "house-hayat",
-    title: { en: "Hayat House", fa: "خانه حیات" },
-    category: L("Architecture", "معماری"),
-    tags: [L("Residential", "مسکونی"), L("Design & build", "طراحی و اجرا")],
-    location: { en: "Lahijan, Gilan", fa: "لاهیجان، گیلان" },
-    status: { en: "Design in progress", fa: "طراحی در حال انجام" },
-    year: "1403",
+    title: L("Forest Edge House", "خانه لبه جنگل"),
+    category: F.architecture,
+    tags: [F.residential, F["design-build"]],
+    location: L("Around Lahijan, Gilan", "حوالی لاهیجان، گیلان"),
+    status: STATUS.design,
+    area: L("about 300 m²", "حدود ۳۰۰ متر مربع"),
     areaValue: 300,
-    image: img.projectHouse,
-    gallery: [img.projectHouse, img.projectVilla, img.introMain],
-    before: { en: "Before", fa: "قبل از" },
-    after: { en: "After", fa: "بعد از" },
-    overview: {
-      en: "A compact family house with a warm roofline, a front garden and a living court, designed for a quiet life in the green of Lahijan.",
-      fa: "خانه‌ای خانوادگی کوچک با سقف گرم، باغหน้า و حیاط زندگی، طراحی شده برای یک زندگی آرام در طراوت لاهیجان.",
-    },
-    concept: {
-      en: "The plan keeps the private rooms at the back and the living spaces open to the garden, with a roof that frames the evening light.",
-      fa: "نقشه،ห้องพัก‌های خصوصی را در عقب نگه می‌دارد و فضاهای زندگی را روی باغ باز می‌کند، با سقف که نور شب را قاب می‌کند.",
-    },
-    specs: [
-      { label: { en: "Area", fa: "متراژ" }, value: { en: "300 m²", fa: "۳۰۰ متر مربع" } },
-      { label: { en: "Year", fa: "سال اجرا" }, value: { en: "1403", fa: "۱۴۰۳" } },
-      { label: { en: "Location", fa: "موقعیت" }, value: { en: "Lahijan", fa: "لاهیجان" } },
-      { label: { en: "Category", fa: "دسته" }, value: { en: "Architecture & build", fa: "معماری و اجرا" } },
-    ],
+    image: "project-house",
+    heroImage: "project-house",
+    gallery: ["project-house", "sketch-concept", "render-3d"],
+    drawings: ["sketch-concept", "drawing-plan"],
+    moodboard: ["moodboard"],
+    renders: ["render-3d"],
+    beforeImage: "construction",
+    afterImage: "project-house",
+    overview: L(
+      "A house at the edge of the forest, designed to frame the trees and the changing light of the seasons.",
+      "خانه‌ای در لبه جنگل که برای قاب گرفتن درختان و نور متغیر فصل‌ها طراحی شده است.",
+    ),
+    concept: L(
+      "Deep roof overhangs protect the facade from rain, while tall openings bring the forest inside. The project is currently in the design phase.",
+      "پیش‌آمدگی عمیق بام، نما را از باران محافظت می‌کند و بازشوهای بلند، جنگل را به درون خانه می‌آورند. این پروژه در مرحله طراحی است.",
+    ),
+    specs: specs(L("about 300 m²", "حدود ۳۰۰ متر مربع"), L("Residential house", "خانه مسکونی"), L("Architecture & design-build", "معماری و طراحی و اجرا")),
     materials: [
-      { name: { en: "Stone and brick facade", fa: "نما سنگ و بلوک" } },
-      { name: { en: "Engineered wood", fa: "چوب کارگذاری" } },
-      { name: { en: "Travertine floor", fa: "کف تراورتن" } },
-      { name: { en: "Warm plaster", fa: "پلاستر گرم" } },
+      { name: L("Exposed concrete", "بتن نمایان") },
+      { name: L("Charred timber cladding", "نمای چوب سوخته") },
+      { name: L("Slim steel window frames", "قاب پنجره فلزی باریک") },
     ],
-    progress: [
-      { label: { en: "Concept & drawings", fa: "کانسپت و نقشه‌ها" }, pct: 60 },
-      { label: { en: "Architectural execution", fa: "اجرای معماری" }, pct: 10 },
-      { label: { en: "Interior design", fa: "طراحی داخلی" }, pct: 0 },
-      { label: { en: "Delivered", fa: "تحویل نهایی" }, pct: 0 },
-    ],
+    progress: progress([100, 100, 70, 20, 0, 0]),
     featured: true,
+    isSample: true,
   },
 ];
 
-/** The bespoke curtain collection. */
+/* ------------------------------------------------------------------ curtains */
+
+const hex = (en, fa, h) => ({ en, fa, hex: h });
+
 export const CURTAINS = [
   {
-    id: "silk-sheer",
-    name: { en: "Silk Sheer", fa: "حریر شفاف" },
-    collection: L("Silk & sheer", "حریر و شفاف"),
-    style: L("Light & modern", "روشن و مدرن"),
-    fabric: { en: "Silk sheer", fa: "حریر شفاف" },
-    opacity: { en: "Light-filtering", fa: "قابل رویت نور" },
-    opacityPct: 70,
-    image: img.fabricSilk,
-    gallery: [img.fabricSilk, img.fabricLinen, img.curtainHero],
-    description: {
-      en: "A translucent silk that spreads the light like morning mist, ideal for living rooms that want softness without losing light.",
-      fa: "حریر شفاف که نور را انگار مه صبح می‌پاشد، مناسب سالن‌هایی که لطافت می‌خواهند، اما نور را از دست نمی‌دهند.",
-    },
-    colors: [
-      { en: "White", fa: "سفید" },
-      { en: "Beige", fa: "سفید مایل به کرم" },
-      { en: "Soft gray", fa: "سفید مایل به خاکستری" },
-    ],
-    features: [
-      { en: "Soft, spreads the light", fa: "لطیف و پخش‌کننده نور" },
-      { en: "Machine washable", fa: "قابل شست‌شو در لباسشویی" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "voile-ivory",
+    name: L("Ivory Voile", "حریر عاجی"),
+    collection: C.sheer,
+    tags: [C.sheer, C.modern],
+    style: L("Modern", "مدرن"),
+    fabric: L("Fine voile", "حریر وال"),
+    opacity: L("Sheer — softly diffuses daylight", "شفاف — نور روز را نرم پخش می‌کند"),
+    opacityPct: 15,
+    image: "curtain-sheer",
+    gallery: ["curtain-sheer", "fabric-silk", "curtain-hero"],
+    description: L(
+      "A weightless ivory voile that softens daylight without hiding the view — the quiet first layer of every window.",
+      "حریری سبک به رنگ عاجی که نور روز را بدون پنهان کردن منظره نرم می‌کند؛ نخستین لایه آرام هر پنجره.",
+    ),
+    colors: [hex("Ivory", "عاجی", "#F4EFE6"), hex("Warm white", "سفید گرم", "#FAF9F6"), hex("Sand", "شنی", "#D0C2B4")],
+    features: [L("Floor-to-ceiling drop", "ارتفاع کف تا سقف"), L("Wave or pinch pleat", "چین موجی یا چین دوبل"), L("Pairs with blackout", "قابل ترکیب با بلک‌اوت")],
+    isSample: true,
   },
   {
-    id: "satin-beige",
-    name: { en: "Beige Satin", fa: "ساتن بادی" },
-    collection: L("Modern", "مدرن"),
-    style: L("Modern & clean", "مدرن و شیک"),
-    fabric: { en: "Satin", fa: "ساتن" },
-    opacity: { en: "Light-filtering", fa: "روشن‌ده" },
-    opacityPct: 60,
-    image: img.fabricSatin,
-    gallery: [img.fabricSatin, img.fabricSilk, img.curtainHero],
-    description: {
-      en: "A warm beige satin with a smooth sheen, a quiet modern presence that works for living rooms and bedrooms alike.",
-      fa: "ساتن بادی گرم با درخشش صاف، حضوری مدرن و آرام که هم برای سالن و هم برای اتاقนอน می‌آید.",
-    },
-    colors: [
-      { en: "Beige", fa: "بادی" },
-      { en: "Ivory", fa: "عاج" },
-      { en: "Gray", fa: "خاکستری" },
-    ],
-    features: [
-      { en: "Smooth sheen", fa: "درخشش صاف" },
-      { en: "Holds its drape", fa: "保持良好的 افتادگی" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "velvet-burgundy",
+    name: L("Burgundy Velvet", "مخمل زرشکی"),
+    collection: C.blackout,
+    tags: [C.blackout, C.classic],
+    style: L("Classic", "کلاسیک"),
+    fabric: L("Heavy velvet with blackout lining", "مخمل سنگین با آستر بلک‌اوت"),
+    opacity: L("Blackout — blocks almost all light", "بلک‌اوت — تقریباً تمام نور را مسدود می‌کند"),
+    opacityPct: 98,
+    image: "curtain-blackout",
+    gallery: ["curtain-blackout", "fabric-velvet", "curtain-hero"],
+    description: L(
+      "Deep burgundy velvet with generous folds and a full blackout lining — warmth, acoustic softness and complete darkness.",
+      "مخمل زرشکی عمیق با چین‌های پرحجم و آستر کامل بلک‌اوت؛ گرما، نرمی صوتی و تاریکی کامل.",
+    ),
+    colors: [hex("Burgundy", "زرشکی", "#601D32"), hex("Charcoal", "زغالی", "#242424"), hex("Nude cream", "کرم نود", "#E6D5C3")],
+    features: [L("Full blackout lining", "آستر کامل بلک‌اوت"), L("Thermal & acoustic", "عایق حرارتی و صوتی"), L("Motorised track option", "امکان ریل برقی")],
+    isSample: true,
   },
   {
     id: "linen-natural",
-    name: { en: "Natural Linen", fa: "لینن طبیعی" },
-    collection: L("Natural linen", "لینن طبیعی"),
-    style: L("Classic & natural", "کلاسیک و طبیعی"),
-    fabric: { en: "Natural linen", fa: "لینن طبیعی" },
-    opacity: { en: "Semi-filtering", fa: "نیمه روشن‌ده" },
+    name: L("Natural Linen", "لینن طبیعی"),
+    collection: C.linen,
+    tags: [C.linen, C.modern],
+    style: L("Modern", "مدرن"),
+    fabric: L("Washed linen blend", "لینن شسته ترکیبی"),
+    opacity: L("Light-filtering", "نیمه‌شفاف"),
     opacityPct: 55,
-    image: img.fabricLinen,
-    gallery: [img.fabricLinen, img.fabricSatin, img.curtainHero],
-    description: {
-      en: "An honest linen with a natural weave, giving a calm, earthy texture that ages beautifully in sunlit rooms.",
-      fa: "لینن صریح با بافت طبیعی، طراوت آرام و زمینی که در فضاهای آفتابی زیبا سالخوردگی می‌کند.",
-    },
-    colors: [
-      { en: "Natural", fa: "طبیعی" },
-      { en: "Cream", fa: "کرم" },
-      { en: "Taupe", fa: "خاکستری مایل" },
-    ],
-    features: [
-      { en: "Natural texture", fa: "بافت طبیعی" },
-      { en: "Breathable fabric", fa: "پارچه تنفس‌پذیر" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    image: "fabric-linen",
+    gallery: ["fabric-linen", "curtain-hero", "project-living"],
+    description: L(
+      "A relaxed, washed linen with a natural slub — honest texture for calm living rooms and bedrooms.",
+      "لینن شسته با بافت طبیعی و نامنظم؛ بافتی صادق برای نشیمن‌ها و اتاق‌خواب‌های آرام.",
+    ),
+    colors: [hex("Flax", "کتانی", "#D9CBB6"), hex("Nude cream", "کرم نود", "#E6D5C3"), hex("Stone", "سنگی", "#B8AC9C")],
+    features: [L("Natural texture", "بافت طبیعی"), L("Soft, relaxed drape", "افتادگی نرم و آزاد"), L("Optional lining", "آستر اختیاری")],
+    isSample: true,
   },
   {
-    id: "velvet-classic",
-    name: { en: "Classic Velvet", fa: "مخمل کلاسیک" },
-    collection: L("Classic", "کلاسیک"),
-    style: L("Classic & luxurious", "کلاسیک و لوکس"),
-    fabric: { en: "Velvet", fa: "مخمل" },
-    opacity: { en: "Light-blocking", fa: "غیرقابل رویت نور" },
-    opacityPct: 15,
-    image: img.fabricVelvet,
-    gallery: [img.fabricVelvet, img.fabricSatin, img.curtainHero],
-    description: {
-      en: "A deep velvet with a luxurious, warm presence; it frames the window and gives a classic, quiet elegance to any room.",
-      fa: "مخملی تیره با حضور لوکس و گرم؛ قاب پنجره می‌شود و به هر فضا ظرافت کلاسیک و آرام می‌دهد.",
-    },
-    colors: [
-      { en: "Burgundy", fa: "بورگاندی" },
-      { en: "Deep green", fa: "سبز تیره" },
-      { en: "Navy", fa: "ناوی" },
-    ],
-    features: [
-      { en: "Blocks light fully", fa: "نور را کاملاً می‌گیرد" },
-      { en: "Insulating fabric", fa: "پارچه جلوهگر" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "satin-champagne",
+    name: L("Champagne Satin", "ساتن شامپاینی"),
+    collection: C.classic,
+    tags: [C.classic],
+    style: L("Classic", "کلاسیک"),
+    fabric: L("Satin with a soft sheen", "ساتن با درخشش ملایم"),
+    opacity: L("Semi-opaque", "نیمه‌تیره"),
+    opacityPct: 70,
+    image: "fabric-satin",
+    gallery: ["fabric-satin", "curtain-hero", "project-bedroom"],
+    description: L(
+      "A champagne satin that catches evening light with a quiet sheen — for formal living and dining rooms.",
+      "ساتنی به رنگ شامپاینی که نور غروب را با درخششی آرام بازتاب می‌دهد؛ مناسب پذیرایی و ناهارخوری‌های رسمی.",
+    ),
+    colors: [hex("Champagne", "شامپاینی", "#E3D3B5"), hex("Pearl", "مرواریدی", "#EFE9DF"), hex("Taupe", "طوسی گرم", "#A39383")],
+    features: [L("Subtle sheen", "درخشش ملایم"), L("Classic pinch pleat", "چین دوبل کلاسیک"), L("Tie-backs available", "امکان دستک پرده")],
+    isSample: true,
   },
   {
-    id: "blackout-modern",
-    name: { en: "Modern Blackout", fa: "بلک‌اوت مدرن" },
-    collection: L("Blackout", "بلک‌اوت"),
-    style: L("Modern & practical", "مدرن و کاربردی"),
-    fabric: { en: "Blackout fabric", fa: "پارچه بلک‌اوت" },
-    opacity: { en: "Blocking", fa: "بلک‌اوت" },
-    opacityPct: 0,
-    image: img.curtainHero,
-    gallery: [img.curtainHero, img.fabricVelvet, img.fabricSatin],
-    description: {
-      en: "A blackout curtain for bedrooms that need full darkness, layered with a clean modern face for daytime beauty.",
-      fa: "پرده بلک‌اوت برای اتاق‌هایی که نیاز به تاریکی کامل دارند، با یک رویه مدرن و تمیز برای زیبایی روزانه.",
-    },
-    colors: [
-      { en: "Off-white", fa: "سفید مایل" },
-      { en: "Beige", fa: "بادی" },
-      { en: "Slate", fa: "سنگ‌سفید" },
-    ],
-    features: [
-      { en: "Full darkness", fa: "تاریکی کامل" },
-      { en: "Insulating", fa: "جلوه‌گر" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "silk-sheer-sand",
+    name: L("Sand Silk Sheer", "حریر ابریشمی شنی"),
+    collection: C.sheer,
+    tags: [C.sheer, C.classic],
+    style: L("Classic", "کلاسیک"),
+    fabric: L("Silk-touch sheer", "حریر با لطافت ابریشم"),
+    opacity: L("Sheer — warm filtered light", "شفاف — نور گرم و فیلترشده"),
+    opacityPct: 25,
+    image: "fabric-silk",
+    gallery: ["fabric-silk", "curtain-sheer", "curtain-hero"],
+    description: L(
+      "A silk-touch sheer in warm sand that turns late-afternoon light golden — ideal for west-facing windows.",
+      "حریری با لطافت ابریشم به رنگ شنی گرم که نور عصر را طلایی می‌کند؛ مناسب پنجره‌های رو به غرب.",
+    ),
+    colors: [hex("Sand", "شنی", "#D0C2B4"), hex("Ivory", "عاجی", "#F4EFE6"), hex("Blush", "صورتی خاکی", "#E2C7BC")],
+    features: [L("Silk-touch hand", "لطافت ابریشمی"), L("Golden light", "نور طلایی"), L("Custom heights", "ارتفاع سفارشی")],
+    isSample: true,
   },
   {
-    id: "sheer-sunset",
-    name: { en: "Sunset Sheer", fa: "حریر غروب" },
-    collection: L("Silk & sheer", "حریر و شفاف"),
-    style: L("Light & warm", "روشن و گرم"),
-    fabric: { en: "Sheer", fa: "حریر" },
-    opacity: { en: "Warm light-filtering", fa: "پخش‌کننده گرم نور" },
-    opacityPct: 75,
-    image: img.fabricSilk,
-    gallery: [img.fabricSilk, img.fabricSatin, img.curtainHero],
-    description: {
-      en: "A warm sheer that catches the evening light, perfect for living rooms and bedrooms with a western window.",
-      fa: "حریر گرم که نور غروب را می‌گیرد، مناسب سالن‌ها و اتاق‌هایی با پنجره غربی.",
-    },
-    colors: [
-      { en: "Warm white", fa: "سفید گرم" },
-      { en: "Coral", fa: "مرجان" },
-      { en: "Sand", fa: "خاکی" },
-    ],
-    features: [
-      { en: "Warm light", fa: "نور گرم" },
-      { en: "Soft drape", fa: "افتادگی لطیف" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "blackout-modern-charcoal",
+    name: L("Charcoal Blackout", "بلک‌اوت زغالی"),
+    collection: C.blackout,
+    tags: [C.blackout, C.modern],
+    style: L("Modern", "مدرن"),
+    fabric: L("Woven blackout", "بلک‌اوت بافته"),
+    opacity: L("Blackout", "بلک‌اوت"),
+    opacityPct: 99,
+    image: "curtain-blackout",
+    gallery: ["curtain-blackout", "fabric-linen", "project-bedroom"],
+    description: L(
+      "A matte woven blackout with a clean, architectural fall — for bedrooms, home cinemas and offices.",
+      "بلک‌اوت بافته با سطح مات و افتادگی تمیز و معمارانه؛ برای اتاق خواب، سینمای خانگی و دفتر کار.",
+    ),
+    colors: [hex("Charcoal", "زغالی", "#242424"), hex("Soft beige", "بژ ملایم", "#D0C2B4"), hex("Burgundy", "زرشکی", "#601D32")],
+    features: [L("Matte finish", "سطح مات"), L("Ripplefold track", "ریل چین موجی"), L("Room-darkening", "تاریکی کامل اتاق")],
+    isSample: true,
   },
   {
-    id: "classic-pattern",
-    name: { en: "Classic Pattern", fa: "طرح کلاسیک" },
-    collection: L("Classic", "کلاسیک"),
-    style: L("Classic & patterned", "کلاسیک و طرح‌دار"),
-    fabric: { en: "Patterned fabric", fa: "پارچه طرح‌دار" },
-    opacity: { en: "Semi-filtering", fa: "نیمه روشن‌ده" },
-    opacityPct: 50,
-    image: img.fabricLinen,
-    gallery: [img.fabricLinen, img.fabricVelvet, img.curtainHero],
-    description: {
-      en: "A classic patterned fabric with a timeless look, ideal for a living room that wants a sense of tradition and warmth.",
-      fa: "پارچه طرح‌دار کلاسیک با ظاهری که در زمان می‌ماند، مناسب سالن‌هایی که حس سنت و گرما می‌خواهند.",
-    },
-    colors: [
-      { en: "Cream & gold", fa: "کرم و طلایی" },
-      { en: "Beige & brown", fa: "بادی و قهوه‌ای" },
-      { en: "Blue & white", fa: "آبی و سفید" },
-    ],
-    features: [
-      { en: "Timeless pattern", fa: "طرح ابدی" },
-      { en: "Rich texture", fa: "بافت غنی" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "velvet-classic-cream",
+    name: L("Cream Velvet", "مخمل کرم"),
+    collection: C.classic,
+    tags: [C.classic],
+    style: L("Classic", "کلاسیک"),
+    fabric: L("Soft velvet", "مخمل نرم"),
+    opacity: L("Semi-opaque", "نیمه‌تیره"),
+    opacityPct: 80,
+    image: "fabric-velvet",
+    gallery: ["fabric-velvet", "curtain-hero"],
+    description: L(
+      "A soft velvet available in cream and burgundy, with deep folds that give formal rooms a sense of depth.",
+      "مخملی نرم در رنگ‌های کرم و زرشکی با چین‌های عمیق که به فضاهای رسمی عمق و شکوه می‌دهد.",
+    ),
+    colors: [hex("Nude cream", "کرم نود", "#E6D5C3"), hex("Burgundy", "زرشکی", "#601D32")],
+    features: [L("Deep folds", "چین‌های عمیق"), L("Rich texture", "بافت غنی"), L("Optional blackout lining", "آستر بلک‌اوت اختیاری")],
+    isSample: true,
   },
   {
-    id: "linen-cream",
-    name: { en: "Cream Linen", fa: "لینن کرم" },
-    collection: L("Natural linen", "لینن طبیعی"),
-    style: L("Modern & natural", "مدرن و طبیعی"),
-    fabric: { en: "Linen blend", fa: "لینن ترکیبی" },
-    opacity: { en: "Light-filtering", fa: "روشن‌ده" },
-    opacityPct: 65,
-    image: img.fabricLinen,
-    gallery: [img.fabricLinen, img.fabricSilk, img.fabricSatin],
-    description: {
-      en: "A cream linen blend that balances warmth and natural texture, a clean, versatile curtain for modern rooms.",
-      fa: "لینن ترکیبی کرم که گرم و بافت طبیعی را متعادل می‌کند، پرده‌ای تمیز و چندکاره برای فضاهای مدرن.",
-    },
-    colors: [
-      { en: "Cream", fa: "کرم" },
-      { en: "Warm white", fa: "سفید گرم" },
-      { en: "Sage", fa: "سبز مایک" },
-    ],
-    features: [
-      { en: "Warm texture", fa: "بافت گرم" },
-      { en: "Versatile color", fa: "رنگ چندکاره" },
-      { en: "Custom pleats", fa: "چین سفارشی" },
-    ],
+    id: "linen-sheer-layer",
+    name: L("Linen Sheer Layer", "حریر لینن"),
+    collection: C.linen,
+    tags: [C.linen, C.sheer, C.modern],
+    style: L("Modern", "مدرن"),
+    fabric: L("Linen-look sheer", "حریر با بافت لینن"),
+    opacity: L("Sheer", "شفاف"),
+    opacityPct: 30,
+    image: "curtain-hero",
+    gallery: ["curtain-hero", "curtain-sheer", "fabric-linen"],
+    description: L(
+      "A linen-look sheer that combines the honesty of natural fibre with the lightness of voile.",
+      "حریری با بافت لینن که صداقت الیاف طبیعی را با سبکی حریر ترکیب می‌کند.",
+    ),
+    colors: [hex("Warm white", "سفید گرم", "#FAF9F6"), hex("Flax", "کتانی", "#D9CBB6")],
+    features: [L("Natural look", "ظاهر طبیعی"), L("Light & airy", "سبک و پرنور"), L("Layer-ready", "مناسب ترکیب دولایه")],
+    isSample: true,
   },
 ];
 
-/** Consultation type options (shared by the modal and forms). */
-export const CONSULT_TYPES = [
-  L("Architecture consultation", "مشاوره معماری"),
-  L("Interior design", "طراحی داخلی"),
-  L("Renovation and remodeling", "بازسازی و نوسازی"),
-  L("Project design & build", "طراحی و اجرای پروژه"),
-  L("Bespoke curtains", "پرده‌های خاص"),
-  L("Other", "سایر"),
+/** Fabric & texture gallery for the boutique. */
+export const FABRICS = [
+  { id: "voile", name: L("Voile", "حریر وال"), texture: L("Weightless, translucent", "بسیار سبک و شفاف"), image: "curtain-sheer", colors: [hex("Ivory", "عاجی", "#F4EFE6"), hex("Sand", "شنی", "#D0C2B4")] },
+  { id: "linen", name: L("Linen", "لینن"), texture: L("Natural slub, matte", "بافت طبیعی و مات"), image: "fabric-linen", colors: [hex("Flax", "کتانی", "#D9CBB6"), hex("Stone", "سنگی", "#B8AC9C")] },
+  { id: "satin", name: L("Satin", "ساتن"), texture: L("Fluid with a soft sheen", "روان با درخشش ملایم"), image: "fabric-satin", colors: [hex("Champagne", "شامپاینی", "#E3D3B5"), hex("Pearl", "مرواریدی", "#EFE9DF")] },
+  { id: "silk", name: L("Silk-touch", "حریر ابریشمی"), texture: L("Soft, warm glow", "نرم با تابش گرم"), image: "fabric-silk", colors: [hex("Sand", "شنی", "#D0C2B4"), hex("Blush", "صورتی خاکی", "#E2C7BC")] },
+  { id: "velvet", name: L("Velvet", "مخمل"), texture: L("Deep pile, rich colour", "پرز عمیق و رنگ غنی"), image: "fabric-velvet", colors: [hex("Burgundy", "زرشکی", "#601D32"), hex("Nude cream", "کرم نود", "#E6D5C3")] },
+  { id: "blackout", name: L("Blackout", "بلک‌اوت"), texture: L("Dense weave, room-darkening", "بافت متراکم و تاریک‌کننده"), image: "curtain-blackout", colors: [hex("Charcoal", "زغالی", "#242424"), hex("Burgundy", "زرشکی", "#601D32")] },
 ];
 
-/** The studio's service catalog. */
+/* ------------------------------------------------------------------ services */
+
+/** The seven core services from the studio brief. */
 export const SERVICES = [
   {
     id: "architecture",
-    title: { en: "Architecture design", fa: "طراحی معماری" },
-    summary: {
-      en: "From first sketch to construction drawings: plans and facade that respect the site and your life.",
-      fa: "از نخستین اسکیس تا نقشه‌های اجرا: نقشه و نما که سایت و زندگی شما را رعایت می‌کنند.",
-    },
-    image: img.serviceArchitecture,
-    icon: "drafting-compass",
+    title: L("Architectural design", "طراحی معماری"),
+    summary: L(
+      "From the first sketch to construction drawings: plans and facades that respect the site, the climate of Gilan and the way you live.",
+      "از نخستین اسکیس تا نقشه‌های اجرایی: پلان و نمایی که به زمین، اقلیم گیلان و شیوه زندگی شما احترام می‌گذارد.",
+    ),
+    scope: [L("Site analysis", "تحلیل زمین"), L("Concept & plans", "کانسپت و پلان‌ها"), L("Facade design", "طراحی نما"), L("Construction drawings", "نقشه‌های اجرایی")],
+    image: "service-architecture",
   },
   {
     id: "interior",
-    title: { en: "Interior design", fa: "طراحی داخلی" },
-    summary: {
-      en: "Full interior design from plan to material board, furniture and lighting, delivered to the last detail.",
-      fa: "طراحی داخلی کامل از نقشه تا مودبرد، مبلمان و نورپردازی، تا جزئیات نهایی.",
-    },
-    image: img.serviceInterior,
-    icon: "armchair",
+    title: L("Interior design", "طراحی داخلی"),
+    summary: L(
+      "Complete interiors — layout, lighting, furniture and finishes — designed down to the last detail.",
+      "طراحی داخلی کامل؛ چیدمان، نورپردازی، مبلمان و نازک‌کاری، تا آخرین جزئیات.",
+    ),
+    scope: [L("Space planning", "چیدمان فضا"), L("Lighting design", "طراحی نور"), L("Furniture & joinery", "مبلمان و کابینت"), L("3D visualisation", "تصویرسازی سه‌بعدی")],
+    image: "service-interior",
+  },
+  {
+    id: "design-build",
+    title: L("Project design & execution", "طراحی و اجرای پروژه"),
+    summary: L(
+      "Design and construction by one accountable team, with clear phases and regular visual progress reports.",
+      "طراحی و ساخت با یک تیم مسئول، با مراحل روشن و گزارش‌های تصویری منظم از پیشرفت کار.",
+    ),
+    scope: [L("Single point of responsibility", "مسئولیت واحد"), L("Scheduling", "برنامه‌ریزی زمانی"), L("Site supervision", "نظارت کارگاهی"), L("Progress reports", "گزارش پیشرفت")],
+    image: "construction",
   },
   {
     id: "renovation",
-    title: { en: "Renovation", fa: "بازسازی" },
-    summary: {
-      en: "Old and tired spaces, renewed with a coherent design and supervised execution.",
-      fa: "فضاهای قدیمی و خسته، با طراحی یکپارچه و اجرای نظارت‌شده بازتولید می‌شوند.",
-    },
-    image: img.serviceRenovation,
-    icon: "hammer",
+    title: L("Renovation & remodelling", "بازسازی و نوسازی"),
+    summary: L(
+      "Tired spaces renewed through a coherent design and carefully supervised works.",
+      "نوسازی فضاهای فرسوده با طراحی یکپارچه و اجرای دقیق و نظارت‌شده.",
+    ),
+    scope: [L("Condition survey", "برداشت وضع موجود"), L("Redesign", "بازطراحی"), L("Phased works", "اجرای مرحله‌ای"), L("Finishing", "نازک‌کاری")],
+    image: "service-renovation",
   },
   {
-    id: "build",
-    title: { en: "Design & build", fa: "طراحی و اجرا" },
-    summary: {
-      en: "Design and construction in one team; progress reports keep you informed from foundation to handover.",
-      fa: "طراحی و اجرا در یک تیم؛ گزارش پیشرفت تصویری از بنیاد تا تحویل، شما را مطلع می‌کند.",
-    },
-    image: img.serviceInterior,
-    icon: "layers",
-  },
-  {
-    id: "curtains",
-    title: { en: "Bespoke curtains", fa: "پرده‌های خاص" },
-    summary: {
-      en: "Measurement, fabric choice, custom sewing and final installation, in the Danjeh Home curtain boutique.",
-      fa: "اندازه‌گیری، انتخاب پارچه، دوخت سفارشی و نصب نهایی در بوتیک پرده دانژه هوم.",
-    },
-    image: img.serviceCurtain,
-    icon: "palette",
+    id: "materials",
+    title: L("Material design & selection", "طراحی و انتخاب متریال"),
+    summary: L(
+      "Moodboards and real samples — stone, timber, fabric and finishes — chosen together under the light of your own space.",
+      "مودبرد و نمونه‌های واقعی سنگ، چوب، پارچه و رنگ که با هم و زیر نور فضای خودتان انتخاب می‌شوند.",
+    ),
+    scope: [L("Moodboards", "مودبرد"), L("Physical samples", "نمونه‌های واقعی"), L("Colour palettes", "پالت رنگ"), L("Supplier coordination", "هماهنگی با تأمین‌کنندگان")],
+    image: "moodboard",
   },
   {
     id: "consultation",
-    title: { en: "Architectural consultation", fa: "مشاوره معماری" },
-    summary: {
-      en: "A first consultation to clarify the project path, the right design direction and a first estimate.",
-      fa: "یک مشاوره نخستین برای روشن شدن مسیر پروژه، جهت طراحی درست و برآورد اولیه.",
-    },
-    image: img.serviceInterior,
-    icon: "message-circle",
+    title: L("Architectural consultation", "مشاوره معماری"),
+    summary: L(
+      "A first conversation to clarify the right direction, the scope and the next steps for your project.",
+      "گفت‌وگویی نخستین برای روشن شدن مسیر درست، دامنه کار و گام‌های بعدی پروژه شما.",
+    ),
+    scope: [L("Needs assessment", "شناخت نیازها"), L("Feasibility", "امکان‌سنجی"), L("Design direction", "جهت‌گیری طراحی"), L("Initial estimate", "برآورد اولیه")],
+    image: "studio",
   },
   {
-    id: "finishing",
-    title: { en: "Finishing & supervision", fa: "اجرای کامل و نظارت" },
-    summary: {
-      en: "Supervision of the construction and finishing stages so the space is delivered as designed.",
-      fa: "نظارت بر مراحل اجرا و اجرای نهایی تا فضا همانطور که طراحی شده تحویل شود.",
-    },
-    image: img.serviceRenovation,
-    icon: "clipboard-check",
+    id: "curtains",
+    title: L("Bespoke curtain design & installation", "طراحی و اجرای پرده‌های خاص"),
+    summary: L(
+      "On-site measuring, fabric selection, custom sewing and installation through the Danjeh Home curtain boutique.",
+      "اندازه‌گیری در محل، انتخاب پارچه، دوخت سفارشی و نصب از طریق بوتیک پرده دانژه هوم.",
+    ),
+    scope: [L("On-site measuring", "اندازه‌گیری در محل"), L("Fabric selection", "انتخاب پارچه"), L("Custom sewing", "دوخت سفارشی"), L("Installation", "نصب")],
+    image: "service-curtain",
   },
 ];
 
-/** The execution timeline, shown on the home page. */
+/* ------------------------------------------------------------------ timeline */
+
+/** From design to execution — the six-stage project lifecycle. */
 export const TIMELINE = [
   {
-    title: { en: "Listening and concept", fa: "شنیدن و کانسپت" },
-    desc: {
-      en: "We listen to your lifestyle and goals, and build the concept of the project together.",
-      fa: "ما به سبک زندگی و اهداف شما گوش می‌دهیم و کانسپت پروژه را با هم می‌سازیم.",
-    },
-    image: img.introMain,
+    title: L("Consultation & understanding needs", "مشاوره و شناخت نیازها"),
+    desc: L(
+      "We listen first: how you live, what you need and what the site allows. The brief is written together.",
+      "ابتدا گوش می‌دهیم: شیوه زندگی، نیازها و امکانات زمین. شرح پروژه را با هم می‌نویسیم.",
+    ),
+    image: "studio",
+    media: L("Studio meeting", "جلسه در استودیو"),
   },
   {
-    title: { en: "Design and drawings", fa: "طراحی و نقشه‌ها" },
-    desc: {
-      en: "Plans, facade and 3D design take shape, with a material board and accurate drawings.",
-      fa: "نقشه، نما و طراحی سه‌بعدی شکل می‌گیرند، با مودبرد و نقشه‌های دقیق.",
-    },
-    image: img.serviceInterior,
+    title: L("Ideation & concept design", "ایده‌پردازی و طراحی مفهومی"),
+    desc: L(
+      "Sketches and diagrams explore the idea of the space before a single line becomes final.",
+      "اسکیس‌ها و دیاگرام‌ها، ایده فضا را پیش از قطعی شدن هر خط جست‌وجو می‌کنند.",
+    ),
+    image: "sketch-concept",
+    media: L("Architectural sketch", "اسکیس معماری"),
   },
   {
-    title: { en: "Construction and execution", fa: "اجرای معماری" },
-    desc: {
-      en: "The architectural construction begins under our direct supervision, with progress reports.",
-      fa: "اجرای معماری با نظارت مستقیم ما شروع می‌شود، با گزارش پیشرفت کار.",
-    },
-    image: img.serviceRenovation,
+    title: L("3D design", "طراحی سه‌بعدی"),
+    desc: L(
+      "Three-dimensional models let you walk through the space, its light and proportions before it is built.",
+      "مدل‌های سه‌بعدی به شما اجازه می‌دهند پیش از ساخت، در فضا، نور و تناسباتش قدم بزنید.",
+    ),
+    image: "render-3d",
+    media: L("3D visualisation", "تصویر سه‌بعدی"),
   },
   {
-    title: { en: "Interior finishing", fa: "اجرای داخلی" },
-    desc: {
-      en: "The interior is finished — furniture, lighting, materials — with a final quality review.",
-      fa: "در اجرای داخلی، مبلمان، نور و متریال، با بررسی کیفیت نهایی انجام می‌شود.",
-    },
-    image: img.projectLiving,
+    title: L("Material selection", "انتخاب متریال"),
+    desc: L(
+      "Stone, timber, fabric and colour are chosen from real samples, under real light.",
+      "سنگ، چوب، پارچه و رنگ از روی نمونه‌های واقعی و زیر نور واقعی انتخاب می‌شوند.",
+    ),
+    image: "moodboard",
+    media: L("Material moodboard", "مودبرد متریال"),
   },
   {
-    title: { en: "Curtains & final touch", fa: "پرده و ظرافت نهایی" },
-    desc: {
-      en: "Bespoke curtains are measured, sewn and installed, and the space is handed over clean.",
-      fa: "پرده‌های خاص اندازه‌گیری، دوخته و نصب می‌شوند و فضا تمیز تحویل می‌شود.",
-    },
-    image: img.curtainHero,
+    title: L("Execution & supervision", "اجرا و نظارت"),
+    desc: L(
+      "Construction proceeds under our direct supervision, with regular visual progress reports.",
+      "اجرا زیر نظارت مستقیم ما پیش می‌رود، همراه با گزارش‌های تصویری منظم از پیشرفت کار.",
+    ),
+    image: "construction",
+    media: L("Construction photography", "عکس کارگاهی"),
   },
   {
-    title: { en: "Handover", fa: "تحویل" },
-    desc: {
-      en: "We hand over the finished project with the keys and a complete documentation set.",
-      fa: "پروژه تمام با کلید و یک مجموعه کامل از مدارک تحویل می‌شود.",
-    },
-    image: img.projectVilla,
+    title: L("Project handover", "تحویل پروژه"),
+    desc: L(
+      "The finished space is handed over clean and complete, with its documentation.",
+      "فضای تکمیل‌شده، پاکیزه و کامل همراه با مدارک پروژه تحویل داده می‌شود.",
+    ),
+    image: "project-villa",
+    media: L("Completed project", "پروژه تکمیل‌شده"),
   },
 ];
 
-/** The studio team (sample names; updated with official assets later). */
+/* ------------------------------------------------------------------ team */
+
+/** Team roles — SAMPLE profiles until the studio provides real ones. */
 export const TEAM = [
   {
-    name: { en: "Studio Lead", fa: "سرپرست استودیو" },
-    role: { en: "Architect", fa: "معمار" },
-    bio: {
-      en: "Leads the design studio with a decade of experience in residential and commercial architecture.",
-      fa: "سرپرست استودیو طراحی با ده سال تجربه معماری مسکونی و تجاری.",
-    },
-    image: img.team1,
+    name: L("Lead architect (sample profile)", "معمار ارشد (پروفایل نمونه)"),
+    role: L("Architecture & design direction", "معماری و هدایت طراحی"),
+    bio: L(
+      "Leads concept and architectural design and keeps every project faithful to its original idea.",
+      "هدایت طراحی مفهومی و معماری را بر عهده دارد و وفاداری هر پروژه به ایده اولیه‌اش را حفظ می‌کند.",
+    ),
+    image: "team-1",
+    isSample: true,
   },
   {
-    name: { en: "Interior Designer", fa: "طراح داخلی" },
-    role: { en: "Interior design", fa: "طراحی داخلی" },
-    bio: {
-      en: "Turns plans into warm, liveable interiors with a close eye on materials and light.",
-      fa: "نقشه‌ها را به طراحی‌های داخلی گرم و قابل استفاده تبدیل می‌کند با توجه دقیق به متریال و نور.",
-    },
-    image: img.team2,
+    name: L("Interior designer (sample profile)", "طراح داخلی (پروفایل نمونه)"),
+    role: L("Interiors & materials", "طراحی داخلی و متریال"),
+    bio: L(
+      "Turns plans into warm, liveable interiors with close attention to material, colour and light.",
+      "نقشه‌ها را با توجه دقیق به متریال، رنگ و نور به فضاهای داخلی گرم و قابل زندگی تبدیل می‌کند.",
+    ),
+    image: "team-2",
+    isSample: true,
   },
   {
-    name: { en: "Project Manager", fa: "مدیر پروژه" },
-    role: { en: "Execution", fa: "اجرای پروژه" },
-    bio: {
-      en: "Owns the construction and finishing stages, reporting progress and costs transparently.",
-      fa: "مسئول مراحل اجرا و نهایی‌سازی، با گزارش شفاف پیشرفت و هزینه.",
-    },
-    image: img.team3,
+    name: L("Project manager (sample profile)", "مدیر اجرا (پروفایل نمونه)"),
+    role: L("Execution & supervision", "اجرا و نظارت"),
+    bio: L(
+      "Coordinates site works and contractors and reports progress transparently at each stage.",
+      "اجرای کارگاه و هماهنگی پیمانکاران را مدیریت می‌کند و پیشرفت کار را در هر مرحله شفاف گزارش می‌دهد.",
+    ),
+    image: "team-3",
+    isSample: true,
   },
   {
-    name: { en: "Curtain & Fabric Lead", fa: "سرپرست بوتیک پرده" },
-    role: { en: "Bespoke curtains", fa: "پرده‌های خاص" },
-    bio: {
-      en: "Leads the bespoke curtain boutique: measurement, fabric choice and final installation.",
-      fa: "سرپرست بوتیک پرده‌های خاص: اندازه‌گیری، انتخاب پارچه و نصب نهایی.",
-    },
-    image: img.team4,
+    name: L("Curtain boutique lead (sample profile)", "مسئول بوتیک پرده (پروفایل نمونه)"),
+    role: L("Bespoke curtains", "پرده‌های خاص"),
+    bio: L(
+      "Guides fabric selection, on-site measuring, sewing and installation for every curtain order.",
+      "انتخاب پارچه، اندازه‌گیری در محل، دوخت و نصب هر سفارش پرده را همراهی می‌کند.",
+    ),
+    image: "team-4",
+    isSample: true,
   },
 ];
 
-/** Instagram showcase (sample posts; links to the studio's profile). */
+/* ------------------------------------------------------------------ instagram */
+
+/**
+ * Instagram gallery tiles. `url` is the direct post link — left empty until
+ * the studio supplies real post links, in which case tiles open the profile.
+ */
 export const INSTAGRAM_POSTS = [
-  { image: img.projectVilla, caption: { en: "Villa delivered — light, garden and calm.", fa: "ویلا تحویل شد — نور، باغ و آرامش." } },
-  { image: img.curtainHero, caption: { en: "Bespoke curtains for a living room.", fa: "پرده‌های خاص برای یک سالن." } },
-  { image: img.projectLiving, caption: { en: "Interior design with wood and cream.", fa: "طراحی داخلی با چوب و کرم." } },
-  { image: img.fabricVelvet, caption: { en: "Velvet fabric samples in the studio.", fa: "نمونه‌های مخمل در استودیو." } },
-  { image: img.projectCafe, caption: { en: "A commercial space designed to stay in.", fa: "فضای تجاری که در آن بمانید." } },
-  { image: img.introMain, caption: { en: "Design from the first sketch.", fa: "طراحی از نخستین اسکیس." } },
+  { image: "project-villa", caption: L("Courtyard light", "نور حیاط مرکزی"), url: "" },
+  { image: "curtain-blackout", caption: L("Burgundy velvet folds", "چین‌های مخمل زرشکی"), url: "" },
+  { image: "sketch-concept", caption: L("From the first sketch", "از نخستین اسکیس"), url: "" },
+  { image: "moodboard", caption: L("Material selection", "انتخاب متریال"), url: "" },
+  { image: "project-living", caption: L("Warm interiors", "فضای داخلی گرم"), url: "" },
+  { image: "curtain-sheer", caption: L("Morning light through voile", "نور صبح از پشت حریر"), url: "" },
+];
+
+/* ------------------------------------------------------------------ forms */
+
+/** Project types for the consultation form. */
+export const PROJECT_TYPES = [
+  L("Residential — villa", "مسکونی — ویلا"),
+  L("Residential — apartment", "مسکونی — آپارتمان"),
+  L("Commercial", "تجاری"),
+  L("Office", "اداری"),
+  L("Renovation", "بازسازی"),
+  L("Curtains & soft furnishing", "پرده و دکوراسیون"),
+  L("Other", "سایر"),
+];
+
+/** Kept for older imports: the consultation type list. */
+export const CONSULT_TYPES = PROJECT_TYPES;
+
+export const BUDGETS = [
+  L("Under 500 million toman", "کمتر از ۵۰۰ میلیون تومان"),
+  L("500 million – 1 billion toman", "۵۰۰ میلیون تا ۱ میلیارد تومان"),
+  L("1 – 3 billion toman", "۱ تا ۳ میلیارد تومان"),
+  L("Over 3 billion toman", "بیش از ۳ میلیارد تومان"),
+  L("Not decided yet", "هنوز مشخص نیست"),
 ];

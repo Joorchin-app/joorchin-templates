@@ -1,17 +1,24 @@
 /**
  * Danjeh Home persistence seam.
- * Wraps the platform's entity API so site forms submit through the app model
- * (joorchin/models.json: consult_request) without the template reading or
- * rewriting app data directly. Locally (or outside Joorchin) it degrades to a
- * localStorage record so the flow is fully testable.
+ * Site forms submit through the platform entity API into the
+ * `consult_request` model (joorchin/models.json: public create only).
  *
- * Follows the home-services-cleaning pattern: requireIdentity + savePublic,
- * with the same public-validation (language, consent, required fields).
+ * - Hosted in Joorchin (VITE_APP_ID present): the record is created through
+ *   the SDK. If the server rejects it, the error is surfaced to the visitor —
+ *   it is never silently swapped for a local save, so no success is faked.
+ * - Outside Joorchin (local preview): the record is kept in localStorage and
+ *   the result is flagged `local: true` so the UI can say it is a demo.
  */
 
 const APP_ID = import.meta.env.VITE_APP_ID || "";
 const MODEL = "consult_request";
 const LS_KEY = "danjeh.consultRequests";
+
+export const KINDS = Object.freeze({
+  consult: "مشاوره معماری",
+  measure: "درخواست اندازه‌گیری پرده",
+  quote: "استعلام قیمت پرده",
+});
 
 /** True when the template is running inside a Joorchin-generated site. */
 export const isJoorchinHosted = () => Boolean(APP_ID);
@@ -26,29 +33,38 @@ export function requireIdentity(appId = APP_ID) {
   return appId;
 }
 
-function normalize(payload) {
-  return {
-    name: String(payload?.name || "").trim(),
-    phone: String(payload?.phone || "").trim(),
-    kind: String(payload?.kind || "").trim(),
-    subject: String(payload?.subject || "").trim(),
-    location: String(payload?.location || "").trim(),
-    area: String(payload?.area || "").trim(),
-    message: String(payload?.message || "").trim(),
+const str = (v, max = 2000) => String(v ?? "").trim().slice(0, max);
+const list = (v) => (Array.isArray(v) ? v.map((x) => str(x, 200)).filter(Boolean).slice(0, 20) : []);
+
+export function normalize(payload) {
+  const kind = Object.values(KINDS).includes(payload?.kind) ? payload.kind : KINDS.consult;
+  const data = {
+    name: str(payload?.name, 120),
+    phone: str(payload?.phone, 40),
+    kind,
+    subject: str(payload?.subject, 200),
+    location: str(payload?.location, 160),
+    area: str(payload?.area, 160),
+    budget: str(payload?.budget, 120),
+    services: list(payload?.services),
+    message: str(payload?.message, 2000),
+    attachments: list(payload?.attachments),
     language: payload?.language === "en" ? "en" : "fa",
     consent: Boolean(payload?.consent),
   };
+  // The model requires a non-empty message; short forms send a summary.
+  if (!data.message) data.message = [data.kind, data.subject, data.area].filter(Boolean).join(" — ");
+  for (const key of ["subject", "location", "area", "budget"]) if (!data[key]) delete data[key];
+  for (const key of ["services", "attachments"]) if (!data[key].length) delete data[key];
+  return data;
 }
 
 /** Validate and save a public inquiry through the platform entity API. */
 export async function savePublic(create, appId, model, payload) {
-  const id = requireIdentity(appId);
+  requireIdentity(appId);
   const data = normalize(payload);
   if (!data.name || !data.phone || !data.kind || !data.message) {
     throw new Error("Incomplete request; all required fields are needed.");
-  }
-  if (data.language !== "en" && data.language !== "fa") {
-    throw new Error("Unsupported language for a public request.");
   }
   if (!data.consent) {
     throw new Error("Consent is required before submitting the request.");
@@ -60,14 +76,14 @@ export async function savePublic(create, appId, model, payload) {
   return recordId;
 }
 
-/** Local fallback: store the record in localStorage (also used for demos). */
+/** Local preview fallback: store the record in localStorage. */
 export async function saveLocal(payload) {
   const data = normalize(payload);
-  const list = readLocal();
+  const all = readLocal();
   const record = { _id: `local-${Date.now()}`, ...data, at: new Date().toISOString() };
-  list.push(record);
+  all.push(record);
   try {
-    localStorage.setItem(LS_KEY, JSON.stringify(list));
+    localStorage.setItem(LS_KEY, JSON.stringify(all));
   } catch {
     /* private mode — record stays in memory */
   }
@@ -87,21 +103,21 @@ export function loadLocalRequests() {
 }
 
 /**
- * Create a submit handler for site forms.
- * When hosted in Joorchin (app id present), it calls the SDK create entity
- * through savePublic; otherwise it stores locally. Always returns the record id.
+ * Create a submit handler for site forms. Resolves to `{ id, local }`.
+ * Hosted failures reject so the form can show an error and offer WhatsApp.
  */
 export function createRequestSubmitter(create) {
   return async (values, lang) => {
     const payload = { ...values, language: lang === "en" ? "en" : "fa" };
     if (isJoorchinHosted()) {
-      try {
-        return await savePublic(create, requireIdentity(), MODEL, payload);
-      } catch (err) {
-        // Network or SDK issues must not lose the visitor's request.
-        console.warn("Public request failed; saving locally instead.", err);
-      }
+      const id = await savePublic(create, requireIdentity(), MODEL, payload);
+      return { id, local: false };
     }
-    return saveLocal(payload);
+    return { id: await saveLocal(payload), local: true };
   };
+}
+
+/** Short, human-friendly tracking code from a record id. */
+export function trackingCode(id) {
+  return String(id || "").replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase() || "—";
 }

@@ -1,290 +1,244 @@
 /**
- * Danjeh Home — contact page.
- * Studio contact details plus the full consultation request form; submits
- * through the persistence seam (consult_request model, public create).
+ * Danjeh Home — contact & consultation.
+ * Full consultation form (name, phone, project type, location, area, budget,
+ * requested services, description, optional images / floor plans) saved into
+ * the consult_request model, plus WhatsApp, Instagram, direct phone, the
+ * provisional studio address and a map.
+ *
+ * Anonymous visitors cannot upload files to the app, so selected file names
+ * are recorded with the request and the visitor is offered a WhatsApp link to
+ * send the files themselves — no upload is ever faked.
  */
 import { useState } from "react";
-import { Instagram, MapPin, MessageCircle, Phone, Check } from "lucide-react";
+import { Check, Instagram, MapPin, MessageCircle, Navigation, Paperclip, Phone } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { createEntity } from "@/api/joorchin";
-import { createRequestSubmitter } from "@/site/persistence";
-import { WHATSAPP_NUMBER, PHONE_DISPLAY, INSTAGRAM_URL, INSTAGRAM_HANDLE, STUDIO_ADDRESS, CONSULT_TYPES } from "@/site/data";
-import { text } from "@/site/shared";
-import config from "@/site/config.json";
+import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
+import { BUDGETS, PROJECT_TYPES } from "@/site/data";
+import { img, mapDirectionsUrl, mapEmbedUrl, neshanUrl, numText, telLink, text, whatsappLink } from "@/site/shared";
+import { useServices, useStudio } from "@/site/content";
+import { usePageMeta } from "@/components/danjeh/kit";
 
 const submit = createRequestSubmitter(createEntity);
+const EMPTY = { name: "", phone: "", type: "", location: "", area: "", budget: "", message: "" };
 
 export default function Contact() {
   const { locale, t } = useLang();
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    kind: "",
-    city: "",
-    area: "",
-    message: "",
-  });
+  usePageMeta(t("seo.contact"), t("seo.contactDesc"), img("studio"));
+  const studio = useStudio();
+  const { items: services } = useServices();
+  const [form, setForm] = useState(EMPTY);
+  const [picked, setPicked] = useState([]);
   const [files, setFiles] = useState([]);
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState("idle");
-  const [code, setCode] = useState("");
-  const [error, setError] = useState("");
+  const [result, setResult] = useState(null);
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const toggle = (value) => setPicked((list) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]));
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
-    setError("");
     try {
-      const recordId = await submit(
+      const res = await submit(
         {
           name: form.name,
           phone: form.phone,
-          kind: form.kind || text(CONSULT_TYPES[0], locale),
-          subject: "",
-          location: form.city,
+          kind: KINDS.consult,
+          subject: form.type,
+          location: form.location,
           area: form.area,
+          budget: form.budget,
+          services: picked,
           message: form.message,
+          attachments: files,
           consent,
         },
         locale,
       );
-      setCode(String(recordId).slice(-6).toUpperCase() || "ok");
+      setResult(res);
       setStatus("done");
-    } catch (err) {
-      setError(err?.message || "The request could not be saved.");
+    } catch {
       setStatus("error");
     }
   };
 
+  const reset = () => {
+    setForm(EMPTY);
+    setPicked([]);
+    setFiles([]);
+    setConsent(false);
+    setResult(null);
+    setStatus("idle");
+  };
+
+  const code = trackingCode(result?.id);
+  const lat = Number(studio.mapLat) || 37.2072;
+  const lng = Number(studio.mapLng) || 50.0035;
+
   return (
     <>
-      <section className="danjeh-section">
-        <div className="container">
-          <span className="danjeh-eyebrow-ink">{t("contact.eyebrow")}</span>
-          <h1 className="mt-2">{t("contact.title")}</h1>
-          <p className="danjeh-muted mt-3 max-w-2xl leading-relaxed">{t("contact.desc")}</p>
+      <section className="dj-page-head">
+        <div className="dj-container">
+          <span className="dj-eyebrow">{t("contact.eyebrow")}</span>
+          <h1 className="dj-h1">{t("contact.title")}</h1>
+          <p className="dj-lead">{t("contact.desc")}</p>
         </div>
       </section>
 
-      <section className="danjeh-section pt-0">
-        <div className="container grid gap-10 lg:grid-cols-5">
-          <div className="lg:col-span-2">
-            <div className="danjeh-card p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-stone-faint text-[var(--stone-deep)]">
-                  <MessageCircle className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base">{t("contact.whatsapp")}</h3>
-                  <p className="text-sm text-muted-foreground">{t("contact.whatsappSub")}</p>
-                </div>
-              </div>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 block rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-medium text-primary-foreground"
-              >
-                {t("contact.phoneField")} · {PHONE_DISPLAY}
-              </a>
+      <section className="dj-section dj-pt-0">
+        <div className="dj-container dj-contact">
+          <aside className="dj-channels">
+            <a className="dj-channel" href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">
+              <MessageCircle className="h-5 w-5" />
+              <span><strong>{t("contact.whatsapp")}</strong><small>{t("contact.whatsappSub")}</small></span>
+            </a>
+            <a className="dj-channel" href={telLink(studio.phone)}>
+              <Phone className="h-5 w-5" />
+              <span>
+                <strong>{t("contact.phone")}</strong>
+                <small dir="ltr" className="dj-ltr">{studio.phone}</small>
+                {studio.phoneIsSample ? <small>{t("contact.phoneSample")}</small> : null}
+              </span>
+            </a>
+            <a className="dj-channel" href={studio.instagramUrl} target="_blank" rel="noreferrer">
+              <Instagram className="h-5 w-5" />
+              <span><strong>{t("contact.instagram")}</strong><small dir="ltr" className="dj-ltr">@{studio.instagramHandle}</small></span>
+            </a>
+            <div className="dj-channel">
+              <MapPin className="h-5 w-5" />
+              <span>
+                <strong>{t("contact.address")}</strong>
+                <small>{text(studio.address, locale)}</small>
+                {!studio.addressConfirmed ? <small className="dj-pending">{t("contact.addressPending")}</small> : null}
+                <small>{text(studio.hours, locale)}</small>
+              </span>
             </div>
+          </aside>
 
-            <div className="danjeh-card mt-4 p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-stone-faint text-[var(--stone-deep)]">
-                  <Instagram className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base">{t("contact.instagram")}</h3>
-                  <p className="text-sm text-muted-foreground">{INSTAGRAM_HANDLE}</p>
-                </div>
-              </div>
-              <a
-                href={INSTAGRAM_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 block rounded-lg border border-border px-4 py-2.5 text-center text-sm font-medium hover:border-[var(--stone-soft)]"
-              >
-                {INSTAGRAM_HANDLE}
-              </a>
-            </div>
-
-            <div className="danjeh-card mt-4 p-6">
-              <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-stone-faint text-[var(--stone-deep)]">
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-base">{t("contact.address")}</h3>
-                  <p className="text-sm text-muted-foreground">{t("contact.hours")}</p>
-                </div>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed">{text(STUDIO_ADDRESS, locale)}</p>
-              <p className="mt-3 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Phone className="h-4 w-4" /> {config.studio.phone.en}
-              </p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-3">
-            <div className="danjeh-card p-6 sm:p-8">
-              {status === "done" ? (
-                <div className="py-8 text-center">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-primary/10 text-primary">
-                    <Check className="h-7 w-7" />
-                  </span>
-                  <h2 className="mt-4 text-xl">{t("contact.sentTitle")}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {t("contact.sentLead", { code })}
-                  </p>
-                  <div className="mt-6 flex flex-wrap justify-center gap-3">
-                    <button
-                      type="button"
-                      className="btn btn-primary"
-                      onClick={() => {
-                        setStatus("idle");
-                        setForm({ name: "", phone: "", kind: "", city: "", area: "", message: "" });
-                        setConsent(false);
-                        setFiles([]);
-                      }}
-                    >
-                      {t("contact.newRequest")}
-                    </button>
-                    <a
-                      href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn btn-outline"
-                    >
-                      {t("contact.followUp")}
+          <div className="dj-form-panel">
+            {status === "done" ? (
+              <div className="dj-success" role="status">
+                <span className="dj-success-mark"><Check className="h-6 w-6" /></span>
+                <h2 className="dj-h3">{t(result?.local ? "contact.localTitle" : "contact.sentTitle")}</h2>
+                {result?.local ? <p className="dj-note">{t("contact.sentLocal")}</p> : <p>{t("contact.sentLead", { code })}</p>}
+                <div className="dj-actions">
+                  {files.length ? (
+                    <a className="dj-btn dj-btn-primary" href={whatsappLink(studio.whatsapp, t("contact.filesWa", { code }))} target="_blank" rel="noreferrer">
+                      <Paperclip className="h-4 w-4" /> {t("contact.sendFiles")}
                     </a>
-                  </div>
+                  ) : null}
+                  <button type="button" className="dj-btn dj-btn-outline" onClick={reset}>{t("contact.newRequest")}</button>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="danjeh-form">
-                  <h2 className="text-lg">{t("contact.formTitle")}</h2>
-                  <p className="text-sm text-muted-foreground">{t("contact.formLead")}</p>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="danjeh-field">
-                      <span>{t("contact.fullName")}</span>
-                      <input
-                        required
-                        type="text"
-                        value={form.name}
-                        onChange={set("name")}
-                        className="danjeh-input"
-                      />
-                    </label>
-                    <label className="danjeh-field">
-                      <span>{t("contact.phoneField")}</span>
-                      <input
-                        required
-                        type="tel"
-                        value={form.phone}
-                        onChange={set("phone")}
-                        className="danjeh-input"
-                      />
-                    </label>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="danjeh-field">
-                      <span>{t("contact.projectType")}</span>
-                      <select
-                        value={form.kind}
-                        onChange={set("kind")}
-                        className="danjeh-select"
-                      >
-                        <option value="">—</option>
-                        {CONSULT_TYPES.map((opt) => (
-                          <option key={text(opt, locale)} value={text(opt, locale)}>
-                            {text(opt, locale)}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label className="danjeh-field">
-                      <span>{t("contact.location")}</span>
-                      <input
-                        type="text"
-                        value={form.city}
-                        onChange={set("city")}
-                        className="danjeh-input"
-                      />
-                    </label>
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <label className="danjeh-field">
-                      <span>{t("contact.area")}</span>
-                      <input
-                        type="text"
-                        value={form.area}
-                        onChange={set("area")}
-                        className="danjeh-input"
-                      />
-                    </label>
-                  </div>
-
-                  <label className="danjeh-field">
-                    <span>{t("contact.desc")}</span>
-                    <textarea
-                      rows={4}
-                      value={form.message}
-                      onChange={set("message")}
-                      className="danjeh-textarea"
-                    />
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="dj-form" noValidate={false}>
+                <h2 className="dj-h3">{t("contact.formTitle")}</h2>
+                <p className="dj-muted text-sm">{t("contact.formLead")}</p>
+                <div className="dj-form-row">
+                  <label className="dj-field">
+                    <span>{t("contact.fullName")} *</span>
+                    <input required autoComplete="name" value={form.name} onChange={set("name")} />
                   </label>
-
-                  <label className="danjeh-field">
-                    <span>{t("contact.files")}</span>
-                    <input
-                      type="file"
-                      multiple
-                      accept="image/*,.pdf"
-                      onChange={(e) =>
-                        setFiles(Array.from(e.target.files || []).map((f) => f.name))
-                      }
-                      className="danjeh-input file:mr-3 file:rounded-md file:border-0 file:bg-stone-faint file:px-2.5 file:py-1 file:text-xs file:text-[var(--stone-deep)]"
-                    />
-                    <span className="mt-1.5 block text-xs text-muted-foreground">
-                      {t("contact.filesNote")}
-                    </span>
-                    {files.length > 0 && (
-                      <span className="mt-1 block text-xs text-[var(--stone)]">
-                        {t("contact.filesSelected", { n: files.length })}
-                      </span>
-                    )}
+                  <label className="dj-field">
+                    <span>{t("contact.phoneField")} *</span>
+                    <input required type="tel" inputMode="tel" dir="ltr" autoComplete="tel" value={form.phone} onChange={set("phone")} />
                   </label>
-
-                  <label className="danjeh-checkbox">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                    />
-                    {t("consult.consent")}
+                </div>
+                <div className="dj-form-row">
+                  <label className="dj-field">
+                    <span>{t("contact.projectType")}</span>
+                    <select value={form.type} onChange={set("type")}>
+                      <option value="">{t("contact.select")}</option>
+                      {PROJECT_TYPES.map((x) => <option key={text(x, "en")} value={text(x, locale)}>{text(x, locale)}</option>)}
+                    </select>
                   </label>
+                  <label className="dj-field">
+                    <span>{t("contact.location")}</span>
+                    <input value={form.location} onChange={set("location")} placeholder={t("contact.locationPh")} />
+                  </label>
+                </div>
+                <div className="dj-form-row">
+                  <label className="dj-field">
+                    <span>{t("contact.area")}</span>
+                    <input inputMode="numeric" value={form.area} onChange={set("area")} />
+                  </label>
+                  <label className="dj-field">
+                    <span>{t("contact.budget")}</span>
+                    <select value={form.budget} onChange={set("budget")}>
+                      <option value="">{t("contact.select")}</option>
+                      {BUDGETS.map((x) => <option key={text(x, "en")} value={text(x, locale)}>{text(x, locale)}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <fieldset className="dj-field dj-services-pick">
+                  <legend>{t("contact.services")}</legend>
+                  <div>
+                    {services.map((s) => {
+                      const value = text(s.title, "fa");
+                      return (
+                        <label key={s.id} className={`dj-pill ${picked.includes(value) ? "is-on" : ""}`}>
+                          <input type="checkbox" className="sr-only" checked={picked.includes(value)} onChange={() => toggle(value)} />
+                          {text(s.title, locale)}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                <label className="dj-field">
+                  <span>{t("contact.description")} *</span>
+                  <textarea required rows={5} value={form.message} onChange={set("message")} placeholder={t("contact.descriptionPh")} />
+                </label>
+                <label className="dj-field dj-file">
+                  <span>{t("contact.files")}</span>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*,application/pdf,.dwg"
+                    onChange={(e) => setFiles(Array.from(e.target.files || []).map((f) => f.name).slice(0, 20))}
+                  />
+                  <small>{t("contact.filesNote")}</small>
+                  {files.length ? <small className="dj-file-count">{t("contact.filesSelected", { n: numText(files.length, locale) })}</small> : null}
+                </label>
+                <label className="dj-check">
+                  <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                  <span>{t("consult.consent")}</span>
+                </label>
+                {status === "error" ? (
+                  <p className="dj-error" role="alert">
+                    {t("contact.error")}{" "}
+                    <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a>
+                  </p>
+                ) : null}
+                <button type="submit" disabled={status === "submitting"} className="dj-btn dj-btn-primary dj-btn-block">
+                  {status === "submitting" ? t("contact.sending") : t("contact.send")}
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
 
-                  {error && (
-                    <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs text-destructive">
-                      {error}
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={status === "submitting"}
-                    className="w-full rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-opacity disabled:opacity-60"
-                  >
-                    {status === "submitting" ? "…" : t("contact.send")}
-                  </button>
-                </form>
-              )}
+      <section className="dj-section dj-section-cream" aria-labelledby="dj-map-title">
+        <div className="dj-container">
+          <h2 id="dj-map-title" className="dj-h3">{t("contact.map")}</h2>
+          <div className="dj-map">
+            <iframe
+              title={t("contact.map")}
+              src={mapEmbedUrl(lat, lng)}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          <div className="dj-map-foot">
+            <p className="dj-muted text-sm">
+              {text(studio.address, locale)}
+              {!studio.addressConfirmed ? ` — ${t("contact.mapNote")}` : ""}
+            </p>
+            <div className="dj-actions">
+              <a className="dj-btn dj-btn-outline" href={neshanUrl(lat, lng)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("contact.neshan")}</a>
+              <a className="dj-btn dj-btn-outline" href={mapDirectionsUrl(lat, lng)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("contact.directions")}</a>
             </div>
           </div>
         </div>

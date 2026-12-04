@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "intro-main": {
+    "file": "public/images/intro-main.jpg"
+  },
+  "intro-small": {
+    "file": "public/images/intro-small.jpg"
+  },
+  "curtain-hero": {
+    "file": "public/images/curtain-hero.jpg"
+  },
+  "fabric-satin": {
+    "file": "public/images/fabric-satin.jpg"
+  },
+  "fabric-linen": {
+    "file": "public/images/fabric-linen.jpg"
+  },
+  "fabric-silk": {
+    "file": "public/images/fabric-silk.jpg"
+  },
+  "fabric-velvet": {
+    "file": "public/images/fabric-velvet.jpg"
+  },
+  "project-villa": {
+    "file": "public/images/project-villa.jpg"
+  },
+  "project-living": {
+    "file": "public/images/project-living.jpg"
+  },
+  "project-kitchen": {
+    "file": "public/images/project-kitchen.jpg"
+  },
+  "project-bedroom": {
+    "file": "public/images/project-bedroom.jpg"
+  },
+  "project-cafe": {
+    "file": "public/images/project-cafe.jpg"
+  },
+  "project-house": {
+    "file": "public/images/project-house.jpg"
+  },
+  "service-architecture": {
+    "file": "public/images/service-architecture.jpg"
+  },
+  "service-interior": {
+    "file": "public/images/service-interior.jpg"
+  },
+  "service-renovation": {
+    "file": "public/images/service-renovation.jpg"
+  },
+  "service-curtain": {
+    "file": "public/images/service-curtain.jpg"
+  },
+  "team-1": {
+    "file": "public/images/team-1.jpg"
+  },
+  "team-2": {
+    "file": "public/images/team-2.jpg"
+  },
+  "team-3": {
+    "file": "public/images/team-3.jpg"
+  },
+  "team-4": {
+    "file": "public/images/team-4.jpg"
+  }
+}

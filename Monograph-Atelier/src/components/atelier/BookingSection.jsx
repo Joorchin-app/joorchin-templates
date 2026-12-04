@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createEntity } from "@/api/joorchin";
+import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
 
 const PROJECT_TYPES = [
@@ -179,18 +180,13 @@ export default function BookingSection() {
               <div className="form-row">
                 <div className="form-field">
                   <label htmlFor="field-type">PROJECT TYPE — نوع پروژه</label>
-                  <select
+                  <AtelierDropdown
                     id="field-type"
                     name="type"
                     value={values.type}
-                    onChange={(event) => update("type", event.target.value)}
-                  >
-                    {PROJECT_TYPES.map((type) => (
-                      <option key={type} value={type}>
-                        {type}
-                      </option>
-                    ))}
-                  </select>
+                    options={PROJECT_TYPES}
+                    onChange={(nextValue) => update("type", nextValue)}
+                  />
                 </div>
                 <div className="form-field">
                   <label htmlFor="field-date">PREFERRED DATE — تاریخ پیشنهادی</label>

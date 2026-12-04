@@ -1,7 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { CATEGORIES } from "@/data/artworks";
 import { useArtworks } from "./ArtworksContext";
+import AtelierDropdown from "./AtelierDropdown";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
+
+const ASPECT_OPTIONS = [
+  { value: "aspect-[16/10]", label: "16 / 10 — Landscape", code: "16:10" },
+  { value: "aspect-[4/3]", label: "4 / 3 — Classic", code: "04:03" },
+  { value: "aspect-[4/5]", label: "4 / 5 — Portrait", code: "04:05" },
+  { value: "aspect-[3/4]", label: "3 / 4 — Tall", code: "03:04" },
+  { value: "aspect-[1/1]", label: "1 / 1 — Square", code: "01:01" },
+  { value: "aspect-[16/9]", label: "16 / 9 — Panorama", code: "16:09" },
+];
 
 const PRESETS = [
   { key: "plate_01", label: "PLATE 01A · CONCRETE" },
@@ -137,17 +147,15 @@ export default function CmsDrawer() {
             <div className="form-row">
               <div className="form-field">
                 <label htmlFor="cms-category">CATEGORY — دسته‌بندی</label>
-                <select
+                <AtelierDropdown
                   id="cms-category"
                   value={form.category}
-                  onChange={(event) => update("category", event.target.value)}
-                >
-                  {CATEGORIES.filter((category) => category.id !== "all").map((category) => (
-                    <option key={category.id} value={category.id}>
-                      {category.name}
-                    </option>
-                  ))}
-                </select>
+                  options={CATEGORIES.filter((category) => category.id !== "all").map((category) => ({
+                    value: category.id,
+                    label: category.name,
+                  }))}
+                  onChange={(nextValue) => update("category", nextValue)}
+                />
               </div>
               <div className="form-field">
                 <label htmlFor="cms-year">YEAR — سال</label>
@@ -174,18 +182,13 @@ export default function CmsDrawer() {
               </div>
               <div className="form-field">
                 <label htmlFor="cms-aspect">ASPECT — نسبت قاب</label>
-                <select
+                <AtelierDropdown
                   id="cms-aspect"
+                  dir="ltr"
                   value={form.aspect}
-                  onChange={(event) => update("aspect", event.target.value)}
-                >
-                  <option value="aspect-[16/10]">16 / 10 — Landscape</option>
-                  <option value="aspect-[4/3]">4 / 3 — Classic</option>
-                  <option value="aspect-[4/5]">4 / 5 — Portrait</option>
-                  <option value="aspect-[3/4]">3 / 4 — Tall</option>
-                  <option value="aspect-[1/1]">1 / 1 — Square</option>
-                  <option value="aspect-[16/9]">16 / 9 — Panorama</option>
-                </select>
+                  options={ASPECT_OPTIONS}
+                  onChange={(nextValue) => update("aspect", nextValue)}
+                />
               </div>
             </div>
 

@@ -2083,3 +2083,228 @@ body.atelier-body {
 .atelier-shell .form-field select[aria-invalid="true"] {
   border-bottom-color: var(--color-state-error-ink, #bb171c);
 }
+
+/* ============================================================================
+   UIkit Dropdown — Monograph Atelier Hairline Select
+   ========================================================================== */
+.atelier-dropdown-wrap.uk-inline {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.atelier-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 0;
+  padding-block: 0.7rem;
+  padding-inline: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.7;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.cms-form .atelier-dropdown-trigger {
+  font-size: 13.5px;
+}
+
+.atelier-dropdown-trigger:hover:not(:disabled) {
+  border-bottom-color: var(--text-muted);
+}
+
+.atelier-dropdown-trigger:focus-visible,
+.atelier-dropdown-wrap.is-open .atelier-dropdown-trigger {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.atelier-dropdown-trigger[aria-invalid="true"] {
+  border-bottom-color: var(--color-state-error-ink, #bb171c);
+}
+
+.atelier-dropdown-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.atelier-dropdown-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.atelier-dropdown-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-dropdown-code {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  direction: ltr;
+  transition: color 0.25s ease;
+}
+
+.atelier-dropdown-chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.35s var(--ease-atelier), color 0.25s ease;
+}
+
+.atelier-dropdown-wrap.is-open .atelier-dropdown-chevron {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+/* UIkit .uk-drop & .uk-dropdown core behavior + Atelier styling */
+.atelier-uk-dropdown.uk-drop {
+  display: none;
+  position: absolute;
+  z-index: 1020;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 220px;
+}
+
+.atelier-uk-dropdown.uk-drop.uk-open {
+  display: block;
+}
+
+.atelier-uk-dropdown.uk-dropdown {
+  --uk-position-offset: 0px;
+  --uk-position-viewport-offset: 16px;
+  padding: 0;
+  margin: 0;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--hairline);
+  border-top: 1px solid var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.atelier-uk-dropdown .uk-dropdown-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.atelier-uk-dropdown .uk-dropdown-nav > li {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.atelier-uk-dropdown .uk-dropdown-nav > li:last-child {
+  border-bottom: 0;
+}
+
+.atelier-dropdown-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-inline-start 0.25s var(--ease-atelier);
+}
+
+.cms-form .atelier-dropdown-option {
+  font-size: 13px;
+  padding: 0.68rem 0.85rem;
+}
+
+.atelier-dropdown-option:hover,
+.atelier-dropdown-option:focus-visible {
+  outline: none;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--text-main);
+}
+
+.atelier-uk-dropdown .uk-dropdown-nav > li.uk-active .atelier-dropdown-option {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.atelier-uk-dropdown .uk-dropdown-nav > li.uk-active .atelier-dropdown-code {
+  color: var(--accent);
+}
+
+.atelier-dropdown-option-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.atelier-dropdown-option-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.atelier-dropdown-mark {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  direction: ltr;
+}
+
+@keyframes atelier-uk-slide-top-small {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.atelier-uk-dropdown.uk-animation-slide-top-small {
+  animation: atelier-uk-slide-top-small 0.22s var(--ease-atelier) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-uk-dropdown.uk-animation-slide-top-small {
+    animation: none;
+  }
+  .atelier-dropdown-chevron,
+  .atelier-dropdown-option {
+    transition: none;
+  }
+}

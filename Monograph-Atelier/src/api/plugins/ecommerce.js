@@ -232,8 +232,7 @@ export async function listAttributes(params = {}) {
 }
 
 /**
- * Faceted search: filter by text, category, collection (id or slug; members keep
- * the collection's manual order unless `q`/`sort` is given), price range, tags and dynamic
+ * Faceted search: filter by text, category, price range, tags and dynamic
  * attributes. `tags` takes one tag or an array of them; `attributes` is a
  * map like { color: 'red', size: ['L','XL'] }.
  * @param {Omit<Partial<import('./ecommerce-contracts.js').ProductSearchQuery>, 'tags'> & {tags?:string|string[],attributes?:Record<string,string|string[]>}} [params]
@@ -247,7 +246,6 @@ export async function searchProducts(params = {}) {
   const qs = new URLSearchParams();
   if (params.q) qs.set('q', params.q);
   if (params.categoryId) qs.set('categoryId', params.categoryId);
-  if (params.collectionId) qs.set('collectionId', params.collectionId);
   if (params.minPrice != null) qs.set('minPrice', String(params.minPrice));
   if (params.maxPrice != null) qs.set('maxPrice', String(params.maxPrice));
   if (params.sort) qs.set('sort', params.sort);
@@ -312,25 +310,6 @@ export const fetchCategories = listCategories;
  */
 export async function getCategory(id) {
   return getPluginRecord(PLUGIN_ID, 'category', id);
-}
-
-/**
- * Active merchandising collections (capsules / edits), ordered by `order`. Render
- * a collection's products with `searchProducts({ collectionId: collection.slug })`
- * — members come back in the merchant's manual order.
- * @returns {Promise<Array<import('../plugin-models.js').EcommerceCollectionRow>>} an Array — collection rows (`.items` also works).
- * @param {Record<string,unknown>=} params
- */
-export async function listCollections(params = {}) {
-  return listPluginRecords(PLUGIN_ID, 'collection', { sort: 'order', ...params });
-}
-
-/**
- * @param {string} id
- * @returns {Promise<import('../plugin-models.js').EcommerceCollectionRow>}
- */
-export async function getCollection(id) {
-  return getPluginRecord(PLUGIN_ID, 'collection', id);
 }
 
 // --- Cart (server-owned; totals computed server-side) ----------------------

@@ -1,32 +1,60 @@
-import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
-import { image } from "@/lib/images";
+import { useEffect } from "react";
+import SeoHead from "@/seo/SeoHead";
+import "@/styles/atelier.css";
+import { ArtworksProvider } from "@/components/atelier/ArtworksContext";
+import ThemeDock from "@/components/atelier/ThemeDock";
+import SiteHeader from "@/components/atelier/SiteHeader";
+import Hero from "@/components/atelier/Hero";
+import ManifestoPause from "@/components/atelier/ManifestoPause";
+import PortfolioWall from "@/components/atelier/PortfolioWall";
+import SeriesIndex from "@/components/atelier/SeriesIndex";
+import Darkroom from "@/components/atelier/Darkroom";
+import PrintsWall from "@/components/atelier/PrintsWall";
+import ServicesLedger from "@/components/atelier/ServicesLedger";
+import ArtistStatement from "@/components/atelier/ArtistStatement";
+import BookingSection from "@/components/atelier/BookingSection";
+import SiteFooter from "@/components/atelier/SiteFooter";
+import Lightbox from "@/components/atelier/Lightbox";
+import CmsDrawer from "@/components/atelier/CmsDrawer";
 
 export default function Home() {
-  const [status, setStatus] = useState("");
-  const [pending, setPending] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
-  async function submit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    setPending(true);
-    try {
-      await createEntity("inquiry", { name: String(values.get("name")), message: String(values.get("message")) });
-      setStatus("درخواست ذخیره شد."); form.reset();
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "ثبت درخواست ناموفق بود.");
-    } finally { setPending(false); }
-  }
-  return <main className="mx-auto max-w-2xl p-8" dir="rtl">
-    <h1 className="text-3xl font-bold">قالب بومی جورچین</h1>
-    <p className="my-4">این صفحه را با سایت خود جایگزین کنید. فایل‌های اصلی پلتفرم را تغییر ندهید.</p>
-    <img src={image("sample")} alt="تصویر نمونه" width={160} height={80} />
-    <form className="my-6 grid gap-4" onSubmit={submit}>
-      <label>نام <input name="name" required maxLength={120} className="border p-2" /></label>
-      <label>پیام <textarea name="message" required maxLength={2000} className="border p-2" /></label>
-      <button className="rounded border p-3" disabled={!configured || pending} type="submit">{pending ? "در حال ثبت" : "ثبت درخواست"}</button>
-      <p role="status">{status || (!configured ? "برای فعال شدن فرم، سایت را در جورچین وارد کنید." : "")}</p>
-    </form>
-  </main>;
+  useEffect(() => {
+    const stored = window.localStorage.getItem("monograph_theme");
+    const theme = stored === "swiss" || stored === "monograph" ? stored : "noir";
+    document.body.setAttribute("data-theme", theme);
+    document.body.classList.add("atelier-body");
+    document.documentElement.classList.add("atelier-html");
+    return () => {
+      document.body.classList.remove("atelier-body");
+      document.documentElement.classList.remove("atelier-html");
+      document.body.removeAttribute("data-theme");
+    };
+  }, []);
+
+  return (
+    <ArtworksProvider>
+      <SeoHead
+        title="آتلیه مونوگراف | MONOGRAPH ATELIER — عکاسی معماری و پرتره"
+        description="آتلیه مونوگراف؛ مجموعه‌ای از عکاسی معماری، پرتره ادیتوریال، طبیعت بی‌جان و مد. چاپ نسخه‌های محدود روی کاغذ Hahnemühle با certification اصالت."
+      />
+      <div id="top" className="atelier-shell" dir="rtl">
+        <ThemeDock />
+        <SiteHeader />
+        <main>
+          <Hero />
+          <ManifestoPause />
+          <PortfolioWall />
+          <SeriesIndex />
+          <Darkroom />
+          <PrintsWall />
+          <ServicesLedger />
+          <ArtistStatement />
+          <BookingSection />
+        </main>
+        <SiteFooter />
+        <Lightbox />
+        <CmsDrawer />
+      </div>
+    </ArtworksProvider>
+  );
 }

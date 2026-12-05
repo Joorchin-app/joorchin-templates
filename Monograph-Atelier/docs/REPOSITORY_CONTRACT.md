@@ -14,28 +14,48 @@ quota and existing-data checks. Local checks do not prove server acceptance.
 
 ## Models
 
-Inspect the working inquiry model in `joorchin/models.json`. Replace it with the
-models your app uses. Fields live in `schemaDefinition.properties`; the schema's
-`required` array names required fields. Each model and field needs a label and
-description for the site's owner. Use Persian labels/descriptions for Persian sites.
-Names start with a letter and contain only letters, numbers and underscores.
-Use lowercase model names in SDK calls. At most 25 models can exist in the app.
-Relations reference another model declared in this file.
+Declare the models your app actually uses in `joorchin/models.json`. The starter
+has no model by default. Put fields under `schemaDefinition.properties` and name
+required fields in `required`. Give each model and field an owner-facing label
+and description in the site's language. Names start with a letter and contain
+only letters, numbers and underscores. Use lowercase model names in SDK calls.
+At most 25 models can exist in the app. Relations reference declared models.
 
-Declare permissions explicitly for read/create/update/delete. An empty audience
-object denies that action; `{ "public": true }` permits anonymous callers under
-the platform's effective data policy. Do not make contact details publicly readable.
-Schemas cannot grant platform or staff authority. Plugins retain ownership of their
-managed data; do not recreate commerce/payment models as custom generic records.
+If the owner needs to edit content such as portfolio projects, declare a model
+such as `project` with a stable slug, title, description and managed image fields.
+Read the model in both the listing and the detail page. For public content, use
+`permissions.read.public` with an explicit `publicRead.fields` allowlist. If the
+model has drafts, declare a boolean `published` field and set
+`publicRead.where` to `{ "published": true }` so only published rows are public. Public visitors should
+have no create, update or delete permission on editorial content. Use explicit
+permission objects for all four actions. Generic model writes require a signed-in
+session even if a model declares `permissions.create.public`.
 
-```ts
-await getClient().entities.inquiry.create({ name: "Example", message: "Hello" });
-```
+The app owner can manage model records in Studio Data. Add site sign-in only
+when the brief needs visitor accounts or a site staff back office. On native apps,
+install the Auth plugin for those flows. Grant invited staff the required model
+actions through the site's role and data policy and test with a real staff
+session. A model declaration cannot grant staff or platform authority. Keep
+plugin-managed data on the plugin API.
 
 Import creates missing models and updates compatible existing definitions. Existing
 records are preserved; incompatible changes to populated models fail before source
 is applied. Removing a model declaration never deletes the existing model or its rows.
-No seed records are imported. `exampleRecord` is documentation, not persisted data.
+Imported models start empty on a fresh app. `exampleRecord` only documents a
+record shape. Record any required initial data and the owner or authorized setup
+step that creates it. Show an empty state while there are no real records.
+
+## Public forms
+
+For a contact form that accepts signed-out visitors, install Forms on the target
+app and use the delivered `@/api/plugins/forms` module. Use
+`submitContactMessage` with the fields accepted by the contact endpoint, for
+example `{ name, email, body }`. For another declared public form, configure its
+form key and fields in Forms and use `submitForm(formKey, values)` where
+`values` uses that form's field keys. Show success after the SDK confirms
+submission. Show a setup or retry message on failure. Never treat a browser-only
+write as a delivered message. Check the stored submission from the app's
+authorized inbox after submitting from a signed-out preview.
 
 ## Images
 
@@ -92,3 +112,11 @@ native scripts, missing/undeclared images and direct image paths fail validation
 Full-bundle validation runs before app creation. Legacy full bundles without a
 repository contract still undergo frontend runtime validation. These structural
 checks supplement the real build and rendered/business-flow acceptance checks.
+
+`pnpm check:joorchin` also checks authored React Router `Link` and `NavLink`
+destinations when it can resolve the absolute path from source. Keep list and
+detail paths consistent. For example, `src/pages/Projects/[slug].jsx` mounts
+`/projects/:slug`. Open a real detail link in hosted preview to verify routing
+and data together, including after a direct reload.
+For routes supplied by a plugin at install time, use the plugin’s route constant
+where available and verify the link after the plugin is installed.

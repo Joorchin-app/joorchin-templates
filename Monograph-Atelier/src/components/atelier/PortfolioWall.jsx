@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIES } from "@/data/artworks";
-import { useArtworks } from "./ArtworksContext";
+import { useArtworks } from "./artworks-context";
 import { handleImageError, resolveArtworkImage, toFaDigits } from "./artUtils";
 
 export default function PortfolioWall({ standalone = false }) {

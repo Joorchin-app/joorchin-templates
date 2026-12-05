@@ -59,6 +59,29 @@ Imported models start empty on a fresh app. `exampleRecord` only documents a
 record shape. Record any required initial data and the owner or authorized setup
 step that creates it. Show an empty state while there are no real records.
 
+### Owner-managed display order
+
+When editors control the order of a custom model such as `project`, add
+`"sortOrder": { "type": "number", "index": true }` under
+`schemaDefinition.properties` in `joorchin/models.json`. Store a numeric rank
+on each ordered record and include `sortOrder` in `publicRead.fields` for
+public lists. Document the initial ranks and any backfill of existing records
+in `JOORCHIN_INTEGRATION.md`.
+
+```jsx
+import { useEntityList } from "@/api/hooks";
+
+// Inside the listing component.
+const { data: projects } = useEntityList("project", { sort: "sortOrder", limit: 20 });
+```
+
+Outside React, call `listEntities("project", { sort: "sortOrder", limit: 20 })`
+from `@/api/joorchin`. These calls send `sort=sortOrder`, which puts lower
+ranks first on the server before pagination. Keep the sort on every page
+request. Use `-sortOrder` for descending order or `sortOrder,-created_at` to
+order equal ranks by newest first. For a paginated list, verify the order
+across two pages with ranks assigned out of creation order.
+
 ## Public forms
 
 For a contact form that accepts signed-out visitors, install Forms on the target

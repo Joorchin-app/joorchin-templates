@@ -31,9 +31,9 @@ export function orderListQuery(options) {
     }
     return {
         ...rest,
-        envelope: rest.envelope ? '1' : undefined,
+        envelope: rest.envelope === true ? '1' : rest.envelope,
         sort: typeof sort === 'string'
-            ? sort.split(',').map(term => normalizeSortDirection(canonicalOrderSortTerm(term))).join(',')
+            ? sort.split(',').map(term => canonicalOrderSortTerm(normalizeSortDirection(term.trim()))).join(',')
             : sort,
         fulfillment_status: fulfillment_status ?? fulfillmentStatus,
         coupon_code: coupon_code ?? couponCode,

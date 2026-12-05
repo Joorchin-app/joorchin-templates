@@ -893,7 +893,8 @@ export function watchOrderPayment(orderId, onChange) {
  */
 export async function listOrders(params = {}) {
   const qs = new URLSearchParams();
-  for (const [key, value] of Object.entries(orderListQuery(params))) {
+  const query = orderListQuery({ ...params, envelope: params.envelope ? '1' : undefined });
+  for (const [key, value] of Object.entries(query)) {
     if (value !== undefined && value !== null && value !== '') {
       qs.set(key, String(value));
     }

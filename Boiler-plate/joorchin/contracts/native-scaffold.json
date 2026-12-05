@@ -1,6 +1,6 @@
 {
-  "revision": "d4c987574fbba0eddafef7214ade9f9ae307b2fe51279f129a3c64bc7ea4c339",
-  "sourceCommit": "4970bd48d6d51b9f71d302d73b4a1b25332f79dd",
+  "revision": "a0455733af3d9674a8fa27ef85a547dafdc528d882517d651fdec2c32eb8f870",
+  "sourceCommit": "14feb2e80851b2c107408515c88409660eb0e3ea",
   "generatedSiteVersion": "1.0.117",
   "scripts": {
     "dev": "vite --config vite.standalone.config.js",
@@ -76,8 +76,8 @@
     "src/api/backoffice/ecommerce.js": "869aaaad455cd642d9292f5c51d3cbeac5203dd8b376fa53808f81ce7fc1ef4a",
     "src/api/backoffice/team.d.ts": "0519b86f2fe4bc5d4c30d1c04b10f18a5a6ee8880f4ff3490d353f0294094751",
     "src/api/backoffice/team.js": "5f5ff1e597bd7082f0abcdcc0fc791ddf1b78694ddbc8a9f12e4756ffb32cc67",
-    "src/api/ecommerce-order-list.d.ts": "922633768def0c3436f3bb8ed8fbd81a4535e3a52697d6b957c7d504cce5f111",
-    "src/api/ecommerce-order-list.js": "aaf22bfe75f8200aef9ad93a128f77b5d737b049747c04d659ad8211e91d7f53",
+    "src/api/ecommerce-order-list.d.ts": "9dd05b2f2771be03c96227058abe347a97678a39fbb8dd594d823e6dd5f0c715",
+    "src/api/ecommerce-order-list.js": "a49a028ea4538a9bf5af0b579dc925d93df0eb9049b3b3e816e1ef3e8d0c71d7",
     "src/api/hooks.d.ts": "a873308cc5f82047aa44c78f9d866393c397f3fffb78742789bf9e60a18b664b",
     "src/api/hooks.js": "221d84b80cdf6951253578bc94312186631916e5e1c4434bb20da687f5ef180a",
     "src/api/joorchin.d.ts": "6e41a29781e359889a5b58b0c9cac086712f2144ba6ae14ed0faffdb5d428398",
@@ -91,7 +91,7 @@
     "src/api/plugins/bookings.js": "f8c82326b07e37e0ad29407dec95bab7e95d92bcfdc5d2ac08676a6c0f5876c9",
     "src/api/plugins/ecommerce-contracts.d.ts": "b8378d14acd0898c72312633bb15d9f65ce4f471f7db6b645da505a5764c9b94",
     "src/api/plugins/ecommerce.d.ts": "448254cb644d5847d837a9af90b6c6e7c28c65bc89767d965c49ba7076e394a1",
-    "src/api/plugins/ecommerce.js": "87491b051764b32ead580bcba857410d70e2efdc6bdcab36c6df88bae45f7f09",
+    "src/api/plugins/ecommerce.js": "e7581be18caf321d76252585964acdba980aa299291907cfd5412fc7c81eca2b",
     "src/api/plugins/push.d.ts": "d6a02e27a9027acd6bded96779fb0f008a7041daf0718d0e84a048afaaa5766b",
     "src/api/plugins/push.js": "1f622b380a43ed1bdea7e57ecdd6d37c4d6deedce1d31b9853e6221f004e3f5c",
     "src/api/telegram-session.d.ts": "c0689a456834257a6594c0d8248c28f44c917e4c31aed9a98c27ecc65f530435",

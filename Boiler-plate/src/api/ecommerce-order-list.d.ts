@@ -6,9 +6,11 @@ export declare const ORDER_LIST_LEGACY_FILTERS: {
     readonly couponCode: "coupon_code";
 };
 export type OrderSortField = (typeof ORDER_SORT_FIELDS)[number];
+type OrderSortTerm = OrderSortField | `-${OrderSortField}`;
+type OrderSort = OrderSortTerm | `${OrderSortTerm},${OrderSortTerm}` | `${OrderSortTerm},${OrderSortTerm},${OrderSortTerm}` | `${OrderSortTerm},${OrderSortTerm},${OrderSortTerm},${OrderSortTerm}`;
 export type OrderListOptions = {
     /** Field or comma-separated fields, with a leading minus for descending. */
-    sort?: string;
+    sort?: OrderSort;
     status?: string;
     fulfillment_status?: string;
     coupon_code?: string;
@@ -17,13 +19,12 @@ export type OrderListOptions = {
     skip?: number;
     envelope?: boolean | '1' | 'true';
     session?: string;
-    /** @deprecated Use fulfillment_status. */
-    fulfillmentStatus?: string;
-    /** @deprecated Use coupon_code. */
-    couponCode?: string;
 };
 /** Unwrap the product catalog's existing UI sort spellings. */
 export declare function normalizeSortDirection(sort: string): string;
 export declare function canonicalOrderSortTerm(term: string): string;
 /** Preserve callers' JS options while emitting canonical query names. */
-export declare function orderListQuery(options: OrderListOptions): Omit<OrderListOptions, keyof typeof ORDER_LIST_LEGACY_FILTERS>;
+export declare function orderListQuery(options: OrderListOptions): Omit<OrderListOptions, 'sort'> & {
+    sort?: string;
+};
+export {};

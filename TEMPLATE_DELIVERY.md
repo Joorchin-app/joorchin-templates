@@ -108,6 +108,7 @@ origins and measurements are illustrative demo content labeled as such.
 | [wellness-supplements-store](wellness-supplements-store/) | Vitamin/essential/hydration categories with count variants and explicit non-medical disclaimers. | [source](wellness-supplements-store/joorchin-source.tar.gz) | [bundle](wellness-supplements-store/joorchin-app.tar.gz) |
 | [coffee-roastery-store](coffee-roastery-store/) | Single-origin beans with roast/origin/process specs, size variants and brew gear. | [source](coffee-roastery-store/joorchin-source.tar.gz) | [bundle](coffee-roastery-store/joorchin-app.tar.gz) |
 | [eyewear-store](eyewear-store/) | Sun/optical/accessories with frame measurements, color variants and comparison table. | [source](eyewear-store/joorchin-source.tar.gz) | [bundle](eyewear-store/joorchin-app.tar.gz) |
+| [maison-corbeau](maison-corbeau/) | Fashion atelier storefront (2026-12-05): collections, search/filter/sort, size variants, product detail and editorial journal; bilingual EN/FA; editorial photography (JPEG). | [source](maison-corbeau/joorchin-source.tar.gz) | [bundle](maison-corbeau/joorchin-app.tar.gz) |
 
 Validation actually run for this wave:
 
@@ -118,8 +119,8 @@ Validation actually run for this wave:
 | `pnpm build` | 10/10 passed, including canonical compatibility and type checks |
 | `pnpm export:joorchin` | 10/10 passed |
 | `pnpm export:bundle` | 10/10 passed; checksums appended to [TEMPLATE_EXPORTS.sha256](TEMPLATE_EXPORTS.sha256) |
-| `node scripts/check-templates.mjs` | **67/67** registered roots passed trusted scaffold/model/asset checks (final merged registry) |
-| `node --test tests/*.test.mjs` | **45/45** passed (registry, migration regressions and per-template feature contracts, final merged state) |
+| `node scripts/check-templates.mjs` | **69/69** registered roots passed trusted scaffold/model/asset checks (final merged registry) |
+| `node --test tests/*.test.mjs` | **46/46** passed (registry, migration regressions and per-template feature contracts, final merged state) |
 
 Two repo-health fixes ride along with this wave:
 

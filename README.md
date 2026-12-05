@@ -4,7 +4,7 @@
 > covered yet, and the standing rule that every template must be based on
 > [Boiler-plate](./Boiler-plate/).
 
-Each project lives in its own directory at the repository root. All 67 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+Each project lives in its own directory at the repository root. All 69 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
 
 The remaining 24-template backlog is implemented: 13 sites, five ecommerce storefronts and six owner-private apps. Professional-services coverage now also includes [accounting-firm](./accounting-firm/) and [insurance-agency](./insurance-agency/) (2026-12-03), and every template is refreshed to the current `Boiler-plate` scaffold revision. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for features, validation, export links and production setup boundaries. Ten further ecommerce verticals (outdoor gear, sneakers, cosmetics, plants, kitchenware, art supplies, instruments, supplements, coffee roastery, eyewear) were added the same day on the same `ecommerce`-plugin shop pattern.
 
@@ -92,6 +92,7 @@ The source default-branch commits are retained in the history of `main`. Additio
 | [wellness-supplements-store](./wellness-supplements-store/) | new template (this repo) | created 2026-12-03 |
 | [coffee-roastery-store](./coffee-roastery-store/) | new template (this repo) | created 2026-12-03 |
 | [eyewear-store](./eyewear-store/) | new template (this repo) | created 2026-12-03 |
+| [maison-corbeau](./maison-corbeau/) | new template (this repo) | created 2026-12-05 |
 | [aurora-beauty-lounge](./aurora-beauty-lounge/) | [aurora-beauty-lounge](https://github.com/Joorchin-app/aurora-beauty-lounge) | [`d394f8e76192`](https://github.com/Joorchin-app/joorchin-templates/commit/d394f8e7619234e41defec8cd9586c487a1e510f) |
 | [beauty-salon](./beauty-salon/) | [beauty-salon](https://github.com/Joorchin-app/beauty-salon) | [`d1d4febc8554`](https://github.com/Joorchin-app/joorchin-templates/commit/d1d4febc8554069296def1cb05795c3f95c263fb) |
 | [car-parts-e-commerce-website](./car-parts-e-commerce-website/) | [car-parts-e-commerce-website](https://github.com/Joorchin-app/car-parts-e-commerce-website) | [`502affcff036`](https://github.com/Joorchin-app/joorchin-templates/commit/502affcff036aaa619cda6a5ef31e1cd3090a06e) |

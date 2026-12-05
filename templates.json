@@ -338,5 +338,10 @@
     "path": "eyewear-store",
     "framework": "react-vite",
     "joorchinAppId": null
+  },
+  {
+    "path": "maison-corbeau",
+    "framework": "react-vite",
+    "joorchinAppId": null
   }
 ]

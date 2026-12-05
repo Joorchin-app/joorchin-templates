@@ -1,0 +1,726 @@
+{
+  "slug": "maison-corbeau",
+  "slugLabel": "maison-corbeau",
+  "type": "shop",
+  "accent": "#8f2a26",
+  "brand": {
+    "en": "Maison Corbeau",
+    "fa": "مزون کوربو"
+  },
+  "tagline": {
+    "en": "Ready-to-wear, made slowly",
+    "fa": "پوشاک آماده، با شکیبایی دوخته می‌شود"
+  },
+  "title": {
+    "en": "Clothes with a long memory.",
+    "fa": "لباس‌هایی با حافظه‌ی طولانی."
+  },
+  "intro": {
+    "en": "A small atelier wardrobe cut from wool, silk and poplin in bone, camel and charcoal. Demo sizes, colours and prices — no real brand, no orders taken online.",
+    "fa": "کمدی کوچک از آتلیه: پشم، ابریشم و پوپلین در رنگ‌های استخوانی، شتری و زغالی. اندازه، رنگ و قیمت نمونه است؛ برند واقعی نیست و سفارشی آنلاین ثبت نمی‌شود."
+  },
+  "hero": {
+    "image": "hero",
+    "eyebrow": {
+      "en": "Autumn / Winter collection",
+      "fa": "مجموعه پاییز / زمستان"
+    },
+    "cta": {
+      "en": "See the collection",
+      "fa": "دیدن مجموعه"
+    },
+    "secondaryCta": {
+      "en": "The atelier",
+      "fa": "آتلیه"
+    },
+    "caption": {
+      "en": "Campaign image · illustration of the demo collection",
+      "fa": "تصویر کمپین · نمونه‌ای از مجموعه نمایشی"
+    },
+    "stats": [
+      {
+        "value": "12",
+        "label": {
+          "en": "pieces in the collection",
+          "fa": "قطعه در مجموعه"
+        }
+      },
+      {
+        "value": "4",
+        "label": {
+          "en": "natural fibres only",
+          "fa": "فقط الیاف طبیعی"
+        }
+      },
+      {
+        "value": "2",
+        "label": {
+          "en": "fittings before release",
+          "fa": "پرو پیش از عرضه"
+        }
+      }
+    ]
+  },
+  "collections": [
+    {
+      "id": "outerwear",
+      "title": {
+        "en": "Outerwear",
+        "fa": "پوشاک بیرونی"
+      },
+      "body": {
+        "en": "Long coats and soft shoulders — the layer that carries the winter.",
+        "fa": "پالتوهای بلند و سرشانه‌ی نرم — لایه‌ای که زمستان را بر دوش می‌کشد."
+      },
+      "image": "collection-long-coat",
+      "count": 4
+    },
+    {
+      "id": "dresses",
+      "title": {
+        "en": "Dresses",
+        "fa": "پیراهن‌ها"
+      },
+      "body": {
+        "en": "Bias-cut silk and quiet volume, made to move without fuss.",
+        "fa": "ابریشم برش اریب و حجمی آرام، ساخته‌شده برای حرکت بی‌تکلف."
+      },
+      "image": "collection-silk-slip",
+      "count": 5
+    },
+    {
+      "id": "tailoring",
+      "title": {
+        "en": "Tailoring",
+        "fa": "خیاطی"
+      },
+      "body": {
+        "en": "Trousers, shirts and jackets built on a clean, relaxed line.",
+        "fa": "شلوارها، پیراهن‌ها و کت‌هایی با خطی تمیز و راحت."
+      },
+      "image": "collection-soft-tailoring",
+      "count": 6
+    }
+  ],
+  "products": [
+    {
+      "id": "long-coat",
+      "title": {
+        "en": "Corbeau long coat",
+        "fa": "پالتوی بلند کوربو"
+      },
+      "body": {
+        "en": "Double-breasted camel wool with wide lapels and a self belt. Cut long enough to fall over a dress, structured enough to hold its line.",
+        "fa": "پشم شتری دو رج دکمه با یقه‌ی پهن و کمربند هم‌جنس. به‌قدری بلند که روی پیراهن بنشیند و به‌قدری ساخت‌دار که خط خود را نگه دارد."
+      },
+      "detail": {
+        "en": "The coat is the piece the collection is built around: a heavy winter wool, lightly pressed, with a shoulder that sits without padding. Inside, a plain lining and a single deep pocket. Sizes are demo sizes.",
+        "fa": "پالتو قطعه‌ای است که مجموعه حول آن شکل گرفته: پشم سنگین زمستانی، کمی اتوخورده، با سرشانه‌ای که بی‌لایه‌گذاری می‌نشیند. درون آن آستری ساده و یک جیب عمیق. اندازه‌ها نمونه‌اند."
+      },
+      "category": {
+        "en": "Outerwear",
+        "fa": "پوشاک بیرونی"
+      },
+      "categoryId": "outerwear",
+      "price": 640,
+      "compareAt": 720,
+      "image": "product-long-coat",
+      "collection": "outerwear",
+      "badge": {
+        "en": "Signature",
+        "fa": "امضادار"
+      },
+      "color": {
+        "en": "Camel",
+        "fa": "شتری"
+      },
+      "variants": [
+        {
+          "en": "Size 34",
+          "fa": "اندازه ۳۴"
+        },
+        {
+          "en": "Size 38",
+          "fa": "اندازه ۳۸"
+        },
+        {
+          "en": "Size 42",
+          "fa": "اندازه ۴۲"
+        }
+      ],
+      "specs": [
+        {
+          "key": {
+            "en": "Composition",
+            "fa": "ترکیب"
+          },
+          "value": {
+            "en": "70% wool · 30% alpaca",
+            "fa": "۷۰٪ پشم · ۳۰٪ آلپاکا"
+          }
+        },
+        {
+          "key": {
+            "en": "Lining",
+            "fa": "آستر"
+          },
+          "value": {
+            "en": "Cupro, fully lined",
+            "fa": "کوپرو، تمام‌آستر"
+          }
+        },
+        {
+          "key": {
+            "en": "Origin",
+            "fa": "خاستگاه"
+          },
+          "value": {
+            "en": "Made in the atelier",
+            "fa": "دوخته‌شده در آتلیه"
+          }
+        },
+        {
+          "key": {
+            "en": "Care",
+            "fa": "نگهداری"
+          },
+          "value": {
+            "en": "Dry clean only",
+            "fa": "فقط خشک‌شویی"
+          }
+        }
+      ]
+    },
+    {
+      "id": "silk-slip",
+      "title": {
+        "en": "Bias silk slip dress",
+        "fa": "پیراهن ابریشمی برش اریب"
+      },
+      "body": {
+        "en": "Ivory sandwashed silk, cut on the bias so it skims rather than clings. Adjustable straps, mid-calf length, a quiet cowl at the neck.",
+        "fa": "ابریشم شسته‌ی استخوانی، برش اریب تا روی بدن بلغزد نه بچسبد. بند قابل تنظیم، قد تا میانه‌ی ساق و یقه‌ی آرام."
+      },
+      "detail": {
+        "en": "Silk is bought in small runs and washed before cutting, so the hand is soft and the colour faintly uneven in the way real silk is. Each dress is finished by hand at the hem. Demo colours and sizes.",
+        "fa": "ابریشم در بچ‌های کوچک خریده و پیش از برش شسته می‌شود؛ به همین دلیل لمس آن نرم است و رنگش — همان‌گونه که ابریشم واقعی هست — اندکی نایکدست. لبه‌ی هر پیراهن با دست پرداخت می‌شود. رنگ و اندازه‌ها نمونه‌اند."
+      },
+      "category": {
+        "en": "Dresses",
+        "fa": "پیراهن‌ها"
+      },
+      "categoryId": "dresses",
+      "price": 380,
+      "image": "product-slip-dress",
+      "collection": "dresses",
+      "color": {
+        "en": "Ivory",
+        "fa": "استخوانی"
+      },
+      "variants": [
+        {
+          "en": "Size XS",
+          "fa": "اندازه XS"
+        },
+        {
+          "en": "Size S",
+          "fa": "اندازه S"
+        },
+        {
+          "en": "Size M",
+          "fa": "اندازه M"
+        },
+        {
+          "en": "Size L",
+          "fa": "اندازه L"
+        }
+      ],
+      "specs": [
+        {
+          "key": {
+            "en": "Composition",
+            "fa": "ترکیب"
+          },
+          "value": {
+            "en": "100% sandwashed silk",
+            "fa": "۱۰۰٪ ابریشم شسته"
+          }
+        },
+        {
+          "key": {
+            "en": "Cut",
+            "fa": "برش"
+          },
+          "value": {
+            "en": "Bias, mid-calf",
+            "fa": "اریب، تا میانه‌ی ساق"
+          }
+        },
+        {
+          "key": {
+            "en": "Care",
+            "fa": "نگهداری"
+          },
+          "value": {
+            "en": "Hand wash cold",
+            "fa": "شست‌وشوی دستی با آب سرد"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tailored-trousers",
+      "title": {
+        "en": "High-waist wool trousers",
+        "fa": "شلوار پشمی کمر بلند"
+      },
+      "body": {
+        "en": "Charcoal wool with a high pleated waist and a wide leg that breaks cleanly over a shoe. Pressed crease, deep pockets.",
+        "fa": "پشم زغالی با کمر بلند چیندار و پایی گشاد که روی کفش تمیز می‌شکند. خط اتوی مشخص و جیب‌های عمیق."
+      },
+      "detail": {
+        "en": "A trouser cut to be worn all week: substantial wool, a waistband that sits at the natural waist, and a leg wide enough to move but not to billow. Demo sizing runs from 34 to 42.",
+        "fa": "شلواری برای تمام هفته: پشم پرحجم، کمری که روی کمر طبیعی می‌نشیند و پایی به‌قدری گشاد که حرکت کند اما باد نخورد. اندازه‌های نمونه از ۳۴ تا ۴۲."
+      },
+      "category": {
+        "en": "Tailoring",
+        "fa": "خیاطی"
+      },
+      "categoryId": "tailoring",
+      "price": 290,
+      "image": "product-tailored-trousers",
+      "collection": "tailoring",
+      "color": {
+        "en": "Charcoal",
+        "fa": "زغالی"
+      },
+      "variants": [
+        {
+          "en": "Size 34",
+          "fa": "اندازه ۳۴"
+        },
+        {
+          "en": "Size 36",
+          "fa": "اندازه ۳۶"
+        },
+        {
+          "en": "Size 38",
+          "fa": "اندازه ۳۸"
+        },
+        {
+          "en": "Size 40",
+          "fa": "اندازه ۴۰"
+        },
+        {
+          "en": "Size 42",
+          "fa": "اندازه ۴۲"
+        }
+      ],
+      "specs": [
+        {
+          "key": {
+            "en": "Composition",
+            "fa": "ترکیب"
+          },
+          "value": {
+            "en": "98% wool · 2% elastane",
+            "fa": "۹۸٪ پشم · ۲٪ الاستان"
+          }
+        },
+        {
+          "key": {
+            "en": "Waist",
+            "fa": "کمر"
+          },
+          "value": {
+            "en": "High, pleated",
+            "fa": "بلند، چیندار"
+          }
+        },
+        {
+          "key": {
+            "en": "Care",
+            "fa": "نگهداری"
+          },
+          "value": {
+            "en": "Dry clean",
+            "fa": "خشک‌شویی"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poplin-shirt",
+      "title": {
+        "en": "Atelier poplin shirt",
+        "fa": "پیراهن پوپلین آتلیه"
+      },
+      "body": {
+        "en": "Crisp white cotton poplin, oversized through the body with a relaxed collar and dropped shoulder. The shirt the atelier wears while it works.",
+        "fa": "پوپلین پنبه‌ای سفید و خوش‌ایست، گشاد در تن با یقه‌ی راحت و سرشانه‌ی افتاده. پیراهنی که آتلیه هنگام کار می‌پوشد."
+      },
+      "detail": {
+        "en": "Cut from a heavier poplin than most shirts, so it holds shape after washing. Mother-of-pearl buttons, a single patch pocket, side vents. Demo sizes XS to L.",
+        "fa": "از پوپلینی سنگین‌تر از بیشتر پیراهن‌ها بریده شده تا پس از شست‌وشو فرم خود را نگه دارد. دکمه‌های صدفی، یک جیب وصله‌ای و چاک‌های پهلو. اندازه‌های نمونه XS تا L."
+      },
+      "category": {
+        "en": "Tailoring",
+        "fa": "خیاطی"
+      },
+      "categoryId": "tailoring",
+      "price": 165,
+      "compareAt": 190,
+      "image": "product-poplin-shirt",
+      "collection": "tailoring",
+      "badge": {
+        "en": "New",
+        "fa": "تازه"
+      },
+      "color": {
+        "en": "Optic white",
+        "fa": "سفید روشن"
+      },
+      "variants": [
+        {
+          "en": "Size XS",
+          "fa": "اندازه XS"
+        },
+        {
+          "en": "Size S",
+          "fa": "اندازه S"
+        },
+        {
+          "en": "Size M",
+          "fa": "اندازه M"
+        },
+        {
+          "en": "Size L",
+          "fa": "اندازه L"
+        }
+      ],
+      "specs": [
+        {
+          "key": {
+            "en": "Composition",
+            "fa": "ترکیب"
+          },
+          "value": {
+            "en": "100% cotton poplin",
+            "fa": "۱۰۰٪ پوپلین پنبه"
+          }
+        },
+        {
+          "key": {
+            "en": "Buttons",
+            "fa": "دکمه‌ها"
+          },
+          "value": {
+            "en": "Mother-of-pearl",
+            "fa": "صدفی"
+          }
+        },
+        {
+          "key": {
+            "en": "Care",
+            "fa": "نگهداری"
+          },
+          "value": {
+            "en": "Machine wash 30°",
+            "fa": "ماشین، ۳۰ درجه"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cropped-jacket",
+      "title": {
+        "en": "Cropped wool jacket",
+        "fa": "کت کوتاه پشمی"
+      },
+      "body": {
+        "en": "A short, softly structured jacket in oatmeal wool — the top half of the suit, worn alone over a dress.",
+        "fa": "کتی کوتاه و کمی ساخت‌دار از پشم جو دوسر — نیمه‌ی بالایی کت‌وشلوار، که تنها روی پیراهن هم پوشیده می‌شود."
+      },
+      "detail": {
+        "en": "Single-breasted, three buttons, a rounded lapel. Finished with a light canvas at the chest so it softens with wear. Demo piece, sizes 34 to 42.",
+        "fa": "یک‌رج، سه دکمه و یقه‌ی گرد. در ناحیه‌ی سینه با کانواس سبک پرداخت شده تا با گذشت زمان نرم‌تر شود. قطعه‌ی نمایشی، اندازه ۳۴ تا ۴۲."
+      },
+      "category": {
+        "en": "Tailoring",
+        "fa": "خیاطی"
+      },
+      "categoryId": "tailoring",
+      "price": 420,
+      "image": "collection-soft-tailoring",
+      "collection": "tailoring",
+      "color": {
+        "en": "Oatmeal",
+        "fa": "جو دوسری"
+      },
+      "variants": [
+        {
+          "en": "Size 34",
+          "fa": "اندازه ۳۴"
+        },
+        {
+          "en": "Size 38",
+          "fa": "اندازه ۳۸"
+        },
+        {
+          "en": "Size 42",
+          "fa": "اندازه ۴۲"
+        }
+      ],
+      "specs": [
+        {
+          "key": {
+            "en": "Composition",
+            "fa": "ترکیب"
+          },
+          "value": {
+            "en": "100% wool",
+            "fa": "۱۰۰٪ پشم"
+          }
+        },
+        {
+          "key": {
+            "en": "Construction",
+            "fa": "ساخت"
+          },
+          "value": {
+            "en": "Half-canvassed",
+            "fa": "نیمه‌کانواس"
+          }
+        },
+        {
+          "key": {
+            "en": "Care",
+            "fa": "نگهداری"
+          },
+          "value": {
+            "en": "Dry clean",
+            "fa": "خشک‌شویی"
+          }
+        }
+      ]
+    },
+    {
+      "id": "column-dress",
+      "title": {
+        "en": "Silk column dress",
+        "fa": "پیراهن ستونی ابریشمی"
+      },
+      "body": {
+        "en": "A full-length column in bone silk, high at the neck and long at the hem. Worn alone or under the long coat.",
+        "fa": "ستونی بلند از ابریشم استخوانی، یقه‌ی بسته و دامن بلند. تنها یا زیر پالتوی بلند."
+      },
+      "detail": {
+        "en": "The longest piece in the collection, cut with a straight line and a small back vent for walking. Demo length: 138 cm. Sizes XS to L.",
+        "fa": "بلندترین قطعه‌ی مجموعه، با خطی صاف و چاک کوچک در پشت برای راه‌رفتن. قد نمونه: ۱۳۸ سانتی‌متر. اندازه XS تا L."
+      },
+      "category": {
+        "en": "Dresses",
+        "fa": "پیراهن‌ها"
+      },
+      "categoryId": "dresses",
+      "price": 460,
+      "image": "hero",
+      "collection": "dresses",
+      "color": {
+        "en": "Bone",
+        "fa": "استخوانی"
+      },
+      "variants": [
+        {
+          "en": "Size XS",
+          "fa": "اندازه XS"
+        },
+        {
+          "en": "Size S",
+          "fa": "اندازه S"
+        },
+        {
+          "en": "Size M",
+          "fa": "اندازه M"
+        },
+        {
+          "en": "Size L",
+          "fa": "اندازه L"
+        }
+      ],
+      "specs": [
+        {
+          "key": {
+            "en": "Composition",
+            "fa": "ترکیب"
+          },
+          "value": {
+            "en": "100% silk crepe",
+            "fa": "۱۰۰٪ کرپ ابریشم"
+          }
+        },
+        {
+          "key": {
+            "en": "Length",
+            "fa": "قد"
+          },
+          "value": {
+            "en": "138 cm (demo)",
+            "fa": "۱۳۸ سانتی‌متر (نمونه)"
+          }
+        },
+        {
+          "key": {
+            "en": "Care",
+            "fa": "نگهداری"
+          },
+          "value": {
+            "en": "Dry clean",
+            "fa": "خشک‌شویی"
+          }
+        }
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "id": "cut",
+      "title": {
+        "en": "How a coat is cut",
+        "fa": "پالتو چگونه بریده می‌شود"
+      },
+      "body": {
+        "en": "The long coat begins as paper: a pattern pinned and re-pinned on the table until the shoulder falls correctly. Then the wool is cut once, and only once.",
+        "fa": "پالتوی بلند با کاغذ آغاز می‌شود: الگویی که آن‌قدر روی میز سنجاق می‌شود تا سرشانه درست بیفتد. سپس پشم فقط یک بار بریده می‌شود."
+      },
+      "image": "atelier-detail",
+      "date": "2026-10-02",
+      "readTime": 4
+    },
+    {
+      "id": "cloth",
+      "title": {
+        "en": "Choosing the cloth",
+        "fa": "انتخاب پارچه"
+      },
+      "body": {
+        "en": "We buy wool by the bolt from a mill that has spun the same yarn for forty years. Bone, camel, charcoal — the three colours this collection returns to.",
+        "fa": "پشم را تکه‌تکه از کارگاهی می‌خریم که چهل سال است همان نخ را می‌ریسد. استخوانی، شتری و زغالی — سه رنگی که این مجموعه به آن‌ها بازمی‌گردد."
+      },
+      "image": "newsletter-atelier",
+      "date": "2026-09-18",
+      "readTime": 3
+    }
+  ],
+  "atelier": {
+    "eyebrow": {
+      "en": "The atelier",
+      "fa": "آتلیه"
+    },
+    "title": {
+      "en": "Six people, one long table.",
+      "fa": "شش نفر، یک میز بلند."
+    },
+    "body": {
+      "en": "Maison Corbeau is a small studio working in a single room in the 11th. Patterns are drafted by hand, samples are fitted twice, and nothing leaves until the seam sits flat. This is demo copy for a template — the atelier, the collection and every price are illustrative.",
+      "fa": "مزون کوربو استودیویی کوچک است در یک اتاق در منطقه‌ی یازدهم. الگوها با دست کشیده می‌شوند، نمونه‌ها دو بار پرو می‌شوند و هیچ قطعه‌ای تا درست نشستن درز بیرون نمی‌رود. این متن نمونه‌ی قالب است — آتلیه، مجموعه و همه‌ی قیمت‌ها نمایشی‌اند."
+    },
+    "image": "newsletter-atelier",
+    "facts": [
+      {
+        "key": {
+          "en": "Founded",
+          "fa": "تأسیس"
+        },
+        "value": {
+          "en": "2019, Paris",
+          "fa": "۲۰۱۹، پاریس"
+        }
+      },
+      {
+        "key": {
+          "en": "Made",
+          "fa": "ساخت"
+        },
+        "value": {
+          "en": "In-house, in small runs",
+          "fa": "درون آتلیه، در بچ‌های کوچک"
+        }
+      },
+      {
+        "key": {
+          "en": "Materials",
+          "fa": "مواد"
+        },
+        "value": {
+          "en": "Wool, silk, cotton — no synthetics",
+          "fa": "پشم، ابریشم، پنبه — بدون الیاف مصنوعی"
+        }
+      },
+      {
+        "key": {
+          "en": "Sizing",
+          "fa": "سایزبندی"
+        },
+        "value": {
+          "en": "EU 34–42 (demo range)",
+          "fa": "اروپا ۳۴–۴۲ (محدوده‌ی نمونه)"
+        }
+      }
+    ]
+  },
+  "newsletter": {
+    "title": {
+      "en": "Only when there is something to say.",
+      "fa": "فقط وقتی حرفی برای گفتن باشد."
+    },
+    "body": {
+      "en": "Four or five letters a year: a new cloth, a finished piece, a note from the table.",
+      "fa": "سالانه چهار پنج نامه: پارچه‌ای تازه، قطعه‌ای تمام‌شده، یادداشتی از کنار میز."
+    },
+    "consent": {
+      "en": "I agree to store my email address with Maison Corbeau for these letters.",
+      "fa": "موافقم نشانی ایمیل من برای دریافت این نامه‌ها نزد مزون کوربو ذخیره شود."
+    }
+  },
+  "promises": [
+    {
+      "title": {
+        "en": "Slow production",
+        "fa": "تولید آرام"
+      },
+      "body": {
+        "en": "Small runs, made to order where possible — demo copy, not a live ordering system.",
+        "fa": "بچ‌های کوچک، در حد امکان سفارشی — متن نمونه؛ سامانه‌ی سفارش فعال نیست."
+      }
+    },
+    {
+      "title": {
+        "en": "Real materials",
+        "fa": "مواد واقعی"
+      },
+      "body": {
+        "en": "Wool, silk and cotton from mills we can name. No synthetic fillers.",
+        "fa": "پشم، ابریشم و پنبه از کارگاه‌هایی که می‌توانیم نامشان را بگوییم. بدون پرکننده‌ی مصنوعی."
+      }
+    },
+    {
+      "title": {
+        "en": "Repairs, not replacements",
+        "fa": "تعمیر، نه جایگزینی"
+      },
+      "body": {
+        "en": "Garments come back to the table for mending before they are ever thrown away.",
+        "fa": "لباس‌ها پیش از دور انداخته‌شدن به میز برمی‌گردند تا ترمیم شوند."
+      }
+    }
+  ],
+  "note": {
+    "en": "Demo storefront — real checkout and payment require the destination app's ecommerce plugin and a configured gateway.",
+    "fa": "فروشگاه نمایشی — تسویه و پرداخت واقعی به افزونه‌ی فروشگاه و درگاه پیکربندی‌شده‌ی مقصد نیاز دارد."
+  },
+  "shipNote": {
+    "en": "Live delivery options and totals are set by the store's server, not this page.",
+    "fa": "گزینه‌ها و مبلغ ارسال در حالت زنده از سرور فروشگاه خوانده می‌شود، نه از این صفحه."
+  }
+}

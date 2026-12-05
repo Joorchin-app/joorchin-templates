@@ -1,6 +1,24 @@
 # Destination setup
 
-No plugin or separate backend is required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+One platform plugin is declared (`contact-info`); no separate backend is needed. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+
+## Contact & social channels (`contact-info` plugin)
+
+The site declares the `contact-info` plugin in `joorchin/plugins.json`. All
+phone, WhatsApp, email, Instagram, address, postal code, map-pin and
+opening-hours data is read from that plugin through `src/site/contact.js` —
+nothing is hard-coded and no contact model exists in `joorchin/models.json`.
+
+**After import, the studio enters its channels in Joorchin** (the plugin
+starts empty):
+
+- Instagram profile, WhatsApp number, phone, email.
+- Address with map pin and postal code; opening hours.
+
+While a kind has no channel yet, the site renders nothing for it (no dead
+links, no placeholder numbers). The `contact-info` client is written by the
+platform on install and is not part of this scaffold; local previews simply
+start with no channels (see `docs/PLATFORM_CHANGES.md`).
 
 ## Visitor requests: `consult_request`
 
@@ -52,9 +70,6 @@ No plugin or separate backend is required. Records are provisioned from `joorchi
 - `team_member`: name, role, bio, image, `isSample`.
 - `timeline_step`: title, desc, image.
 - `instagram_post`: image, caption, url (a direct post link).
-- `studio_settings`
-  - One published row holds: phone, whatsapp (international digits), email, instagramUrl, address, addressConfirmed, hours, mapLat, mapLng.
-  - It is publicly readable on purpose: these are the studio's own public channels.
 
 **How pages use the content (`src/site/content.js`):**
 
@@ -64,7 +79,8 @@ No plugin or separate backend is required. Records are provisioned from `joorchi
 ## Before going live
 
 - Replace the sample records.
-- Set real contact details in `studio_settings`. The phone and WhatsApp numbers shipped in `data.js` are placeholders.
-- Confirm the address «لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه» and the map pin, then set `addressConfirmed: true`.
+- Enter the studio's contact channels in Joorchin (`contact-info` plugin):
+  Instagram, WhatsApp, phone, email, address with map pin and postal code,
+  and opening hours. The template ships no contact values.
 
 All app IDs are intentionally unmapped. Import into the confirmed destination, verify permissions, authenticate through the platform, and test real persistence there. Local tests and exports do not prove server acceptance.

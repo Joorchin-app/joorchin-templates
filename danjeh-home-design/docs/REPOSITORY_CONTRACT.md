@@ -6,36 +6,132 @@ revision. The separate BYF starter declares `runtime: "byf"`. These files are in
 - `joorchin/project.json`: contract version, runtime and native scaffold revision.
 - `joorchin/models.json`: an array of canonical `{name, schemaDefinition}` entries.
 - `joorchin/assets.json`: a map from stable keys to `{file: "public/images/hero.webp"}`.
+- `joorchin/plugins.json`: `{"plugins": ["forms"]}`, the catalog plugins the site needs (see below).
 
 The JSON schemas in `joorchin/contracts/` are exported from Joorchin's canonical
 contracts. They are bundled here so agents need no private repository access.
 The server applies additional semantic, permission, relation, image-content,
 quota and existing-data checks. Local checks do not prove server acceptance.
 
+## Plugins
+
+Plugins add backend features (forms, Telegram, ecommerce, bookings and more). The
+available ids, names and descriptions are in `joorchin/contracts/plugin-catalog.json`
+(a snapshot; the server is authoritative). Declare only what the brief needs in
+`joorchin/plugins.json`. On import Joorchin rejects unknown or duplicate ids before
+writing source, then installs each declared plugin on the app: it writes the client
+under `src/api/plugins/`, records the install and updates `src/config/plugins.js`.
+Dependencies install automatically. A failed install is reported as a warning on the
+import result and does not undo the import. Removing an id never uninstalls a plugin.
+Credentials and owner setup (bot tokens, tax ids) happen in Joorchin after import;
+record them in `JOORCHIN_INTEGRATION.md`.
+
+### Contact and social links (`contact-info`)
+
+Every site shows contact data somewhere: social buttons in the footer or header,
+phone and email on the contact page, address and postal code on the about page.
+All of it comes from one source, the `contact-info` plugin. Declare it whenever
+the site shows any of these, and never hard-code a social URL, phone number,
+email, address, postal code or opening hours in JSX (a placeholder such as
+`instagram.com/yourbrand` is a defect, not a stub).
+
+```json
+{"plugins": ["contact-info"]}
+```
+
+Read it through the delivered client, which Joorchin writes on import:
+
+```js
+import { useContactInfo, getContactChannel } from "@/api/plugins/contact-info";
+
+const { byPlacement, byKind, loading } = useContactInfo();
+// byPlacement.footer, byPlacement.contact, byKind.instagram[0] ...
+// each channel: { kind, label, value, href, icon, placements, data }
+```
+
+- Use `href` for the link (already built and safe: `https`, `tel`, `sms`, `mailto`,
+  `geo` only) and `value` for display. Render nothing for a kind that is absent.
+- Placements are `header`, `footer`, `contact`, `about`, `floating`; the owner
+  chooses where each channel shows, so render each place from `byPlacement[...]`.
+- Kinds include `instagram`, `telegram`, `whatsapp`, `sms`, `phone`, `email`,
+  `address`, `postal_code`, `map`, `hours`, `website`, plus Iranian messengers
+  (`eitaa`, `bale`, `rubika`, `aparat`) and `custom`. An address keeps its
+  coordinates and postal code in `data`.
+- The bundle is cached for a week on the server and purged the moment the owner
+  edits, so do not add your own long-lived cache or copy values into the repo.
+- The owner enters the channels in Joorchin after import (the plugin starts
+  empty). Record that step in `JOORCHIN_INTEGRATION.md`, and show an empty state
+  or nothing while no channel exists. Do not invent starter values.
+- Do not model contact details in `joorchin/models.json`; that would fork the
+  single source this plugin exists to provide.
+
 ## Models
 
-Inspect the working inquiry model in `joorchin/models.json`. Replace it with the
-models your app uses. Fields live in `schemaDefinition.properties`; the schema's
-`required` array names required fields. Each model and field needs a label and
-description for the site's owner. Use Persian labels/descriptions for Persian sites.
-Names start with a letter and contain only letters, numbers and underscores.
-Use lowercase model names in SDK calls. At most 25 models can exist in the app.
-Relations reference another model declared in this file.
+Declare the models your app actually uses in `joorchin/models.json`. The starter
+has no model by default. Put fields under `schemaDefinition.properties` and name
+required fields in `required`. Give each model and field an owner-facing label
+and description in the site's language. Names start with a letter and contain
+only letters, numbers and underscores. Use lowercase model names in SDK calls.
+At most 25 models can exist in the app. Relations reference declared models.
 
-Declare permissions explicitly for read/create/update/delete. An empty audience
-object denies that action; `{ "public": true }` permits anonymous callers under
-the platform's effective data policy. Do not make contact details publicly readable.
-Schemas cannot grant platform or staff authority. Plugins retain ownership of their
-managed data; do not recreate commerce/payment models as custom generic records.
+If the owner needs to edit content such as portfolio projects, declare a model
+such as `project` with a stable slug, title, description and managed image fields.
+Read the model in both the listing and the detail page. For public content, use
+`permissions.read.public` with an explicit `publicRead.fields` allowlist. If the
+model has drafts, declare a boolean `published` field and set
+`publicRead.where` to `{ "published": true }` so only published rows are public. Public visitors should
+have no create, update or delete permission on editorial content. Use explicit
+permission objects for all four actions. Generic model writes require a signed-in
+session even if a model declares `permissions.create.public`.
 
-```ts
-await getClient().entities.inquiry.create({ name: "Example", message: "Hello" });
-```
+The app owner can manage model records in Studio Data. Add site sign-in only
+when the brief needs visitor accounts or a site staff back office. On native apps,
+install the Auth plugin for those flows. Grant invited staff the required model
+actions through the site's role and data policy and test with a real staff
+session. A model declaration cannot grant staff or platform authority. Keep
+plugin-managed data on the plugin API.
 
 Import creates missing models and updates compatible existing definitions. Existing
 records are preserved; incompatible changes to populated models fail before source
 is applied. Removing a model declaration never deletes the existing model or its rows.
-No seed records are imported. `exampleRecord` is documentation, not persisted data.
+Imported models start empty on a fresh app. `exampleRecord` only documents a
+record shape. Record any required initial data and the owner or authorized setup
+step that creates it. Show an empty state while there are no real records.
+
+### Owner-managed display order
+
+When editors control the order of a custom model such as `project`, add
+`"sortOrder": { "type": "number", "index": true }` under
+`schemaDefinition.properties` in `joorchin/models.json`. Store a numeric rank
+on each ordered record and include `sortOrder` in `publicRead.fields` for
+public lists. Document the initial ranks and any backfill of existing records
+in `JOORCHIN_INTEGRATION.md`.
+
+```jsx
+import { useEntityList } from "@/api/hooks";
+
+// Inside the listing component.
+const { data: projects } = useEntityList("project", { sort: "sortOrder", limit: 20 });
+```
+
+Outside React, call `listEntities("project", { sort: "sortOrder", limit: 20 })`
+from `@/api/joorchin`. These calls send `sort=sortOrder`, which puts lower
+ranks first on the server before pagination. Keep the sort on every page
+request. Use `-sortOrder` for descending order or `sortOrder,-created_at` to
+order equal ranks by newest first. For a paginated list, verify the order
+across two pages with ranks assigned out of creation order.
+
+## Public forms
+
+For a contact form that accepts signed-out visitors, install Forms on the target
+app and use the delivered `@/api/plugins/forms` module. Use
+`submitContactMessage` with the fields accepted by the contact endpoint, for
+example `{ name, email, body }`. For another declared public form, configure its
+form key and fields in Forms and use `submitForm(formKey, values)` where
+`values` uses that form's field keys. Show success after the SDK confirms
+submission. Show a setup or retry message on failure. Never treat a browser-only
+write as a delivered message. Check the stored submission from the app's
+authorized inbox after submitting from a signed-out preview.
 
 ## Images
 
@@ -92,3 +188,11 @@ native scripts, missing/undeclared images and direct image paths fail validation
 Full-bundle validation runs before app creation. Legacy full bundles without a
 repository contract still undergo frontend runtime validation. These structural
 checks supplement the real build and rendered/business-flow acceptance checks.
+
+`pnpm check:joorchin` also checks authored React Router `Link` and `NavLink`
+destinations when it can resolve the absolute path from source. Keep list and
+detail paths consistent. For example, `src/pages/Projects/[slug].jsx` mounts
+`/projects/:slug`. Open a real detail link in hosted preview to verify routing
+and data together, including after a direct reload.
+For routes supplied by a plugin at install time, use the plugin’s route constant
+where available and verify the link after the plugin is installed.

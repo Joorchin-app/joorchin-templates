@@ -8,7 +8,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Maximize2, MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { img, numText, text, whatsappLink } from "@/site/shared";
+import { img, numText, text, withMessage } from "@/site/shared";
 import { useCurtains, useStudio } from "@/site/content";
 import { Lightbox, SampleBadge, usePageMeta } from "@/components/danjeh/kit";
 import MeasureRequest from "@/components/danjeh/MeasureRequest";
@@ -150,12 +150,19 @@ export default function CurtainDetail() {
               </div>
 
               <div className="dj-product-actions">
-                <a className="dj-btn dj-btn-primary" href={whatsappLink(studio.whatsapp, message)} target="_blank" rel="noreferrer">
-                  <MessageCircle className="h-4 w-4" /> {t("curtain.quote")}
-                </a>
+                {studio.whatsappHref ? (
+                  <a className="dj-btn dj-btn-primary" href={withMessage(studio.whatsappHref, message)} target="_blank" rel="noreferrer">
+                    <MessageCircle className="h-4 w-4" /> {t("curtain.quote")}
+                  </a>
+                ) : null}
                 <button type="button" className="dj-btn dj-btn-outline" onClick={() => setMeasureOpen(true)}>{t("curtain.measure")}</button>
               </div>
-              <p className="dj-muted text-sm">{t("curtain.noPrice")} · <a className="dj-link" href={whatsappLink(studio.whatsapp, message)} target="_blank" rel="noreferrer">{t("curtain.whatsapp")}</a></p>
+              <p className="dj-muted text-sm">
+                {t("curtain.noPrice")}
+                {studio.whatsappHref ? (
+                  <> · <a className="dj-link" href={withMessage(studio.whatsappHref, message)} target="_blank" rel="noreferrer">{t("curtain.whatsapp")}</a></>
+                ) : null}
+              </p>
             </div>
           </div>
         </div>

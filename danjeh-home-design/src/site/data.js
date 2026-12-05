@@ -21,31 +21,10 @@ export const L = (en, fa) => ({ en, fa });
 
 /* ------------------------------------------------------------------ studio */
 
-/** Studio contact defaults (overridable by the studio_settings model). */
-export const STUDIO = {
-  phone: "+98 911 000 0000",
-  phoneIsSample: true,
-  whatsapp: "989110000000",
-  email: "",
-  instagramHandle: "danjeh.home.design",
-  instagramUrl: "https://www.instagram.com/danjeh.home.design/",
-  address: L(
-    "Lahijan, Kamarbandi, corner of Golestan 17, Khaneh Danjeh Building",
-    "لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه",
-  ),
-  addressConfirmed: false,
-  hours: L("Visits by appointment — please call ahead.", "بازدید حضوری با هماهنگی قبلی"),
-  // Approximate centre of Lahijan until the studio confirms its exact pin.
-  mapLat: 37.2072,
-  mapLng: 50.0035,
-};
-
-// Backwards-compatible named exports used across the site.
-export const INSTAGRAM_HANDLE = STUDIO.instagramHandle;
-export const INSTAGRAM_URL = STUDIO.instagramUrl;
-export const WHATSAPP_NUMBER = STUDIO.whatsapp;
-export const PHONE_DISPLAY = STUDIO.phone;
-export const STUDIO_ADDRESS = STUDIO.address;
+// Contact channels are not sampled here: they come from the `contact-info`
+// plugin (see src/site/contact.js) and start empty until the studio enters
+// them in Joorchin. No phone, WhatsApp, Instagram, address or hours value is
+// hard-coded anywhere in this template.
 
 /* ------------------------------------------------------------------ filters */
 

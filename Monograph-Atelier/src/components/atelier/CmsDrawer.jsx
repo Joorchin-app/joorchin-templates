@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { CATEGORIES } from "@/data/artworks";
+import { STUDIO_LOGIN_PATH, useStudioWriter } from "@/components/admin/useStudioWriter";
 import { useArtworks } from "./ArtworksContext";
 import AtelierDropdown from "./AtelierDropdown";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
@@ -54,6 +56,7 @@ export default function CmsDrawer() {
     isLoadingArtworks,
     isSavingArtwork,
   } = useArtworks();
+  const writer = useStudioWriter();
   const [form, setForm] = useState(EMPTY_FORM);
   const [useCustomUrl, setUseCustomUrl] = useState(false);
 
@@ -111,7 +114,9 @@ export default function CmsDrawer() {
     }
   }
 
-  const statusText = configured
+  const statusText = configured && !writer.canWrite
+    ? "این دستگاه به جورچین متصل است، اما فقط مالک آتلیه می‌تواند اثر جدید ثبت یا حذف کند. برای ذخیره در دیتابیس، وارد پنل مدیریت شوید."
+    : configured
     ? usingFallback
       ? "متصل به جورچین (در حال نمایش نمونه پیش‌فرض — با افزودن اولین اثر، مجموعه اختصاصی شما در دیتابیس ذخیره می‌شود)."
       : "متصل به دیتابیس جورچین؛ تغییرات شما به‌صورت زنده در مجموعه آتلیه ذخیره می‌شود."
@@ -140,6 +145,17 @@ export default function CmsDrawer() {
           {toast ? (
             <div className="booking-confirm" style={{ marginTop: 0, marginBottom: "1.4rem" }} role="status">
               <span className="confirm-text">{toast}</span>
+            </div>
+          ) : null}
+
+          {writer.configured && !writer.canWrite ? (
+            <div className="cms-owner-gate" role="note">
+              <span>
+                ثبت و حذف اثر فقط با نشست مالک آتلیه در سرور جورچین مجاز است.
+              </span>
+              <Link to={STUDIO_LOGIN_PATH} className="atelier-link">
+                ورود به پنل مدیریت ←
+              </Link>
             </div>
           ) : null}
 
@@ -307,7 +323,7 @@ export default function CmsDrawer() {
             </div>
 
             <div className="cms-form-actions">
-              <button type="submit" className="btn-solid" disabled={isSavingArtwork}>
+              <button type="submit" className="btn-solid" disabled={isSavingArtwork || !writer.canWrite}>
                 {isSavingArtwork ? "در حال ذخیره..." : "+ افزودن به دیوار آثار"}
               </button>
               <button
@@ -344,7 +360,7 @@ export default function CmsDrawer() {
                 <button
                   type="button"
                   className="item-delete"
-                  disabled={artworks.length <= 1}
+                  disabled={artworks.length <= 1 || !writer.canWrite}
                   onClick={() => remove(artwork)}
                 >
                   DELETE
@@ -354,9 +370,11 @@ export default function CmsDrawer() {
           </div>
 
           <p className="cms-note">
-            {configured
-              ? "مدیریت آثار به مدل artwork در جورچین متصل است (دسترسی افزودن و حذف فقط برای مالک استودیو فعال است)."
-              : "یادداشت: در نبود VITE_APP_ID این بخش به‌صورت محلی در مرورگر ذخیره می‌شود."}
+            {!configured
+              ? "یادداشت: در نبود VITE_APP_ID این بخش فقط در مرورگر ذخیره می‌شود و به سرور جورچین نمی‌رسد."
+              : writer.canWrite
+                ? "مدیریت آثار به مدل artwork در جورچین متصل است؛ این نشست اجازه ثبت و حذف دارد."
+                : "مدل artwork فقط برای مالک آتلیه قابل نوشتن است. برای ذخیره واقعی، از پنل مدیریت وارد شوید."}
           </p>
         </div>
       </div>

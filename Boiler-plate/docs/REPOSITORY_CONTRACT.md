@@ -6,11 +6,25 @@ revision. The separate BYF starter declares `runtime: "byf"`. These files are in
 - `joorchin/project.json`: contract version, runtime and native scaffold revision.
 - `joorchin/models.json`: an array of canonical `{name, schemaDefinition}` entries.
 - `joorchin/assets.json`: a map from stable keys to `{file: "public/images/hero.webp"}`.
+- `joorchin/plugins.json`: `{"plugins": ["forms"]}`, the catalog plugins the site needs (see below).
 
 The JSON schemas in `joorchin/contracts/` are exported from Joorchin's canonical
 contracts. They are bundled here so agents need no private repository access.
 The server applies additional semantic, permission, relation, image-content,
 quota and existing-data checks. Local checks do not prove server acceptance.
+
+## Plugins
+
+Plugins add backend features (forms, Telegram, ecommerce, bookings and more). The
+available ids, names and descriptions are in `joorchin/contracts/plugin-catalog.json`
+(a snapshot; the server is authoritative). Declare only what the brief needs in
+`joorchin/plugins.json`. On import Joorchin rejects unknown or duplicate ids before
+writing source, then installs each declared plugin on the app: it writes the client
+under `src/api/plugins/`, records the install and updates `src/config/plugins.js`.
+Dependencies install automatically. A failed install is reported as a warning on the
+import result and does not undo the import. Removing an id never uninstalls a plugin.
+Credentials and owner setup (bot tokens, tax ids) happen in Joorchin after import;
+record them in `JOORCHIN_INTEGRATION.md`.
 
 ## Models
 

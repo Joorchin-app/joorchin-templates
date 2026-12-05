@@ -22,6 +22,10 @@ that limitation; do not substitute its built-in template.
    Use actual models for owner-editable content and document initial records,
    editor permissions and required plugin setup in `JOORCHIN_INTEGRATION.md`.
    Use the Forms public SDK for signed-out forms. Generic model writes need a session.
+   List every plugin the site needs (ids from `joorchin/contracts/plugin-catalog.json`)
+   in `joorchin/plugins.json`, for example `{"plugins":["forms"]}`. You cannot install
+   plugins: Joorchin installs the declared ones on import. Never import a plugin client
+   you did not declare, and never invent an id.
 6. Preserve `VITE_BASE`, injected `VITE_APP_ID`, pnpm, the lockfile and runtime
    scripts. Missing identity disables writes. All VITE values are public.
 7. Run `pnpm test`, `pnpm build`, `pnpm export:joorchin`, `pnpm export:bundle`.

@@ -58,7 +58,7 @@ Studio administrators manage the content in the Joorchin data panel through the 
 
 Pages read content through the hooks in `src/site/content.js`:
 
-- In a hosted site (`VITE_APP_ID` set), each hook lists the published rows (`published: true`, ordered by `sortOrder`).
+- In a hosted site (`VITE_APP_ID` set), each hook lists the published rows (`published: true`) and orders them client-side by `sortOrder` (the API does not accept `sortOrder` as a sort field).
 - While a model has no published rows, or outside Joorchin, the hook returns the built-in sample catalog in `src/site/data.js`, so the site is never empty.
 - Bilingual text fields use `{ "en": "…", "fa": "…" }`.
 - Image fields take an asset key from `joorchin/assets.json` or a full image URL.

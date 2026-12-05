@@ -24,9 +24,10 @@ import {
 } from "@/site/data";
 
 const HOSTED = Boolean(import.meta.env.VITE_APP_ID);
-// The API only accepts sort fields _id / created_at / updated_at, so rows are
-// fetched unsorted and ordered client-side by their sortOrder property below.
-const LIST = { filter: { published: true }, limit: 100 };
+// sort uses the API's field/-field syntax and only accepts _id / created_at /
+// updated_at, so rows are fetched ordered by update time and re-ordered
+// client-side by their sortOrder property below.
+const LIST = { filter: { published: true }, sort: "-updated_at", limit: 100 };
 
 /** Normalise a DB row onto the shape the pages already render. */
 function toItem(row) {

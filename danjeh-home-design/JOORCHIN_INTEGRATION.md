@@ -35,7 +35,7 @@ No plugin or separate backend is required. Records are provisioned from `joorchi
 - Writes are owner-only, and public reads return only rows where `published: true`.
 - Text fields are bilingual `{en, fa}`.
 - Image fields hold a key from `joorchin/assets.json` or a full URL.
-- Ordering uses `sortOrder`. The API does not accept `sortOrder` as a sort field, so `src/site/content.js` fetches rows without a `sort` parameter and orders them client-side.
+- Ordering uses `sortOrder`. The API's `sort` parameter only accepts `_id`, `created_at` and `updated_at` in `field` / `-field` syntax, so `src/site/content.js` fetches rows with `sort=-updated_at` and re-orders them client-side by `sortOrder`.
 
 **Models:**
 

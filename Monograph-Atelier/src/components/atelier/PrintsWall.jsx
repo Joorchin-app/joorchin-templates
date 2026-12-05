@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { listEntities, track } from "@/api/joorchin";
 import { PRINTS } from "@/data/artworks";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
@@ -15,7 +16,7 @@ function requestPrint(print) {
   document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export default function PrintsWall() {
+export default function PrintsWall({ standalone = false }) {
   const [prints, setPrints] = useState(PRINTS);
 
   useEffect(() => {
@@ -46,18 +47,49 @@ export default function PrintsWall() {
   }, []);
 
   return (
-    <section id="prints" className="atelier-section">
+    <section
+      id="prints"
+      className="atelier-section"
+      style={standalone ? { paddingTop: "3rem" } : undefined}
+    >
       <div className="atelier-container">
-        <div className="prints-head">
-          <span className="section-kicker">05 — LIMITED EDITION FINE ART PRINTS</span>
-          <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
-            نسخه‌های <strong>محدود</strong> چاپی
-          </h2>
-          <p style={{ maxWidth: "50ch", marginTop: "1.2rem", fontSize: 13.5, lineHeight: 2.1, color: "var(--text-muted)" }}>
-            هر اثر در تیراژ حداکثر ۱۰ نسخه روی کاغذهای آرشیوی Hahnemühle چاپ،
-            با دست امضا و همراه شناسنامه اصالت و شماره نسخه عرضه می‌شود.
-          </p>
-        </div>
+        {!standalone && (
+          <div
+            className="prints-head"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <span className="section-kicker">05 — LIMITED EDITION FINE ART PRINTS</span>
+              <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
+                نسخه‌های <strong>محدود</strong> چاپی
+              </h2>
+              <p style={{ maxWidth: "50ch", marginTop: "1.2rem", fontSize: 13.5, lineHeight: 2.1, color: "var(--text-muted)" }}>
+                هر اثر در تیراژ حداکثر ۱۰ نسخه روی کاغذهای آرشیوی Hahnemühle چاپ،
+                با دست امضا و همراه شناسنامه اصالت و شماره نسخه عرضه می‌شود.
+              </p>
+            </div>
+            <Link
+              to="/prints-wall"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                letterSpacing: "0.18em",
+                color: "var(--accent)",
+                textDecoration: "none",
+                borderBottom: "1px solid var(--hairline)",
+                paddingBottom: "0.25rem",
+              }}
+            >
+              OPEN DEDICATED PRINTS WALL ←
+            </Link>
+          </div>
+        )}
 
         <div className="prints-grid">
           {prints.map((print) => (

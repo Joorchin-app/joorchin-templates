@@ -4,11 +4,11 @@ import { useArtworks } from "./ArtworksContext";
 
 const NAV_LINKS = [
   { to: "/portfolio-wall", label: "آثار", index: "01" },
-  { to: "/#series-index", label: "سری‌ها", index: "02" },
-  { to: "/#darkroom", label: "دارک‌روم", index: "03" },
-  { to: "/#prints", label: "نسخه‌های محدود", index: "04" },
+  { to: "/series-index", label: "سری‌ها", index: "02" },
+  { to: "/darkroom", label: "دارک‌روم", index: "03" },
+  { to: "/prints-wall", label: "نسخه‌های محدود", index: "04" },
   { to: "/services-ledger", label: "خدمات", index: "05" },
-  { to: "/#booking", label: "تماس", index: "06" },
+  { to: "/booking-section", label: "تماس", index: "06" },
 ];
 
 export default function SiteHeader({ overHero = true }) {

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { DARKROOM_PLATES } from "@/data/artworks";
 import { handleImageError, resolveImageKey } from "./artUtils";
 
-export default function Darkroom() {
+export default function Darkroom({ standalone = false }) {
   const [activeId, setActiveId] = useState(DARKROOM_PLATES[0].id);
   const [split, setSplit] = useState(50);
   const stageRef = useRef(null);
@@ -62,18 +63,49 @@ export default function Darkroom() {
   }
 
   return (
-    <section id="darkroom" className="atelier-section">
+    <section
+      id="darkroom"
+      className="atelier-section"
+      style={standalone ? { paddingTop: "3rem" } : undefined}
+    >
       <div className="atelier-container">
-        <div className="darkroom-head">
-          <span className="section-kicker">04 — INTERACTIVE DARKROOM</span>
-          <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
-            از <strong>RAW</strong> تا گرید نهایی
-          </h2>
-          <p style={{ maxWidth: "52ch", marginTop: "1.2rem", fontSize: 13.5, lineHeight: 2.1, color: "var(--text-muted)" }}>
-            لغزنده را بکشید تا نسخه خام و بدون پردازش را با گرید نهایی مونوگراف مقایسه کنید.
-            هر اثر پیش از تحویل، سه مرحله تنظیم رنگ و کنتراست را در دارک‌روم می‌گذراند.
-          </p>
-        </div>
+        {!standalone && (
+          <div
+            className="darkroom-head"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <span className="section-kicker">04 — INTERACTIVE DARKROOM</span>
+              <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
+                از <strong>RAW</strong> تا گرید نهایی
+              </h2>
+              <p style={{ maxWidth: "52ch", marginTop: "1.2rem", fontSize: 13.5, lineHeight: 2.1, color: "var(--text-muted)" }}>
+                لغزنده را بکشید تا نسخه خام و بدون پردازش را با گرید نهایی مونوگراف مقایسه کنید.
+                هر اثر پیش از تحویل، سه مرحله تنظیم رنگ و کنتراست را در دارک‌روم می‌گذراند.
+              </p>
+            </div>
+            <Link
+              to="/darkroom"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                letterSpacing: "0.18em",
+                color: "var(--accent)",
+                textDecoration: "none",
+                borderBottom: "1px solid var(--hairline)",
+                paddingBottom: "0.25rem",
+              }}
+            >
+              OPEN DEDICATED DARKROOM ←
+            </Link>
+          </div>
+        )}
 
         <div className="darkroom-plates" role="tablist" aria-label="انتخاب پلیت دارک‌روم">
           {DARKROOM_PLATES.map((item) => (

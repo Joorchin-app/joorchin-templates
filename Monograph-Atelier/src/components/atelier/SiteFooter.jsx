@@ -3,9 +3,11 @@ import { triggerShutter } from "./Hero";
 
 const FOOTER_LINKS = [
   { to: "/portfolio-wall", label: "منتخب آثار" },
-  { to: "/#series-index", label: "سری‌های روایی" },
-  { to: "/#prints", label: "نسخه‌های محدود" },
+  { to: "/series-index", label: "سری‌های روایی" },
+  { to: "/darkroom", label: "دارک‌روم تعاملی" },
+  { to: "/prints-wall", label: "نسخه‌های محدود" },
   { to: "/services-ledger", label: "خدمات آتلیه" },
+  { to: "/booking-section", label: "رزرو و تماس" },
 ];
 
 export default function SiteFooter() {

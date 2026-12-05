@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { createEntity, track } from "@/api/joorchin";
 import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
@@ -16,7 +17,7 @@ function createConfirmationCode() {
   return `MG-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
-export default function BookingSection() {
+export default function BookingSection({ standalone = false }) {
   const [values, setValues] = useState(INITIAL);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
@@ -114,18 +115,42 @@ export default function BookingSection() {
   }
 
   return (
-    <section id="booking" className="atelier-section booking-section">
+    <section
+      id="booking"
+      className="atelier-section booking-section"
+      style={standalone ? { paddingTop: "3rem" } : undefined}
+    >
       <div className="atelier-container">
         <div className="booking-grid">
           <div className="booking-intro">
-            <span className="section-kicker">08 — COMMISSION A PROJECT</span>
-            <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
-              بیایید یک <strong>قاب ماندگار</strong> بسازیم
-            </h2>
-            <p>
-              برای رزرو جلسه عکاسی، استعلام چاپ یا همکاری، فرم را تکمیل کنید.
-              پاسخ آتلیه حداکثر ظرف ۲۴ ساعت کاری از طریق شماره تماس شما ارسال می‌شود.
-            </p>
+            {!standalone && (
+              <>
+                <span className="section-kicker">08 — COMMISSION A PROJECT</span>
+                <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
+                  بیایید یک <strong>قاب ماندگار</strong> بسازیم
+                </h2>
+                <p>
+                  برای رزرو جلسه عکاسی، استعلام چاپ یا همکاری، فرم را تکمیل کنید.
+                  پاسخ آتلیه حداکثر ظرف ۲۴ ساعت کاری از طریق شماره تماس شما ارسال می‌شود.
+                </p>
+                <div style={{ marginTop: "1rem", marginBottom: "1.5rem" }}>
+                  <Link
+                    to="/booking-section"
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "11px",
+                      letterSpacing: "0.18em",
+                      color: "var(--accent)",
+                      textDecoration: "none",
+                      borderBottom: "1px solid var(--hairline)",
+                      paddingBottom: "0.25rem",
+                    }}
+                  >
+                    OPEN DEDICATED BOOKING PAGE ←
+                  </Link>
+                </div>
+              </>
+            )}
             <div className="booking-meta">
               <span>STUDIO — TEHRAN, IRAN · BY APPOINTMENT</span>
               <span>TEL — +98 21 2244 7788</span>

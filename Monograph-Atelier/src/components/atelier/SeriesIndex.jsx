@@ -1,13 +1,15 @@
 import { useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { SERIES } from "@/data/artworks";
 import { useArtworks } from "./ArtworksContext";
 import { handleImageError, resolveImageKey } from "./artUtils";
 
-export default function SeriesIndex() {
+export default function SeriesIndex({ standalone = false }) {
   const [openId, setOpenId] = useState(SERIES[0].id);
   const [preview, setPreview] = useState(null);
   const previewRef = useRef(null);
   const { setFilter } = useArtworks();
+  const navigate = useNavigate();
 
   function positionPreview(event) {
     const el = previewRef.current;
@@ -27,18 +29,53 @@ export default function SeriesIndex() {
   function jumpToCategory(category) {
     setFilter(category);
     const target = document.getElementById("portfolio");
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    navigate("/portfolio-wall");
   }
 
   return (
-    <section id="series-index" className="atelier-section series-section">
+    <section
+      id="series-index"
+      className="atelier-section series-section"
+      style={standalone ? { paddingTop: "3rem" } : undefined}
+    >
       <div className="atelier-container">
-        <div className="series-head">
-          <span className="section-kicker">03 — EDITORIAL SERIES INDEX</span>
-          <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
-            فهرست <strong>سری‌های</strong> روایی
-          </h2>
-        </div>
+        {!standalone && (
+          <div
+            className="series-head"
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "flex-end",
+              justifyContent: "space-between",
+              gap: "1rem",
+            }}
+          >
+            <div>
+              <span className="section-kicker">03 — EDITORIAL SERIES INDEX</span>
+              <h2 className="section-title" style={{ marginTop: "0.9rem" }}>
+                فهرست <strong>سری‌های</strong> روایی
+              </h2>
+            </div>
+            <Link
+              to="/series-index"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                letterSpacing: "0.18em",
+                color: "var(--accent)",
+                textDecoration: "none",
+                borderBottom: "1px solid var(--hairline)",
+                paddingBottom: "0.25rem",
+              }}
+            >
+              OPEN DEDICATED SERIES INDEX ←
+            </Link>
+          </div>
+        )}
 
         <div className="series-list">
           {SERIES.map((series) => {

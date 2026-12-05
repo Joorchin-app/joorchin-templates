@@ -51,12 +51,12 @@ const ONLY = getArg("only")
   ? new Set(getArg("only").split(",").map((s) => s.trim()).filter(Boolean))
   : null;
 
-const APP_ID = getArg("app-id") || process.env.VITE_APP_ID || "6b129a6f225aafd52f75867a";
+const APP_ID = getArg("app-id") || process.env.VITE_APP_ID || "6b13b071bd228a81e55375cd";
 const SERVER_URL = (
   getArg("server") ||
   process.env.VITE_JOORCHIN_SERVER_URL ||
   process.env.JOORCHIN_LOCAL_API_URL ||
-  "https://api.joorchin.site"
+  "https://api.joorchin.ai"
 ).replace(/\/+$/, "");
 
 /** Load exported constants from src/data/artworks.js without Vite path aliases. */

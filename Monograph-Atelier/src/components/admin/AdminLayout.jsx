@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "@/styles/atelier.css";
 import "@/styles/admin.css";
 
-const STUDIO_DATA_URL = "https://studio.joorchin.site/6b129a6f225aafd52f75867a/data";
+const STUDIO_DATA_URL = "https://studio.joorchin.ai/6b13b071bd228a81e55375cd/data";
 
 export default function AdminLayout({
   title = "پنل مدیریت آتلیه",

@@ -132,7 +132,7 @@ export default function AdminLogin() {
           {!configured ? (
             <div className="admin-alert is-warn" style={{ marginTop: "1.2rem" }}>
               متغیر <code>VITE_APP_ID</code> تنظیم نشده است. احراز هویت واقعی و همگام‌سازی با داده‌های جورچین
-              فقط در محیط متصل به اپلیکیشن (<code>6b129a6f225aafd52f75867a</code>) فعال می‌شود.
+              فقط در محیط متصل به اپلیکیشن (<code>6b13b071bd228a81e55375cd</code>) فعال می‌شود.
             </div>
           ) : null}
 

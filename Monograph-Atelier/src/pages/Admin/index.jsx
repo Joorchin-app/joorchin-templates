@@ -237,7 +237,7 @@ export default function AdminDashboard() {
       {!configured ? (
         <div className="admin-alert is-warn">
           متغیر <code>VITE_APP_ID</code> در محیط فعلی تنظیم نشده است. برای همگام‌سازی زنده و انجام عملیات
-          افزودن، ویرایش و حذف با دیتابیس استودیو جورچین (<code>6b129a6f225aafd52f75867a</code>)، اپلیکیشن را
+          افزودن، ویرایش و حذف با دیتابیس استودیو جورچین (<code>6b13b071bd228a81e55375cd</code>)، اپلیکیشن را
           با شناسه اپ اجرا کنید.
         </div>
       ) : null}

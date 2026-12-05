@@ -35,6 +35,15 @@ This needs the matching local Joorchin importer; these backend changes have not
 been deployed. Import/build checks do not establish plugin setup, real persistence
 or rendered acceptance. Plugins and credentials remain separate setup operations.
 
+## Keeping up with Joorchin
+
+Sites built from this repository are generated outside Joorchin but deployed on
+it, so the scaffold, plugin catalog and docs must track the platform. Read
+`docs/PLATFORM_CHANGES.md` before building or delivering a site: it lists the
+platform changes generated sites should know about (for example the `contact-info`
+plugin, which replaces hard-coded social and contact data) and how to check that
+your copy is current.
+
 Upstream refresh (Joorchin maintainers only):
 `bun scripts/export-native-starter.ts /path/to/J-T`, then regenerate public schemas,
 install, test, build and export. `joorchin/contracts/native-scaffold.json` records

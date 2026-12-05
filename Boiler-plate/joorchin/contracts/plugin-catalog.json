@@ -77,6 +77,11 @@
     ]
   },
   {
+    "id": "contact-info",
+    "name": "Contact info & social links",
+    "description": "One place for every contact and social datum of the site: Instagram, Telegram, WhatsApp, SMS, phone, email, address, postal code, map, opening hours. Header, footer, contact and about pages all read it; cached for a week and refreshed the moment the owner edits."
+  },
+  {
     "id": "business-email",
     "name": "Business Email",
     "description": "Company email addresses on the site custom domain (support@yourdomain.com) that forward to the owner inbox, with Gmail send-as setup. No mailbox hosting."

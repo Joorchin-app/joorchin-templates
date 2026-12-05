@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useArtworks } from "./ArtworksContext";
+import { useArtworks } from "./artworks-context";
 
 const NAV_LINKS = [
   { to: "/portfolio-wall", label: "آثار", index: "01" },

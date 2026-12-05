@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { CATEGORIES } from "@/data/artworks";
 import { STUDIO_LOGIN_PATH, useStudioWriter } from "@/components/admin/useStudioWriter";
-import { useArtworks } from "./ArtworksContext";
+import { useArtworks } from "./artworks-context";
 import AtelierDropdown from "./AtelierDropdown";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
 

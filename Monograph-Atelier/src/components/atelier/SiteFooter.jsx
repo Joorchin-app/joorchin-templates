@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { triggerShutter } from "./Hero";
+import { triggerShutter } from "./artUtils";
 
 const FOOTER_LINKS = [
   { to: "/portfolio-wall", label: "منتخب آثار" },

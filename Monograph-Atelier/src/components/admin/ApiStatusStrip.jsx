@@ -13,7 +13,7 @@ import { getPublicSiteSettings } from "@/api/joorchin";
 const DEFAULT_API_ORIGIN = "https://api.joorchin.ai";
 
 /** Human-readable origin of the API this page is served against. */
-export function resolveApiOrigin() {
+function resolveApiOrigin() {
   if (typeof window === "undefined" || !window.location?.origin) return DEFAULT_API_ORIGIN;
   // Hosted previews and published sites serve `/api/v1` from the same origin,
   // so the platform origin *is* the API origin. The default is only a label
@@ -22,13 +22,10 @@ export function resolveApiOrigin() {
 }
 
 export default function ApiStatusStrip({ appId = "", configured = false, user = null }) {
-  const [settingsState, setSettingsState] = useState("checking"); // checking | ok | failed
+  const [settingsState, setSettingsState] = useState(() => (configured ? "checking" : "failed")); // checking | ok | failed
 
   useEffect(() => {
-    if (!configured) {
-      setSettingsState("failed");
-      return undefined;
-    }
+    if (!configured) return undefined;
     let active = true;
     getPublicSiteSettings()
       .then((settings) => {
@@ -42,20 +39,21 @@ export default function ApiStatusStrip({ appId = "", configured = false, user = 
     };
   }, [configured, appId]);
 
+  const effectiveState = configured ? settingsState : "failed";
   const origin = resolveApiOrigin();
   const host = origin.replace(/^https?:\/\//, "");
   const label =
-    settingsState === "ok"
+    effectiveState === "ok"
       ? "متصل — تنظیمات عمومی دریافت شد"
-      : settingsState === "empty"
+      : effectiveState === "empty"
         ? "متصل — تنظیمات عمومی خالی است"
-        : settingsState === "checking"
+        : effectiveState === "checking"
           ? "در حال بررسی اتصال..."
           : "بدون اتصال";
 
   return (
     <div className="admin-api-strip" role="status" aria-live="polite">
-      <span className={`admin-sync-badge ${configured && settingsState !== "failed" ? "is-online" : ""}`}>
+      <span className={`admin-sync-badge ${configured && effectiveState !== "failed" ? "is-online" : ""}`}>
         <span className="admin-sync-dot" aria-hidden="true" />
         {label}
       </span>

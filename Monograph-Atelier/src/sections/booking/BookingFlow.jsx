@@ -58,8 +58,11 @@ export function BookingFlow({
   useEffect(() => {
     if (!listSlots) return undefined;
     let cancelled = false;
-    setLoadingSlots(true);
-    Promise.resolve(listSlots({ filter: { available: true }, sort: 'startsAt' }))
+    Promise.resolve()
+      .then(() => {
+        if (!cancelled) setLoadingSlots(true);
+        return listSlots({ filter: { available: true }, sort: 'startsAt' });
+      })
       .then((rows) => {
         if (!cancelled) setSlots(Array.isArray(rows) ? rows : (rows?.items ?? []));
       })

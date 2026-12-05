@@ -8,6 +8,23 @@ Each project lives in its own directory at the repository root. All 67 entries i
 
 The remaining 24-template backlog is implemented: 13 sites, five ecommerce storefronts and six owner-private apps. Professional-services coverage now also includes [accounting-firm](./accounting-firm/) and [insurance-agency](./insurance-agency/) (2026-12-03), and every template is refreshed to the current `Boiler-plate` scaffold revision. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for features, validation, export links and production setup boundaries. Ten further ecommerce verticals (outdoor gear, sneakers, cosmetics, plants, kitchenware, art supplies, instruments, supplements, coffee roastery, eyewear) were added the same day on the same `ecommerce`-plugin shop pattern.
 
+## UI/UX agent skills
+
+Design skills live in [`.agents/skills/`](.agents/skills/) (also exposed at `.claude/skills/`). Use them when building or polishing any template; `Boiler-plate/AGENTS.md` conventions still take precedence.
+
+| Skill | Use for |
+| --- | --- |
+| [impeccable](.agents/skills/impeccable/) | Design, critique, audit, polish, harden and adapt any frontend interface (layout, type, color, motion, UX copy, a11y) |
+| [ui-ux-pro-max](.agents/skills/ui-ux-pro-max/) | Searchable UI/UX knowledge base: styles, palettes, font pairings, charts, UX guidelines per product type |
+| [design-taste-frontend](.agents/skills/design-taste-frontend/) | Anti-slop direction for landing pages and redesigns |
+| [high-end-visual-design](.agents/skills/high-end-visual-design/) | Agency-grade fonts, spacing, shadows, cards and animation |
+| [minimalist-ui](.agents/skills/minimalist-ui/) | Clean editorial interfaces, warm monochrome, flat bento grids |
+| [apple-design](.agents/skills/apple-design/) | Fluid, physical, gesture-driven interaction and typography |
+| [emil-design-eng](.agents/skills/emil-design-eng/) | Interaction polish and the invisible details of great components |
+| [animate](.agents/skills/animate/) | Build animation with the right tool, properties, curves and durations |
+| [review-animations](.agents/skills/review-animations/) | Review existing motion code against a high craft bar |
+| [web-design-guidelines](.agents/skills/web-design-guidelines/) | Audit UI code for Web Interface Guidelines and accessibility |
+
 ## Running and validating templates
 
 ```sh

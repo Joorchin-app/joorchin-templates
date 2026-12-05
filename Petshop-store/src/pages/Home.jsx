@@ -1,32 +1,94 @@
-import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
-import { image } from "@/lib/images";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { SeoHead } from "@/seo/SeoHead";
+import { JsonLd } from "@/seo/EntitySeo";
+import { organizationJsonLd } from "@/seo/jsonld";
+import { SiteShell } from "@/components/petcare/SiteShell";
+import { Hero } from "@/components/petcare/Hero";
+import { CategoryCircles } from "@/components/petcare/CategoryCircles";
+import { PromoBanner } from "@/components/petcare/PromoBanner";
+import { FoodFinder } from "@/components/petcare/FoodFinder";
+import { BestSellers } from "@/components/petcare/BestSellers";
+import { PetBox } from "@/components/petcare/PetBox";
+import { Brands } from "@/components/petcare/Brands";
+import { Testimonials } from "@/components/petcare/Testimonials";
+import { Articles } from "@/components/petcare/Articles";
+import { Newsletter } from "@/components/petcare/Newsletter";
+import { BRAND } from "@/content/petcare";
 
+const SCROLL_TOP = { top: 0, behavior: "auto" };
+
+/**
+ * سرآوا — the 12-section landing page (DESIGN.md §4).
+ *
+ * Catalog, cart and storefront data come from the Joorchin SDK. Until the
+ * ecommerce plugin is installed for this app the page renders the showcase
+ * catalog and a clearly labelled browser-local preview cart (see
+ * `components/petcare/hooks.js`).
+ *
+ * `?q=` prefills the search/grid (the header sends cross-page searches here).
+ */
 export default function Home() {
-  const [status, setStatus] = useState("");
-  const [pending, setPending] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
-  async function submit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    setPending(true);
-    try {
-      await createEntity("inquiry", { name: String(values.get("name")), message: String(values.get("message")) });
-      setStatus("درخواست ذخیره شد."); form.reset();
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "ثبت درخواست ناموفق بود.");
-    } finally { setPending(false); }
-  }
-  return <main className="mx-auto max-w-2xl p-8" dir="rtl">
-    <h1 className="text-3xl font-bold">قالب بومی جورچین</h1>
-    <p className="my-4">این صفحه را با سایت خود جایگزین کنید. فایل‌های اصلی پلتفرم را تغییر ندهید.</p>
-    <img src={image("sample")} alt="تصویر نمونه" width={160} height={80} />
-    <form className="my-6 grid gap-4" onSubmit={submit}>
-      <label>نام <input name="name" required maxLength={120} className="border p-2" /></label>
-      <label>پیام <textarea name="message" required maxLength={2000} className="border p-2" /></label>
-      <button className="rounded border p-3" disabled={!configured || pending} type="submit">{pending ? "در حال ثبت" : "ثبت درخواست"}</button>
-      <p role="status">{status || (!configured ? "برای فعال شدن فرم، سایت را در جورچین وارد کنید." : "")}</p>
-    </form>
-  </main>;
+  const [searchParams] = useSearchParams();
+  const initialQuery = searchParams.get("q") || "";
+  const [filter, setFilter] = useState("all");
+
+  // Scroll to the grid when arriving with a search query from another page.
+  useEffect(() => {
+    if (!initialQuery) return;
+    const timer = window.setTimeout(
+      () => document.getElementById("best-sellers")?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      120,
+    );
+    return () => window.clearTimeout(timer);
+  }, [initialQuery]);
+
+  return (
+    <SiteShell initialQuery={initialQuery}>
+      {({ catalog, query, wishlist, onAdd, onQuickView, setQuery }) => (
+        <>
+          <SeoHead title={BRAND.title} description={BRAND.description} />
+          <JsonLd data={organizationJsonLd({ name: BRAND.name, url: "/" })} />
+
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-full focus:bg-orange focus:px-4 focus:py-2 focus:text-sm focus:font-black focus:text-ink"
+          >
+            پرش به محتوای اصلی
+          </a>
+
+          <main id="main">
+            <Hero />
+            <CategoryCircles
+              onSelect={(next) => {
+                setFilter(next);
+                setQuery("");
+                document.getElementById("best-sellers")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            />
+            <PromoBanner />
+            <FoodFinder catalog={catalog} onAdd={onAdd} />
+            <BestSellers
+              key={`${filter}|${query}`}
+              products={catalog.products}
+              loading={catalog.loading}
+              error={catalog.error}
+              filter={filter}
+              onFilterChange={setFilter}
+              query={query}
+              onClearQuery={() => setQuery("")}
+              wishlist={wishlist}
+              onAdd={onAdd}
+              onQuickView={onQuickView}
+            />
+            <PetBox onSubscribe={(plan) => onAdd(plan, 1)} />
+            <Brands />
+            <Testimonials />
+            <Articles />
+            <Newsletter />
+          </main>
+        </>
+      )}
+    </SiteShell>
+  );
 }

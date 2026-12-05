@@ -21,6 +21,15 @@ pnpm export:joorchin
 pnpm export:bundle
 ```
 
+For standalone previews, run `pnpm dev` without `VITE_APP_ID`. This uses
+`vite.standalone.config.js` and resolves declared images from bundled files.
+For an app-bound preview, import the source into the destination app first so
+Joorchin generates the matching asset map. See the [image contract](docs/REPOSITORY_CONTRACT.md#images).
+
+Use the site's staff session with `data:export` when calling
+`@/api/backoffice/data-export`. Use `sort: '-created_at'` and
+`fulfillment_status` in order-list SDK options.
+
 Both exporters validate compatibility and build at `/` and `/app/joorchin-compat/`
 before producing an artifact. CI runs the same checks. Joorchin independently
 validates imports with its trusted copy of the validator and scaffold hashes;

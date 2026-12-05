@@ -10,16 +10,18 @@
  * Money and status only move through the service routes below — never through
  * a generic `data/order` write. Platform-owned: re-synced from the template.
  */
-import { backofficeList, backofficeRequest } from "./client.js";
+import { backofficeList, backofficeOrderList, backofficeRequest } from "./client.js";
 
 const SHOP = "/plugins/ecommerce";
 const id = (value) => encodeURIComponent(String(value?._id ?? value?.id ?? value));
 
 // --- Orders -------------------------------------------------------------------
 
-/** Every order in the shop, newest first. Filters: status, fulfillmentStatus, couponCode (orders that redeemed a code), q, limit, offset. */
+/** Every order in the shop, newest first. Use `sort: '-created_at'` for explicit ordering.
+ * @param {import('@/api/ecommerce-order-list.js').OrderListOptions} [query]
+ * @returns {Promise<import('@/api/joorchin.js').RowList<Record<string, unknown>>>} */
 export function listShopOrders(query = {}) {
-  return backofficeList(`${SHOP}/orders`, { limit: 50, ...query });
+  return backofficeOrderList(`${SHOP}/orders`, { limit: 50, ...query });
 }
 
 export function getShopOrder(orderId) {

@@ -1,4 +1,5 @@
 import { joorchinFetch as fetch } from "../joorchin.js";
+import { orderListQuery } from "../ecommerce-order-list.js";
 import { normalizeIranianMobile, formatIranianMobile, toLatinDigits } from '../auth.js';
 /**
  * E-commerce plugin client for this generated app.
@@ -887,18 +888,16 @@ export function watchOrderPayment(orderId, onChange) {
 }
 
 /**
- * @param {Record<string,unknown>=} params
+ * @param {import('../ecommerce-order-list.js').OrderListOptions} [params]
  * @returns {Promise<import('./ecommerce-contracts.js').OrdersResponse>}
  */
 export async function listOrders(params = {}) {
   const qs = new URLSearchParams();
-  if (params.status) qs.set('status', params.status);
-  if (params.fulfillmentStatus) qs.set('fulfillmentStatus', params.fulfillmentStatus);
-  if (params.q) qs.set('q', params.q);
-  if (params.sort) qs.set('sort', params.sort);
-  if (params.limit != null) qs.set('limit', String(params.limit));
-  if (params.skip != null) qs.set('skip', String(params.skip));
-  if (params.envelope) qs.set('envelope', '1');
+  for (const [key, value] of Object.entries(orderListQuery(params))) {
+    if (value !== undefined && value !== null && value !== '') {
+      qs.set(key, String(value));
+    }
+  }
   return asRowList(await parse(await joorchinFetch(`${BASE}/orders?${qs.toString()}`, { headers: headers(false, { cart: true }) })));
 }
 
@@ -997,7 +996,7 @@ export function useStorefront(options = {}) {
 }
 
 /** The signed-in customer's orders.
- * @param {Record<string,unknown>} [params] @param {ShopHookOptions} [options]
+ * @param {import('../ecommerce-order-list.js').OrderListOptions} [params] @param {ShopHookOptions} [options]
  * @returns {ShopQuery<import('./ecommerce-contracts.js').OrdersResponse>}
  */
 export function useOrders(params = {}, options = {}) {

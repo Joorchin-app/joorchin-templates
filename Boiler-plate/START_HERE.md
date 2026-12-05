@@ -19,6 +19,9 @@ that limitation; do not substitute its built-in template.
 5. Define canonical models/permissions in `joorchin/models.json`. Place image bytes
    under `public/images/`, declare keys in `joorchin/assets.json`, and call
    `image(key)` from `@/lib/images`. Never fabricate asset IDs or successful writes.
+   Run `pnpm dev` without `VITE_APP_ID` for local bundled images. An app-bound
+   preview needs the generated asset map for the destination app. Import source
+   before rendering an app-bound preview.
    Use actual models for owner-editable content and document initial records,
    editor permissions and required plugin setup in `JOORCHIN_INTEGRATION.md`.
    Use the Forms public SDK for signed-out forms. Generic model writes need a session.

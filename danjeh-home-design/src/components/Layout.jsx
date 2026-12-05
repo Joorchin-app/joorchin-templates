@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Instagram, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { DanjehI18nProvider, useLang } from "@/lib/danjeh-i18n";
-import { telLink, text, whatsappLink } from "@/site/shared";
+import { text } from "@/site/shared";
 import { useStudio } from "@/site/content";
 import config from "@/site/config.json";
 import ConsultModal from "@/components/danjeh/ConsultModal";
@@ -176,8 +176,12 @@ function Header() {
             </NavLink>
           ))}
           <div className="dj-mobile-meta">
-            <a href={studio.instagramUrl} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" /> @{studio.instagramHandle}</a>
-            <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" /> {t("contact.whatsapp")}</a>
+            {studio.instagramUrl ? (
+              <a href={studio.instagramUrl} target="_blank" rel="noreferrer"><Instagram className="h-4 w-4" /> @{studio.instagramHandle}</a>
+            ) : null}
+            {studio.whatsappHref ? (
+              <a href={studio.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" /> {t("contact.whatsapp")}</a>
+            ) : null}
           </div>
         </nav>
       </div>
@@ -219,13 +223,16 @@ function Footer() {
         <div>
           <h2 className="dj-footer-title">{t("footer.contact")}</h2>
           <ul>
-            <li>
-              {text(studio.address, locale)}
-              {!studio.addressConfirmed ? <small className="block opacity-70">{t("contact.addressPending")}</small> : null}
-            </li>
-            <li><a href={telLink(studio.phone)} dir="ltr"><Phone className="inline h-3.5 w-3.5" /> {studio.phone}</a></li>
-            <li><a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></li>
-            <li><a href={studio.instagramUrl} target="_blank" rel="noreferrer" dir="ltr">@{studio.instagramHandle}</a></li>
+            {studio.address ? <li>{text(studio.address, locale)}</li> : null}
+            {studio.phoneHref ? (
+              <li><a href={studio.phoneHref} dir="ltr"><Phone className="inline h-3.5 w-3.5" /> {studio.phone}</a></li>
+            ) : null}
+            {studio.whatsappHref ? (
+              <li><a href={studio.whatsappHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></li>
+            ) : null}
+            {studio.instagramUrl ? (
+              <li><a href={studio.instagramUrl} target="_blank" rel="noreferrer" dir="ltr">@{studio.instagramHandle}</a></li>
+            ) : null}
           </ul>
         </div>
       </div>

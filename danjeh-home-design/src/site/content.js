@@ -7,9 +7,13 @@
  * administrators manage projects, curtains, team, Instagram links and contact
  * details from the Joorchin data panel. While a model has no published rows
  * (or outside Joorchin) the hooks return the built-in sample catalog from
- * src/site/data.js, so the site is never empty.
+ * src/site/data.js, so the site is never empty. Contact channels are the
+ * exception: they come from the `contact-info` plugin (see src/site/contact.js)
+ * and start empty everywhere.
  */
+import { useMemo } from "react";
 import { useEntityList } from "@/api/hooks";
+import { studioFromBundle, useContactBundle } from "@/site/contact";
 import {
   CURTAINS,
   CURTAIN_FILTERS,
@@ -18,7 +22,6 @@ import {
   PROJECTS,
   PROJECT_FILTERS,
   SERVICES,
-  STUDIO,
   TEAM,
   TIMELINE,
 } from "@/site/data";
@@ -66,19 +69,8 @@ function useFilters(model, fallback) {
 export const useProjectFilters = () => useFilters("project_category", PROJECT_FILTERS);
 export const useCurtainFilters = () => useFilters("curtain_collection", CURTAIN_FILTERS);
 
-/** Studio contact information: first published studio_settings row over defaults. */
+/** Studio contact channels, mapped from the `contact-info` plugin bundle. */
 export function useStudio() {
-  const query = useEntityList("studio_settings", { filter: { published: true }, limit: 1 }, { enabled: HOSTED });
-  const row = HOSTED && Array.isArray(query.data) ? query.data[0] : null;
-  if (!row) return STUDIO;
-  const merged = { ...STUDIO };
-  for (const [key, value] of Object.entries(row)) {
-    if (value !== null && value !== undefined && value !== "" && key in STUDIO) merged[key] = value;
-  }
-  if (row.phone) merged.phoneIsSample = false;
-  if (row.instagramUrl) {
-    const handle = String(row.instagramUrl).replace(/\/+$/, "").split("/").pop();
-    if (handle) merged.instagramHandle = handle;
-  }
-  return merged;
+  const { data } = useContactBundle();
+  return useMemo(() => studioFromBundle(data), [data]);
 }

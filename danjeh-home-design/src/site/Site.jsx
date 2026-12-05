@@ -160,16 +160,20 @@ function InstagramGallery() {
       <div className="dj-container">
         <div className="dj-head-row">
           <SectionHead eyebrow={t("instagram.eyebrow")} title={<span id="dj-ig-title">{t("instagram.title")}</span>} lead={t("instagram.lead")} />
-          <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-btn dj-btn-primary">
-            <Instagram className="h-4 w-4" /> {t("instagram.follow")}
-          </a>
+          {studio.instagramUrl ? (
+            <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-btn dj-btn-primary">
+              <Instagram className="h-4 w-4" /> {t("instagram.follow")}
+            </a>
+          ) : null}
         </div>
-        <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-ig-handle" dir="ltr">@{studio.instagramHandle}</a>
+        {studio.instagramUrl ? (
+          <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-ig-handle" dir="ltr">@{studio.instagramHandle}</a>
+        ) : null}
         <div className="dj-ig">
           {items.slice(0, 6).map((post, i) => (
             <a
               key={i}
-              href={post.url || studio.instagramUrl}
+              href={post.url || studio.instagramUrl || undefined}
               target="_blank"
               rel="noreferrer"
               className="dj-ig-tile"

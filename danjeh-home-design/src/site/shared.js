@@ -72,16 +72,15 @@ export function toNumber(value) {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** WhatsApp deep link with an optional prefilled message. */
-export function whatsappLink(number, message) {
-  const n = String(number || "").replace(/\D/g, "");
-  const q = message ? `?text=${encodeURIComponent(message)}` : "";
-  return `https://wa.me/${n}${q}`;
-}
-
-/** tel: link from a display phone number. */
-export function telLink(phone) {
-  return `tel:${String(phone || "").replace(/[^\d+]/g, "")}`;
+/**
+ * Attach a prefilled message to a plugin-built WhatsApp href. The href from
+ * the contact-info plugin is used as given (it is already safe); only a
+ * `text` query is appended, so a WhatsApp deep link is never rebuilt from a
+ * raw value here.
+ */
+export function withMessage(href, message) {
+  if (!href || !message) return href || undefined;
+  return `${href}${href.includes("?") ? "&" : "?"}text=${encodeURIComponent(message)}`;
 }
 
 /** Map links for the studio pin. */

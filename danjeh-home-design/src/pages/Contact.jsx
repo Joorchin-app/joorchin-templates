@@ -2,20 +2,20 @@
  * Danjeh Home — contact & consultation.
  * Full consultation form (name, phone, project type, location, area, budget,
  * requested services, description, optional images / floor plans) saved into
- * the consult_request model, plus WhatsApp, Instagram, direct phone, the
- * provisional studio address and a map.
+ * the consult_request model, plus the studio's contact channels
+ * (`contact-info` plugin) and a map when the channel carries a pin.
  *
  * Anonymous visitors cannot upload files to the app, so selected file names
  * are recorded with the request and the visitor is offered a WhatsApp link to
  * send the files themselves — no upload is ever faked.
  */
 import { useState } from "react";
-import { Check, Instagram, MapPin, MessageCircle, Navigation, Paperclip, Phone } from "lucide-react";
+import { Check, Instagram, Mail, MapPin, MessageCircle, Navigation, Paperclip, Phone } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { createEntity } from "@/api/joorchin";
 import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
 import { BUDGETS, PROJECT_TYPES } from "@/site/data";
-import { img, mapDirectionsUrl, mapEmbedUrl, neshanUrl, numText, telLink, text, whatsappLink } from "@/site/shared";
+import { img, mapDirectionsUrl, mapEmbedUrl, neshanUrl, numText, text, withMessage } from "@/site/shared";
 import { useServices, useStudio } from "@/site/content";
 import { usePageMeta } from "@/components/danjeh/kit";
 
@@ -74,8 +74,9 @@ export default function Contact() {
   };
 
   const code = trackingCode(result?.id);
-  const lat = Number(studio.mapLat) || 37.2072;
-  const lng = Number(studio.mapLng) || 50.0035;
+  const lat = studio.mapLat;
+  const lng = studio.mapLng;
+  const hasMap = Number.isFinite(lat) && Number.isFinite(lng);
 
   return (
     <>
@@ -90,31 +91,44 @@ export default function Contact() {
       <section className="dj-section dj-pt-0">
         <div className="dj-container dj-contact">
           <aside className="dj-channels">
-            <a className="dj-channel" href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">
-              <MessageCircle className="h-5 w-5" />
-              <span><strong>{t("contact.whatsapp")}</strong><small>{t("contact.whatsappSub")}</small></span>
-            </a>
-            <a className="dj-channel" href={telLink(studio.phone)}>
-              <Phone className="h-5 w-5" />
-              <span>
-                <strong>{t("contact.phone")}</strong>
-                <small dir="ltr" className="dj-ltr">{studio.phone}</small>
-                {studio.phoneIsSample ? <small>{t("contact.phoneSample")}</small> : null}
-              </span>
-            </a>
-            <a className="dj-channel" href={studio.instagramUrl} target="_blank" rel="noreferrer">
-              <Instagram className="h-5 w-5" />
-              <span><strong>{t("contact.instagram")}</strong><small dir="ltr" className="dj-ltr">@{studio.instagramHandle}</small></span>
-            </a>
-            <div className="dj-channel">
-              <MapPin className="h-5 w-5" />
-              <span>
-                <strong>{t("contact.address")}</strong>
-                <small>{text(studio.address, locale)}</small>
-                {!studio.addressConfirmed ? <small className="dj-pending">{t("contact.addressPending")}</small> : null}
-                <small>{text(studio.hours, locale)}</small>
-              </span>
-            </div>
+            {studio.whatsappHref ? (
+              <a className="dj-channel" href={studio.whatsappHref} target="_blank" rel="noreferrer">
+                <MessageCircle className="h-5 w-5" />
+                <span><strong>{t("contact.whatsapp")}</strong><small>{t("contact.whatsappSub")}</small></span>
+              </a>
+            ) : null}
+            {studio.phoneHref ? (
+              <a className="dj-channel" href={studio.phoneHref}>
+                <Phone className="h-5 w-5" />
+                <span>
+                  <strong>{t("contact.phone")}</strong>
+                  <small dir="ltr" className="dj-ltr">{studio.phone}</small>
+                </span>
+              </a>
+            ) : null}
+            {studio.emailHref ? (
+              <a className="dj-channel" href={studio.emailHref}>
+                <Mail className="h-5 w-5" />
+                <span><strong>{t("contact.email")}</strong><small dir="ltr" className="dj-ltr">{studio.email}</small></span>
+              </a>
+            ) : null}
+            {studio.instagramUrl ? (
+              <a className="dj-channel" href={studio.instagramUrl} target="_blank" rel="noreferrer">
+                <Instagram className="h-5 w-5" />
+                <span><strong>{t("contact.instagram")}</strong><small dir="ltr" className="dj-ltr">@{studio.instagramHandle}</small></span>
+              </a>
+            ) : null}
+            {studio.address ? (
+              <div className="dj-channel">
+                <MapPin className="h-5 w-5" />
+                <span>
+                  <strong>{t("contact.address")}</strong>
+                  <small>{text(studio.address, locale)}</small>
+                  {studio.postalCode ? <small dir="ltr" className="dj-ltr">{studio.postalCode}</small> : null}
+                  {studio.hours ? <small>{text(studio.hours, locale)}</small> : null}
+                </span>
+              </div>
+            ) : null}
           </aside>
 
           <div className="dj-form-panel">
@@ -124,8 +138,8 @@ export default function Contact() {
                 <h2 className="dj-h3">{t(result?.local ? "contact.localTitle" : "contact.sentTitle")}</h2>
                 {result?.local ? <p className="dj-note">{t("contact.sentLocal")}</p> : <p>{t("contact.sentLead", { code })}</p>}
                 <div className="dj-actions">
-                  {files.length ? (
-                    <a className="dj-btn dj-btn-primary" href={whatsappLink(studio.whatsapp, t("contact.filesWa", { code }))} target="_blank" rel="noreferrer">
+                  {files.length && studio.whatsappHref ? (
+                    <a className="dj-btn dj-btn-primary" href={withMessage(studio.whatsappHref, t("contact.filesWa", { code }))} target="_blank" rel="noreferrer">
                       <Paperclip className="h-4 w-4" /> {t("contact.sendFiles")}
                     </a>
                   ) : null}
@@ -207,8 +221,10 @@ export default function Contact() {
                 </label>
                 {status === "error" ? (
                   <p className="dj-error" role="alert">
-                    {t("contact.error")}{" "}
-                    <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a>
+                    {t("contact.error")}
+                    {studio.whatsappHref ? (
+                      <>{" "}<a href={studio.whatsappHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></>
+                    ) : null}
                   </p>
                 ) : null}
                 <button type="submit" disabled={status === "submitting"} className="dj-btn dj-btn-primary dj-btn-block">
@@ -220,29 +236,28 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="dj-section dj-section-cream" aria-labelledby="dj-map-title">
-        <div className="dj-container">
-          <h2 id="dj-map-title" className="dj-h3">{t("contact.map")}</h2>
-          <div className="dj-map">
-            <iframe
-              title={t("contact.map")}
-              src={mapEmbedUrl(lat, lng)}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-          <div className="dj-map-foot">
-            <p className="dj-muted text-sm">
-              {text(studio.address, locale)}
-              {!studio.addressConfirmed ? ` — ${t("contact.mapNote")}` : ""}
-            </p>
-            <div className="dj-actions">
-              <a className="dj-btn dj-btn-outline" href={neshanUrl(lat, lng)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("contact.neshan")}</a>
-              <a className="dj-btn dj-btn-outline" href={mapDirectionsUrl(lat, lng)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("contact.directions")}</a>
+      {hasMap ? (
+        <section className="dj-section dj-section-cream" aria-labelledby="dj-map-title">
+          <div className="dj-container">
+            <h2 id="dj-map-title" className="dj-h3">{t("contact.map")}</h2>
+            <div className="dj-map">
+              <iframe
+                title={t("contact.map")}
+                src={mapEmbedUrl(lat, lng)}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <div className="dj-map-foot">
+              {studio.address ? <p className="dj-muted text-sm">{text(studio.address, locale)}</p> : null}
+              <div className="dj-actions">
+                <a className="dj-btn dj-btn-outline" href={neshanUrl(lat, lng)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("contact.neshan")}</a>
+                <a className="dj-btn dj-btn-outline" href={mapDirectionsUrl(lat, lng)} target="_blank" rel="noreferrer"><Navigation className="h-4 w-4" /> {t("contact.directions")}</a>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }

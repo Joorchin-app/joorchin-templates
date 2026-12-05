@@ -1,5 +1,56 @@
 {
-  "sample": {
-    "file": "public/images/sample.png"
+  "hero_01": {
+    "file": "public/images/hero-01.jpg"
+  },
+  "hero_02": {
+    "file": "public/images/hero-02.jpg"
+  },
+  "hero_03": {
+    "file": "public/images/hero-03.jpg"
+  },
+  "hero_04": {
+    "file": "public/images/hero-04.jpg"
+  },
+  "hero_05": {
+    "file": "public/images/hero-05.jpg"
+  },
+  "hero_06": {
+    "file": "public/images/hero-06.jpg"
+  },
+  "plate_01": {
+    "file": "public/images/plate-01.jpg"
+  },
+  "plate_03": {
+    "file": "public/images/plate-03.jpg"
+  },
+  "plate_05": {
+    "file": "public/images/plate-05.jpg"
+  },
+  "plate_07": {
+    "file": "public/images/plate-07.jpg"
+  },
+  "plate_08": {
+    "file": "public/images/plate-08.jpg"
+  },
+  "plate_09": {
+    "file": "public/images/plate-09.jpg"
+  },
+  "plate_11": {
+    "file": "public/images/plate-11.jpg"
+  },
+  "plate_12": {
+    "file": "public/images/plate-12.jpg"
+  },
+  "plate_13": {
+    "file": "public/images/plate-13.jpg"
+  },
+  "plate_14": {
+    "file": "public/images/plate-14.jpg"
+  },
+  "plate_15": {
+    "file": "public/images/plate-15.jpg"
+  },
+  "plate_16": {
+    "file": "public/images/plate-16.jpg"
   }
 }

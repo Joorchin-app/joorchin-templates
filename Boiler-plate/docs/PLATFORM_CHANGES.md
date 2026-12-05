@@ -31,6 +31,18 @@ disagree and the owner had to edit code to fix them.
 
 - **New plugin id:** `contact-info`. Declare it in `joorchin/plugins.json` when the
   site shows any contact or social datum.
+- **Model shape (joorchin issue 880):** each channel is one flat record: `kind`,
+  `value`, optional `label`, `lat`/`lng`/`postalCode` (address), `url` (custom),
+  and a boolean per place (`inHeader`, `inFooter`, `inContact`, `inAbout`,
+  `floating`; footer and contact default on). The bundle still returns
+  `placements` and `data` per channel.
+- **Auto-installed:** every site created on Joorchin now gets `contact-info`, and
+  channels found in the brief text (social profile URLs, emails, Iranian phone
+  numbers) are seeded on install. Imported sites still declare it in
+  `joorchin/plugins.json`.
+- **Component:** install writes `src/components/ContactLinks.jsx`
+  (`<ContactLinks placement="footer" showLabels />`). Use and restyle it instead
+  of writing per-page link lists.
 - **One source:** a single model holds every channel (Instagram, Telegram,
   WhatsApp, SMS, phone, email, address, postal code, map, hours, website, custom).
   All pages read it through `@/api/plugins/contact-info`

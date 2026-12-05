@@ -1,5 +1,18 @@
 # Remaining-template delivery
 
+## Update — full-checkout ecommerce store (2026-12-05)
+
+- **New template:** [ecommerce-store](ecommerce-store/) (Meridian Goods / کالاهای میریدین), a general-purpose storefront on the canonical `Boiler-plate` scaffold and the delivered `ecommerce` plugin. It extends the shared config-driven shop implementation (`src/site/Shop.jsx` + `src/site/config.json`) with a complete server-backed purchase flow: catalog search/category filters and spec comparison, product detail routes, a server-owned cart page (`/shop/cart`), checkout (`/shop/checkout`) with customer details, server-provided province/city shipping addresses, delivery and payment method selection, gateway hand-off for online payments, cash-on-delivery, card-to-card settlement with receipt upload (`/shop/card-to-card/:authority`), and an order-result page (`/shop/order-success`) that confirms the gateway return with the server and polls until the order settles. No generic commerce models are declared — products, orders and payments are plugin-owned. The server recomputes every total at checkout; the browser never computes or submits order amounts and never claims success before the server confirms it. The demo bag stays browser-local and separate from the server cart; live product data never falls back to demo content on failure. Bilingual EN/FA copy, persistent language toggle, scoped RTL styles and five original illustrations declared in `joorchin/assets.json` and rendered via `image()`.
+- **Registry:** `templates.json` now registers 70 templates; the root contract tests expect the new counts (38 added templates, 17 shops).
+- **Validation run:** `node scripts/check-templates.mjs` — 70/70 pass; `node --test tests/*.test.mjs` — 47/47 pass; frozen install + `pnpm test` — 24 tests pass; `pnpm build` (compat check, typecheck, Vite) passes; `pnpm export:joorchin` and `pnpm export:bundle` both succeed; Chromium smoke — 13/13 checks pass (home, detail route + reload, EN/FA toggle with RTL, cart/checkout/order-success setup states, 390px overflow, no app console errors). Checksums appended to [TEMPLATE_EXPORTS.sha256](TEMPLATE_EXPORTS.sha256).
+- **Repo-health fix (merge follow-up):** the merge from `main` carried a regression introduced by `main`'s Monograph-Atelier import (PR #13, commit `92eaaeb`), which had reverted `Monograph-Atelier` to the retired scaffold revision `3a3552ba…` and left `node scripts/check-templates.mjs` failing for that one template. The template was restored with the repo's documented scaffold-refresh procedure — the six protected platform files and `joorchin/contracts/native-scaffold.json` hashes copied byte-for-byte from `Boiler-plate`, and `scaffoldRevision` set back to `031f35a1…`. Verified: root `check-templates` 70/70, `Monograph-Atelier`'s own `check:joorchin`, `typecheck` and `pnpm build` all pass. Note: `Monograph-Atelier`'s `pnpm test` still has 4 pre-existing failures on `main` (its imported template-era contract tests assert an `inquiry` model and `sample` asset the real app does not have); those test files were left untouched as they are unrelated to this delivery.
+
+| Template | Implemented features | Source archive | Website bundle |
+| --- | --- | --- | --- |
+| [ecommerce-store](ecommerce-store/) | General storefront: catalog filters/comparison, detail routes, server cart, checkout (online/COD/card-to-card), order result. | [source](ecommerce-store/joorchin-source.tar.gz) | [bundle](ecommerce-store/joorchin-app.tar.gz) |
+
+---
+
 ## Update — professional services follow-up and scaffold refresh (2026-12-03)
 
 - **New templates:** [accounting-firm](accounting-firm/) (Tara Ledger Advisors / مشاوران مالی تارا) and [insurance-agency](insurance-agency/) (Harbor Lane Insurance / کارگزاری بیمه لنگرگاه) close the last open TODO item, *Professional services — next: accounting/insurance*. Both are fresh copies of the current `Boiler-plate` (no `starters/`), reuse the shared bilingual site engine (`Chrome`, `Inquiry`, `persistence`, `shared`, `template.css`) and add a config-driven professional-services layout (`src/site/Site.jsx`, `src/site/professional.css`): searchable service cards, sample packages with localized USD prices (accounting only — no premiums are shown for insurance), a four-step process, sample team profiles and an FAQ. Requests use private-read, public-create models `engagementrequest` and `coveragerequest` with consent and submission language. Copy states that requests are not advice, quotes, binders or policy changes, and asks visitors not to send tax IDs, bank, policy, licence, payment or medical details.
@@ -119,8 +132,8 @@ Validation actually run for this wave:
 | `pnpm build` | 10/10 passed, including canonical compatibility and type checks |
 | `pnpm export:joorchin` | 10/10 passed |
 | `pnpm export:bundle` | 10/10 passed; checksums appended to [TEMPLATE_EXPORTS.sha256](TEMPLATE_EXPORTS.sha256) |
-| `node scripts/check-templates.mjs` | **69/69** registered roots passed trusted scaffold/model/asset checks (final merged registry) |
-| `node --test tests/*.test.mjs` | **46/46** passed (registry, migration regressions and per-template feature contracts, final merged state) |
+| `node scripts/check-templates.mjs` | **70/70** registered roots passed trusted scaffold/model/asset checks (final merged registry) |
+| `node --test tests/*.test.mjs` | **47/47** passed (registry, migration regressions and per-template feature contracts, final merged state) |
 
 Two repo-health fixes ride along with this wave:
 

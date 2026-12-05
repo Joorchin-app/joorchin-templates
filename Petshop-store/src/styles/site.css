@@ -1,105 +1,154 @@
 /*
- * PetCare (پت‌کر) theme — DESIGN.md §1 (colors) and §3 (radii, elevation).
+ * Shiraz Paws & Co. (شیراز پاوز) theme — Soft Editorial design system.
  *
  * `tokens.css` is platform-owned, so the app's brand lives here. This file is
  * imported last, so the @theme block below overrides the scaffold defaults for
- * both the Tailwind utilities (`bg-orange`, `text-ink`, `shadow-card`, …) and
- * the semantic roles the shared UI primitives read (`--color-surface`,
- * `--color-ink`, `--color-brand-600`, `--radius-button`, …).
+ * both the Tailwind utilities and the semantic roles shared UI primitives read.
  */
 
 @theme {
-  /* DESIGN.md §1 — named palette */
-  --color-cream-50: #fdfbf8;
-  --color-cream-100: #fbf8f3;
-  --color-cream-200: #f5efe6;
-  --color-cream-300: #ebe0d0;
-  --color-orange: #f39237;
-  --color-orange-dark: #e07d22;
-  --color-orange-light: #fde8d3;
-  /* AA-safe orange for text on cream / orange-light (≈6:1). */
-  --color-orange-ink: #9a5413;
-  --color-sage: #4d6b62;
-  --color-sage-dark: #385049;
-  --color-forest: #2c4425;
-  --color-ink: #262320;
-  --color-muted: #6e6860;
+  /* Shiraz Paws & Co. — named palette (Powder Blue × Blush Pink) */
+  --color-powder-blue: #6d91c7;
+  --color-steel-blue: #456b9f;
+  --color-deep-blue: #345580;
+  --color-blush-pink: #e9afc0;
+  --color-rose-pink: #d77f9d;
+  --color-soft-pink: #f5dce5;
+  --color-success: #287a58;
+  --color-warning: #a66b22;
+  --color-error: #ba3f4a;
+  --color-information: #456b9f;
 
-  /* DESIGN.md §3 — elevation */
-  --shadow-soft: 0 10px 30px -5px rgba(38, 35, 32, 0.05);
-  --shadow-card: 0 8px 24px -4px rgba(243, 146, 55, 0.08);
-  --shadow-glow: 0 12px 28px -6px rgba(243, 146, 55, 0.35);
+  /* Light semantic tokens */
+  --color-light-primary: #456b9f;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #dce8f7;
+  --color-light-on-primary-container: #263f60;
+  --color-light-secondary: #a95878;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #f5dce5;
+  --color-light-on-secondary-container: #66344a;
+  --color-light-tertiary: #6d91c7;
+  --color-light-on-tertiary: #292929;
+  --color-light-tertiary-container: #e5edf8;
+  --color-light-on-tertiary-container: #345580;
+  --color-light-error: #ba3f4a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #f9dadd;
+  --color-light-on-error-container: #7d1e2a;
+  --color-light-background: #f7f9fc;
+  --color-light-on-background: #263247;
+  --color-light-surface: #f7f9fc;
+  --color-light-surface-dim: #dce3ed;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f3f6fa;
+  --color-light-surface-container: #edf2f8;
+  --color-light-surface-container-high: #e7edf5;
+  --color-light-surface-container-highest: #dde6f0;
+  --color-light-on-surface: #263247;
+  --color-light-surface-variant: #e7ecf3;
+  --color-light-on-surface-variant: #536278;
+  --color-light-outline: #8290a4;
+  --color-light-outline-variant: #d6dfea;
+  --color-light-inverse-surface: #263247;
+  --color-light-inverse-on-surface: #f7f9fc;
+  --color-light-inverse-primary: #b9d0f0;
 
-  /* Semantic roles (override the scaffold's teal identity). */
-  --color-surface: #fbf8f3;
-  --color-on-surface: #262320;
-  --color-accent: #f39237;
-  --color-on-accent: #262320;
-  --color-secondary: #4d6b62;
+  /* Typography families (self-hosted Lora + Work Sans + Vazirmatn fallback) */
+  --font-display: "Lora", "Vazirmatn", Georgia, serif;
+  --font-headline: "Lora", "Vazirmatn", Georgia, serif;
+  --font-title: "Work Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Work Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-label: "Work Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-mono-sku: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: "Lora", "Vazirmatn", Georgia, serif;
+
+  /* Compatibility aliases for inner pages & shared primitives */
+  --color-cream-50: #ffffff;
+  --color-cream-100: #f7f9fc;
+  --color-cream-200: #edf2f8;
+  --color-cream-300: #d6dfea;
+  --color-orange: #456b9f;
+  --color-orange-dark: #345580;
+  --color-orange-light: #dce8f7;
+  --color-orange-ink: #263f60;
+  --color-sage: #456b9f;
+  --color-sage-dark: #345580;
+  --color-forest: #345580;
+  --color-ink: #263247;
+  --color-muted: #536278;
+
+  /* Elevation — subtle tonal layering without heavy drop shadows */
+  --shadow-soft: 0 1px 2px rgba(38, 50, 71, 0.04);
+  --shadow-card: 0 1px 3px rgba(38, 50, 71, 0.05);
+  --shadow-glow: none;
+
+  /* Semantic roles (override scaffold defaults) */
+  --color-surface: #f7f9fc;
+  --color-on-surface: #263247;
+  --color-accent: #456b9f;
+  --color-on-accent: #ffffff;
+  --color-secondary: #a95878;
   --color-on-secondary: #ffffff;
 
-  /* Brand ramp → orange. `--primary` is brand-600. */
-  --color-brand-50: #fff6ec;
-  --color-brand-100: #fde8d3;
-  --color-brand-200: #fbd3a5;
-  --color-brand-300: #f8bc78;
-  --color-brand-400: #f5a652;
-  --color-brand-500: #f39237;
-  --color-brand-600: #f39237;
-  --color-brand-700: #e07d22;
-  --color-brand-800: #b9651b;
-  --color-brand-900: #8f4e16;
-  --color-brand-950: #5c300d;
-  --color-on-brand: #262320;
-  --color-on-brand-500: #262320;
+  /* Brand ramp → Powder / Steel / Deep Blue */
+  --color-brand-50: #f3f6fa;
+  --color-brand-100: #dce8f7;
+  --color-brand-200: #b9d0f0;
+  --color-brand-300: #93b3df;
+  --color-brand-400: #6d91c7;
+  --color-brand-500: #456b9f;
+  --color-brand-600: #456b9f;
+  --color-brand-700: #345580;
+  --color-brand-800: #263f60;
+  --color-brand-900: #1b2d45;
+  --color-brand-950: #101b2b;
+  --color-on-brand: #ffffff;
+  --color-on-brand-500: #ffffff;
 
-  /* Warm neutral ramp (cream borders and ink-tinted greys). */
-  --color-neutral-50: #fdfbf8;
-  --color-neutral-100: #f5efe6;
-  --color-neutral-200: #ebe0d0;
-  --color-neutral-250: #e2d8c8;
-  --color-neutral-300: #ddd0bc;
-  --color-neutral-400: #b8ad9c;
-  --color-neutral-500: #8f867a;
-  --color-neutral-600: #6e6860;
-  --color-neutral-700: #55504a;
-  --color-neutral-800: #3d3a36;
-  --color-neutral-900: #2e2b28;
-  --color-neutral-950: #1c1a18;
+  /* Cool neutral ramp */
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #f7f9fc;
+  --color-neutral-200: #edf2f8;
+  --color-neutral-250: #e7ecf3;
+  --color-neutral-300: #d6dfea;
+  --color-neutral-400: #9ba8ba;
+  --color-neutral-500: #8290a4;
+  --color-neutral-600: #536278;
+  --color-neutral-700: #3d4b61;
+  --color-neutral-800: #2e3b4e;
+  --color-neutral-900: #263247;
+  --color-neutral-950: #171d29;
 
-  /* DESIGN.md §3 — pill controls, 24px cards. */
-  --radius-button: 9999px;
-  --radius-lg: 24px;
+  /* Crisp Editorial radii */
+  --radius-button: 8px;
+  --radius-lg: 12px;
 }
 
 html {
-  /* Sticky header height: anchor targets never land underneath it. */
   scroll-padding-top: 5.5rem;
 }
 
-/* DESIGN.md §4.2 — warm radial orange-gold aura behind the hero. */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-light-surface);
+  color: var(--color-light-on-surface);
+}
+
+/* Solid tonal surface for hero (no gradients) */
 .hero-warm-bg {
-  background:
-    radial-gradient(55% 65% at 78% 34%, rgba(253, 232, 211, 0.95) 0%, rgba(253, 232, 211, 0) 70%),
-    radial-gradient(45% 55% at 10% 12%, rgba(243, 146, 55, 0.2) 0%, rgba(243, 146, 55, 0) 70%),
-    linear-gradient(180deg, #fdfbf8 0%, #fbf8f3 100%);
+  background-color: var(--color-light-surface-container-low);
 }
 
-/* Line-art doodles (heart, paw, bone) scattered in the hero background. */
-.pet-doodle {
-  position: absolute;
-  color: rgba(243, 146, 55, 0.3);
-  pointer-events: none;
-}
-
-/* DESIGN.md §4.11 — warm orange-gold newsletter banner. */
+/* Solid tonal surface for newsletter (no gradients) */
 .newsletter-warm-bg {
-  background: linear-gradient(115deg, #fde8d3 0%, #fbd3a5 48%, #f39237 100%);
+  background-color: var(--color-light-secondary-container);
 }
 
-/* Native select: keep the pill height and the chevron lane. */
+/* Native select: keep comfortable touch height */
 [data-native-select] {
-  min-height: 3rem;
+  min-height: 2.75rem;
 }
 
 ::-webkit-scrollbar {
@@ -107,14 +156,14 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f5efe6;
+  background: #edf2f8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #ddd0bc;
+  background: #b9c5d6;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b8ad9c;
+  background: #8290a4;
 }

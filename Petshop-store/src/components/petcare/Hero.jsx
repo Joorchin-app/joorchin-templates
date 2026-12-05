@@ -1,92 +1,118 @@
-import { ArrowLeft, Bone, Heart, PawPrint, Star, Truck } from "lucide-react";
+import { ArrowLeft, BadgeCheck, Rocket, ShieldCheck, Truck } from "lucide-react";
 import { HERO, IMAGES } from "@/content/petcare";
 import { PetImage } from "./PetImage";
 
 const BADGE_ICONS = {
-  star: Star,
+  shield: ShieldCheck,
   truck: Truck,
+  rocket: Rocket,
 };
 
 /**
- * Hero section (DESIGN.md §4.2): warm radial aura, line-art doodles, the
- * "سلام دوست پشمالو!" headline, a pill CTA and the side image with two
- * floating trust badges.
+ * Soft Editorial Hero section: solid cool neutral surface (#F3F6FA),
+ * 1px outline-variant bottom border, Lora editorial display headline,
+ * crisp 8px buttons, and framed image with two editorial trust cards.
  */
 export function Hero() {
   return (
-    <section id="hero" className="hero-warm-bg relative overflow-hidden pt-8 pb-24 sm:pt-12 sm:pb-28 lg:pt-16 lg:pb-36">
-      {/* Line-art doodles */}
-      <Heart aria-hidden strokeWidth={1.25} className="pet-doodle top-10 start-[6%] size-16 -rotate-12 sm:size-20" />
-      <PawPrint aria-hidden strokeWidth={1.25} className="pet-doodle bottom-20 start-[40%] size-12 rotate-12 sm:size-14" />
-      <Bone aria-hidden strokeWidth={1.25} className="pet-doodle top-16 end-[5%] size-16 rotate-12 sm:size-24" />
-      <PawPrint aria-hidden strokeWidth={1.25} className="pet-doodle bottom-28 end-[42%] hidden size-10 -rotate-6 sm:block" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white/85 px-4 py-1.5 text-xs font-bold text-sage shadow-soft sm:text-sm">
-              <PawPrint aria-hidden className="size-4 fill-orange text-orange" />
-              {HERO.eyebrow}
+    <section
+      id="hero"
+      className="border-b border-light-outline-variant bg-light-surface-container-low pt-10 pb-20 sm:pt-14 sm:pb-24"
+    >
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-4 text-start lg:col-span-6">
+            <span className="inline-flex items-center gap-2 rounded-full bg-light-secondary-container px-3.5 py-1.5 font-label text-[12px] leading-[16px] font-semibold text-light-on-secondary-container">
+              <BadgeCheck aria-hidden className="size-4 shrink-0" />
+              <span>{HERO.eyebrow}</span>
             </span>
 
-            <h1 className="mt-5 text-[36px] leading-[1.2] font-black text-ink sm:text-[48px] lg:text-[60px]">
+            <h1 className="font-display text-[32px] leading-[38px] font-semibold tracking-[-0.5px] text-light-on-surface text-balance sm:text-[52px] sm:leading-[58px] sm:tracking-[-0.75px]">
               {HERO.headline}
             </h1>
 
-            <p className="mt-4 max-w-xl text-sm leading-8 text-muted sm:text-base lg:text-lg">{HERO.subtitle}</p>
+            <p className="max-w-prose font-body text-[16px] leading-[26px] text-light-on-surface-variant text-pretty">
+              {HERO.subtitle}
+            </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#best-sellers"
-                className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 text-base font-black text-ink shadow-glow transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-orange-dark"
+                className="inline-flex items-center gap-2 rounded-lg bg-light-primary px-6 py-2.5 font-label text-[14px] leading-[20px] font-semibold text-light-on-primary transition-colors duration-150 hover:bg-deep-blue whitespace-nowrap"
               >
                 <span>{HERO.primaryCta}</span>
-                <ArrowLeft aria-hidden className="size-5" />
+                <ArrowLeft aria-hidden className="size-4" />
               </a>
               <a
                 href="#finder"
-                className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3.5 text-base font-bold text-ink transition-colors hover:border-orange hover:text-orange-ink"
+                className="inline-flex items-center gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 font-label text-[14px] leading-[20px] font-semibold text-light-primary transition-colors duration-150 hover:bg-light-surface-container whitespace-nowrap"
               >
-                {HERO.secondaryCta}
+                <span>{HERO.secondaryCta}</span>
               </a>
             </div>
+
+            {HERO.stats?.length ? (
+              <div className="flex flex-wrap items-center gap-6 pt-3 text-light-on-surface-variant">
+                {HERO.stats.map((stat) => (
+                  <div key={stat.id} className="flex items-center gap-2">
+                    <span
+                      aria-hidden
+                      className={
+                        stat.color === "success"
+                          ? "size-2.5 rounded-full bg-success"
+                          : "size-2.5 rounded-full bg-powder-blue"
+                      }
+                    />
+                    <span className="font-body text-[14px] leading-[22px] tabular-nums">{stat.text}</span>
+                  </div>
+                ))}
+              </div>
+            ) : null}
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-xl lg:max-w-none">
-              <div aria-hidden className="absolute -inset-6 rounded-[3rem] bg-orange-light/70 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[2.5rem] border-4 border-white shadow-card">
-                <PetImage
-                  src={IMAGES.hero}
-                  alt={HERO.imageAlt}
-                  eager
-                  fetchPriority="high"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </div>
-
-              {HERO.badges.map((badge, index) => {
-                const Icon = BADGE_ICONS[badge.icon] || Star;
-                const position =
-                  index === 0
-                    ? "-top-4 -start-3 sm:-top-5 sm:-start-6"
-                    : "-bottom-5 -end-3 sm:-bottom-6 sm:-end-6";
-                return (
-                  <div
-                    key={badge.id}
-                    className={`absolute ${position} flex items-center gap-3 rounded-2xl border border-cream-300 bg-white px-3.5 py-2.5 shadow-soft`}
-                  >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-orange-light text-orange-ink">
-                      <Icon aria-hidden className={badge.icon === "star" ? "size-5 fill-orange text-orange" : "size-5"} />
-                    </span>
-                    <span className="flex flex-col leading-tight">
-                      <span className="text-sm font-black text-ink">{badge.value}</span>
-                      <span className="mt-0.5 text-xs text-muted">{badge.label}</span>
-                    </span>
-                  </div>
-                );
-              })}
+          <div className="relative lg:col-span-6">
+            <div className="overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-2">
+              <PetImage
+                src={IMAGES.hero}
+                alt={HERO.imageAlt}
+                eager
+                fetchPriority="high"
+                className="h-[310px] w-full rounded-lg object-cover sm:h-[390px]"
+              />
             </div>
+
+            {HERO.badges.map((badge, index) => {
+              const Icon = BADGE_ICONS[badge.icon] || ShieldCheck;
+              const isFirst = index === 0;
+              return (
+                <div
+                  key={badge.id}
+                  className={
+                    isFirst
+                      ? "hidden items-center gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 sm:absolute sm:-top-4 sm:start-4 sm:flex"
+                      : "hidden items-center gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 sm:absolute sm:end-4 sm:bottom-4 sm:flex"
+                  }
+                >
+                  <span
+                    className={
+                      isFirst
+                        ? "flex size-9 shrink-0 items-center justify-center rounded-lg bg-light-primary-container text-light-on-primary-container"
+                        : "flex size-9 shrink-0 items-center justify-center rounded-lg bg-light-secondary-container text-light-on-secondary-container"
+                    }
+                  >
+                    <Icon aria-hidden className="size-5" />
+                  </span>
+                  <div>
+                    <p className="font-label text-[12px] leading-[16px] font-semibold text-light-on-surface">
+                      {badge.value}
+                    </p>
+                    <p className="font-body text-[12px] leading-[18px] text-light-on-surface-variant">
+                      {badge.label}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

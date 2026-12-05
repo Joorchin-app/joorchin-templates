@@ -22,7 +22,7 @@ function SearchBox({ products, query, onQueryChange, onPick, onSubmit, className
       .filter((product) =>
         `${product.title} ${product.categoryLabel} ${product.description}`.toLowerCase().includes(needle),
       )
-      .slice(0, 5);
+      .slice(0, 4);
   }, [products, query]);
 
   useEffect(() => {
@@ -69,13 +69,16 @@ function SearchBox({ products, query, onQueryChange, onPick, onSubmit, className
         <label htmlFor={inputId} className="sr-only">
           جستجوی محصولات
         </label>
-        <Search aria-hidden className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
+        <Search
+          aria-hidden
+          className="pointer-events-none absolute end-3 top-1/2 size-4 -translate-y-1/2 text-light-primary"
+        />
         <input
           id={inputId}
           type="search"
           value={query}
           autoComplete="off"
-          placeholder="جستجوی غذا، تشویقی، اسباب‌بازی..."
+          placeholder="جستجوی غذای خشک، قلاده، اسباب‌بازی..."
           onChange={(event) => {
             onQueryChange(event.target.value);
             setOpen(true);
@@ -85,18 +88,18 @@ function SearchBox({ products, query, onQueryChange, onPick, onSubmit, className
           onKeyDown={handleKeyDown}
           aria-expanded={showDropdown}
           aria-controls={`${inputId}-results`}
-          className="h-11 w-full rounded-full border border-cream-300 bg-white ps-10 pe-4 text-sm text-ink placeholder:text-muted focus:border-orange focus:ring-2 focus:ring-orange/30 focus:outline-none"
+          className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest py-2 ps-3 pe-10 font-body text-[12px] leading-[18px] text-light-on-surface placeholder:text-light-on-surface-variant transition-colors duration-150 focus:border-powder-blue focus:ring-2 focus:ring-light-primary-container focus:outline-none"
         />
       </form>
 
       {showDropdown ? (
         <div
           id={`${inputId}-results`}
-          className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-3xl border border-cream-300 bg-white shadow-soft"
+          className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container-lowest"
         >
           {results.length ? (
             <>
-              <ul className="divide-y divide-cream-200">
+              <ul className="divide-y divide-light-outline-variant">
                 {results.map((product, index) => (
                   <li key={product.id}>
                     <button
@@ -107,16 +110,19 @@ function SearchBox({ products, query, onQueryChange, onPick, onSubmit, className
                         setActiveIndex(-1);
                       }}
                       className={cn(
-                        "flex w-full items-center gap-3 px-4 py-3 text-start transition-colors hover:bg-cream-100",
-                        index === activeIndex && "bg-cream-100",
+                        "flex w-full items-center gap-3 p-2.5 text-start transition-colors duration-150 hover:bg-light-surface-container-low",
+                        index === activeIndex && "bg-light-surface-container-low",
                       )}
                     >
-                      <PetImage src={product.images?.[0]} alt="" className="size-12 shrink-0 rounded-2xl object-cover" />
+                      <PetImage src={product.images?.[0]} alt="" className="size-10 shrink-0 rounded-lg object-cover" />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-bold text-ink">{product.title}</span>
-                        <span className="block truncate text-xs text-muted">{product.categoryLabel}</span>
+                        <span className="block truncate font-label text-[12px] leading-[16px] font-semibold text-light-on-surface">
+                          {product.title}
+                        </span>
+                        <span className="block truncate font-label text-[11px] leading-[16px] text-light-primary tabular-nums">
+                          {formatPrice(product)}
+                        </span>
                       </span>
-                      <span className="shrink-0 text-sm font-black text-sage">{formatPrice(product)}</span>
                     </button>
                   </li>
                 ))}
@@ -127,14 +133,14 @@ function SearchBox({ products, query, onQueryChange, onPick, onSubmit, className
                   onSubmit(query);
                   setOpen(false);
                 }}
-                className="flex w-full items-center justify-center border-t border-cream-300 bg-cream-50 px-4 py-3 text-sm font-bold text-orange-ink transition-colors hover:bg-cream-100"
+                className="flex w-full items-center justify-center border-t border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 font-label text-[12px] font-semibold text-light-primary transition-colors duration-150 hover:bg-light-surface-container"
               >
                 مشاهده همه نتایج
               </button>
             </>
           ) : (
-            <p className="px-4 py-6 text-center text-sm text-muted">
-              محصولی با عبارت «{query.trim()}» پیدا نشد.
+            <p className="p-3 text-center font-body text-[12px] text-light-on-surface-variant">
+              محصولی با عبارت «{query.trim()}» یافت نشد
             </p>
           )}
         </div>
@@ -144,9 +150,7 @@ function SearchBox({ products, query, onQueryChange, onPick, onSubmit, className
 }
 
 /**
- * Announcement bar + sticky header (DESIGN.md §4.1).
- * The login CTA is a real link once the auth plugin is installed; until then it
- * opens an explanatory notice instead of navigating to a missing page.
+ * Top announcement bar + sticky Soft Editorial header.
  */
 export function Header({
   products,
@@ -165,53 +169,43 @@ export function Header({
   const { pathname } = useLocation();
 
   const loginButtonClass =
-    "inline-flex h-11 items-center gap-2 rounded-full border border-orange bg-white px-4 text-sm font-bold text-ink transition-colors hover:bg-orange-light";
+    "inline-flex items-center gap-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-[12px] font-semibold text-light-on-surface transition-colors duration-150 hover:border-powder-blue hover:bg-light-surface-container whitespace-nowrap";
 
   return (
     <>
-      <div className="bg-sage text-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-xs sm:text-sm">
-          <span className="inline-flex items-center gap-2 font-medium">
-            <Truck aria-hidden className="size-4 shrink-0 text-orange-light" />
-            {ANNOUNCEMENT.shipping}
-          </span>
-          <span aria-hidden className="hidden text-white/40 sm:inline">
-            •
-          </span>
-          <span className="hidden font-medium sm:inline">
-            {ANNOUNCEMENT.coupon}{" "}
-            <b dir="ltr" className="font-black tracking-wider text-orange-light">
-              {ANNOUNCEMENT.code}
-            </b>
-          </span>
-        </div>
+      <div className="bg-deep-blue px-4 py-2 text-center text-light-on-primary">
+        <span className="inline-flex flex-wrap items-center justify-center gap-2 font-label text-[12px] leading-[16px] font-semibold">
+          <Truck aria-hidden className="size-4 shrink-0" />
+          <span>{ANNOUNCEMENT.shipping}</span>
+        </span>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-cream-300 bg-cream-100/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-light-outline-variant bg-light-surface-container-lowest">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <Link
             to={ROUTES.home}
-            aria-label={`${BRAND.name} — صفحه اصلی`}
-            className="rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange"
+            aria-label={`${BRAND.latin} | ${BRAND.name} — صفحه اصلی`}
+            className="group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-powder-blue"
           >
             <BrandLogo />
           </Link>
 
-          <nav aria-label="منوی اصلی" className="hidden items-center gap-1 lg:flex">
-            {NAV_ITEMS.map((item) => (
+          <nav aria-label="منوی اصلی" className="hidden items-center gap-6 lg:flex">
+            {NAV_ITEMS.map((item, idx) => (
               <NavLink
                 key={item.id}
                 to={item.href}
                 className={({ isActive }) =>
                   cn(
-                    "rounded-full px-3.5 py-2 text-sm font-bold transition-colors",
+                    "inline-flex items-center gap-1.5 font-label text-[14px] leading-[20px] font-semibold transition-colors duration-150",
                     isActive || pathname === item.href
-                      ? "bg-orange-light text-orange-ink"
-                      : "text-ink hover:bg-orange-light hover:text-orange-ink",
+                      ? "text-light-primary"
+                      : "text-light-on-surface hover:text-light-primary",
                   )
                 }
               >
-                {item.label}
+                <span>{item.label}</span>
+                {idx === 0 ? <span className="size-2 rounded-full bg-blush-pink" aria-hidden /> : null}
               </NavLink>
             ))}
           </nav>
@@ -225,16 +219,16 @@ export function Header({
             className="order-last w-full md:order-none md:w-auto md:flex-1 lg:max-w-xs"
           />
 
-          <div className="ms-auto flex items-center gap-1 sm:gap-1.5">
+          <div className="ms-auto flex items-center gap-2 md:ms-0">
             <button
               type="button"
               onClick={onOpenWishlist}
               aria-label={`علاقه‌مندی‌ها (${toFa(wishlistCount)} مورد)`}
-              className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-orange-light"
+              className="relative flex size-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-secondary transition-colors duration-150 hover:border-powder-blue hover:bg-light-surface-container"
             >
               <Heart aria-hidden className="size-5" />
               {wishlistCount > 0 ? (
-                <span className="absolute top-1.5 end-1.5 grid min-w-5 place-items-center rounded-full bg-sage px-1 text-[11px] font-black leading-5 text-white">
+                <span className="absolute -top-1 -end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-light-secondary px-1 font-label text-[11px] leading-none font-medium text-light-on-secondary tabular-nums">
                   {toFa(wishlistCount)}
                 </span>
               ) : null}
@@ -244,23 +238,23 @@ export function Header({
               type="button"
               onClick={onOpenCart}
               aria-label={`سبد خرید (${toFa(cartCount)} کالا)`}
-              className="relative grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-orange-light"
+              className="relative flex size-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-150 hover:border-powder-blue hover:bg-light-surface-container"
             >
               <ShoppingBag aria-hidden className="size-5" />
-              <span className="absolute top-1.5 end-1.5 grid min-w-5 place-items-center rounded-full bg-orange px-1 text-[11px] font-black leading-5 text-ink">
+              <span className="absolute -top-1 -end-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-light-primary px-1 font-label text-[11px] leading-none font-medium text-light-on-primary tabular-nums">
                 {toFa(cartCount)}
               </span>
             </button>
 
             {authEnabled ? (
               <Link to={AUTH_LOGIN_PATH} className={cn(loginButtonClass, "hidden sm:inline-flex")}>
-                <User aria-hidden className="size-4 text-orange-ink" />
-                ورود / ثبت‌نام
+                <User aria-hidden className="size-4 text-light-primary" />
+                <span>ورود / ثبت‌نام</span>
               </Link>
             ) : (
               <button type="button" onClick={onLogin} className={cn(loginButtonClass, "hidden sm:inline-flex")}>
-                <User aria-hidden className="size-4 text-orange-ink" />
-                ورود / ثبت‌نام
+                <User aria-hidden className="size-4 text-light-primary" />
+                <span>ورود / ثبت‌نام</span>
               </button>
             )}
 
@@ -270,7 +264,7 @@ export function Header({
               aria-expanded={menuOpen}
               aria-controls="petcare-mobile-menu"
               aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
-              className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-orange-light lg:hidden"
+              className="flex size-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-150 hover:border-powder-blue hover:bg-light-surface-container lg:hidden"
             >
               {menuOpen ? <X aria-hidden className="size-5" /> : <Menu aria-hidden className="size-5" />}
             </button>
@@ -281,7 +275,7 @@ export function Header({
           <nav
             id="petcare-mobile-menu"
             aria-label="منوی موبایل"
-            className="border-t border-cream-300 bg-cream-50 px-4 py-4 lg:hidden"
+            className="border-t border-light-outline-variant bg-light-surface-container-low px-4 py-4 lg:hidden"
           >
             <ul className="flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
@@ -291,10 +285,10 @@ export function Header({
                     onClick={() => setMenuOpen(false)}
                     className={({ isActive }) =>
                       cn(
-                        "block rounded-2xl px-4 py-2.5 text-sm font-bold transition-colors",
+                        "block rounded-lg px-4 py-2.5 font-label text-[14px] font-semibold transition-colors duration-150",
                         isActive
-                          ? "bg-orange-light text-orange-ink"
-                          : "text-ink hover:bg-orange-light hover:text-orange-ink",
+                          ? "bg-light-primary-container text-light-on-primary-container"
+                          : "text-light-on-surface hover:bg-light-surface-container hover:text-light-primary",
                       )
                     }
                   >
@@ -304,9 +298,9 @@ export function Header({
               ))}
             </ul>
             {authEnabled ? (
-              <Link to={AUTH_LOGIN_PATH} className={cn(loginButtonClass, "mt-3 w-full justify-center")}>
-                <User aria-hidden className="size-4 text-orange-ink" />
-                ورود / ثبت‌نام
+              <Link to={AUTH_LOGIN_PATH} className={cn(loginButtonClass, "mt-3 w-full justify-center py-2.5")}>
+                <User aria-hidden className="size-4 text-light-primary" />
+                <span>ورود / ثبت‌نام</span>
               </Link>
             ) : (
               <button
@@ -315,10 +309,10 @@ export function Header({
                   setMenuOpen(false);
                   onLogin();
                 }}
-                className={cn(loginButtonClass, "mt-3 w-full justify-center")}
+                className={cn(loginButtonClass, "mt-3 w-full justify-center py-2.5")}
               >
-                <User aria-hidden className="size-4 text-orange-ink" />
-                ورود / ثبت‌نام
+                <User aria-hidden className="size-4 text-light-primary" />
+                <span>ورود / ثبت‌نام</span>
               </button>
             )}
           </nav>

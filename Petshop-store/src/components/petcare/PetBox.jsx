@@ -1,16 +1,14 @@
 import { useState } from "react";
-import { Check, Gift } from "lucide-react";
+import { CheckCircle2, Package } from "lucide-react";
 import { PETBOX } from "@/content/petcare";
 import { cn } from "@/lib/utils";
-import { PetImage } from "./PetImage";
-import { SectionHeading } from "./SectionHeading";
-import { formatPrice, toFa } from "./format";
+import { formatPrice } from "./format";
 
 const roundToThousand = (value) => Math.round(value / 1000) * 1000;
 
 /**
- * Monthly PetBox subscription (DESIGN.md §4.7): sage gradient banner with a
- * dog/cat toggle that swaps the box title, contents list and the 20%-off price.
+ * Monthly PetBox subscription: solid Steel Blue banner (#456B9F, no gradients)
+ * with Deep Blue border, Soft Pink badge, dog/cat pill toggle, and Pure White details card.
  */
 export function PetBox({ onSubscribe }) {
   const [planId, setPlanId] = useState("dog");
@@ -18,60 +16,84 @@ export function PetBox({ onSubscribe }) {
   const finalPrice = roundToThousand(plan.price * (1 - PETBOX.discount));
 
   return (
-    <section id="petbox" className="scroll-mt-24 py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gradient-to-l from-sage to-sage-dark p-6 text-white sm:p-10 lg:p-12">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <SectionHeading title={PETBOX.title} subtitle={PETBOX.subtitle} align="start" tone="light" />
+    <section id="petbox" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-10 sm:px-8 sm:pb-16">
+      <div className="rounded-xl border border-deep-blue bg-steel-blue p-6 text-light-on-primary sm:p-10 lg:p-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-4 lg:col-span-6">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-light-secondary-container px-3.5 py-1 font-label text-[12px] leading-[16px] font-semibold text-light-on-secondary-container">
+              <Package aria-hidden className="size-3.5" />
+              <span>اشتراک ماهانه پت‌باکس (با ۲۰٪ تخفیف دائمی)</span>
+            </span>
 
-              <div
-                role="tablist"
-                aria-label="انتخاب نوع پت‌باکس"
-                className="mt-6 inline-flex rounded-full bg-white/15 p-1"
-              >
-                {Object.entries(PETBOX.plans).map(([id, item]) => {
-                  const active = id === planId;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setPlanId(id)}
-                      className={cn(
-                        "h-10 rounded-full px-5 text-sm font-black transition-colors",
-                        active ? "bg-white text-sage-dark shadow-soft" : "text-white/80 hover:text-white",
-                      )}
-                    >
-                      {item.tab}
-                    </button>
-                  );
-                })}
+            <h2 className="font-headline text-[24px] leading-[30px] font-semibold text-light-on-primary sm:text-[34px] sm:leading-[40px]">
+              هر ماه یک جعبه پر از شادی و سورپرایز برای پت شما!
+            </h2>
+
+            <p className="max-w-prose font-body text-[14px] leading-[22px] text-light-primary-container">
+              {plan.description}
+            </p>
+
+            <div
+              role="tablist"
+              aria-label="انتخاب نوع پت‌باکس"
+              className="inline-flex rounded-full border border-powder-blue bg-deep-blue p-1"
+            >
+              {Object.entries(PETBOX.plans).map(([id, item]) => {
+                const active = id === planId;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setPlanId(id)}
+                    className={cn(
+                      "rounded-full px-5 py-2 font-label text-[14px] leading-[20px] font-semibold transition-colors duration-150",
+                      active
+                        ? "bg-light-surface-container-lowest text-light-on-surface"
+                        : "text-light-on-primary hover:text-blush-pink",
+                    )}
+                  >
+                    {item.tab}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-5 text-light-on-surface sm:p-6">
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+                <div>
+                  <h3 className="font-title text-[18px] leading-[24px] font-semibold text-light-on-surface">
+                    {plan.title}
+                  </h3>
+                  <p className="font-body text-[12px] leading-[18px] text-light-on-surface-variant tabular-nums">
+                    ارزش واقعی اقلام: {formatPrice({ price: plan.price, currency: plan.currency })}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-light-secondary-container px-3 py-1 font-label text-[12px] leading-[16px] font-semibold text-light-on-secondary-container tabular-nums">
+                  ۲۰٪ تخفیف
+                </span>
               </div>
 
-              <h3 className="mt-6 text-xl font-black sm:text-2xl">{plan.title}</h3>
-              <p className="mt-2 max-w-xl text-sm leading-7 text-white/90 sm:text-base">{plan.description}</p>
-
-              <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+              <ul className="mb-5 space-y-2.5 font-body text-[14px] leading-[22px] text-light-on-surface">
                 {plan.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-white/95">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-white/20">
-                      <Check aria-hidden className="size-3" strokeWidth={3} />
-                    </span>
-                    {item}
+                  <li key={item} className="flex items-center gap-2">
+                    <CheckCircle2 aria-hidden className="size-4 shrink-0 text-light-primary" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
-                <div className="flex flex-col">
-                  <span className="text-2xl font-black text-orange-light sm:text-3xl">
-                    {formatPrice({ price: finalPrice, currency: plan.currency })}
-                    <span className="ms-1.5 text-sm font-medium text-white/80">/ ماهانه</span>
-                  </span>
-                  <span className="text-sm text-white/60 line-through">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-light-outline-variant pt-3">
+                <div className="tabular-nums">
+                  <span className="block font-body text-[12px] leading-[18px] text-light-on-surface-variant line-through">
                     {formatPrice({ price: plan.price, currency: plan.currency })}
+                  </span>
+                  <span className="font-title text-[18px] leading-[24px] font-semibold text-light-primary">
+                    {formatPrice({ price: finalPrice, currency: plan.currency })}{" "}
+                    <span className="font-body text-[12px] font-normal text-light-on-surface-variant">/ ماهانه</span>
                   </span>
                 </div>
 
@@ -87,36 +109,10 @@ export function PetBox({ onSubscribe }) {
                       images: plan.images,
                     })
                   }
-                  className="inline-flex items-center gap-2 rounded-full bg-orange px-7 py-3.5 text-sm font-black text-ink shadow-glow transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-orange-dark sm:text-base"
+                  className="rounded-lg bg-light-primary px-6 py-2.5 font-label text-[14px] leading-[20px] font-semibold text-light-on-primary transition-colors duration-150 hover:bg-deep-blue"
                 >
-                  <Gift aria-hidden className="size-5" />
-                  {PETBOX.cta}
+                  سفارش پت‌باکس
                 </button>
-              </div>
-
-              <p className="mt-3 text-xs text-white/80">{PETBOX.note}</p>
-            </div>
-
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm">
-                <div className="rounded-[2rem] bg-cream-50 p-4 shadow-soft">
-                  <div className="grid grid-cols-2 gap-3">
-                    <PetImage
-                      src={plan.images[0]}
-                      alt={plan.title}
-                      className="col-span-2 aspect-[16/10] w-full rounded-2xl object-cover"
-                    />
-                    <PetImage src={plan.images[1]} alt="" className="aspect-square w-full rounded-2xl object-cover" />
-                    <PetImage src={plan.images[2]} alt="" className="aspect-square w-full rounded-2xl object-cover" />
-                  </div>
-                  <div className="mt-3 flex items-center justify-between px-1 text-ink">
-                    <span className="text-sm font-bold">{PETBOX.boxLabel}</span>
-                    <span className="text-sm font-black text-sage">{toFa(plan.items.length)} آیتم</span>
-                  </div>
-                </div>
-                <span className="absolute -top-3 -end-3 rounded-full bg-orange px-4 py-1.5 text-xs font-black text-ink shadow-glow sm:text-sm">
-                  {PETBOX.discountBadge}
-                </span>
               </div>
             </div>
           </div>

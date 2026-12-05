@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { Check, Copy, Sparkles } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { createEntity } from "@/api/joorchin";
 import { normalizeIranianMobile } from "@/api/auth";
 import { IMAGES, NEWSLETTER } from "@/content/petcare";
@@ -41,12 +41,8 @@ async function copyText(text) {
 }
 
 /**
- * Newsletter banner (DESIGN.md §4.11): warm orange-gold banner with an
- * email/phone input and an instant discount-code reveal.
- *
- * The signup is written to the `newsletter_subscriber` model through the
- * Joorchin visitor API. The code is only a client-side reward: when the write
- * fails the banner says so instead of claiming the subscription was saved.
+ * Newsletter banner: solid Soft Pink surface (#F5DCE5, no gradients) with
+ * Blush Pink border, crisp 8px form controls, and framed dog portrait.
  */
 export function Newsletter() {
   const inputId = useId();
@@ -81,96 +77,99 @@ export function Newsletter() {
   }
 
   return (
-    <section id="newsletter" aria-label="عضویت در خبرنامه" className="pt-16 pb-12 sm:pt-20 sm:pb-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="newsletter-warm-bg relative rounded-[2.5rem] p-6 shadow-soft sm:p-10 lg:px-16 lg:py-12">
-          {/* Cute dog overlapping the top-left edge (left = end in RTL) */}
-          <div className="absolute -top-10 end-4 size-24 rotate-6 overflow-hidden rounded-3xl border-4 border-white bg-cream-200 shadow-card sm:-top-14 sm:end-10 sm:size-32 lg:end-16">
-            <PetImage src={IMAGES.newsletter} alt={NEWSLETTER.imageAlt} className="size-full object-cover" />
-          </div>
+    <section
+      id="newsletter"
+      aria-label="عضویت در خبرنامه"
+      className="mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 sm:pb-16"
+    >
+      <div className="relative rounded-xl border border-blush-pink bg-light-secondary-container p-6 sm:p-10 lg:px-14">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+          <div className="z-10 flex flex-col items-start gap-2 text-start lg:col-span-7">
+            <h2 className="font-headline text-[24px] leading-[30px] font-semibold text-light-on-secondary-container sm:text-[34px] sm:leading-[40px]">
+              {NEWSLETTER.title}
+            </h2>
+            <p className="font-body text-[16px] leading-[26px] text-light-on-secondary-container">
+              {NEWSLETTER.description}
+            </p>
 
-          <div className="grid items-center gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-black text-orange-ink">
-                <Sparkles aria-hidden className="size-3.5" />
-                هدیه ویژه
-              </span>
-              <h2 className="mt-3 text-2xl leading-snug font-black text-ink sm:text-3xl">{NEWSLETTER.title}</h2>
-              <p className="mt-2 max-w-xl text-sm leading-7 text-ink/80 sm:text-base">{NEWSLETTER.description}</p>
-            </div>
-
-            <div className="lg:col-span-5">
-              {revealed ? (
-                <div className="rounded-3xl border border-cream-300 bg-white p-5 shadow-soft">
-                  <p className="text-xs font-bold text-muted">{NEWSLETTER.codeLabel}</p>
-                  <div className="mt-2 flex items-center justify-between gap-3">
-                    <b dir="ltr" className="text-2xl font-black tracking-[0.18em] text-sage-dark sm:text-3xl">
-                      {NEWSLETTER.code}
-                    </b>
-                    <button
-                      type="button"
-                      onClick={handleCopy}
-                      className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-orange-light px-4 text-xs font-black text-orange-ink transition-colors hover:bg-orange hover:text-ink"
-                    >
-                      {copied ? <Check aria-hidden className="size-4" /> : <Copy aria-hidden className="size-4" />}
-                      {copied ? NEWSLETTER.copied : NEWSLETTER.copy}
-                    </button>
-                  </div>
-                  <p role="status" className="mt-3 text-xs leading-6 text-muted">
-                    {status === "saved"
-                      ? "ثبت شد! کد را هنگام تسویه‌حساب وارد کنید."
-                      : SITE_CONNECTED
-                        ? "ثبت ایمیل انجام نشد، اما کد تخفیف برای شما فعال است."
-                        : "سایت هنوز به جورچین متصل نیست، بنابراین ایمیل شما ثبت نشد. کد تخفیف همچنان قابل استفاده است."}
-                  </p>
+            {revealed ? (
+              <div className="mt-2 space-y-2">
+                <div className="inline-flex flex-wrap items-center gap-3 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2.5 text-light-on-surface">
+                  <span className="font-label text-[12px] font-semibold">{NEWSLETTER.codeLabel}</span>
+                  <span
+                    dir="ltr"
+                    className="rounded-lg bg-light-primary px-2.5 py-0.5 font-mono text-[12px] font-medium text-light-on-primary"
+                  >
+                    {NEWSLETTER.code}
+                  </span>
                   <button
                     type="button"
-                    onClick={() => {
-                      setStatus("idle");
-                      setCopied(false);
-                    }}
-                    className="mt-2 text-xs font-bold text-orange-ink underline underline-offset-4"
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-1 rounded-lg border border-light-outline-variant bg-light-surface-container-low px-2.5 py-1 font-label text-[11px] font-semibold text-light-on-surface transition-colors hover:border-powder-blue"
                   >
-                    ویرایش ایمیل
+                    {copied ? <Check aria-hidden className="size-3.5" /> : <Copy aria-hidden className="size-3.5" />}
+                    {copied ? NEWSLETTER.copied : NEWSLETTER.copy}
                   </button>
                 </div>
-              ) : (
-                <form onSubmit={submit} noValidate className="space-y-2">
-                  <label htmlFor={inputId} className="sr-only">
-                    {NEWSLETTER.placeholder}
-                  </label>
-                  <div className="flex flex-col gap-2 sm:flex-row">
-                    <input
-                      id={inputId}
-                      type="text"
-                      inputMode="email"
-                      dir="ltr"
-                      autoComplete="email"
-                      value={value}
-                      onChange={(event) => {
-                        setValue(event.target.value);
-                        if (error) setError("");
-                      }}
-                      placeholder={NEWSLETTER.placeholder}
-                      aria-invalid={error ? "true" : undefined}
-                      aria-describedby={error ? `${inputId}-error` : undefined}
-                      className="h-12 flex-1 rounded-full border border-cream-300 bg-white px-5 text-start text-sm text-ink placeholder:text-muted focus:border-orange focus:ring-2 focus:ring-orange/30 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={status === "submitting"}
-                      className="h-12 shrink-0 rounded-full bg-orange px-6 text-sm font-black text-ink shadow-glow transition-colors hover:bg-orange-dark disabled:opacity-60"
-                    >
-                      {status === "submitting" ? "در حال ثبت..." : NEWSLETTER.cta}
-                    </button>
-                  </div>
-                  {error ? (
-                    <p id={`${inputId}-error`} role="alert" className="px-2 text-xs font-bold text-ink">
-                      {error}
-                    </p>
-                  ) : null}
-                </form>
-              )}
+                <p role="status" className="font-body text-[12px] text-light-on-secondary-container">
+                  {status === "saved"
+                    ? "ثبت شد! کد را هنگام تسویه‌حساب وارد کنید."
+                    : SITE_CONNECTED
+                      ? "ثبت ایمیل انجام نشد، اما کد تخفیف برای شما فعال است."
+                      : "سایت هنوز به جورچین متصل نیست، بنابراین ایمیل شما ثبت نشد. کد تخفیف همچنان قابل استفاده است."}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatus("idle");
+                    setCopied(false);
+                  }}
+                  className="font-label text-[12px] font-semibold text-light-primary underline underline-offset-4"
+                >
+                  ویرایش ایمیل
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={submit} noValidate className="w-full max-w-lg pt-2">
+                <label htmlFor={inputId} className="sr-only">
+                  {NEWSLETTER.placeholder}
+                </label>
+                <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+                  <input
+                    id={inputId}
+                    type="text"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={value}
+                    onChange={(event) => {
+                      setValue(event.target.value);
+                      if (error) setError("");
+                    }}
+                    placeholder={NEWSLETTER.placeholder}
+                    aria-invalid={error ? "true" : undefined}
+                    aria-describedby={error ? `${inputId}-error` : undefined}
+                    className="flex-1 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 font-body text-[14px] leading-[22px] text-light-on-surface placeholder:text-light-on-surface-variant focus:border-powder-blue focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={status === "submitting"}
+                    className="shrink-0 rounded-lg bg-light-primary px-7 py-3 font-label text-[14px] leading-[20px] font-semibold text-light-on-primary transition-colors duration-150 hover:bg-deep-blue disabled:opacity-60"
+                  >
+                    {status === "submitting" ? "در حال ثبت..." : NEWSLETTER.cta}
+                  </button>
+                </div>
+                {error ? (
+                  <p id={`${inputId}-error`} role="alert" className="mt-1.5 font-label text-[12px] font-semibold text-light-error">
+                    {error}
+                  </p>
+                ) : null}
+              </form>
+            )}
+          </div>
+
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="h-48 w-56 overflow-hidden rounded-xl border border-light-outline-variant bg-light-surface-container-lowest sm:h-56 sm:w-72">
+              <PetImage src={IMAGES.newsletter} alt={NEWSLETTER.imageAlt} className="size-full object-cover" />
             </div>
           </div>
         </div>

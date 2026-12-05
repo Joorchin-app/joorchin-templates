@@ -1,43 +1,55 @@
-import { Star } from "lucide-react";
 import { TESTIMONIALS } from "@/content/petcare";
 import { PetImage } from "./PetImage";
 import { SectionHeading } from "./SectionHeading";
 
 /**
- * Customer testimonials (DESIGN.md §4.9): review cards whose circular avatars
- * overlap the top border, each with a five-star rating.
+ * Customer testimonials: Pure White editorial cards with overlapping circular
+ * avatars framed in alternating Powder Blue and Blush Pink borders.
  */
 export function Testimonials() {
   return (
-    <section aria-label="نظرات مشتریان" className="py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="مشتریان درباره پت‌کر چه می‌گویند" subtitle="تجربه واقعی سرپرست‌های مهربان" />
+    <section aria-label="نظرات مشتریان" className="mx-auto max-w-[1280px] px-4 pb-10 sm:px-8 sm:pb-16">
+      <div className="mb-12 text-center">
+        <SectionHeading title="رضایت مشتریان ما" />
+      </div>
 
-        <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {TESTIMONIALS.map((item) => (
-            <figure
-              key={item.id}
-              className="relative flex h-full flex-col rounded-3xl border border-cream-300 bg-cream-50 px-6 pt-14 pb-6 shadow-soft"
+      <div className="grid grid-cols-1 gap-8 pt-4 md:grid-cols-3">
+        {TESTIMONIALS.map((item, idx) => (
+          <figure
+            key={item.id}
+            className="relative flex h-full flex-col rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-6 pt-12 text-center"
+          >
+            <span
+              className={
+                idx % 2 === 1
+                  ? "absolute -top-8 start-1/2 size-16 -translate-x-1/2 overflow-hidden rounded-full border-2 border-blush-pink bg-light-surface-container"
+                  : "absolute -top-8 start-1/2 size-16 -translate-x-1/2 overflow-hidden rounded-full border-2 border-powder-blue bg-light-surface-container"
+              }
             >
-              <span className="absolute -top-9 start-1/2 size-18 -translate-x-1/2 overflow-hidden rounded-full border-4 border-white bg-cream-200 shadow-card">
-                <PetImage src={item.avatar} alt={item.name} className="size-full object-cover" />
+              <PetImage src={item.avatar} alt={item.name} className="size-full object-cover" />
+            </span>
+
+            <figcaption>
+              <span className="block font-title text-[16px] leading-[22px] font-semibold text-light-on-surface">
+                {item.name}
               </span>
+              <span className="mt-0.5 block font-body text-[12px] leading-[18px] text-light-on-surface-variant">
+                {item.role}
+              </span>
+            </figcaption>
 
-              <div className="flex items-center justify-center gap-1 text-orange" aria-label="امتیاز ۵ از ۵">
-                {[0, 1, 2, 3, 4].map((index) => (
-                  <Star key={index} aria-hidden className="size-4 fill-orange text-orange" />
-                ))}
-              </div>
+            <blockquote className="mt-3 flex-1 font-body text-[14px] leading-[22px] text-light-on-surface-variant">
+              «{item.quote}»
+            </blockquote>
 
-              <blockquote className="mt-4 flex-1 text-center text-sm leading-7 text-ink">{item.quote}</blockquote>
-
-              <figcaption className="mt-5 text-center">
-                <span className="block text-base font-black text-ink">{item.name}</span>
-                <span className="mt-1 block text-xs text-muted">{item.role}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+            <div
+              className="mt-3 font-title text-[16px] tracking-widest text-light-primary tabular-nums"
+              aria-label="امتیاز ۵ از ۵"
+            >
+              ★★★★★
+            </div>
+          </figure>
+        ))}
       </div>
     </section>
   );

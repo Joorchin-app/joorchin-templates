@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { PRODUCT_FILTERS } from "@/content/petcare";
 import { cn } from "@/lib/utils";
 import { ProductCard } from "./ProductCard";
@@ -7,12 +7,12 @@ import { SectionHeading } from "./SectionHeading";
 
 function SkeletonCard() {
   return (
-    <div className="overflow-hidden rounded-3xl border border-cream-300 bg-cream-50">
-      <div className="aspect-[4/3] animate-pulse bg-cream-200" />
-      <div className="space-y-3 p-4">
-        <div className="h-3 w-1/3 animate-pulse rounded-full bg-cream-200" />
-        <div className="h-4 w-4/5 animate-pulse rounded-full bg-cream-200" />
-        <div className="h-8 w-full animate-pulse rounded-full bg-cream-200" />
+    <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-4">
+      <div className="mb-3.5 h-48 animate-pulse rounded-lg bg-light-surface-container" />
+      <div className="space-y-2.5">
+        <div className="h-3 w-1/3 animate-pulse rounded-full bg-light-surface-container" />
+        <div className="h-4 w-4/5 animate-pulse rounded-full bg-light-surface-container" />
+        <div className="h-9 w-full animate-pulse rounded-lg bg-light-surface-container" />
       </div>
     </div>
   );
@@ -26,17 +26,13 @@ function rotate(list, offset) {
 }
 
 /**
- * Best sellers (DESIGN.md §4.6): paw-flanked heading, filter tabs, carousel
- * controls and a four-column product grid with wishlist toggle + quick view.
- *
- * The same component backs the `غذای خشک` and `لوازم جانبی` pages: pass
- * `allowedFilters` (e.g. `["dog", "cat"]`) and `hideTabs` to drop the tabs that
- * would leave the page's own filter, and `heading`/`subtitle` for the copy.
+ * Best sellers section: Powder Blue & Blush Pink paw-flanked heading,
+ * filter pill tabs, carousel controls, and 4-column editorial product grid.
  */
 export function BestSellers({
   id = "best-sellers",
   heading = "پرفروش‌ترین محصولات",
-  subtitle = "منتخب مشتریان پتی‌پا در هفته گذشته",
+  subtitle = "محبوب‌ترین انتخاب‌های صاحبان پت در شیراز پاوز",
   allowedFilters,
   hideTabs = false,
   products,
@@ -62,9 +58,6 @@ export function BestSellers({
     });
   }, [products, filter, query]);
 
-  // `offset` restarts at 0 because the page remounts this section (key =
-  // filter + query) whenever the visible set changes.
-
   const visible = rotate(filtered, offset);
 
   const tabs = allowedFilters
@@ -72,19 +65,12 @@ export function BestSellers({
     : PRODUCT_FILTERS;
 
   return (
-    <section id={id} className="scroll-mt-24 py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id={id} className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-10 sm:px-8 sm:pb-16">
+      <div className="mb-8 flex flex-col items-center gap-2 text-center">
         <SectionHeading title={heading} subtitle={subtitle} />
 
-        <div className="relative mt-8 flex flex-col gap-3 lg:block">
-          <div
-            role="tablist"
-            aria-label="فیلتر محصولات"
-            className={cn(
-              "flex flex-wrap items-center justify-center gap-2",
-              hideTabs ? "hidden" : "lg:px-28",
-            )}
-          >
+        {!hideTabs ? (
+          <div role="tablist" aria-label="فیلتر محصولات" className="flex flex-wrap items-center justify-center gap-2 pt-3">
             {tabs.map((tab) => {
               const active = filter === tab.id;
               return (
@@ -95,10 +81,10 @@ export function BestSellers({
                   aria-selected={active}
                   onClick={() => onFilterChange(tab.id)}
                   className={cn(
-                    "h-11 rounded-full px-5 text-sm font-black transition-colors",
+                    "rounded-full px-5 py-2 font-label text-[14px] leading-[20px] font-semibold transition-colors duration-150",
                     active
-                      ? "bg-orange text-ink shadow-glow"
-                      : "border border-cream-300 bg-white text-muted hover:border-orange hover:text-ink",
+                      ? "bg-light-primary text-light-on-primary"
+                      : "border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-powder-blue",
                   )}
                 >
                   {tab.label}
@@ -106,85 +92,89 @@ export function BestSellers({
               );
             })}
           </div>
-
-          <div className="flex items-center justify-end gap-2 lg:absolute lg:inset-y-0 lg:end-0 lg:items-center">
-            <button
-              type="button"
-              onClick={() => setOffset((value) => value - 1)}
-              disabled={filtered.length < 2}
-              aria-label="محصولات قبلی"
-              className="grid size-11 place-items-center rounded-full border border-cream-300 bg-white text-ink transition-colors hover:border-orange hover:text-orange-ink disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ChevronRight aria-hidden className="size-5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setOffset((value) => value + 1)}
-              disabled={filtered.length < 2}
-              aria-label="محصولات بعدی"
-              className="grid size-11 place-items-center rounded-full border border-cream-300 bg-white text-ink transition-colors hover:border-orange hover:text-orange-ink disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <ChevronLeft aria-hidden className="size-5" />
-            </button>
-          </div>
-        </div>
+        ) : null}
 
         {query.trim() ? (
-          <div className="mt-5 flex justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-4 py-1.5 text-xs font-bold text-ink sm:text-sm">
+          <div className="pt-2">
+            <span className="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-1.5 font-label text-[12px] font-semibold text-light-on-surface">
               نتایج جستجو برای «{query.trim()}»
               <button
                 type="button"
                 onClick={onClearQuery}
                 aria-label="پاک کردن جستجو"
-                className="grid size-5 place-items-center rounded-full text-muted transition-colors hover:bg-cream-200 hover:text-ink"
+                className="grid size-5 place-items-center rounded-full text-light-on-surface-variant transition-colors hover:bg-light-surface-container hover:text-light-on-surface"
               >
                 <X aria-hidden className="size-3.5" />
               </button>
             </span>
           </div>
         ) : null}
+      </div>
 
-        <div className="mt-8">
-          {loading ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {[0, 1, 2, 3].map((index) => (
-                <SkeletonCard key={index} />
-              ))}
-            </div>
-          ) : error ? (
-            <p role="alert" className="rounded-3xl border border-cream-300 bg-white p-8 text-center text-sm text-muted">
-              {error.message || "دریافت محصولات ناموفق بود."}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setOffset((value) => value - 1)}
+          disabled={filtered.length < 2}
+          aria-label="محصول قبلی"
+          className="hidden size-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-150 hover:bg-light-primary hover:text-light-on-primary disabled:cursor-not-allowed disabled:opacity-40 xl:absolute xl:-start-5 xl:top-1/2 xl:z-20 xl:flex xl:-translate-y-1/2"
+        >
+          <ArrowRight aria-hidden className="size-4" />
+        </button>
+
+        {loading ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((item) => (
+              <SkeletonCard key={item} />
+            ))}
+          </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center font-body text-[14px] text-light-on-surface-variant"
+          >
+            {error}
+          </div>
+        ) : visible.length ? (
+          <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {visible.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                wished={wishlist.has(product.id)}
+                onToggleWishlist={wishlist.toggle}
+                onQuickView={onQuickView}
+                onAdd={onAdd}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-lowest px-6 py-12 text-center">
+            <p className="font-title text-[16px] font-semibold text-light-on-surface">
+              محصولی در این دسته پیدا نشد.
             </p>
-          ) : visible.length ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {visible.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  wished={wishlist.has(product.id)}
-                  onToggleWishlist={wishlist.toggle}
-                  onQuickView={onQuickView}
-                  onAdd={onAdd}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-3xl border border-dashed border-cream-300 bg-white p-10 text-center">
-              <p className="text-sm font-bold text-ink">محصولی در این بخش پیدا نشد.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  onFilterChange("all");
-                  onClearQuery();
-                }}
-                className="mt-4 inline-flex h-10 items-center rounded-full bg-orange-light px-5 text-sm font-black text-orange-ink transition-colors hover:bg-orange hover:text-ink"
-              >
-                نمایش همه محصولات
-              </button>
-            </div>
-          )}
-        </div>
+            <button
+              type="button"
+              onClick={() => {
+                onFilterChange("all");
+                onClearQuery();
+              }}
+              className="mt-4 rounded-lg bg-light-primary px-5 py-2 font-label text-[14px] font-semibold text-light-on-primary transition-colors duration-150 hover:bg-deep-blue"
+            >
+              نمایش همه محصولات
+            </button>
+          </div>
+        )}
+
+        <button
+          type="button"
+          onClick={() => setOffset((value) => value + 1)}
+          disabled={filtered.length < 2}
+          aria-label="محصول بعدی"
+          className="hidden size-10 items-center justify-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface transition-colors duration-150 hover:bg-light-primary hover:text-light-on-primary disabled:cursor-not-allowed disabled:opacity-40 xl:absolute xl:-end-5 xl:top-1/2 xl:z-20 xl:flex xl:-translate-y-1/2"
+        >
+          <ArrowLeft aria-hidden className="size-4" />
+        </button>
       </div>
     </section>
   );

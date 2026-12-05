@@ -34,20 +34,21 @@ export const IMAGES = {
 };
 
 export const BRAND = {
-  name: "پتیپا",
-  latin: "PetiPaw",
-  title: "پتیپا | فروشگاه آنلاین غذا و لوازم حیوانات خانگی",
+  name: "شیراز پاوز",
+  latin: "Shiraz Paws & Co.",
+  tagline: "بوتیک تخصصی تغذیه و لوازم حیوانات خانگی",
+  title: "Shiraz Paws & Co. | شیراز پاوز — بوتیک تخصصی حیوانات خانگی",
   description:
-    "خرید اینترنتی غذای خشک، تشویقی، اسباب‌بازی و لوازم بهداشتی سگ و گربه با ارسال سریع به سراسر کشور.",
+    "همه چیز برای زندگی سالم و شاد همراهان وفادار شما؛ انتخاب‌شده با دقت، ضمانت اصالت کالا و عشق فراوان.",
 };
 
 /** Free-shipping threshold in Toman (AGENT.md §1). */
 export const FREE_SHIPPING_TOMAN = 1_500_000;
 
 export const ANNOUNCEMENT = {
-  shipping: "ارسال رایگان برای خریدهای بالای ۱٬۵۰۰٬۰۰۰ تومان",
+  shipping: "ارسال رایگان برای سفارش‌های بالای ۱,۵۰۰,۰۰۰ تومان + هدیه تشویقی روی تمام سفارش‌ها",
   coupon: "۱۵٪ تخفیف اولین خرید با کد",
-  code: "PETIPAW15",
+  code: "SHIRAZ15",
 };
 
 /**
@@ -94,16 +95,20 @@ export const FEATURED_PRODUCT_IDS = [
 ];
 
 export const HERO = {
-  eyebrow: "فروشگاه آنلاین حیوانات خانگی",
+  eyebrow: "بوتیک تخصصی تغذیه و لوازم حیوانات خانگی",
   headline: "سلام دوست پشمالو!",
   subtitle:
-    "از غذای خشک و تشویقی تا اسباب‌بازی و جای خواب؛ هر چیزی که دوست کوچک شما برای شادی و سلامتی لازم دارد، با ارسال سریع به دستتان می‌رسد.",
+    "همه چیز برای زندگی سالم و شاد همراهان وفادار شما؛ انتخاب‌شده با دقت، ضمانت اصالت کالا و عشق فراوان.",
   primaryCta: "خرید کنید",
-  secondaryCta: "پیدا کردن غذای مناسب",
-  imageAlt: "دو سگ شاد در حال دویدن روی ساحل",
+  secondaryCta: "مشاوره رایگان تغذیه",
+  imageAlt: "سگ و گربه شاد در بوتیک شیراز پاوز",
+  stats: [
+    { id: "customers", text: "+۱۵,۰۰۰ مشتری راضی", color: "success" },
+    { id: "expiry", text: "ضمانت تاریخ انقضای معتبر", color: "powder" },
+  ],
   badges: [
-    { id: "rating", value: "۴.۹ از ۵", label: "رضایت مشتریان", icon: "star" },
-    { id: "shipping", value: "ارسال سریع", label: "به سراسر کشور", icon: "truck" },
+    { id: "authentic", value: "ضمانت اصالت کالا", label: "واردات مستقیم برندهای معتبر", icon: "shield" },
+    { id: "shipping", value: "ارسال اکسپرس", label: "ارسال سریع به سراسر کشور", icon: "truck" },
   ],
 };
 
@@ -119,30 +124,30 @@ export const CATEGORIES = [
 export const TRUST_CARDS = [
   {
     id: "delivery",
-    title: "ارسال سریع",
-    description: "ارسال در کمتر از ۲۴ ساعت به سراسر کشور",
+    title: "ارسال سریع به سراسر کشور",
+    description: "ارسال اکسپرس سریع و پست پیشتاز ویژه",
     icon: "truck",
   },
   {
     id: "payment",
-    title: "پرداخت امن",
-    description: "پرداخت آنلاین با درگاه‌های معتبر بانکی",
+    title: "پرداخت امن و مطمئن",
+    description: "ضمانت اصالت و سلامت فیزیکی تمام کالاها",
     icon: "shield",
   },
   {
     id: "support",
-    title: "پشتیبانی ۲۴/۷",
-    description: "پاسخگویی همه‌روزه، حتی روزهای تعطیل",
+    title: "پشتیبانی ۲۴/۷ از طریق چت و تلفن",
+    description: "همراه با مشاوره تخصصی دامپزشک شیراز پاوز",
     icon: "headset",
   },
 ];
 
 export const PROMO = {
-  badge: "پیشنهاد شگفت‌انگیز",
-  headline: "۵۰٪ تخفیف ویژه",
-  subtitle: "روی مجموعه غذای خشک و تشویقی، فقط تا پایان امشب",
-  cta: "مشاهده تخفیف‌ها",
-  imageAlt: "سگ کورگی روی چمن",
+  badge: "جشنواره شگفت‌انگیز پایان فصل",
+  headline: "تخفیف ویژه تا ۵۰٪",
+  subtitle: "روی منتخب غذاهای خشک وارداتی، قلاده‌های چرمی و اسباب‌بازی‌های فکری",
+  cta: "مشاهده پیشنهادها",
+  imageAlt: "سگ کورگی در جشنواره فروش ویژه",
 };
 
 /** Filter tabs of the best-sellers grid. */
@@ -161,6 +166,8 @@ export const PRODUCT_FILTERS = [
 export const DEMO_PRODUCTS = [
   {
     id: "royal-canin-adult-dog",
+    sku: "SP-DOG-001",
+    weightLabel: "۲ کیلوگرم",
     title: "غذای خشک سگ رویال کنین مدل Adult",
     categoryLabel: "غذای سگ",
     description:
@@ -173,6 +180,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "salmon-grain-free-cat",
+    sku: "SP-CAT-002",
+    weightLabel: "۱.۵ کیلوگرم",
     title: "غذای خشک گربه سالمون بدون غلات",
     categoryLabel: "غذای گربه",
     description:
@@ -185,6 +194,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "dental-chew-ball",
+    sku: "SP-ACC-003",
+    weightLabel: "سایز متوسط",
     title: "توپ دندانی رنگی",
     categoryLabel: "اسباب‌بازی",
     description:
@@ -196,6 +207,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "velvet-cloud-bed",
+    sku: "SP-ACC-004",
+    weightLabel: "سایز M",
     title: "جای خواب مخملی ابری",
     categoryLabel: "بهداشت و جای خواب",
     description:
@@ -208,6 +221,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "leather-dog-collar",
+    sku: "SP-DOG-005",
+    weightLabel: "متوسط",
     title: "قلاده چرمی دست‌ساز سگ",
     categoryLabel: "قلاده و بند",
     description:
@@ -219,6 +234,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "ceramic-bowl-stand",
+    sku: "SP-ACC-006",
+    weightLabel: "دوقلو",
     title: "ظرف سرامیکی با پایه چوبی",
     categoryLabel: "ظرف و تشویقی",
     description:
@@ -231,6 +248,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "chicken-cat-sticks",
+    sku: "SP-CAT-007",
+    weightLabel: "بسته ۱۰ عددی",
     title: "تشویقی استیک مرغ گربه",
     categoryLabel: "تشویقی",
     description:
@@ -242,6 +261,8 @@ export const DEMO_PRODUCTS = [
   },
   {
     id: "oatmeal-pet-shampoo",
+    sku: "SP-ACC-008",
+    weightLabel: "۳۰۰ میلی‌لیتر",
     title: "شامپو جو دوسر ضدحساسیت",
     categoryLabel: "بهداشت",
     description:
@@ -1185,21 +1206,21 @@ export const ABOUT = {
 };
 
 export const NEWSLETTER = {
-  title: "۱۵٪ تخفیف اولین خرید، هدیه ما به شما",
+  title: "در خبرنامه ما عضو شوید!",
   description:
-    "ایمیل یا شماره موبایل خود را وارد کنید تا کد تخفیف بلافاصله برایتان نمایش داده شود.",
-  placeholder: "ایمیل یا شماره موبایل",
-  cta: "دریافت کد تخفیف",
-  code: "PETIPAW15",
-  codeLabel: "کد تخفیف شما",
+    "کد تخفیف ۱۵٪ اولین خرید + راهنمای رایگان مراقبت از پت را همین حالا هدیه بگیرید.",
+  placeholder: "ایمیل یا شماره موبایل خود را وارد کنید...",
+  cta: "عضویت",
+  code: "SHIRAZ15",
+  codeLabel: "عضویت شما انجام شد! کد تخفیف ۱۵٪ شما:",
   copy: "کپی",
   copied: "کپی شد",
   invalid: "لطفاً یک ایمیل یا شماره موبایل معتبر وارد کنید.",
-  imageAlt: "سگ بامزه با دستمال گردن قرمز",
+  imageAlt: "سگ بامزه عضویت خبرنامه",
 };
 
 export const FOOTER = {
-  bio: "پتیپا، فروشگاه آنلاین غذا، تشویقی و لوازم حیوانات خانگی. ما با وسواس بهترین برندها را انتخاب می‌کنیم تا دوست پشمالوی شما سالم و شاد بماند.",
+  bio: "مرجع تخصصی خرید غذای خشک و تر، تشویقی، قلاده، تخت خواب و لوازم بهداشتی سگ و گربه با ضمانت اصالت و مشاوره دامپزشکی.",
   socials: [
     { id: "instagram", label: "اینستاگرام", href: "#" },
     { id: "telegram", label: "تلگرام", href: "#" },
@@ -1213,7 +1234,7 @@ export const FOOTER = {
     { label: "مجله سلامت", href: ROUTES.articles },
     { label: "درباره ما", href: ROUTES.about },
   ],
-  supportTitle: "پشتیبانی مشتریان",
+  supportTitle: "خدمات مشتریان",
   /**
    * Phone, email and address are intentionally absent: the footer only shows
    * them when the store's own settings provide them (ecommerce plugin →
@@ -1221,9 +1242,9 @@ export const FOOTER = {
    */
   support: {
     hours: "پاسخگویی همه‌روزه، ۹ صبح تا ۹ شب",
-    channels: "پشتیبانی آنلاین و تلفنی",
+    channels: "مشاوره تخصصی تغذیه و پیگیری سفارش‌ها",
   },
-  trustTitle: "تضمین‌های پتیپا",
+  trustTitle: "ضمانت و مجوزها",
   trust: [
     { id: "payment", label: "پرداخت امن", icon: "shield" },
     { id: "authentic", label: "ضمانت اصالت کالا", icon: "badge" },
@@ -1234,5 +1255,5 @@ export const FOOTER = {
     { label: "قوانین و مقررات", href: `${ROUTES.about}#terms` },
     { label: "حریم خصوصی", href: `${ROUTES.about}#privacy` },
   ],
-  copyright: "تمامی حقوق برای پتیپا محفوظ است.",
+  copyright: "تمامی حقوق برای بوتیک حیوانات خانگی شیراز پاوز (Shiraz Paws & Co.) محفوظ است.",
 };

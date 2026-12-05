@@ -12,90 +12,104 @@ import { cn } from "@/lib/utils";
 import { PetImage } from "./PetImage";
 import { discountPercent, formatPrice, toFa } from "./format";
 
-/** Quick-view modal for a product (DESIGN.md §4.6). */
+/** Quick-view modal for a product (Soft Editorial). */
 export function QuickViewDialog({ product, open, onOpenChange, onAdd, wished, onToggleWishlist }) {
-  // The page keys this dialog by product id, so the quantity starts at 1
-  // again whenever another product is opened.
   const [qty, setQty] = useState(1);
 
   if (!product) return null;
 
   const discount = discountPercent(product.price, product.compareAtPrice);
+  const skuLabel = product.sku || (product.id ? String(product.id).slice(0, 12).toUpperCase() : "");
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl overflow-hidden rounded-3xl border-cream-300 bg-cream-50 p-0">
-        <div className="grid md:grid-cols-12">
-          <div className="md:col-span-6">
+      <DialogContent className="max-w-xl overflow-hidden rounded-lg border-light-outline-variant bg-light-surface-container-lowest p-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2">
+          <div className="flex items-center justify-center bg-light-surface-container-low p-5">
             <PetImage
               src={product.images?.[0]}
               alt={product.title}
-              className="aspect-[4/3] w-full object-cover md:aspect-square"
+              className="h-56 w-full rounded-lg border border-light-outline-variant object-cover"
             />
           </div>
 
-          <div className="flex flex-col gap-3 p-5 sm:p-6 md:col-span-6">
-            <div className="flex items-center gap-2 pe-8">
-              {product.categoryLabel ? (
-                <span className="rounded-full bg-cream-200 px-3 py-1 text-xs font-bold text-muted">
-                  {product.categoryLabel}
-                </span>
-              ) : null}
-              {discount > 0 ? (
-                <span className="rounded-full bg-orange px-3 py-1 text-xs font-black text-ink">
-                  {toFa(discount)}٪ تخفیف
-                </span>
-              ) : null}
-            </div>
-
-            <DialogTitle className="text-lg leading-snug font-black text-ink sm:text-xl">
-              {product.title}
-            </DialogTitle>
-            <DialogDescription className="text-sm leading-7 text-muted">
-              {product.description || "بدون توضیحات"}
-            </DialogDescription>
-
-            <div className="mt-auto flex flex-col gap-4 pt-2">
-              <div className="flex items-baseline gap-2">
-                <span className="text-xl font-black text-sage">{formatPrice(product)}</span>
+          <div className="flex flex-col justify-between gap-4 p-5">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 pe-8">
+                {product.categoryLabel ? (
+                  <span className="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-[11px] font-semibold text-light-on-primary-container">
+                    {product.categoryLabel}
+                  </span>
+                ) : null}
                 {discount > 0 ? (
-                  <span className="text-sm text-muted line-through">
-                    {formatPrice({ price: product.compareAtPrice, currency: product.currency })}
+                  <span className="rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-[11px] font-semibold text-light-on-secondary-container tabular-nums">
+                    {toFa(discount)}٪ تخفیف
                   </span>
                 ) : null}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex h-11 items-center rounded-full border border-cream-300 bg-white px-1">
+              <DialogTitle className="mt-2 font-title text-[16px] leading-[22px] font-semibold text-light-on-surface">
+                {product.title}
+              </DialogTitle>
+
+              {skuLabel ? (
+                <p dir="ltr" className="mt-1 text-start font-mono text-[11px] text-light-primary">
+                  {skuLabel} • ضمانت اصالت و سلامت کالا
+                </p>
+              ) : null}
+
+              <DialogDescription className="mt-2.5 font-body text-[12px] leading-[18px] text-light-on-surface-variant">
+                {product.description || "بدون توضیحات"}
+              </DialogDescription>
+            </div>
+
+            <div className="space-y-3 border-t border-light-outline-variant pt-3">
+              <div className="flex items-baseline justify-between gap-2 tabular-nums">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-title text-[16px] font-semibold text-light-on-surface">
+                    {formatPrice(product)}
+                  </span>
+                  {discount > 0 ? (
+                    <span className="font-body text-[12px] text-light-on-surface-variant line-through">
+                      {formatPrice({ price: product.compareAtPrice, currency: product.currency })}
+                    </span>
+                  ) : null}
+                </div>
+
+                <div className="inline-flex h-9 items-center rounded-full border border-light-outline-variant bg-light-surface-container-low px-1 tabular-nums">
                   <button
                     type="button"
                     onClick={() => setQty((value) => Math.max(1, value - 1))}
                     aria-label="کاهش تعداد"
-                    className="grid size-9 place-items-center rounded-full text-ink transition-colors hover:bg-orange-light"
+                    className="grid size-7 place-items-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container"
                   >
-                    <Minus aria-hidden className="size-4" />
+                    <Minus aria-hidden className="size-3.5" />
                   </button>
-                  <span className="min-w-8 text-center text-sm font-black text-ink">{toFa(qty)}</span>
+                  <span className="min-w-6 text-center font-label text-[12px] font-semibold text-light-on-surface">
+                    {toFa(qty)}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setQty((value) => value + 1)}
                     aria-label="افزایش تعداد"
-                    className="grid size-9 place-items-center rounded-full text-ink transition-colors hover:bg-orange-light"
+                    className="grid size-7 place-items-center rounded-full text-light-on-surface transition-colors hover:bg-light-surface-container"
                   >
-                    <Plus aria-hidden className="size-4" />
+                    <Plus aria-hidden className="size-3.5" />
                   </button>
                 </div>
+              </div>
 
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     onAdd(product, qty);
                     onOpenChange(false);
                   }}
-                  className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-orange px-5 text-sm font-black text-ink shadow-glow transition-colors hover:bg-orange-dark"
+                  className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-light-primary px-4 font-label text-[12px] font-semibold text-light-on-primary transition-colors duration-150 hover:bg-deep-blue"
                 >
                   <ShoppingBag aria-hidden className="size-4" />
-                  افزودن به سبد
+                  + افزودن به سبد
                 </button>
 
                 <button
@@ -103,17 +117,16 @@ export function QuickViewDialog({ product, open, onOpenChange, onAdd, wished, on
                   onClick={() => onToggleWishlist(product.id)}
                   aria-pressed={wished}
                   aria-label={wished ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها"}
-                  className="grid size-11 place-items-center rounded-full border border-cream-300 bg-white text-ink transition-colors hover:border-orange"
+                  className="grid size-10 place-items-center rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-secondary transition-colors hover:border-powder-blue"
                 >
-                  <Heart aria-hidden className={cn("size-5", wished && "fill-orange text-orange")} />
+                  <Heart aria-hidden className={cn("size-4", wished && "fill-light-secondary text-light-secondary")} />
                 </button>
               </div>
 
-              {/* Full page: gallery, specs, reviews, FAQ — the modal stays the quick path. */}
               <Link
                 to={ROUTES.product(product.id)}
                 onClick={() => onOpenChange(false)}
-                className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-orange-ink underline-offset-4 hover:underline"
+                className="inline-flex w-full items-center justify-center gap-1.5 font-label text-[12px] font-semibold text-light-primary underline-offset-4 hover:underline"
               >
                 {PRODUCT_PAGE.viewFullPage}
                 <ArrowLeft aria-hidden className="size-3.5" />

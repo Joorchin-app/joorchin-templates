@@ -1,9 +1,8 @@
 import { useId, useMemo, useState } from "react";
-import { Check, ShoppingBag, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { NativeSelect } from "@/components/ui/select";
 import { FOOD_FINDER } from "@/content/petcare";
 import { PetImage } from "./PetImage";
-import { SectionHeading } from "./SectionHeading";
 import { formatPrice, toFa } from "./format";
 
 const GOAL_KEYWORDS = {
@@ -47,22 +46,22 @@ function findServerProduct(products, pet, goal) {
   );
 }
 
-/** One labelled native `<select>` (kept native for mobile pickers + a11y). */
+/** One labelled native `<select>` inside a surface-container card. */
 function FinderSelect({ step, label, value, onValueChange, options }) {
   const id = useId();
   return (
-    <div className="space-y-2">
-      <label htmlFor={id} className="flex items-center gap-2 text-sm font-bold text-ink">
-        <span className="grid size-7 place-items-center rounded-full bg-orange-light text-xs font-black text-orange-ink">
-          {toFa(step)}
-        </span>
-        {label}
+    <div className="rounded-lg border border-light-outline-variant bg-light-surface-container p-3">
+      <label
+        htmlFor={id}
+        className="mb-1.5 block font-label text-[12px] leading-[16px] font-semibold text-light-on-surface-variant"
+      >
+        {toFa(step)}. {label}
       </label>
       <NativeSelect
         id={id}
         value={value}
         onChange={(event) => onValueChange(event.target.value)}
-        className="h-12 rounded-full border-cream-300 bg-white px-4 text-sm font-bold text-ink shadow-soft"
+        className="w-full rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-[14px] text-light-on-surface focus:border-powder-blue focus-visible:ring-2 focus-visible:ring-powder-blue"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>
@@ -75,13 +74,8 @@ function FinderSelect({ step, label, value, onValueChange, options }) {
 }
 
 /**
- * Smart Pet Food Finder (DESIGN.md §4.5): three dropdowns (pet type, age group,
- * nutritional goal) that update the recommended bundle — title, description,
- * image, price and an "add bundle to cart" button.
- *
- * With the showcase catalog it recommends a curated bundle. With the ecommerce
- * plugin installed it recommends the closest real product at its server price,
- * so a price is never invented for the store.
+ * Interactive Smart Pet Food Finder in Soft Editorial layout:
+ * top row with heading + 3 selectors, bottom bar with live recommended bundle.
  */
 export function FoodFinder({ catalog, onAdd, onChange }) {
   const [pet, setPet] = useState("dog");
@@ -97,7 +91,7 @@ export function FoodFinder({ catalog, onAdd, onChange }) {
       ...product,
       contents: [],
       badge: `${FOOD_FINDER.badge} برای ${FOOD_FINDER.petLabels[pet]} ${ageNote.label}`,
-      cta: "افزودن به سبد",
+      cta: "+ افزودن بسته به سبد",
     };
   }, [catalog.mode, catalog.products, pet, age, goal]);
 
@@ -110,90 +104,83 @@ export function FoodFinder({ catalog, onAdd, onChange }) {
   }
 
   return (
-    <section id="finder" className="scroll-mt-24 py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-[2.5rem] border border-cream-300 bg-cream-50 p-6 shadow-soft sm:p-10">
-          <SectionHeading title={FOOD_FINDER.title} subtitle={FOOD_FINDER.subtitle} />
+    <section id="finder" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-10 sm:px-8 sm:pb-16">
+      <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-lowest p-6 sm:p-9">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="flex max-w-md flex-col items-start gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container px-3 py-1 font-label text-[12px] leading-[16px] font-semibold text-light-on-primary-container">
+              <Sparkles aria-hidden className="size-3.5" />
+              <span>دستیار هوشمند تغذیه شیراز پاوز</span>
+            </span>
+            <h2 className="font-headline text-[26px] leading-[32px] font-semibold text-light-on-surface">
+              {FOOD_FINDER.title}
+            </h2>
+            <p className="font-body text-[14px] leading-[22px] text-light-on-surface-variant">
+              {FOOD_FINDER.subtitle}
+            </p>
+          </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="space-y-5 lg:col-span-5">
-              {FOOD_FINDER.steps.map((step, index) => (
-                <FinderSelect
-                  key={step.id}
-                  step={index + 1}
-                  label={step.label}
-                  value={step.id === "pet" ? pet : step.id === "age" ? age : goal}
-                  onValueChange={(value) => update({ [step.id]: value })}
-                  options={step.options}
-                />
-              ))}
-            </div>
-
-            <div className="lg:col-span-7">
-              {recommendation ? (
-                <div className="grid gap-6 rounded-[2rem] border border-cream-300 bg-white p-4 shadow-card sm:p-6 md:grid-cols-12 md:items-center">
-                  <div className="md:col-span-5">
-                    <PetImage
-                      src={recommendation.image}
-                      alt={recommendation.title}
-                      className="aspect-square w-full rounded-3xl object-cover"
-                    />
-                  </div>
-
-                  <div className="flex flex-col gap-3 md:col-span-7">
-                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-orange-light px-3 py-1 text-xs font-black text-orange-ink">
-                      <Sparkles aria-hidden className="size-3.5" />
-                      {recommendation.badge}
-                    </span>
-
-                    <h3 className="text-lg leading-snug font-black text-ink sm:text-xl">{recommendation.title}</h3>
-                    <p className="text-sm leading-7 text-muted">{recommendation.description}</p>
-
-                    {recommendation.contents.length ? (
-                      <ul className="space-y-1.5">
-                        {recommendation.contents.map((item) => (
-                          <li key={item} className="flex items-center gap-2 text-sm text-ink">
-                            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-orange-light text-orange-ink">
-                              <Check aria-hidden className="size-3" strokeWidth={3} />
-                            </span>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-
-                    <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex flex-col">
-                        <span className="text-lg font-black text-sage sm:text-xl">
-                          {formatPrice(recommendation)}
-                        </span>
-                        {recommendation.compareAtPrice > recommendation.price ? (
-                          <span className="text-xs text-muted line-through">
-                            {formatPrice({ price: recommendation.compareAtPrice, currency: recommendation.currency })}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => onAdd(recommendation)}
-                        className="inline-flex items-center gap-2 rounded-full bg-orange px-6 py-3 text-sm font-black text-ink shadow-glow transition-[background-color,transform] duration-150 hover:-translate-y-0.5 hover:bg-orange-dark"
-                      >
-                        <ShoppingBag aria-hidden className="size-4" />
-                        {recommendation.cta}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="rounded-[2rem] border border-dashed border-cream-300 bg-white p-8 text-center">
-                  <p className="text-sm font-bold text-ink">محصولی با این مشخصات در فروشگاه موجود نیست.</p>
-                  <p className="mt-2 text-sm text-muted">لطفاً نوع حیوان یا هدف تغذیه‌ای دیگری را انتخاب کنید.</p>
-                </div>
-              )}
-            </div>
+          <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-3">
+            {FOOD_FINDER.steps.map((step, index) => (
+              <FinderSelect
+                key={step.id}
+                step={index + 1}
+                label={step.label}
+                value={step.id === "pet" ? pet : step.id === "age" ? age : goal}
+                onValueChange={(value) => update({ [step.id]: value })}
+                options={step.options}
+              />
+            ))}
           </div>
         </div>
+
+        {recommendation ? (
+          <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-lg border-t border-light-outline-variant bg-light-surface-container-low p-4 pt-6 sm:flex-row sm:items-center sm:p-5">
+            <div className="flex items-center gap-4">
+              <PetImage
+                src={recommendation.image}
+                alt={recommendation.title}
+                className="size-16 shrink-0 rounded-lg border border-light-outline-variant object-cover sm:size-20"
+              />
+              <div>
+                <span className="inline-block rounded-full bg-light-secondary-container px-2.5 py-0.5 font-label text-[12px] font-semibold text-light-on-secondary-container">
+                  {recommendation.badge}
+                </span>
+                <h3 className="mt-1.5 font-title text-[16px] leading-[22px] font-semibold text-light-on-surface">
+                  {recommendation.title}
+                </h3>
+                <p className="mt-0.5 font-body text-[12px] leading-[18px] text-light-on-surface-variant">
+                  {recommendation.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-4 sm:w-auto sm:justify-end">
+              <div className="text-start sm:text-end">
+                <span className="block font-body text-[12px] leading-[18px] text-light-on-surface-variant">
+                  قیمت پک کامل
+                </span>
+                <span className="font-title text-[18px] leading-[24px] font-semibold text-light-primary tabular-nums whitespace-nowrap">
+                  {formatPrice(recommendation)}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onAdd(recommendation, 1)}
+                className="rounded-lg bg-light-primary px-6 py-2.5 font-label text-[14px] leading-[20px] font-semibold text-light-on-primary transition-colors duration-150 hover:bg-deep-blue whitespace-nowrap"
+              >
+                + {recommendation.cta}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-6 rounded-lg border border-dashed border-light-outline-variant bg-light-surface-container-low px-4 py-6 text-center font-body text-[14px] text-light-on-surface-variant">
+            {catalog.loading
+              ? "در حال جست‌وجو در محصولات فروشگاه..."
+              : "محصولی متناسب با این انتخاب هنوز ثبت نشده است."}
+          </div>
+        )}
       </div>
     </section>
   );

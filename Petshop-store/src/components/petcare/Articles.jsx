@@ -1,54 +1,49 @@
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ARTICLES, MAGAZINE_ROUTES } from "@/content/petcare";
 import { PetImage } from "./PetImage";
-import { SectionHeading } from "./SectionHeading";
 
 /**
- * Latest health-magazine articles (DESIGN.md §4.10): image cards whose title
- * sits in a floating white pill overlapping the bottom edge of the photo.
+ * Latest health-magazine articles: editorial photo cards with a floating
+ * Pure White title box overlapping the bottom edge.
  */
 export function Articles() {
   return (
-    <section id="magazine" className="scroll-mt-24 py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="تازه‌ترین مقالات مجله سلامت" subtitle="راهنمایی‌های کوتاه برای زندگی بهتر با دوست پشمالو" />
+    <section id="magazine" className="mx-auto max-w-[1280px] scroll-mt-24 px-4 pb-10 sm:px-8 sm:pb-16">
+      <div className="mb-8 text-center">
+        <h2 className="font-headline text-[24px] leading-[30px] font-semibold text-light-on-surface sm:text-[34px] sm:leading-[40px]">
+          جدیدترین مقالات
+        </h2>
+        <p className="mt-1 font-body text-[14px] leading-[22px] text-light-on-surface-variant">
+          نکات علمی نگهداری، تغذیه و تربیت حیوانات خانگی
+        </p>
+      </div>
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {ARTICLES.slice(0, 3).map((article) => (
-            <article key={article.id} className="group">
-              <Link to={MAGAZINE_ROUTES.article(article.slug)} className="relative block">
-                <div className="overflow-hidden rounded-3xl border border-cream-300 bg-cream-200 shadow-card">
-                  <PetImage
-                    src={article.image}
-                    alt={article.title}
-                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <h3 className="absolute inset-x-4 -bottom-5 rounded-full border border-cream-300 bg-white px-4 py-3 text-center text-sm leading-6 font-black text-ink shadow-soft sm:text-base">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        {ARTICLES.slice(0, 3).map((article) => (
+          <article key={article.id} className="group relative pb-6">
+            <Link to={MAGAZINE_ROUTES.article(article.slug)} className="block">
+              <div className="h-56 overflow-hidden rounded-lg border border-light-outline-variant bg-light-surface-container">
+                <PetImage src={article.image} alt={article.title} className="size-full object-cover" />
+              </div>
+              <div className="absolute inset-x-4 bottom-0 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-4 py-3 text-center transition-colors duration-150 group-hover:border-powder-blue">
+                <h3 className="line-clamp-2 font-label text-[14px] leading-[20px] font-semibold text-light-on-surface transition-colors duration-150 group-hover:text-light-primary">
                   {article.title}
                 </h3>
-              </Link>
-              <div className="mt-9 flex items-center justify-center gap-3 text-xs text-muted">
-                <span className="rounded-full bg-orange-light px-3 py-1 font-bold text-orange-ink">{article.category}</span>
-                <span className="inline-flex items-center gap-1">
-                  <Clock aria-hidden className="size-3.5" />
-                  {article.readTime}
-                </span>
               </div>
-            </article>
-          ))}
-        </div>
+            </Link>
+          </article>
+        ))}
+      </div>
 
-        <div className="mt-12 flex justify-center">
-          <Link
-            to={MAGAZINE_ROUTES.index}
-            className="inline-flex items-center gap-2 rounded-full border border-cream-300 bg-white px-6 py-3 text-sm font-bold text-ink transition-colors hover:border-orange hover:text-orange-ink"
-          >
-            همه مقالات مجله سلامت
-            <ArrowLeft aria-hidden className="size-4" />
-          </Link>
-        </div>
+      <div className="mt-8 flex justify-center">
+        <Link
+          to={MAGAZINE_ROUTES.index}
+          className="inline-flex items-center gap-2 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest px-6 py-2.5 font-label text-[14px] font-semibold text-light-on-surface transition-colors duration-150 hover:border-powder-blue hover:text-light-primary"
+        >
+          <span>همه مقالات مجله سلامت</span>
+          <ArrowLeft aria-hidden className="size-4" />
+        </Link>
       </div>
     </section>
   );

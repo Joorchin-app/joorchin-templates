@@ -24,7 +24,9 @@ import {
 } from "@/site/data";
 
 const HOSTED = Boolean(import.meta.env.VITE_APP_ID);
-const LIST = { filter: { published: true }, sort: "sortOrder", limit: 100 };
+// The API only accepts sort fields _id / created_at / updated_at, so rows are
+// fetched unsorted and ordered client-side by their sortOrder property below.
+const LIST = { filter: { published: true }, limit: 100 };
 
 /** Normalise a DB row onto the shape the pages already render. */
 function toItem(row) {
@@ -40,7 +42,10 @@ function useCollection(model, fallback) {
   const query = useEntityList(model, LIST, { enabled: HOSTED });
   const rows = Array.isArray(query.data) ? query.data : [];
   if (!HOSTED || !rows.length) return { items: fallback, fromDb: false, isLoading: HOSTED && query.isLoading };
-  return { items: rows.map(toItem), fromDb: true, isLoading: false };
+  const items = rows
+    .map(toItem)
+    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+  return { items, fromDb: true, isLoading: false };
 }
 
 export const useProjects = () => useCollection("project", PROJECTS);

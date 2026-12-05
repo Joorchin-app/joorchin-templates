@@ -131,6 +131,9 @@ importers:
       tailwind-merge:
         specifier: ^3.3.1
         version: 3.7.1
+      uikit:
+        specifier: ^3.25.31
+        version: 3.25.31
       vaul:
         specifier: ^1.1.2
         version: 1.1.2(@types/react-dom@19.2.3(@types/react@19.2.7))(@types/react@19.2.7)(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
@@ -3230,6 +3233,9 @@ packages:
   typed-array-length@1.0.8:
     resolution: {integrity: sha512-phPGCwqr2+Qo0fwniCE8e4pKnGu/yFb5nD5Y8bf0EEeiI5GklnACYA9GFy/DrAeRrKHXvHn+1SUsOWgJp6RO+g==}
     engines: {node: '>= 0.4'}
+
+  uikit@3.25.31:
+    resolution: {integrity: sha512-RNredyde+xVLkvszdDWd8xNhPRYJ7npfWBL8zx2pBDbb7mmZAlY7+4xdCrqBwoorq7RDzbJoo/vBRpI+JutPCA==}
 
   unbox-primitive@1.1.0:
     resolution: {integrity: sha512-nWJ91DjeOkej/TA8pXQ3myruKpKEYgqvpw9lz4OPHj/NWFNluYrjbz9j01CJ8yKQd2g4jFoOkINCTW2I5LEEyw==}
@@ -6610,6 +6616,8 @@ snapshots:
       is-typed-array: 1.1.15
       possible-typed-array-names: 1.1.0
       reflect.getprototypeof: 1.0.10
+
+  uikit@3.25.31: {}
 
   unbox-primitive@1.1.0:
     dependencies:

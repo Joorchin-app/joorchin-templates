@@ -6,11 +6,25 @@ revision. The separate BYF starter declares `runtime: "byf"`. These files are in
 - `joorchin/project.json`: contract version, runtime and native scaffold revision.
 - `joorchin/models.json`: an array of canonical `{name, schemaDefinition}` entries.
 - `joorchin/assets.json`: a map from stable keys to `{file: "public/images/hero.webp"}`.
+- `joorchin/plugins.json`: `{"plugins": ["forms"]}`, the catalog plugins the site needs (see below).
 
 The JSON schemas in `joorchin/contracts/` are exported from Joorchin's canonical
 contracts. They are bundled here so agents need no private repository access.
 The server applies additional semantic, permission, relation, image-content,
 quota and existing-data checks. Local checks do not prove server acceptance.
+
+## Plugins
+
+Plugins add backend features (forms, Telegram, ecommerce, bookings and more). The
+available ids, names and descriptions are in `joorchin/contracts/plugin-catalog.json`
+(a snapshot; the server is authoritative). Declare only what the brief needs in
+`joorchin/plugins.json`. On import Joorchin rejects unknown or duplicate ids before
+writing source, then installs each declared plugin on the app: it writes the client
+under `src/api/plugins/`, records the install and updates `src/config/plugins.js`.
+Dependencies install automatically. A failed install is reported as a warning on the
+import result and does not undo the import. Removing an id never uninstalls a plugin.
+Credentials and owner setup (bot tokens, tax ids) happen in Joorchin after import;
+record them in `JOORCHIN_INTEGRATION.md`.
 
 ## Models
 
@@ -44,6 +58,29 @@ is applied. Removing a model declaration never deletes the existing model or its
 Imported models start empty on a fresh app. `exampleRecord` only documents a
 record shape. Record any required initial data and the owner or authorized setup
 step that creates it. Show an empty state while there are no real records.
+
+### Owner-managed display order
+
+When editors control the order of a custom model such as `project`, add
+`"sortOrder": { "type": "number", "index": true }` under
+`schemaDefinition.properties` in `joorchin/models.json`. Store a numeric rank
+on each ordered record and include `sortOrder` in `publicRead.fields` for
+public lists. Document the initial ranks and any backfill of existing records
+in `JOORCHIN_INTEGRATION.md`.
+
+```jsx
+import { useEntityList } from "@/api/hooks";
+
+// Inside the listing component.
+const { data: projects } = useEntityList("project", { sort: "sortOrder", limit: 20 });
+```
+
+Outside React, call `listEntities("project", { sort: "sortOrder", limit: 20 })`
+from `@/api/joorchin`. These calls send `sort=sortOrder`, which puts lower
+ranks first on the server before pagination. Keep the sort on every page
+request. Use `-sortOrder` for descending order or `sortOrder,-created_at` to
+order equal ranks by newest first. For a paginated list, verify the order
+across two pages with ranks assigned out of creation order.
 
 ## Public forms
 

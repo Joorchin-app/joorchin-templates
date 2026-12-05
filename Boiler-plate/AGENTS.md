@@ -21,7 +21,14 @@ that limitation; do not substitute its built-in template.
    `image(key)` from `@/lib/images`. Never fabricate asset IDs or successful writes.
    Use actual models for owner-editable content and document initial records,
    editor permissions and required plugin setup in `JOORCHIN_INTEGRATION.md`.
+   For editorial order, declare an indexed numeric `sortOrder` field and pass
+   `{ sort: "sortOrder" }` to the list SDK. Follow the
+   [display-order contract](docs/REPOSITORY_CONTRACT.md#owner-managed-display-order).
    Use the Forms public SDK for signed-out forms. Generic model writes need a session.
+   List every plugin the site needs (ids from `joorchin/contracts/plugin-catalog.json`)
+   in `joorchin/plugins.json`, for example `{"plugins":["forms"]}`. You cannot install
+   plugins: Joorchin installs the declared ones on import. Never import a plugin client
+   you did not declare, and never invent an id.
 6. Preserve `VITE_BASE`, injected `VITE_APP_ID`, pnpm, the lockfile and runtime
    scripts. Missing identity disables writes. All VITE values are public.
 7. Run `pnpm test`, `pnpm build`, `pnpm export:joorchin`, `pnpm export:bundle`.

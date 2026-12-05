@@ -1,0 +1,48 @@
+[
+  {
+    "name": "newsletter",
+    "schemaDefinition": {
+      "label": "Newsletter subscription / عضویت خبرنامه",
+      "description": "Public newsletter sign-up from the storefront footer. No email is sent; the row records the visitor's preference. / ثبت‌نام عمومی خبرنامه از پابرگ فروشگاه. ایمیلی ارسال نمی‌شود؛ رکورد فقط ترجیح بازدیدکننده را نگه می‌دارد.",
+      "properties": {
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Visitor email address captured on the storefront. / نشانی ایمیل بازدیدکننده در فروشگاه."
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "Consent / رضایت",
+          "description": "Visitor agreed to store the address for letters. / بازدیدکننده با ذخیره‌ی نشانی برای دریافت نامه‌ها موافقت کرده است."
+        },
+        "language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "fa"
+          ],
+          "label": "Language / زبان",
+          "description": "Interface language used when subscribing. / زبان رابط هنگام عضویت."
+        },
+        "source": {
+          "type": "string",
+          "label": "Source / منبع",
+          "description": "Where the sign-up was made, e.g. footer. / محل عضویت، مثلاً پابرگ."
+        }
+      },
+      "required": [
+        "email",
+        "consent",
+        "language"
+      ],
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      }
+    }
+  }
+]

@@ -1,0 +1,318 @@
+[
+  {
+    "id": "delivery",
+    "name": "Delivery & Shipping",
+    "description": "Get orders to customers: in-store pickup, manual shipping, and Iranian carriers (Tipax, Iran Post, Mahex, Chapar) with quotes, tracking and fulfillment. Live carrier calls require a certified, healthy integration; cash-on-delivery settlement is built in."
+  },
+  {
+    "id": "ecommerce",
+    "name": "E-commerce / Shop",
+    "description": "Sell products online: product catalog, cart, orders and checkout wired to real backend endpoints (no localStorage product data).",
+    "requiredPlugins": [
+      "auth"
+    ]
+  },
+  {
+    "id": "academy",
+    "name": "Academy / Online Courses",
+    "description": "Sell online courses: admin-uploaded videos, per-course purchase, gated video streaming only for enrolled buyers."
+  },
+  {
+    "id": "telegram",
+    "name": "Telegram Bot",
+    "description": "Give the site its own Telegram presence — for ANY kind of app. The builder wires notifications for whatever features the site has (orders, bookings, forms, listings…) via telegram_configure rules; customers opt in by topic. The owner picks a bot username; if it is free, Telegram opens to confirm. Mini App (paid): a generated, mobile-first version of this site that opens inside Telegram."
+  },
+  {
+    "id": "notifications",
+    "name": "Notifications",
+    "description": "In-app notification inbox per user with live updates (WebSocket), plus email/SMS fan-out via the tenant’s own Mailgun/SendGrid/Kavenegar integrations."
+  },
+  {
+    "id": "webhooks",
+    "name": "Webhooks",
+    "description": "Sends signed HTTPS webhooks to owner-registered endpoints when canonical domain events occur (orders, delivery, entity writes), with retries and delivery history."
+  },
+  {
+    "id": "push",
+    "name": "Push Notifications",
+    "description": "Web Push notifications and scheduled reminders for installed PWAs: device subscriptions, per-topic preferences with quiet hours, owner broadcasts, per-user timezone-aware schedules, delivery history and automatic pruning of dead subscriptions."
+  },
+  {
+    "id": "support-desk",
+    "name": "Support Desk",
+    "description": "Tenant-isolated support tickets, threaded replies, assignment, priority, internal notes, and lifecycle management for Joorchin and generated sites."
+  },
+  {
+    "id": "merchants",
+    "name": "Merchants",
+    "description": "Multi-merchant apps: users apply to become merchants, the owner approves, and each merchant manages only their own rows and team.",
+    "requiredPlugins": [
+      "auth"
+    ]
+  },
+  {
+    "id": "passkeys",
+    "name": "Passkeys / Biometric Sign-in",
+    "description": "Optional WebAuthn passkey sign-in using device biometrics, PIN, or a security key.",
+    "requiredPlugins": [
+      "auth"
+    ]
+  },
+  {
+    "id": "cloud-phone",
+    "name": "تلفن ابری (در مرحلهٔ آزمایش)",
+    "description": "Cloud PBX for Iranian business telephony: numbers, extensions, IVR, call history. Testing phase — not available yet."
+  },
+  {
+    "id": "bookings",
+    "name": "Bookings / Reservations",
+    "description": "General appointment, class, reservation, and schedule engine with recurring working hours and reminders."
+  },
+  {
+    "id": "data-export",
+    "name": "خروجی داده‌ها",
+    "description": "خروجی CSV، Excel، PDF و JSON با ستون‌های دلخواه و گزارش زمان‌بندی‌شده.",
+    "requiredPlugins": [
+      "notifications"
+    ]
+  },
+  {
+    "id": "business-email",
+    "name": "Business Email",
+    "description": "Company email addresses on the site custom domain (support@yourdomain.com) that forward to the owner inbox, with Gmail send-as setup. No mailbox hosting."
+  },
+  {
+    "id": "auth",
+    "name": "Auth / User Accounts",
+    "description": "OTP/password login, password recovery, JWT sessions and profile wired to app-scoped auth endpoints."
+  },
+  {
+    "id": "forms",
+    "name": "Forms / Submissions",
+    "description": "Contact inbox and general form submissions with managed read/replied lifecycle."
+  },
+  {
+    "id": "cms",
+    "name": "CMS / Content",
+    "description": "Blog posts and static pages backed by entity collections."
+  },
+  {
+    "id": "payments",
+    "name": "Payments / Checkout",
+    "description": "Payer-entered one-off custom payments via the platform payment module."
+  },
+  {
+    "id": "media",
+    "name": "Media / File Uploads",
+    "description": "Upload, list, view, and download files via the asset module."
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp (OpenWA)",
+    "description": "Send/receive WhatsApp messages via OpenWA — text, media, groups, bulk, labels."
+  },
+  {
+    "id": "social",
+    "name": "Social (Instagram + WhatsApp Cloud)",
+    "description": "Connect the owner Instagram professional account and WhatsApp Cloud number — DMs inbox, comment moderation, post/story publishing via official Meta APIs."
+  },
+  {
+    "id": "functions",
+    "name": "Custom Functions",
+    "description": "Invoke serverless functions and webhooks via the functions module."
+  },
+  {
+    "id": "realtime",
+    "name": "Realtime / Chat",
+    "description": "Live updates and messaging via the platform WebSocket gateway."
+  },
+  {
+    "id": "ai-assistant",
+    "name": "AI Assistant Embed",
+    "description": "AI chat and image generation for signed-in visitors, metered through the Joorchin AI gateway (owner or visitor credits).",
+    "requiredPlugins": [
+      "auth"
+    ]
+  },
+  {
+    "id": "ai-video",
+    "name": "AI Video",
+    "description": "Generate short AI video clips from text prompts."
+  },
+  {
+    "id": "reviews",
+    "name": "Reviews & Ratings",
+    "description": "Product/service reviews stored in a review entity."
+  },
+  {
+    "id": "search",
+    "name": "Search",
+    "description": "Server-side text search over entity records."
+  },
+  {
+    "id": "newsletter",
+    "name": "Newsletter / Email capture",
+    "description": "Mailing list subscribers stored in entity collection."
+  },
+  {
+    "id": "waitlist",
+    "name": "Waitlist / SMS contacts",
+    "description": "Name and phone capture with configurable phone verification."
+  },
+  {
+    "id": "maps",
+    "name": "Maps / Location",
+    "description": "Store locations in entity API and render map embeds (OpenStreetMap)."
+  },
+  {
+    "id": "i18n",
+    "name": "i18n / Multi-language",
+    "description": "Locale files and React provider for multi-language UI (scaffold-only)."
+  },
+  {
+    "id": "seo",
+    "name": "SEO",
+    "description": "Meta tags, Open Graph, and canonical URLs (scaffold-only helpers)."
+  },
+  {
+    "id": "trust-seals",
+    "name": "Trust Seals",
+    "description": "Safe eNamad and Samandehi verification badges for any site."
+  },
+  {
+    "id": "identity-verification",
+    "name": "Iran Identity Verification",
+    "description": "Iranian national-code validation and Shahkar mobile ownership checks.",
+    "requiredPlugins": [
+      "auth"
+    ]
+  },
+  {
+    "id": "installments",
+    "name": "Installment Payments",
+    "description": "BNPL checkout presentation over the existing secure payment and order lifecycle.",
+    "requiredPlugins": [
+      "ecommerce",
+      "payments"
+    ]
+  },
+  {
+    "id": "accounting-sync",
+    "name": "Accounting Sync",
+    "description": "Idempotent order and invoice export contracts for Hesabfa, Holoo, and Sepidar.",
+    "requiredPlugins": [
+      "ecommerce",
+      "functions"
+    ]
+  },
+  {
+    "id": "loyalty-club",
+    "name": "Loyalty Club",
+    "description": "Points, tiers, cashback, and gift-card ledger contracts.",
+    "requiredPlugins": [
+      "ecommerce",
+      "auth"
+    ]
+  },
+  {
+    "id": "discounts",
+    "name": "Discounts",
+    "description": "Coupons and campaigns for ecommerce carts and expansion plugin plans."
+  },
+  {
+    "id": "affiliate",
+    "name": "Affiliate Program",
+    "description": "Tenant affiliate codes, attribution, commission, and payout contracts.",
+    "requiredPlugins": [
+      "ecommerce",
+      "auth"
+    ]
+  },
+  {
+    "id": "inventory",
+    "name": "Inventory",
+    "description": "Stock, variants, low-stock visibility, reservation, and idempotent restocking over ecommerce products.",
+    "requiredPlugins": [
+      "ecommerce",
+      "notifications"
+    ]
+  },
+  {
+    "id": "abandoned-cart",
+    "name": "Abandoned Cart Recovery",
+    "description": "Installed-app-aware delayed cart recovery through tenant notification channels.",
+    "requiredPlugins": [
+      "ecommerce",
+      "notifications"
+    ]
+  },
+  {
+    "id": "memberships",
+    "name": "Memberships",
+    "description": "Prepaid service plans and memberships, with optional CMS paywalls; no cart or products required.",
+    "requiredPlugins": [
+      "auth",
+      "payments"
+    ]
+  },
+  {
+    "id": "billing",
+    "name": "Billing & Credits",
+    "description": "Consumable credit packs (AI credits, SMS, generations) bought with verified payments; balances are server-owned and spent only by trusted server operations.",
+    "requiredPlugins": [
+      "auth",
+      "payments"
+    ]
+  },
+  {
+    "id": "comments",
+    "name": "Comments",
+    "description": "Threaded CMS comments with server-enforced moderation contracts.",
+    "requiredPlugins": [
+      "cms",
+      "auth"
+    ]
+  },
+  {
+    "id": "faq-kb",
+    "name": "FAQ / Knowledge Base",
+    "description": "Searchable FAQ and knowledge-base records.",
+    "requiredPlugins": [
+      "search"
+    ]
+  },
+  {
+    "id": "restaurant-menu",
+    "name": "Restaurant Menu",
+    "description": "Menu, tables, reservation composition, and online ordering.",
+    "requiredPlugins": [
+      "bookings",
+      "ecommerce"
+    ]
+  },
+  {
+    "id": "listings",
+    "name": "Listings",
+    "description": "Classified, real-estate, and directory listings with facet data and search.",
+    "requiredPlugins": [
+      "search"
+    ]
+  },
+  {
+    "id": "moodian",
+    "name": "Moodian Tax Connection",
+    "description": "Paid plugin that submits paid shop orders as electronic invoices to the Iranian tax authority (سامانه مودیان): tax id generation, signing, encryption, submission and status tracking.",
+    "requiredPlugins": [
+      "ecommerce"
+    ]
+  },
+  {
+    "id": "licenses",
+    "name": "Software Licenses",
+    "description": "Multi-seat software licensing with hardware device binding, heartbeat verification, and device transfer.",
+    "requiredPlugins": [
+      "auth",
+      "payments"
+    ]
+  }
+]

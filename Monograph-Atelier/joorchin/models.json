@@ -2,7 +2,8 @@
   {
     "name": "inquiry",
     "schemaDefinition": {
-      "label": "درخواست‌ها",
+      "label": "درخواست‌ها و رزروها",
+      "description": "پیام‌ها و درخواست‌های رزرو عکاسی یا خرید نسخه محدود ثبت‌شده از فرم سایت",
       "permissions": {
         "create": {
           "public": true
@@ -16,22 +17,717 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 120,
-          "label": "نام",
-          "description": "نام ارسال‌کننده پیام"
+          "label": "نام و نام خانوادگی",
+          "description": "نام ارسال‌کننده درخواست"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 24,
+          "label": "شماره تماس",
+          "description": "شماره تماس متقاضی"
+        },
+        "projectType": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نوع پروژه",
+          "description": "نوع خدمت یا استعلام انتخاب‌شده در فرم"
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "تاریخ پیشنهادی",
+          "description": "بازه زمانی یا تاریخ پیشنهادی متقاضی"
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 24,
+          "label": "کد پیگیری",
+          "description": "کد پیگیری یکتای ثبت درخواست"
         },
         "message": {
           "type": "string",
           "minLength": 1,
           "maxLength": 2000,
-          "label": "پیام",
-          "description": "متن درخواست ارسال‌کننده"
+          "label": "شرح درخواست",
+          "description": "متن کامل پیام و جزئیات پروژه"
         }
       },
       "required": [
         "name",
         "message"
-      ],
-      "description": "پیام‌های ثبت‌شده از فرم تماس سایت"
+      ]
+    }
+  },
+  {
+    "name": "artwork",
+    "schemaDefinition": {
+      "label": "آثار گالری",
+      "description": "مجموعه آثار عکاسی نمایش‌داده‌شده در دیوار منتخب آثار و لایت‌باکس",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "frame": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "label": "کد فریم",
+          "description": "شناسه فریم اثر مانند 01A"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "عنوان اثر",
+          "description": "عنوان فارسی اثر"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "architecture",
+            "portrait",
+            "still-life",
+            "fashion"
+          ],
+          "enumLabels": {
+            "architecture": "معماری و فضا",
+            "portrait": "پرتره ادیتوریال",
+            "still-life": "طبیعت بی‌جان و فرم",
+            "fashion": "مد و لوکس"
+          },
+          "label": "دسته‌بندی",
+          "description": "شناسه دسته بصری اثر"
+        },
+        "catName": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "نام دسته",
+          "description": "عنوان فارسی دسته‌بندی"
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16,
+          "label": "سال ثبت",
+          "description": "سال ثبت اثر"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "موقعیت",
+          "description": "محل ثبت اثر"
+        },
+        "camera": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "دوربین",
+          "description": "مدل دوربین"
+        },
+        "lens": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "لنز",
+          "description": "مشخصات لنز"
+        },
+        "exposure": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "نوردهی",
+          "description": "تنظیمات سرعت شاتر و ایزو"
+        },
+        "span": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "ستون گرید",
+          "description": "کلاس عرض ستون در چیدمان موزه"
+        },
+        "aspect": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "نسبت تصویر",
+          "description": "کلاس نسبت تصویر قاب"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "کلید تصویر",
+          "description": "کلید تصویر در joorchin/assets.json"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "نشانی تصویر",
+          "description": "نشانی مستقیم تصویر در صورت عدم استفاده از کلید داخلی"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "یادداشت کیوریتور",
+          "description": "توضیح کوتاه درباره اثر و شرایط ثبت"
+        }
+      },
+      "required": [
+        "frame",
+        "title",
+        "category"
+      ]
+    }
+  },
+  {
+    "name": "print_edition",
+    "schemaDefinition": {
+      "label": "نسخه‌های محدود چاپی",
+      "description": "آثار چاپی نسخه محدود آتلیه برای نمایش و استعلام خرید",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "frame": {
+          "type": "string",
+          "maxLength": 16,
+          "label": "کد فریم",
+          "description": "شناسه فریم نسخه چاپی"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "عنوان اثر",
+          "description": "عنوان فارسی نسخه چاپی"
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "عنوان انگلیسی",
+          "description": "عنوان لاتین نسخه چاپی"
+        },
+        "edition": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تیراژ",
+          "description": "شماره و سقف تیراژ نسخه"
+        },
+        "size": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "ابعاد",
+          "description": "ابعاد فیزیکی چاپ"
+        },
+        "paper": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نوع کاغذ",
+          "description": "مشخصات کاغذ آرشیوی"
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 16,
+          "label": "سال تولید",
+          "description": "سال تولید نسخه چاپی"
+        },
+        "price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "label": "قیمت",
+          "description": "قیمت نمایشی نسخه موجود"
+        },
+        "currency": {
+          "type": "string",
+          "maxLength": 32,
+          "label": "واحد پول",
+          "description": "واحد قیمت"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "کلید تصویر",
+          "description": "کلید تصویر در joorchin/assets.json"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "نشانی تصویر",
+          "description": "نشانی مستقیم تصویر"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش در شبکه نسخه‌های چاپی"
+        }
+      },
+      "required": [
+        "title",
+        "price"
+      ]
+    }
+  },
+  {
+    "name": "service",
+    "schemaDefinition": {
+      "label": "خدمات آتلیه",
+      "description": "فهرست خدمات تخصصی آتلیه مونوگراف در دفتر خدمات",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "num": {
+          "type": "string",
+          "maxLength": 16,
+          "label": "شماره ردیف",
+          "description": "شماره نمایشی ردیف خدمت"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "عنوان خدمت",
+          "description": "عنوان فارسی خدمت"
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "عنوان انگلیسی",
+          "description": "عنوان لاتین خدمت"
+        },
+        "scope": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "دامنه خدمت",
+          "description": "توضیح اقلام و جزئیات خدمت"
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "زمان تحویل",
+          "description": "بازه تحویل پروژه"
+        },
+        "price": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "label": "شروع قیمت",
+          "description": "تعرفه پایه خدمت"
+        },
+        "bookingType": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نوع رزرو",
+          "description": "مقدار پیش‌فرض نوع پروژه در فرم رزرو"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "نمایش در صفحه اصلی",
+          "description": "آیا این خدمت در خلاصه صفحه اصلی نمایش داده شود"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش در دفتر خدمات"
+        }
+      },
+      "required": [
+        "title",
+        "price"
+      ]
+    }
+  },
+  {
+    "name": "series",
+    "schemaDefinition": {
+      "label": "سری‌های روایی",
+      "description": "مجموعه‌ها و سری‌های عکاسی نمایش‌داده‌شده در بخش فهرست سری‌های روایی",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "num": {
+          "type": "string",
+          "maxLength": 16,
+          "label": "شماره ردیف",
+          "description": "شماره نمایشی سری"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "عنوان سری",
+          "description": "عنوان فارسی سری عکاسی"
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "عنوان انگلیسی",
+          "description": "عنوان لاتین سری عکاسی"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "architecture",
+            "portrait",
+            "still-life",
+            "fashion"
+          ],
+          "enumLabels": {
+            "architecture": "معماری و فضا",
+            "portrait": "پرتره ادیتوریال",
+            "still-life": "طبیعت بی‌جان و فرم",
+            "fashion": "مد و لوکس"
+          },
+          "label": "دسته‌بندی",
+          "description": "شناسه دسته بصری مرتبط برای فیلتر آثار"
+        },
+        "count": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "تعداد قاب",
+          "description": "متن نمایشی تعداد فریم‌های سری"
+        },
+        "year": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "بازه زمانی",
+          "description": "سال یا بازه زمانی ثبت سری"
+        },
+        "lens": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "مشخصات لنز",
+          "description": "لنز شاخص استفاده‌شده در سری"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "کلید تصویر",
+          "description": "کلید تصویر کاور در joorchin/assets.json"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "نشانی تصویر",
+          "description": "نشانی مستقیم تصویر کاور"
+        },
+        "story": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "روایت سری",
+          "description": "توضیح و داستان پشت سری عکاسی"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش در فهرست سری‌ها"
+        }
+      },
+      "required": [
+        "title",
+        "category"
+      ]
+    }
+  },
+  {
+    "name": "hero_frame",
+    "schemaDefinition": {
+      "label": "فریم‌های هیرو",
+      "description": "فریم‌های ویترین اپتیکال صفحه اصلی و متادیتای دوربین هر اسلاید",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "label": "کد فریم",
+          "description": "کد فریم هیرو مانند 01A"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "عنوان فریم",
+          "description": "عنوان فارسی فریم"
+        },
+        "headline": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "تیتر نمایشی",
+          "description": "تیتر اصلی نمایش‌داده‌شده روی تصویر هیرو"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "زیرنویس لاتین",
+          "description": "توضیح کوتاه انگلیسی زیر تیتر"
+        },
+        "camera": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "دوربین",
+          "description": "مدل دوربین ثبت فریم"
+        },
+        "lens": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "لنز",
+          "description": "مشخصات لنز"
+        },
+        "exposure": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "نوردهی",
+          "description": "تنظیمات سرعت شاتر و ایزو"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "موقعیت",
+          "description": "موقعیت مکانی ثبت فریم"
+        },
+        "plateTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "عنوان پلیت",
+          "description": "عنوان کارت پیش‌نمایش فریم"
+        },
+        "plateMeta": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "متادیتای پلیت",
+          "description": "برچسب انگلیسی زیر عنوان کارت پیش‌نمایش"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "کلید تصویر",
+          "description": "کلید تصویر در joorchin/assets.json"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "نشانی تصویر",
+          "description": "نشانی مستقیم تصویر"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش فریم در ویترین هیرو"
+        }
+      },
+      "required": [
+        "code",
+        "title"
+      ]
+    }
+  },
+  {
+    "name": "darkroom_plate",
+    "schemaDefinition": {
+      "label": "پلیت‌های دارک‌روم",
+      "description": "تصاویر مقایسه فایل خام و گرید نهایی در بخش دارک‌روم تعاملی",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "label": "شناسه پلیت",
+          "description": "شناسه یکتای تب پلیت دارک‌روم"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "label": "برچسب تب",
+          "description": "عنوان دکمه انتخاب پلیت"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "توضیح پلیت",
+          "description": "کپشن فنی نمایش‌داده‌شده زیر مقایسه"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "کلید تصویر",
+          "description": "کلید تصویر در joorchin/assets.json"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "نشانی تصویر",
+          "description": "نشانی مستقیم تصویر"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش تب‌های دارک‌روم"
+        }
+      },
+      "required": [
+        "slug",
+        "label"
+      ]
+    }
+  },
+  {
+    "name": "exhibition",
+    "schemaDefinition": {
+      "label": "نمایشگاه‌ها و جوایز",
+      "description": "فهرست نمایشگاه‌ها و افتخارات هنرمند در بخش بیانیه هنرمند",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "year": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "label": "سال",
+          "description": "سال برگزاری نمایشگاه یا دریافت جایزه"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "label": "عنوان نمایشگاه",
+          "description": "عنوان نمایشگاه یا جایزه"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "شهر و گالری",
+          "description": "نام شهر و گالری یا موزه میزبان"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش در فهرست نمایشگاه‌ها"
+        }
+      },
+      "required": [
+        "year",
+        "title",
+        "city"
+      ]
+    }
+  },
+  {
+    "name": "collaboration",
+    "schemaDefinition": {
+      "label": "همکاری‌های برگزیده",
+      "description": "فهرست برندها و نشریات همکار در بخش بیانیه هنرمند",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام برند یا نشریه",
+          "description": "نام برند، مجله یا مجموعه همکار"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "description": "ترتیب نمایش در فهرست همکاری‌ها"
+        }
+      },
+      "required": [
+        "name"
+      ]
     }
   }
 ]

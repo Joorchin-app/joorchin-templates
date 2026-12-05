@@ -1,0 +1,63 @@
+[
+  {
+    "name": "customer",
+    "schemaDefinition": {
+      "label": "مشتریان",
+      "description": "اطلاعات تماس مشتریان",
+      "required": [
+        "fullName"
+      ],
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "label": "نام کامل",
+          "description": "نام و نام خانوادگی مشتری",
+          "minLength": 1
+        },
+        "phone": {
+          "type": "string",
+          "label": "تلفن",
+          "description": "شماره تماس مشتری"
+        }
+      }
+    }
+  },
+  {
+    "name": "task",
+    "schemaDefinition": {
+      "label": "کارها",
+      "description": "کارهای قابل پیگیری برای مشتریان",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "label": "عنوان",
+          "description": "عنوان کار",
+          "minLength": 1
+        },
+        "customerId": {
+          "type": "objectId",
+          "relationTarget": "customer",
+          "label": "مشتری",
+          "description": "مشتری مرتبط با کار"
+        },
+        "status": {
+          "type": "string",
+          "label": "وضعیت",
+          "description": "وضعیت فعلی کار",
+          "enum": [
+            "todo",
+            "done"
+          ],
+          "enumLabels": {
+            "todo": "انجام‌نشده",
+            "done": "انجام‌شده"
+          },
+          "default": "todo"
+        }
+      }
+    }
+  }
+]

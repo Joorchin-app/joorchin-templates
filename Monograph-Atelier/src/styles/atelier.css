@@ -2308,3 +2308,31 @@ body.atelier-body {
     transition: none;
   }
 }
+
+/* Studio CMS — owner write gate (create/delete are owner-only in Joorchin). */
+.cms-owner-gate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--hairline);
+  border-inline-start: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text-main);
+}
+
+.cms-owner-gate .atelier-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 0.15rem;
+  white-space: nowrap;
+}

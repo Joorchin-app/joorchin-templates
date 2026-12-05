@@ -10,13 +10,17 @@ function fixture(run) {
   try {
     cpSync("joorchin", join(root, "joorchin"), { recursive: true });
     cpSync("public", join(root, "public"), { recursive: true });
+    // Deliberate contract fixtures, independent of this template's business models/assets.
+    writeFileSync(join(root, "joorchin/models.json"), JSON.stringify([{name:"inquiry",schemaDefinition:{label:"Inquiry / درخواست",description:"Test / آزمون",permissions:{create:{public:true},read:{},update:{},delete:{}},properties:{name:{type:"string",label:"Name / نام",description:"Name / نام"}},required:["name"]}}]));
+    writeFileSync(join(root, "joorchin/assets.json"), JSON.stringify({sample:{file:"public/images/sample.png"}}));
+    writeFileSync(join(root, "public/images/sample.png"), Buffer.from("89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000b49444154789c636000020000050001a5f645400000000049454e44ae426082", "hex"));
     run(root);
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
-test("starter declarations include a real model and local image", () => {
+test("template declarations satisfy the model and asset contracts", () => {
   const result = readProject();
-  assert.equal(result.models[0].name, "inquiry");
-  assert.equal(result.assets.sample.file, "public/images/sample.png");
+  assert.ok(Array.isArray(result.models));
+  assert.ok(result.assets && typeof result.assets === "object");
 });
 test("rejects incompatible contract versions, unknown model fields and unsafe image paths", () => {
   for (const [name, value] of [

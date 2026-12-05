@@ -6,12 +6,14 @@
   "packageManager": "pnpm@12.3.4",
   "scripts": {
     "dev": "vite --config vite.standalone.config.js",
+    "dev:local": "node scripts/dev.mjs",
     "build": "pnpm check:joorchin && pnpm typecheck && vite build --config vite.standalone.config.js",
     "lint": "eslint src",
     "preview": "vite preview",
     "typecheck": "tsrs --noEmit -p jsconfig.json",
     "check:joorchin": "node scripts/check-compat.mjs",
     "test": "node --test scripts/*.test.mjs",
+    "smoke:browser": "node scripts/browser-smoke.mjs",
     "export:joorchin": "node scripts/export-source.mjs",
     "export:bundle": "node scripts/export-bundle.mjs"
   },

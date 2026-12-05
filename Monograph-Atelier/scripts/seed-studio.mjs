@@ -52,12 +52,20 @@ const ONLY = getArg("only")
   : null;
 
 const APP_ID = getArg("app-id") || process.env.VITE_APP_ID || "6b13b071bd228a81e55375cd";
+// Origin only — `/api/v1` is appended by apiRequest(). A pasted origin that already
+// ends in `/api/v1` is normalized instead of producing `/api/v1/api/v1/...` 404s.
+const DEFAULT_SERVER_URL = "https://api.joorchin.ai";
 const SERVER_URL = (
   getArg("server") ||
-  process.env.VITE_JOORCHIN_SERVER_URL ||
   process.env.JOORCHIN_LOCAL_API_URL ||
-  "https://api.joorchin.ai"
-).replace(/\/+$/, "");
+  process.env.VITE_JOORCHIN_SERVER_URL ||
+  process.env.JOORCHIN_SERVER_URL ||
+  DEFAULT_SERVER_URL
+)
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api\/v1$/i, "");
+const APP_ID_PATTERN = /^[a-f0-9]{24}$/i;
 
 /** Load exported constants from src/data/artworks.js without Vite path aliases. */
 async function loadArtworksData() {
@@ -333,6 +341,25 @@ async function main() {
     }
     console.log("\nDry run complete. No requests were sent.");
     return;
+  }
+
+  if (!APP_ID_PATTERN.test(APP_ID)) {
+    throw new Error(
+      `App ID "${APP_ID}" is not a 24-character hex Joorchin app ID. ` +
+        "Pass --app-id=<id> or set VITE_APP_ID to the Studio app (6b13b071bd228a81e55375cd).",
+    );
+  }
+
+  // Reachability is checked first so a blocked origin (DNS, TLS, protected host)
+  // is reported as such instead of surfacing later as an opaque entity error.
+  try {
+    const probe = await fetch(`${SERVER_URL}/api/v1/health`, { method: "GET" });
+    if (probe.status >= 500) throw new Error(`health endpoint returned ${probe.status}`);
+  } catch (error) {
+    throw new Error(
+      `Cannot reach ${SERVER_URL}/api/v1/health: ${error instanceof Error ? error.message : error}. ` +
+        "Check the network, then pass --server=https://api.joorchin.ai.",
+    );
   }
 
   const cookie = process.env.JOORCHIN_COOKIE?.trim() || null;

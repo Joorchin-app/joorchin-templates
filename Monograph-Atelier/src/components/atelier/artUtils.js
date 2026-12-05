@@ -34,3 +34,12 @@ export function handleImageError(event) {
   const target = event.currentTarget;
   if (target.src !== FALLBACK_IMAGE) target.src = FALLBACK_IMAGE;
 }
+
+export function triggerShutter() {
+  const flash = document.getElementById("hero-shutter-flash");
+  if (!flash) return;
+  flash.classList.remove("shutter-triggered");
+  // force reflow so the animation can re-trigger
+  void flash.offsetWidth;
+  flash.classList.add("shutter-triggered");
+}

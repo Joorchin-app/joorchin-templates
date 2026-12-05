@@ -5,6 +5,7 @@ import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
 import { createEntity, deleteEntity, listEntities, updateEntity } from "@/api/joorchin";
 import { clearAuthToken, hasAuthToken, logout, me } from "@/api/plugins/auth";
 import AdminLayout from "@/components/admin/AdminLayout";
+import ApiStatusStrip from "@/components/admin/ApiStatusStrip";
 import ModelCrudDrawer from "@/components/admin/ModelCrudDrawer";
 import { handleImageError, resolveArtworkImage } from "@/components/atelier/artUtils";
 import SeoHead from "@/seo/SeoHead";
@@ -233,6 +234,8 @@ export default function AdminDashboard() {
       onLogout={configured && hasAuthToken() ? handleLogout : null}
     >
       <SeoHead title="پنل مدیریت | MONOGRAPH ATELIER" noindex />
+
+      <ApiStatusStrip appId={appId} configured={configured} user={user} />
 
       {!configured ? (
         <div className="admin-alert is-warn">

@@ -1,12 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createEntity, deleteEntity, listEntities, track } from "@/api/joorchin";
 import { isOwnerStudioPreview } from "@/api/auth";
 import { ARTWORKS, CATEGORIES, CATEGORY_NAMES } from "@/data/artworks";
+import { ArtworksContext } from "./artworks-context";
 
 const STORAGE_KEY = "monograph_atelier_artworks_v1";
 const SPANS = ["md:col-span-8", "md:col-span-4", "md:col-span-5", "md:col-span-7", "md:col-span-6"];
-
-const ArtworksContext = createContext(null);
 
 function readStored() {
   if (typeof window === "undefined") return null;
@@ -322,11 +321,3 @@ export function ArtworksProvider({ children }) {
 
   return <ArtworksContext.Provider value={value}>{children}</ArtworksContext.Provider>;
 }
-
-export function useArtworks() {
-  const context = useContext(ArtworksContext);
-  if (!context) throw new Error("useArtworks must be used inside ArtworksProvider");
-  return context;
-}
-
-export default ArtworksContext;

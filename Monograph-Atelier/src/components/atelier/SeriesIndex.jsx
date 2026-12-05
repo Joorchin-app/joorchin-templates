@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SERIES } from "@/data/artworks";
-import { useArtworks } from "./ArtworksContext";
+import { useArtworks } from "./artworks-context";
 import { handleImageError, resolveImageKey } from "./artUtils";
 
 export default function SeriesIndex({ standalone = false }) {

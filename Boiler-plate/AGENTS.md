@@ -5,7 +5,8 @@ this checkout. Never scaffold a replacement Next.js, PostgreSQL or other server
 application. If your builder cannot edit/use this repository, stop and report
 that limitation; do not substitute its built-in template.
 
-1. Read `README.md`, `docs/REPOSITORY_CONTRACT.md`, `JOORCHIN_INTEGRATION.md`.
+1. Read `README.md`, `docs/REPOSITORY_CONTRACT.md`, `JOORCHIN_INTEGRATION.md` and
+   `docs/PLATFORM_CHANGES.md` (platform changes generated sites should know about).
    If you were given another repository to port or migrate, also follow `docs/PORTING.md`
    (skill: `.claude/skills/port-to-joorchin`).
 2. Keep platform files byte-for-byte unchanged. Their generated hashes are in
@@ -24,6 +25,9 @@ that limitation; do not substitute its built-in template.
    For editorial order, declare an indexed numeric `sortOrder` field and pass
    `{ sort: "sortOrder" }` to the list SDK. Follow the
    [display-order contract](docs/REPOSITORY_CONTRACT.md#owner-managed-display-order).
+   Contact and social data (Instagram, Telegram, WhatsApp, phone, email, address,
+   postal code, hours) is never hard-coded: declare `contact-info` and read it with
+   `@/api/plugins/contact-info`.
    Use the Forms public SDK for signed-out forms. Generic model writes need a session.
    List every plugin the site needs (ids from `joorchin/contracts/plugin-catalog.json`)
    in `joorchin/plugins.json`, for example `{"plugins":["forms"]}`. You cannot install

@@ -26,6 +26,45 @@ import result and does not undo the import. Removing an id never uninstalls a pl
 Credentials and owner setup (bot tokens, tax ids) happen in Joorchin after import;
 record them in `JOORCHIN_INTEGRATION.md`.
 
+### Contact and social links (`contact-info`)
+
+Every site shows contact data somewhere: social buttons in the footer or header,
+phone and email on the contact page, address and postal code on the about page.
+All of it comes from one source, the `contact-info` plugin. Declare it whenever
+the site shows any of these, and never hard-code a social URL, phone number,
+email, address, postal code or opening hours in JSX (a placeholder such as
+`instagram.com/yourbrand` is a defect, not a stub).
+
+```json
+{"plugins": ["contact-info"]}
+```
+
+Read it through the delivered client, which Joorchin writes on import:
+
+```js
+import { useContactInfo, getContactChannel } from "@/api/plugins/contact-info";
+
+const { byPlacement, byKind, loading } = useContactInfo();
+// byPlacement.footer, byPlacement.contact, byKind.instagram[0] ...
+// each channel: { kind, label, value, href, icon, placements, data }
+```
+
+- Use `href` for the link (already built and safe: `https`, `tel`, `sms`, `mailto`,
+  `geo` only) and `value` for display. Render nothing for a kind that is absent.
+- Placements are `header`, `footer`, `contact`, `about`, `floating`; the owner
+  chooses where each channel shows, so render each place from `byPlacement[...]`.
+- Kinds include `instagram`, `telegram`, `whatsapp`, `sms`, `phone`, `email`,
+  `address`, `postal_code`, `map`, `hours`, `website`, plus Iranian messengers
+  (`eitaa`, `bale`, `rubika`, `aparat`) and `custom`. An address keeps its
+  coordinates and postal code in `data`.
+- The bundle is cached for a week on the server and purged the moment the owner
+  edits, so do not add your own long-lived cache or copy values into the repo.
+- The owner enters the channels in Joorchin after import (the plugin starts
+  empty). Record that step in `JOORCHIN_INTEGRATION.md`, and show an empty state
+  or nothing while no channel exists. Do not invent starter values.
+- Do not model contact details in `joorchin/models.json`; that would fork the
+  single source this plugin exists to provide.
+
 ## Models
 
 Declare the models your app actually uses in `joorchin/models.json`. The starter

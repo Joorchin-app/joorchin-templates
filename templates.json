@@ -235,6 +235,11 @@
     "joorchinAppId": null
   },
   {
+    "path": "ecommerce-store",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
     "path": "electronics-store",
     "framework": "react-vite",
     "joorchinAppId": null

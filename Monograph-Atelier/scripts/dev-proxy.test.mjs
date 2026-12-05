@@ -39,7 +39,10 @@ test("vite.dev.config.js forwards /api/v1 to VITE_JOORCHIN_SERVER_URL", async ()
   try {
     const { default: devConfig } = await import("../vite.dev.config.js");
     const config = await devConfig({ command: "serve", mode: "development" });
-    assert.equal(config.server.proxy["/api/v1"], `http://127.0.0.1:${port}`);
+    assert.deepEqual(config.server.proxy["/api/v1"], {
+      target: `http://127.0.0.1:${port}`,
+      changeOrigin: true,
+    });
     assert.equal(config.server.host, true);
     // The proxy actually forwards the same-origin path to the upstream.
     const response = await fetch(`http://127.0.0.1:${port}/api/v1/apps/x/entities/artwork`);
@@ -60,7 +63,10 @@ test("a trailing /api/v1 or slash in the configured origin never doubles the pat
   try {
     const { default: devConfig } = await import("../vite.dev.config.js");
     const config = await devConfig({ command: "serve", mode: "development" });
-    assert.equal(config.server.proxy["/api/v1"], "https://api.joorchin.ai");
+    assert.deepEqual(config.server.proxy["/api/v1"], {
+      target: "https://api.joorchin.ai",
+      changeOrigin: true,
+    });
   } finally {
     if (previous === undefined) delete process.env.VITE_JOORCHIN_SERVER_URL;
     else process.env.VITE_JOORCHIN_SERVER_URL = previous;

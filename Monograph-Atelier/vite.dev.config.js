@@ -45,7 +45,10 @@ export default async function devConfig(env) {
 
   const origin = apiOrigin();
   if (origin && !config.server.proxy?.['/api/v1']) {
-    config.server.proxy = { ...config.server.proxy, '/api/v1': origin };
+    config.server.proxy = {
+      ...config.server.proxy,
+      '/api/v1': { target: origin, changeOrigin: true },
+    };
   }
 
   return config;

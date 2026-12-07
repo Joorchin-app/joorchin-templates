@@ -7,14 +7,14 @@
 import { useLang } from "@/lib/danjeh-i18n";
 import { img, text } from "@/site/shared";
 import { useTeam } from "@/site/content";
-import { SampleBadge, SectionHead, usePageMeta } from "@/components/danjeh/kit";
+import { SectionHead, usePageMeta } from "@/components/danjeh/kit";
 import { FinalCta, Timeline } from "@/components/danjeh/sections";
 
 export default function About() {
   const { locale, t, tArray } = useLang();
   usePageMeta(t("seo.about"), t("seo.aboutDesc"), img("studio"));
   const { items: team } = useTeam();
-  const anySample = team.some((m) => m.isSample);
+
 
   return (
     <>
@@ -90,13 +90,13 @@ export default function About() {
 
       <section className="dj-section dj-section-cream">
         <div className="dj-container">
-          <SectionHead eyebrow={t("about.teamEyebrow")} title={t("about.teamTitle")} lead={anySample ? t("about.teamLead") : undefined} />
+          <SectionHead eyebrow={t("about.teamEyebrow")} title={t("about.teamTitle")} />
           <div className="dj-team">
             {team.map((m, i) => (
               <figure key={i} className="dj-member" data-reveal>
                 <div className="dj-member-photo">
                   <img src={img(m.image, { width: 600 })} alt={text(m.name, locale)} loading="lazy" />
-                  <SampleBadge show={m.isSample} className="dj-project-badge" />
+
                 </div>
                 <figcaption>
                   <strong>{text(m.name, locale)}</strong>

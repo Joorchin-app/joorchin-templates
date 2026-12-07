@@ -238,7 +238,7 @@ function Footer() {
       </div>
       <div className="dj-container dj-footer-bottom">
         <p>{t("footer.rights", { year: new Date().toLocaleDateString(locale === "fa" ? "fa-IR-u-ca-persian" : "en-US", { year: "numeric" }) })}</p>
-        <p>{t("common.sampleNote")}</p>
+
       </div>
     </footer>
   );
@@ -250,6 +250,14 @@ function Shell() {
   const imagesVersion = useSiteImagesVersion();
   useRevealObserver();
   useParallax();
+  if (pathname.startsWith("/dashboard")) {
+    return (
+      <div className="min-h-screen bg-[#F3EDE3]">
+        <ScrollToTop />
+        <Outlet />
+      </div>
+    );
+  }
   return (
     <ConsultProvider render={(props) => <ConsultModal {...props} />}>
       <div className="dj-site">

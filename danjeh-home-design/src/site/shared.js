@@ -29,9 +29,15 @@ export function filterLabel(entry, lang) {
  */
 export function matchesFilter(item, entry, primaryKey = "category") {
   if (!entry || entry.slug === "all") return true;
-  const wanted = [text(entry.label ?? entry, "fa"), text(entry.label ?? entry, "en")].filter(Boolean);
+  const wanted = [entry.slug, text(entry.label ?? entry, "fa"), text(entry.label ?? entry, "en")]
+    .filter(Boolean)
+    .map((s) => String(s).trim().toLowerCase());
   const labels = [item?.[primaryKey], ...(Array.isArray(item?.tags) ? item.tags : [])];
-  return labels.some((l) => wanted.includes(text(l, "fa")) || wanted.includes(text(l, "en")));
+  return labels.some((l) => {
+    const fa = text(l, "fa").trim().toLowerCase();
+    const en = text(l, "en").trim().toLowerCase();
+    return (fa && wanted.includes(fa)) || (en && wanted.includes(en));
+  });
 }
 
 const isDirectUrl = (value) =>

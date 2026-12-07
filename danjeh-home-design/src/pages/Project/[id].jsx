@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { img, numText, text } from "@/site/shared";
 import { useProjects } from "@/site/content";
-import { BeforeAfter, Gallery, SampleBadge, SectionHead, useConsult, usePageMeta } from "@/components/danjeh/kit";
+import { BeforeAfter, Gallery, SectionHead, useConsult, usePageMeta } from "@/components/danjeh/kit";
 
 const list = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
 
@@ -62,7 +62,7 @@ export default function ProjectDetail() {
           <div className="dj-story-tags">
             <span>{text(project.category, locale)}</span>
             {list(project.tags).map((tag, i) => <span key={i}>{text(tag, locale)}</span>)}
-            <SampleBadge show={project.isSample} />
+
           </div>
           <h1 className="dj-story-title">{title}</h1>
           <p className="dj-story-meta">{[text(project.location, locale), text(project.status, locale)].filter(Boolean).join(" · ")}</p>
@@ -171,7 +171,7 @@ export default function ProjectDetail() {
         <div className="dj-container">
           <SectionHead eyebrow="06" title={t("project.final")} lead={t("project.finalLead")} />
           <Gallery images={gallery} alt={title} className="dj-gallery dj-gallery-final" />
-          {project.isSample ? <p className="dj-note">{t("common.sampleNote")}</p> : null}
+
         </div>
       </section>
 

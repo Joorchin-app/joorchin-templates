@@ -42,7 +42,7 @@ export const APP_ID = import.meta.env.VITE_APP_ID || "";
 export const isHosted = Boolean(APP_ID);
 
 /** Per-app token key — never the SDK's shared default. */
-const TOKEN_STORAGE_KEY = `danjeh_access_token:${APP_ID || "local"}`;
+export const TOKEN_STORAGE_KEY = `danjeh_access_token:${APP_ID || "local"}`;
 
 /**
  * Same-origin API origin. Resolved lazily so importing this module never
@@ -67,6 +67,7 @@ let clientPromise = null;
  * @returns {Promise<import("@joorchin/client-sdk").JoorchinClient>}
  * @throws {Error} when the site has no Joorchin app identity (local preview).
  */
+export function resetClient() { clientPromise = null; }
 export async function getClient() {
   if (!isHosted) {
     throw new Error(
@@ -75,7 +76,8 @@ export async function getClient() {
   }
   if (!clientPromise) {
     clientPromise = import("@joorchin/client-sdk").then(async ({ createClient }) => {
-      const token = getPreviewToken() || currentToken();
+      const stored = typeof localStorage !== "undefined" ? localStorage.getItem(TOKEN_STORAGE_KEY) || undefined : undefined;
+      const token = getPreviewToken() || currentToken() || stored;
       return createClient({
         appId: APP_ID,
         serverUrl: serverUrl(),
@@ -102,7 +104,7 @@ export async function getClient() {
  * @param {{ limit?: number, sort?: string }} [options]
  * @returns {Promise<any[]>}
  */
-export async function listPublished(model, { limit = 100, sort = "sortOrder,-updated_at" } = {}) {
+export async function listPublished(model, { limit = 100, sort = "-updated_at" } = {}) {
   const client = await getClient();
   return client.entities[model].filter({ published: true }, sort, limit, 0);
 }

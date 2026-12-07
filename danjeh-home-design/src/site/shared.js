@@ -2,10 +2,8 @@
  * Danjeh Home shared site helpers: bilingual text resolution, safe image
  * resolution, filtering and contact-link builders used across the pages.
  */
-import { useEffect, useSyncExternalStore } from "react";
-import { image } from "@/lib/images";
-import { getAuthHeaders } from "@/api/auth";
-import { getClient, isHosted } from "@/lib/joorchin-sdk";
+import { useQuery } from "@tanstack/react-query";
+import { APP_ID, getClient, isHosted } from "@/lib/joorchin-sdk";
 import { fmtNum } from "@/lib/danjeh-format";
 
 /** Resolve a bilingual field ({en, fa}) or a plain string. */
@@ -60,122 +58,49 @@ function uploadedUrl(value) {
 
 let imageOverrides = {};
 let overridesVersion = 0;
-let overridesStarted = false;
-const overrideListeners = new Set();
 
 /**
- * Every bundled image the site shows, keyed like the `site_image.key` enum.
- * When the signed-in owner opens the site, any key without a dashboard row gets
- * one (holding the current image) so all site images appear in the dashboard
- * and can be replaced there. Anonymous visitors never write, so this is a
- * silent no-op for them.
+ * Fetch published `site_image` rows via `@joorchin/client-sdk` and return a
+ * version number that increments whenever rows arrive so pages re-render.
  */
-const SEED_KEYS = [
-  "hero", "intro-main", "intro-small", "studio",
-  "curtain-hero", "curtain-sheer", "curtain-blackout",
-  "fabric-satin", "fabric-linen", "fabric-silk", "fabric-velvet",
-  "project-villa", "project-living", "project-kitchen", "project-bedroom", "project-cafe", "project-house",
-  "service-architecture", "service-interior", "service-renovation", "service-curtain",
-  "team-1", "team-2", "team-3", "team-4",
-  "drawing-plan", "sketch-concept", "render-3d", "construction", "moodboard", "before-room",
-];
-
-async function seedOwnerImageRows() {
-  if (!isHosted || typeof sessionStorage === "undefined") return;
-  if (!Object.keys(getAuthHeaders()).length) return; // anonymous visitor
-  const flag = `danjeh.siteImagesSeeded:${import.meta.env.VITE_APP_ID}`;
-  if (sessionStorage.getItem(flag)) return;
-  sessionStorage.setItem(flag, "1");
-  try {
-    const client = await getClient();
-    // Owner session: the unfiltered list also returns unpublished rows, so a
-    // row the owner switched off is not recreated.
-    const existing = await client.entities.site_image.list(undefined, 200);
-    const have = new Set((Array.isArray(existing) ? existing : []).map((row) => row?.key));
-    for (const key of SEED_KEYS) {
-      if (have.has(key)) continue;
-      let url = "";
-      try {
-        url = image(key);
-      } catch {
-        continue;
-      }
-      await client.entities.site_image.create({ key, image: url, published: true });
-    }
-  } catch {
-    /* not an owner session (or offline) — nothing to seed */
-  }
-}
-
-function loadImageOverrides() {
-  if (overridesStarted || !isHosted) return;
-  overridesStarted = true;
-  seedOwnerImageRows();
-  getClient()
-    .then((client) => client.entities.site_image.filter({ published: true }, undefined, 200))
-    .then((rows) => {
+export function useSiteImagesVersion() {
+  const { data } = useQuery({
+    queryKey: ["joorchin", "sdk", APP_ID, "entities", "site_image", "published"],
+    queryFn: async () => {
+      const client = await getClient();
+      const rows = await client.entities.site_image.filter({ published: true }, undefined, 200);
       const next = {};
       for (const row of Array.isArray(rows) ? rows : []) {
         if (row?.key && row?.image && row.published !== false) next[row.key] = String(row.image);
       }
-      if (!Object.keys(next).length) return;
       imageOverrides = next;
       overridesVersion += 1;
-      overrideListeners.forEach((notify) => notify());
-    })
-    .catch(() => {
-      /* keep the bundled images when the list cannot be read */
-    });
-}
-
-const subscribeOverrides = (notify) => {
-  overrideListeners.add(notify);
-  return () => overrideListeners.delete(notify);
-};
-
-/**
- * Subscribe a component to dashboard image replacements. Returns a version
- * number that changes when replacements arrive; use it in a React key so the
- * page re-renders with the new images.
- */
-export function useSiteImagesVersion() {
-  useEffect(() => {
-    loadImageOverrides();
-  }, []);
-  return useSyncExternalStore(subscribeOverrides, () => overridesVersion, () => 0);
+      return overridesVersion;
+    },
+    enabled: isHosted,
+    staleTime: 30_000,
+  });
+  return data ?? overridesVersion;
 }
 
 /**
- * Resolve an image value to a URL: absolute URLs (entered or uploaded by
- * administrators) are used as-is; declared asset keys first look for a
- * dashboard replacement (`site_image`), then go through image(). A missing or
- * not-yet-imported key falls back to the neutral placeholder instead of
- * breaking the page.
+ * Resolve an image value to a URL from `site_image` or direct/asset URLs.
+ * Never falls back to bundled sample images; returns the neutral placeholder
+ * while loading or when absent.
  */
-export function img(key, options) {
+export function img(key) {
   if (!key) return placeholder();
   const value = String(key);
-  // A dashboard replacement (site_image) wins over the bundled image of the same key.
   const replacement = imageOverrides[value];
   if (replacement) {
     if (isDirectUrl(replacement) || UUID_ASSET.test(replacement) || /^assets\//.test(replacement)) {
       return uploadedUrl(replacement);
     }
-    // The row holds a declared asset key rather than an uploaded file.
-    if (replacement !== value) {
-      try {
-        return image(replacement, options);
-      } catch {
-        /* fall through to the bundled image */
-      }
-    }
   }
-  if (isDirectUrl(value) || UUID_ASSET.test(value)) return uploadedUrl(value);
-  try {
-    return image(value, options);
-  } catch {
-    return placeholder();
+  if (isDirectUrl(value) || UUID_ASSET.test(value) || /^assets\//.test(value)) {
+    return uploadedUrl(value);
   }
+  return placeholder();
 }
 
 function placeholder() {
@@ -188,7 +113,7 @@ export function matchesQuery(item, query, lang) {
   if (!q) return true;
   return [item.title, item.location, item.category, item.fabric, item.name, item.collection]
     .map((f) => text(f, lang))
-    .some((v) => v.toLowerCase().includes(q));
+    .some((s) => s.toLowerCase().includes(q));
 }
 
 /** Convert a locale-digit string (e.g. "۴۲۰") back to a number. */

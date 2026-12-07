@@ -4,8 +4,8 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import { image } from "@/lib/images";
-import { listEntities, createEntity } from "@/api/joorchin";
 import { getAuthHeaders } from "@/api/auth";
+import { getClient, isHosted } from "@/lib/joorchin-sdk";
 import { fmtNum } from "@/lib/danjeh-format";
 
 /** Resolve a bilingual field ({en, fa}) or a plain string. */
@@ -81,14 +81,16 @@ const SEED_KEYS = [
 ];
 
 async function seedOwnerImageRows() {
-  const appId = import.meta.env.VITE_APP_ID;
-  if (!appId || typeof sessionStorage === "undefined") return;
+  if (!isHosted || typeof sessionStorage === "undefined") return;
   if (!Object.keys(getAuthHeaders()).length) return; // anonymous visitor
-  const flag = `danjeh.siteImagesSeeded:${appId}`;
+  const flag = `danjeh.siteImagesSeeded:${import.meta.env.VITE_APP_ID}`;
   if (sessionStorage.getItem(flag)) return;
   sessionStorage.setItem(flag, "1");
   try {
-    const existing = await listEntities("site_image", { limit: 200 });
+    const client = await getClient();
+    // Owner session: the unfiltered list also returns unpublished rows, so a
+    // row the owner switched off is not recreated.
+    const existing = await client.entities.site_image.list(undefined, 200);
     const have = new Set((Array.isArray(existing) ? existing : []).map((row) => row?.key));
     for (const key of SEED_KEYS) {
       if (have.has(key)) continue;
@@ -98,7 +100,7 @@ async function seedOwnerImageRows() {
       } catch {
         continue;
       }
-      await createEntity("site_image", { key, image: url, published: true });
+      await client.entities.site_image.create({ key, image: url, published: true });
     }
   } catch {
     /* not an owner session (or offline) — nothing to seed */
@@ -106,10 +108,11 @@ async function seedOwnerImageRows() {
 }
 
 function loadImageOverrides() {
-  if (overridesStarted || !import.meta.env.VITE_APP_ID) return;
+  if (overridesStarted || !isHosted) return;
   overridesStarted = true;
   seedOwnerImageRows();
-  listEntities("site_image", { filter: { published: true }, limit: 200 })
+  getClient()
+    .then((client) => client.entities.site_image.filter({ published: true }, undefined, 200))
     .then((rows) => {
       const next = {};
       for (const row of Array.isArray(rows) ? rows : []) {

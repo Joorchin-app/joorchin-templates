@@ -10,9 +10,14 @@
  * src/site/data.js, so the site is never empty. Contact channels are the
  * exception: they come from the `contact-info` plugin (see src/site/contact.js)
  * and start empty everywhere.
+ *
+ * Reads go through `@joorchin/client-sdk` via the seam in `@/lib/joorchin-sdk`:
+ * published rows are filtered and ordered by the backend (`q`, `sort=sortOrder`)
+ * instead of being fetched newest-first and re-sorted in the browser.
  */
 import { useMemo } from "react";
-import { useEntityList } from "@/api/hooks";
+import { useQuery } from "@tanstack/react-query";
+import { APP_ID, isHosted, listPublished } from "@/lib/joorchin-sdk";
 import { studioFromBundle, useContactBundle } from "@/site/contact";
 import {
   CURTAINS,
@@ -27,10 +32,6 @@ import {
 } from "@/site/data";
 
 const HOSTED = Boolean(import.meta.env.VITE_APP_ID);
-// sort uses the API's field/-field syntax and only accepts _id / created_at /
-// updated_at, so rows are fetched ordered by update time and re-ordered
-// client-side by their sortOrder property below.
-const LIST = { filter: { published: true }, sort: "-updated_at", limit: 100 };
 
 /** Normalise a DB row onto the shape the pages already render. */
 function toItem(row) {
@@ -41,15 +42,22 @@ function toItem(row) {
 /**
  * List published rows of `model`, falling back to `fallback` when the site is
  * not hosted, the request fails, or the studio has not published rows yet.
+ *
+ * The backend does the filtering and the ordering: only published rows come
+ * back and `sortOrder` is applied server-side, so pagination and display order
+ * agree (see docs/research/CLIENT_SDK_REFERENCE.md). Rows are not re-sorted
+ * here — the server contract owns that.
  */
 function useCollection(model, fallback) {
-  const query = useEntityList(model, LIST, { enabled: HOSTED });
+  const query = useQuery({
+    queryKey: ["joorchin", "sdk", APP_ID, "entities", model, "published"],
+    queryFn: () => listPublished(model),
+    enabled: isHosted,
+    staleTime: 30_000,
+  });
   const rows = Array.isArray(query.data) ? query.data : [];
-  if (!HOSTED || !rows.length) return { items: fallback, fromDb: false, isLoading: HOSTED && query.isLoading };
-  const items = rows
-    .map(toItem)
-    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
-  return { items, fromDb: true, isLoading: false };
+  if (!isHosted || !rows.length) return { items: fallback, fromDb: false, isLoading: isHosted && query.isLoading };
+  return { items: rows.map(toItem), fromDb: true, isLoading: false };
 }
 
 export const useProjects = () => useCollection("project", PROJECTS);

@@ -3,34 +3,16 @@
  *
  * Pages read editorial content through these hooks. When the template runs in
  * a Joorchin-hosted site (VITE_APP_ID present) the hooks list the published
- * rows of the editorial models declared in joorchin/models.json — so studio
- * administrators manage projects, curtains, team, Instagram links and contact
- * details from the Joorchin data panel. While a model has no published rows
- * (or outside Joorchin) the hooks return the built-in sample catalog from
- * src/site/data.js, so the site is never empty. Contact channels are the
- * exception: they come from the `contact-info` plugin (see src/site/contact.js)
- * and start empty everywhere.
+ * rows of the editorial models declared in joorchin/models.json via
+ * `@joorchin/client-sdk` (`@/lib/joorchin-sdk`). No bundled sample data is
+ * returned when the backend is unavailable or empty.
  */
 import { useMemo } from "react";
-import { useEntityList } from "@/api/hooks";
+import { useQuery } from "@tanstack/react-query";
+import { APP_ID, isHosted, listPublished } from "@/lib/joorchin-sdk";
 import { studioFromBundle, useContactBundle } from "@/site/contact";
-import {
-  CURTAINS,
-  CURTAIN_FILTERS,
-  FABRICS,
-  INSTAGRAM_POSTS,
-  PROJECTS,
-  PROJECT_FILTERS,
-  SERVICES,
-  TEAM,
-  TIMELINE,
-} from "@/site/data";
 
-const HOSTED = Boolean(import.meta.env.VITE_APP_ID);
-// sort uses the API's field/-field syntax and only accepts _id / created_at /
-// updated_at, so rows are fetched ordered by update time and re-ordered
-// client-side by their sortOrder property below.
-const LIST = { filter: { published: true }, sort: "-updated_at", limit: 100 };
+const ALL_FILTER = { slug: "all", label: { fa: "همه", en: "All" } };
 
 /** Normalise a DB row onto the shape the pages already render. */
 function toItem(row) {
@@ -39,35 +21,39 @@ function toItem(row) {
 }
 
 /**
- * List published rows of `model`, falling back to `fallback` when the site is
- * not hosted, the request fails, or the studio has not published rows yet.
+ * List published rows of `model` from the Joorchin backend.
+ * Returns an empty list when not hosted, loading, failing, or empty in DB.
  */
-function useCollection(model, fallback) {
-  const query = useEntityList(model, LIST, { enabled: HOSTED });
+function useCollection(model) {
+  const query = useQuery({
+    queryKey: ["joorchin", "sdk", APP_ID, "entities", model, "published"],
+    queryFn: () => listPublished(model),
+    enabled: isHosted,
+    staleTime: 30_000,
+  });
   const rows = Array.isArray(query.data) ? query.data : [];
-  if (!HOSTED || !rows.length) return { items: fallback, fromDb: false, isLoading: HOSTED && query.isLoading };
-  const items = rows
-    .map(toItem)
-    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
-  return { items, fromDb: true, isLoading: false };
+  if (!isHosted || !rows.length) {
+    return { items: [], fromDb: false, isLoading: isHosted && query.isLoading };
+  }
+  return { items: rows.map(toItem), fromDb: true, isLoading: false };
 }
 
-export const useProjects = () => useCollection("project", PROJECTS);
-export const useCurtains = () => useCollection("curtain", CURTAINS);
-export const useServices = () => useCollection("service", SERVICES);
-export const useTeam = () => useCollection("team_member", TEAM);
-export const useTimeline = () => useCollection("timeline_step", TIMELINE);
-export const useInstagramPosts = () => useCollection("instagram_post", INSTAGRAM_POSTS);
-export const useFabrics = () => useCollection("fabric", FABRICS);
+export const useProjects = () => useCollection("project");
+export const useCurtains = () => useCollection("curtain");
+export const useServices = () => useCollection("service");
+export const useTeam = () => useCollection("team_member");
+export const useTimeline = () => useCollection("timeline_step");
+export const useInstagramPosts = () => useCollection("instagram_post");
+export const useFabrics = () => useCollection("fabric");
 
-/** Filters always start with the "all" entry, then DB/sample categories. */
-function useFilters(model, fallback) {
-  const { items, fromDb } = useCollection(model, fallback);
-  if (!fromDb) return fallback;
-  return [fallback[0], ...items.filter((x) => x.label).map((x) => ({ slug: x.id, label: x.label }))];
+/** Filters always start with the "all" entry, followed by DB categories. */
+function useFilters(model) {
+  const { items, fromDb } = useCollection(model);
+  if (!fromDb) return [ALL_FILTER];
+  return [ALL_FILTER, ...items.filter((x) => x.label).map((x) => ({ slug: x.id, label: x.label }))];
 }
-export const useProjectFilters = () => useFilters("project_category", PROJECT_FILTERS);
-export const useCurtainFilters = () => useFilters("curtain_collection", CURTAIN_FILTERS);
+export const useProjectFilters = () => useFilters("project_category");
+export const useCurtainFilters = () => useFilters("curtain_collection");
 
 /** Studio contact channels, mapped from the `contact-info` plugin bundle. */
 export function useStudio() {

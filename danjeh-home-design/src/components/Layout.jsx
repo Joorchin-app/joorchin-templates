@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Instagram, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { DanjehI18nProvider, useLang } from "@/lib/danjeh-i18n";
-import { text } from "@/site/shared";
+import { text, useSiteImagesVersion } from "@/site/shared";
 import { useStudio } from "@/site/content";
 import config from "@/site/config.json";
 import ConsultModal from "@/components/danjeh/ConsultModal";
@@ -247,6 +247,7 @@ function Footer() {
 function Shell() {
   const { t } = useLang();
   const { pathname } = useLocation();
+  const imagesVersion = useSiteImagesVersion();
   useRevealObserver();
   useParallax();
   return (
@@ -256,7 +257,7 @@ function Shell() {
         <ScrollToTop />
         <Header />
         <main id="main" className="dj-main">
-          <div key={pathname} className="dj-page">
+          <div key={`${pathname}:${imagesVersion}`} className="dj-page">
             <Outlet />
           </div>
         </main>

@@ -76,6 +76,14 @@ start with no channels (see `docs/PLATFORM_CHANGES.md`).
 - In a hosted site, published rows replace the sample catalog in `src/site/data.js`, one model at a time.
 - A model with no published rows keeps showing its labelled samples.
 
+## Replacing images from the dashboard
+
+Every image on the site can be changed without code:
+
+- **Per record:** the image fields of `project`, `curtain`, `service`, `team_member`, `timeline_step`, `instagram_post`, `curtain_collection` and `fabric` (and the gallery / drawings / moodboard / renders / before / after lists) use the dashboard image uploader (`format: "image"`). An uploaded file's URL is used as-is.
+- **Fixed page images** (home hero, studio photo, curtain hero, fabric textures, built-in sample projects and so on): add a row to **`site_image`** («تصاویر سایت»), choose the placement in `key`, and upload the new photo in `image`. It replaces that image everywhere on the site. Turning `published` off restores the original.
+- **Listing every image in the dashboard:** the first time the signed-in owner opens the site, one `site_image` row is created for each bundled image that has none yet (holding the current photo), so all 31 images appear in «تصاویر سایت» and can be replaced by uploading a new file. Visitors never trigger this.
+
 ## Before going live
 
 - Replace the sample records.

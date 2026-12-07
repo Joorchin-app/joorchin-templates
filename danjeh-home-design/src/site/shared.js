@@ -2,7 +2,10 @@
  * Danjeh Home shared site helpers: bilingual text resolution, safe image
  * resolution, filtering and contact-link builders used across the pages.
  */
+import { useEffect, useSyncExternalStore } from "react";
 import { image } from "@/lib/images";
+import { listEntities, createEntity } from "@/api/joorchin";
+import { getAuthHeaders } from "@/api/auth";
 import { fmtNum } from "@/lib/danjeh-format";
 
 /** Resolve a bilingual field ({en, fa}) or a plain string. */
@@ -33,16 +36,138 @@ export function matchesFilter(item, entry, primaryKey = "category") {
   return labels.some((l) => wanted.includes(text(l, "fa")) || wanted.includes(text(l, "en")));
 }
 
+const isDirectUrl = (value) =>
+  /^(https?:)?\/\//.test(value) || value.startsWith("data:") || value.startsWith("/");
+
+const UUID_ASSET = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}(\.[a-z0-9]+)?$/i;
+
 /**
- * Resolve an image value to a URL: declared asset keys go through image();
- * absolute URLs (entered by administrators) are used as-is. A missing or
+ * Images uploaded from the dashboard are stored as an asset permalink
+ * ("/assets/<id>", "assets/<id>" or a bare "<id>"); those need the app-scoped
+ * API prefix to load. Full URLs and already-prefixed paths pass through.
+ */
+function uploadedUrl(value) {
+  const appId = import.meta.env.VITE_APP_ID || "";
+  if (!appId) return value;
+  const prefix = `/api/v1/apps/${encodeURIComponent(appId)}`;
+  if (UUID_ASSET.test(value)) return `${prefix}/assets/${value}`;
+  if (value.startsWith("/assets/")) return `${prefix}${value}`;
+  if (value.startsWith("assets/")) return `${prefix}/${value}`;
+  return value;
+}
+
+/* ---- Dashboard-managed image replacements (`site_image` model) ---------- */
+
+let imageOverrides = {};
+let overridesVersion = 0;
+let overridesStarted = false;
+const overrideListeners = new Set();
+
+/**
+ * Every bundled image the site shows, keyed like the `site_image.key` enum.
+ * When the signed-in owner opens the site, any key without a dashboard row gets
+ * one (holding the current image) so all site images appear in the dashboard
+ * and can be replaced there. Anonymous visitors never write, so this is a
+ * silent no-op for them.
+ */
+const SEED_KEYS = [
+  "hero", "intro-main", "intro-small", "studio",
+  "curtain-hero", "curtain-sheer", "curtain-blackout",
+  "fabric-satin", "fabric-linen", "fabric-silk", "fabric-velvet",
+  "project-villa", "project-living", "project-kitchen", "project-bedroom", "project-cafe", "project-house",
+  "service-architecture", "service-interior", "service-renovation", "service-curtain",
+  "team-1", "team-2", "team-3", "team-4",
+  "drawing-plan", "sketch-concept", "render-3d", "construction", "moodboard", "before-room",
+];
+
+async function seedOwnerImageRows() {
+  const appId = import.meta.env.VITE_APP_ID;
+  if (!appId || typeof sessionStorage === "undefined") return;
+  if (!Object.keys(getAuthHeaders()).length) return; // anonymous visitor
+  const flag = `danjeh.siteImagesSeeded:${appId}`;
+  if (sessionStorage.getItem(flag)) return;
+  sessionStorage.setItem(flag, "1");
+  try {
+    const existing = await listEntities("site_image", { limit: 200 });
+    const have = new Set((Array.isArray(existing) ? existing : []).map((row) => row?.key));
+    for (const key of SEED_KEYS) {
+      if (have.has(key)) continue;
+      let url = "";
+      try {
+        url = image(key);
+      } catch {
+        continue;
+      }
+      await createEntity("site_image", { key, image: url, published: true });
+    }
+  } catch {
+    /* not an owner session (or offline) — nothing to seed */
+  }
+}
+
+function loadImageOverrides() {
+  if (overridesStarted || !import.meta.env.VITE_APP_ID) return;
+  overridesStarted = true;
+  seedOwnerImageRows();
+  listEntities("site_image", { filter: { published: true }, limit: 200 })
+    .then((rows) => {
+      const next = {};
+      for (const row of Array.isArray(rows) ? rows : []) {
+        if (row?.key && row?.image && row.published !== false) next[row.key] = String(row.image);
+      }
+      if (!Object.keys(next).length) return;
+      imageOverrides = next;
+      overridesVersion += 1;
+      overrideListeners.forEach((notify) => notify());
+    })
+    .catch(() => {
+      /* keep the bundled images when the list cannot be read */
+    });
+}
+
+const subscribeOverrides = (notify) => {
+  overrideListeners.add(notify);
+  return () => overrideListeners.delete(notify);
+};
+
+/**
+ * Subscribe a component to dashboard image replacements. Returns a version
+ * number that changes when replacements arrive; use it in a React key so the
+ * page re-renders with the new images.
+ */
+export function useSiteImagesVersion() {
+  useEffect(() => {
+    loadImageOverrides();
+  }, []);
+  return useSyncExternalStore(subscribeOverrides, () => overridesVersion, () => 0);
+}
+
+/**
+ * Resolve an image value to a URL: absolute URLs (entered or uploaded by
+ * administrators) are used as-is; declared asset keys first look for a
+ * dashboard replacement (`site_image`), then go through image(). A missing or
  * not-yet-imported key falls back to the neutral placeholder instead of
  * breaking the page.
  */
 export function img(key, options) {
   if (!key) return placeholder();
   const value = String(key);
-  if (/^(https?:)?\/\//.test(value) || value.startsWith("data:")) return value;
+  // A dashboard replacement (site_image) wins over the bundled image of the same key.
+  const replacement = imageOverrides[value];
+  if (replacement) {
+    if (isDirectUrl(replacement) || UUID_ASSET.test(replacement) || /^assets\//.test(replacement)) {
+      return uploadedUrl(replacement);
+    }
+    // The row holds a declared asset key rather than an uploaded file.
+    if (replacement !== value) {
+      try {
+        return image(replacement, options);
+      } catch {
+        /* fall through to the bundled image */
+      }
+    }
+  }
+  if (isDirectUrl(value) || UUID_ASSET.test(value)) return uploadedUrl(value);
   try {
     return image(value, options);
   } catch {

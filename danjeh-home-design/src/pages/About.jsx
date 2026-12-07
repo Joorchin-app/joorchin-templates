@@ -8,7 +8,7 @@ import { useLang } from "@/lib/danjeh-i18n";
 import { img, text } from "@/site/shared";
 import { useTeam } from "@/site/content";
 import { SectionHead, usePageMeta } from "@/components/danjeh/kit";
-import { FinalCta, Timeline } from "@/components/danjeh/sections";
+import { FinalCta } from "@/components/danjeh/sections";
 
 export default function About() {
   const { locale, t, tArray } = useLang();
@@ -71,7 +71,7 @@ export default function About() {
         </div>
       </section>
 
-      <Timeline />
+
 
       <section className="dj-section">
         <div className="dj-container">

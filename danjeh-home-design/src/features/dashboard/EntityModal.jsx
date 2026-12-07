@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import { GalleryImageField, SingleImageField } from "@/features/dashboard/ImageField";
-import { slugify } from "@/features/dashboard/schema";
+import { SITE_IMAGE_SLOTS } from "@/features/dashboard/schema";
 
 function initForm(meta, item) {
   const initial = {};
@@ -25,7 +25,7 @@ function initForm(meta, item) {
   return initial;
 }
 
-function buildPayload(meta, form) {
+function buildPayload(meta, form, item) {
   const payload = {};
   for (const f of meta.fields) {
     const val = form[f.key];
@@ -36,9 +36,7 @@ function buildPayload(meta, form) {
         payload[f.key] = { fa: fa || en, en: en || fa };
       }
     } else if (f.type === "slug") {
-      const source = meta.slugSource ? form[meta.slugSource] : null;
-      const fallback = source?.en || source?.fa || "";
-      payload[f.key] = String(val || "").trim() || slugify(fallback);
+      payload[f.key] = String(item?.slug || val || "").trim() || String(Math.floor(10000000 + Math.random() * 90000000));
     } else if (f.type === "number") {
       if (val !== "" && Number.isFinite(Number(val))) payload[f.key] = Number(val);
     } else if (f.type === "boolean") {
@@ -53,12 +51,43 @@ function buildPayload(meta, form) {
   return payload;
 }
 
+function ToggleSwitch({ checked, onChange, label }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className="flex min-h-[46px] w-full cursor-pointer items-center justify-between rounded-xl border border-[#E5DDD0] bg-white px-4 py-2.5 text-start transition-colors duration-150 ease-out hover:border-[#C8B9A6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]/25"
+    >
+      <span className="text-sm font-medium text-[#1D1815]">{label}</span>
+      <span
+        dir="ltr"
+        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-200 ease-out ${
+          checked ? "bg-emerald-600" : "bg-stone-300"
+        }`}
+      >
+        <span
+          className={`inline-block h-5 w-5 rounded-full bg-white shadow-xs transition-transform duration-200 ease-out ${
+            checked ? "translate-x-5" : "translate-x-0"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
 export default function EntityModal({ open, meta, item, locale, onClose, onSave }) {
   const isFa = locale === "fa";
   const [form, setForm] = useState(() => initForm(meta, item));
   const [saving, setSaving] = useState(false);
+  const [busyCount, setBusyCount] = useState(0);
   const [error, setError] = useState("");
   const [entered, setEntered] = useState(false);
+
+  const handleBusyChange = (busy) => {
+    setBusyCount((c) => Math.max(0, c + (busy ? 1 : -1)));
+  };
 
   useEffect(() => {
     if (!open) return undefined;
@@ -73,15 +102,6 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
     };
   }, [open, onClose]);
 
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
-
   if (!open) return null;
 
   const setField = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
@@ -91,7 +111,7 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
     setError("");
     setSaving(true);
     try {
-      const payload = buildPayload(meta, form);
+      const payload = buildPayload(meta, form, item);
       await onSave(payload);
       onClose();
     } catch (err) {
@@ -101,16 +121,21 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
     }
   };
 
-  const title = item?._id
-    ? (isFa ? `ویرایش ${meta.singular.fa}` : `Edit ${meta.singular.en}`)
-    : (isFa ? `افزودن ${meta.singular.fa} جدید` : `New ${meta.singular.en}`);
+  const presetSlot = item?.key ? SITE_IMAGE_SLOTS.find((s) => s.key === item.key) : null;
+  const title = presetSlot
+    ? (isFa ? presetSlot.fa : presetSlot.en)
+    : item?._id
+      ? (isFa ? `ویرایش ${meta.singular.fa}` : `Edit ${meta.singular.en}`)
+      : (isFa ? `افزودن ${meta.singular.fa} جدید` : `New ${meta.singular.en}`);
+
+  const subtitle = presetSlot ? (isFa ? presetSlot.where.fa : presetSlot.where.en) : null;
 
   const inputCls =
-    "w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm text-stone-900 transition-colors duration-150 ease-out focus:border-stone-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/15";
+    "w-full rounded-xl border border-[#DFD6C9] bg-white px-3 py-2 text-sm text-[#1D1815] transition-colors duration-150 ease-out focus:border-[#8C5A3C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]/20";
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-stone-950/40 p-4 transition-opacity duration-200 ease-out ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-stone-950/45 p-4 transition-opacity duration-200 ease-out ${
         entered ? "opacity-100" : "opacity-0"
       }`}
       onClick={onClose}
@@ -118,52 +143,51 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
       <div
         role="dialog"
         aria-modal="true"
-        className={`flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-[#F7F6F3] shadow-lg transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`flex max-h-[90vh] w-full ${presetSlot ? "max-w-lg" : "max-w-2xl"} flex-col overflow-hidden rounded-2xl border border-[#E2D8C8] bg-[#F7F4EE] shadow-lg transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           entered ? "scale-100 opacity-100" : "scale-[0.97] opacity-0"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-stone-200/80 bg-white px-6 py-4">
-          <h2 className="text-base font-medium text-stone-900">{title}</h2>
+        <div className="flex items-start justify-between gap-3 border-b border-[#E5DDD0] bg-white px-6 py-4">
+          <div>
+            <h2 className="text-base font-medium text-[#1D1815]">{title}</h2>
+            {subtitle ? <p className="mt-0.5 text-xs text-[#6D6257]">{subtitle}</p> : null}
+          </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={isFa ? "بستن" : "Close"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-stone-500 transition-[transform,background-color,color] duration-150 ease-out hover:bg-stone-100 hover:text-stone-900 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/20"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#6D6257] transition-[transform,background-color,color] duration-150 ease-out hover:bg-[#F3EDE3] hover:text-[#1D1815] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]/25"
           >
             <X className="h-4 w-4" strokeWidth={1.75} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <form onSubmit={handleSubmit} className="flex-1 space-y-4 overflow-y-auto px-6 py-5">
           {meta.fields.map((f) => {
+            if (f.type === "slug") return null;
+            if (presetSlot && f.key === "key") return null;
             const label = isFa ? f.label.fa : f.label.en;
             if (f.type === "boolean") {
               return (
-                <label
+                <ToggleSwitch
                   key={f.key}
-                  className="flex min-h-[44px] cursor-pointer items-center justify-between rounded-xl border border-stone-200/80 bg-white px-4 py-2.5 transition-colors duration-150 ease-out hover:border-stone-300"
-                >
-                  <span className="text-sm font-medium text-stone-800">{label}</span>
-                  <input
-                    type="checkbox"
-                    checked={Boolean(form[f.key])}
-                    onChange={(e) => setField(f.key, e.target.checked)}
-                    className="h-4 w-4 accent-stone-900"
-                  />
-                </label>
+                  label={label}
+                  checked={Boolean(form[f.key])}
+                  onChange={(next) => setField(f.key, next)}
+                />
               );
             }
             if (f.type === "bilingual" || f.type === "bilingualArea") {
               const Tag = f.type === "bilingualArea" ? "textarea" : "input";
               return (
                 <div key={f.key} className="space-y-1.5">
-                  <span className="block text-sm font-medium text-stone-800">
+                  <span className="block text-sm font-medium text-[#1D1815]">
                     {label} {f.required ? <span className="text-red-500">*</span> : null}
                   </span>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     <div className="space-y-1">
-                      <span className="text-xs text-stone-500">فارسی</span>
+                      <span className="text-xs text-[#6D6257]">فارسی</span>
                       <Tag
                         dir="rtl"
                         rows={f.type === "bilingualArea" ? 3 : undefined}
@@ -174,7 +198,7 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
                       />
                     </div>
                     <div className="space-y-1">
-                      <span className="text-xs text-stone-500">English</span>
+                      <span className="text-xs text-[#6D6257]">English</span>
                       <Tag
                         dir="ltr"
                         rows={f.type === "bilingualArea" ? 3 : undefined}
@@ -190,25 +214,27 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
             if (f.type === "image") {
               return (
                 <div key={f.key} className="space-y-1.5">
-                  <span className="block text-sm font-medium text-stone-800">
-                    {label} {f.required ? <span className="text-red-500">*</span> : null}
-                  </span>
-                  <SingleImageField value={form[f.key]} onChange={(v) => setField(f.key, v)} locale={locale} />
+                  {!presetSlot ? (
+                    <span className="block text-sm font-medium text-[#1D1815]">
+                      {label} {f.required ? <span className="text-red-500">*</span> : null}
+                    </span>
+                  ) : null}
+                  <SingleImageField value={form[f.key]} onChange={(v) => setField(f.key, v)} locale={locale} onBusyChange={handleBusyChange} />
                 </div>
               );
             }
             if (f.type === "imageList") {
               return (
                 <div key={f.key} className="space-y-1.5">
-                  <span className="block text-sm font-medium text-stone-800">{label}</span>
-                  <GalleryImageField value={form[f.key]} onChange={(v) => setField(f.key, v)} locale={locale} />
+                  <span className="block text-sm font-medium text-[#1D1815]">{label}</span>
+                  <GalleryImageField value={form[f.key]} onChange={(v) => setField(f.key, v)} locale={locale} onBusyChange={handleBusyChange} />
                 </div>
               );
             }
             if (f.type === "select") {
               return (
                 <label key={f.key} className="block space-y-1.5">
-                  <span className="block text-sm font-medium text-stone-800">
+                  <span className="block text-sm font-medium text-[#1D1815]">
                     {label} {f.required ? <span className="text-red-500">*</span> : null}
                   </span>
                   <select
@@ -229,7 +255,7 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
             }
             return (
               <label key={f.key} className="block space-y-1.5">
-                <span className="block text-sm font-medium text-stone-800">
+                <span className="block text-sm font-medium text-[#1D1815]">
                   {label} {f.required && f.type !== "slug" ? <span className="text-red-500">*</span> : null}
                 </span>
                 <input
@@ -251,21 +277,25 @@ export default function EntityModal({ open, meta, item, locale, onClose, onSave 
             </div>
           ) : null}
 
-          <div className="flex items-center justify-end gap-2 border-t border-stone-200/80 pt-4">
+          <div className="flex items-center justify-end gap-2 border-t border-[#E5DDD0] pt-4">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] cursor-pointer rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-[transform,background-color] duration-150 ease-out hover:bg-stone-50 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-900/20"
+              className="min-h-[40px] cursor-pointer rounded-xl border border-[#DFD6C9] bg-white px-4 py-2 text-sm font-medium text-[#3D342B] transition-[transform,background-color] duration-150 ease-out hover:bg-[#FAF7F2] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]/25"
             >
               {isFa ? "انصراف" : "Cancel"}
             </button>
             <button
               type="submit"
-              disabled={saving}
+              disabled={saving || busyCount > 0}
               className="inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-xl bg-[#8C5A3C] px-5 py-2 text-sm font-medium text-white transition-[transform,background-color] duration-150 ease-out hover:bg-[#76492F] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8C5A3C]/40"
             >
-              {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-              {saving ? (isFa ? "در حال ذخیره..." : "Saving...") : (isFa ? "ذخیره" : "Save")}
+              {saving || busyCount > 0 ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+              {busyCount > 0
+                ? (isFa ? "در حال آپلود تصویر..." : "Uploading image...")
+                : saving
+                  ? (isFa ? "در حال ذخیره..." : "Saving...")
+                  : (isFa ? "ذخیره" : "Save")}
             </button>
           </div>
         </form>

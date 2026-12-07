@@ -4,21 +4,21 @@
  */
 
 export const SITE_IMAGE_SLOTS = [
-  { key: "hero", fa: "تصویر اصلی بالای صفحه نخست", en: "Home Hero" },
-  { key: "intro-main", fa: "معرفی استودیو — تصویر بزرگ", en: "Studio Intro (Large)" },
-  { key: "intro-small", fa: "معرفی استودیو — تصویر کوچک", en: "Studio Intro (Small)" },
-  { key: "studio", fa: "تصویر استودیو (درباره ما و خدمات)", en: "Studio (About & Services)" },
-  { key: "curtain-hero", fa: "بوتیک پرده — تصویر اصلی", en: "Curtains Hero" },
-  { key: "curtain-sheer", fa: "سبک پرده حریر", en: "Curtain Style: Sheer" },
-  { key: "curtain-blackout", fa: "سبک پرده بلک‌اوت", en: "Curtain Style: Blackout" },
-  { key: "fabric-linen", fa: "سبک پرده مدرن (لینن)", en: "Curtain Style: Modern" },
-  { key: "fabric-velvet", fa: "سبک پرده کلاسیک (مخمل)", en: "Curtain Style: Classic" },
-  { key: "drawing-plan", fa: "نقشه معماری (پلان)", en: "Architectural Plan" },
-  { key: "sketch-concept", fa: "اسکیس کانسپت", en: "Concept Sketch" },
-  { key: "render-3d", fa: "تصویر سه‌بعدی", en: "3D Render" },
-  { key: "construction", fa: "عکس کارگاهی", en: "Site / Construction" },
-  { key: "moodboard", fa: "مودبرد متریال", en: "Material Moodboard" },
-  { key: "before-room", fa: "تصویر «قبل» بازسازی", en: "Renovation Before" },
+  { key: "hero", fa: "تصویر اصلی بالای صفحه نخست", en: "Home Hero", where: { fa: "صفحه اصلی • بنر تمام‌صفحه بالای سایت", en: "Home page • Full-screen top hero" } },
+  { key: "intro-main", fa: "معرفی استودیو — تصویر بزرگ", en: "Studio Intro (Large)", where: { fa: "صفحه اصلی • بخش معرفی استودیو (عکس بزرگ)", en: "Home page • Studio intro (large)" } },
+  { key: "intro-small", fa: "معرفی استودیو — تصویر کوچک", en: "Studio Intro (Small)", where: { fa: "صفحه اصلی • بخش معرفی استودیو (عکس کوچک)", en: "Home page • Studio intro (small)" } },
+  { key: "studio", fa: "تصویر استودیو", en: "Studio Photo", where: { fa: "صفحه درباره ما و تماس با ما • عکس استودیو", en: "About & Contact • Main studio photo" } },
+  { key: "curtain-hero", fa: "بوتیک پرده — تصویر اصلی", en: "Curtains Hero", where: { fa: "صفحه پرده • بنر بالای صفحه", en: "Curtains page • Top hero banner" } },
+  { key: "curtain-sheer", fa: "سبک پرده حریر", en: "Curtain Style: Sheer", where: { fa: "صفحه پرده • کارت سبک حریر", en: "Curtains page • Sheer style card" } },
+  { key: "curtain-blackout", fa: "سبک پرده بلک‌اوت", en: "Curtain Style: Blackout", where: { fa: "صفحه اصلی و صفحه پرده • نمایشگاه بلک‌اوت", en: "Home & Curtains • Blackout showcase" } },
+  { key: "fabric-linen", fa: "سبک پرده مدرن (لینن)", en: "Curtain Style: Modern", where: { fa: "صفحه پرده • کارت سبک مدرن", en: "Curtains page • Modern style card" } },
+  { key: "fabric-velvet", fa: "سبک پرده کلاسیک (مخمل)", en: "Curtain Style: Classic", where: { fa: "صفحه پرده • کارت سبک کلاسیک", en: "Curtains page • Classic style card" } },
+  { key: "drawing-plan", fa: "نقشه معماری (پلان)", en: "Architectural Plan", where: { fa: "صفحه اصلی و درباره ما • گالری طراحی", en: "Home & About • Design gallery" } },
+  { key: "sketch-concept", fa: "اسکیس کانسپت", en: "Concept Sketch", where: { fa: "صفحه درباره ما • گالری استودیو", en: "About page • Studio gallery" } },
+  { key: "render-3d", fa: "تصویر سه‌بعدی", en: "3D Render", where: { fa: "صفحه درباره ما • گالری استودیو", en: "About page • Studio gallery" } },
+  { key: "construction", fa: "عکس کارگاهی", en: "Site / Construction", where: { fa: "صفحه درباره ما • گالری استودیو", en: "About page • Studio gallery" } },
+  { key: "moodboard", fa: "مودبرد متریال", en: "Material Moodboard", where: { fa: "صفحه درباره ما • گالری استودیو", en: "About page • Studio gallery" } },
+  { key: "before-room", fa: "تصویر «قبل» بازسازی", en: "Renovation Before", where: { fa: "صفحه درباره ما • گالری استودیو", en: "About page • Studio gallery" } },
 ];
 
 export const DASHBOARD_CATEGORIES = [
@@ -35,7 +35,7 @@ export const DASHBOARD_CATEGORIES = [
   {
     id: "studio",
     label: { fa: "استودیو و تصاویر سایت", en: "Studio & Site Media" },
-    models: ["site_image", "team_member", "timeline_step", "instagram_post"],
+    models: ["site_image", "team_member", "instagram_post"],
   },
   {
     id: "inquiries",
@@ -64,6 +64,8 @@ export const MODEL_META = {
       { key: "image", label: { fa: "تصویر اصلی", en: "Cover Image" }, type: "image" },
       { key: "heroImage", label: { fa: "تصویر بنر صفحه پروژه", en: "Hero Banner Image" }, type: "image" },
       { key: "gallery", label: { fa: "گالری تصاویر", en: "Gallery Images" }, type: "imageList" },
+      { key: "beforeImage", label: { fa: "تصویر قبل از اجرا (اختیاری)", en: "Before Image (Optional)" }, type: "image" },
+      { key: "afterImage", label: { fa: "تصویر بعد از اجرا (اختیاری)", en: "After Image (Optional)" }, type: "image" },
       { key: "overview", label: { fa: "معرفی کوتاه", en: "Overview" }, type: "bilingualArea" },
       { key: "concept", label: { fa: "کانسپت طراحی", en: "Design Concept" }, type: "bilingualArea" },
       { key: "featured", label: { fa: "نمایش در صفحه اصلی", en: "Featured on Home" }, type: "boolean" },
@@ -172,8 +174,6 @@ export const MODEL_META = {
         options: SITE_IMAGE_SLOTS.map((s) => ({ value: s.key, label: { fa: `${s.fa} (${s.key})`, en: `${s.en} (${s.key})` } })),
       },
       { key: "image", label: { fa: "تصویر", en: "Image" }, type: "image", required: true },
-      { key: "alt", label: { fa: "متن جایگزین (Alt)", en: "Alt Text" }, type: "text" },
-      { key: "published", label: { fa: "منتشر شده", en: "Published" }, type: "boolean", defaultValue: true },
     ],
   },
   team_member: {

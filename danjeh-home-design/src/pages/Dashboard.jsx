@@ -24,7 +24,7 @@ import {
 import { useLang } from "@/lib/danjeh-i18n";
 import { getClient, isHosted, resetClient, TOKEN_STORAGE_KEY } from "@/lib/joorchin-sdk";
 import { img, numText, text } from "@/site/shared";
-import { DASHBOARD_CATEGORIES, MODEL_META, slotLabel } from "@/features/dashboard/schema";
+import { DASHBOARD_CATEGORIES, MODEL_META, SITE_IMAGE_SLOTS, slotLabel } from "@/features/dashboard/schema";
 import EntityModal from "@/features/dashboard/EntityModal";
 
 const CATEGORY_ICONS = {
@@ -89,6 +89,19 @@ export default function Dashboard() {
   );
   const draftCount = rows.length - publishedCount;
   const publishedPct = rows.length ? Math.round((publishedCount / rows.length) * 100) : 0;
+
+  const siteImageCards = useMemo(() => {
+    if (activeModel !== "site_image") return [];
+    const byKey = new Map(rows.map((r) => [r.key, r]));
+    const q = search.trim().toLowerCase();
+    return SITE_IMAGE_SLOTS.map((slot) => ({ slot, row: byKey.get(slot.key) || null })).filter(({ slot, row }) => {
+      const isPub = row ? row.published !== false : false;
+      if (statusFilter === "published" && (!row || !isPub)) return false;
+      if (statusFilter === "draft" && row && isPub) return false;
+      if (!q) return true;
+      return `${slot.key} ${slot.fa} ${slot.en} ${slot.where.fa} ${slot.where.en}`.toLowerCase().includes(q);
+    });
+  }, [activeModel, rows, search, statusFilter]);
 
   const filteredRows = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -500,6 +513,104 @@ export default function Dashboard() {
               <Loader2 className="h-7 w-7 animate-spin text-[#8C5A3C]" />
               <p className="text-xs text-[#7B6F63]">{isFa ? "در حال دریافت اطلاعات..." : "Loading records..."}</p>
             </div>
+          ) : activeModel === "site_image" ? (
+            siteImageCards.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-[#D3C7B6] bg-white/70 py-14 text-center px-4">
+                <p className="text-sm font-medium text-[#1D1815]">
+                  {isFa ? "جایگاهی با این فیلتر پیدا نشد" : "No image slots match this filter"}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {siteImageCards.map(({ slot, row }) => {
+                  const confirming = row && confirmDeleteId === row._id;
+                  return (
+                    <div
+                      key={slot.key}
+                      className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5DDD0] bg-white shadow-2xs transition-[border-color,box-shadow] duration-150 ease-out hover:border-[#C89B7B] hover:shadow-sm"
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFE9DF]">
+                        {row?.image ? (
+                          <img src={img(row.image)} alt={row.alt || slot.key} className="h-full w-full object-cover" loading="lazy" />
+                        ) : (
+                          <div className="flex h-full flex-col items-center justify-center gap-1.5 text-[#9E9082]">
+                            <ImageIcon className="h-7 w-7" strokeWidth={1.4} />
+                            <span className="text-[11px] font-medium">
+                              {isFa ? "هنوز عکسی آپلود نشده" : "No photo uploaded yet"}
+                            </span>
+                          </div>
+                        )}
+                        {row ? (
+                          <span className="absolute top-2.5 start-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#1D1815] shadow-xs">
+                            <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                            {isFa ? "ثبت‌شده" : "Active"}
+                          </span>
+                        ) : (
+                          <span className="absolute top-2.5 start-2.5 inline-flex items-center gap-1.5 rounded-full bg-amber-50/95 px-2.5 py-1 text-[11px] font-medium text-amber-800 shadow-xs">
+                            <span className="h-2 w-2 rounded-full bg-amber-500" />
+                            {isFa ? "خالی" : "Empty"}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex flex-1 flex-col justify-between gap-3 p-4">
+                        <div>
+                          <p className="text-sm font-medium text-[#1D1815]">{slotLabel(slot.key, locale)}</p>
+                          <p className="mt-1 text-xs text-[#6D6257]">{isFa ? slot.where.fa : slot.where.en}</p>
+                        </div>
+                        <div className="flex items-center justify-end gap-1.5 border-t border-[#F3EDE3] pt-3">
+                          {!row ? (
+                            <button
+                              type="button"
+                              onClick={() => { setEditingItem({ key: slot.key, published: true }); setModalOpen(true); }}
+                              className="inline-flex min-h-[34px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#8C5A3C] px-3 py-1.5 text-xs font-medium text-white transition-[transform,background-color] duration-150 ease-out hover:bg-[#76492F] active:scale-[0.97]"
+                            >
+                              <Plus className="h-3.5 w-3.5" strokeWidth={2} />
+                              {isFa ? "آپلود عکس برای این بخش" : "Upload photo"}
+                            </button>
+                          ) : confirming ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(row)}
+                                className="min-h-[32px] cursor-pointer rounded-lg bg-red-600 px-3 py-1 text-xs font-medium text-white transition-[transform,background-color] duration-150 ease-out hover:bg-red-700 active:scale-[0.97]"
+                              >
+                                {isFa ? "تایید حذف" : "Confirm"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="min-h-[32px] cursor-pointer rounded-lg px-2.5 py-1 text-xs text-[#6D6257] hover:bg-[#F4EFE6]"
+                              >
+                                {isFa ? "لغو" : "Cancel"}
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => { setEditingItem(row); setModalOpen(true); }}
+                                className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] px-3 py-1 text-xs font-medium text-[#3D342B] transition-[transform,background-color,border-color] duration-150 ease-out hover:border-[#8C5A3C] hover:bg-white active:scale-[0.97]"
+                              >
+                                <Pencil className="h-3.5 w-3.5 text-[#8C5A3C]" strokeWidth={1.75} />
+                                {isFa ? "تغییر عکس" : "Replace"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(row._id)}
+                                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#9E9082] transition-colors duration-150 ease-out hover:bg-red-50 hover:text-red-600"
+                                aria-label={isFa ? "حذف" : "Delete"}
+                              >
+                                <Trash2 className="h-4 w-4" strokeWidth={1.6} />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )
           ) : filteredRows.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#D3C7B6] bg-white/70 py-16 text-center px-4">
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4EFE6] text-[#8C5A3C]">

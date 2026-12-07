@@ -1007,14 +1007,10 @@
         }
       },
       "publicRead": {
-        "where": {
-          "published": true
-        },
         "fields": [
           "key",
           "image",
-          "alt",
-          "published"
+          "alt"
         ]
       },
       "properties": {
@@ -1070,12 +1066,6 @@
           "maxLength": 200,
           "label": "توضیح تصویر",
           "description": "توضیح کوتاه تصویر (اختیاری)"
-        },
-        "published": {
-          "type": "boolean",
-          "default": true,
-          "label": "فعال",
-          "description": "اگر خاموش شود، تصویر اصلی سایت دوباره نمایش داده می‌شود"
         }
       },
       "required": [

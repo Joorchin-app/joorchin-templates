@@ -22,6 +22,8 @@ function toItem(row) {
 
 /**
  * List published rows of `model` from the Joorchin backend.
+ * The API only accepts _id / created_at / updated_at for `sort`, so rows are
+ * fetched ordered by `-updated_at` and sorted client-side by `sortOrder`.
  * Returns an empty list when not hosted, loading, failing, or empty in DB.
  */
 function useCollection(model) {
@@ -35,7 +37,10 @@ function useCollection(model) {
   if (!isHosted || !rows.length) {
     return { items: [], fromDb: false, isLoading: isHosted && query.isLoading };
   }
-  return { items: rows.map(toItem), fromDb: true, isLoading: false };
+  const items = rows
+    .map(toItem)
+    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+  return { items, fromDb: true, isLoading: false };
 }
 
 export const useProjects = () => useCollection("project");

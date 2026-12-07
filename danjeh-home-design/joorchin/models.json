@@ -138,11 +138,8 @@
           "status",
           "year",
           "area",
-          "areaValue",
           "image",
           "gallery",
-          "before",
-          "after",
           "overview",
           "concept",
           "specs",
@@ -155,7 +152,6 @@
           "renders",
           "beforeImage",
           "afterImage",
-          "isSample",
           "sortOrder",
           "published"
         ]
@@ -206,12 +202,6 @@
           "label": "متراژ (متن)",
           "description": "متراژ با واحد به دو زبان برای نمایش در کارت و جزئیات پروژه"
         },
-        "areaValue": {
-          "type": "number",
-          "min": 0,
-          "label": "متراژ (عدد)",
-          "description": "متراژ تقریبی پروژه به متر مربع برای محاسبه و مرتب‌سازی"
-        },
         "image": {
           "type": "string",
           "maxLength": 600,
@@ -225,16 +215,6 @@
           "format": "image",
           "label": "عکس‌های نهایی",
           "description": "گالری عکاسی نهایی پروژه؛ فهرست کلیدهای تصویر از joorchin/assets.json یا نشانی کامل تصویر"
-        },
-        "before": {
-          "type": "object",
-          "label": "برچسب قبل",
-          "description": "برچسب دوزبانه تصویر قبل از اجرا"
-        },
-        "after": {
-          "type": "object",
-          "label": "برچسب بعد",
-          "description": "برچسب دوزبانه تصویر بعد از اجرا"
         },
         "overview": {
           "type": "object",
@@ -311,12 +291,6 @@
           "format": "image",
           "label": "تصویر بعد",
           "description": "تصویر همان فضا پس از اجرا برای مقایسه قبل و بعد؛ کلید تصویر از joorchin/assets.json یا نشانی کامل تصویر"
-        },
-        "isSample": {
-          "type": "boolean",
-          "default": false,
-          "label": "محتوای نمونه",
-          "description": "اگر روشن باشد، روی سایت برچسب «نمونه» نمایش داده می‌شود تا با پروژه یا محصول واقعی اشتباه گرفته نشود"
         },
         "sortOrder": {
           "type": "number",
@@ -402,7 +376,6 @@
           "colors",
           "features",
           "tags",
-          "isSample",
           "sortOrder",
           "published"
         ]
@@ -484,12 +457,6 @@
           "itemType": "object",
           "label": "برچسب‌های فیلتر",
           "description": "برچسب‌های دوزبانه {en, fa} برای فیلترهای بوتیک، مثل مدرن، کلاسیک، حریر یا بلک‌اوت"
-        },
-        "isSample": {
-          "type": "boolean",
-          "default": false,
-          "label": "محتوای نمونه",
-          "description": "اگر روشن باشد، روی سایت برچسب «نمونه» نمایش داده می‌شود تا با پروژه یا محصول واقعی اشتباه گرفته نشود"
         },
         "sortOrder": {
           "type": "number",
@@ -651,7 +618,6 @@
           "role",
           "bio",
           "image",
-          "isSample",
           "sortOrder",
           "published"
         ]
@@ -678,12 +644,6 @@
           "format": "image",
           "label": "تصویر پروفایل",
           "description": "کلید تصویر پروفایل از joorchin/assets.json که با image() نمایش داده می‌شود"
-        },
-        "isSample": {
-          "type": "boolean",
-          "default": false,
-          "label": "محتوای نمونه",
-          "description": "اگر روشن باشد، روی سایت برچسب «نمونه» نمایش داده می‌شود تا با پروژه یا محصول واقعی اشتباه گرفته نشود"
         },
         "sortOrder": {
           "type": "number",
@@ -1032,14 +992,30 @@
       "label": "تصاویر سایت",
       "description": "جایگزینی هر تصویر سایت از داشبورد: یک ردیف بسازید، جایگاه تصویر را انتخاب کنید و عکس تازه را آپلود کنید؛ این عکس در همه‌ی بخش‌هایی که آن تصویر را نشان می‌دهند جایگزین می‌شود.",
       "permissions": {
-        "create": { "owner": true },
-        "read": { "public": true, "owner": true },
-        "update": { "owner": true },
-        "delete": { "owner": true }
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "public": true,
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
       },
       "publicRead": {
-        "where": { "published": true },
-        "fields": ["key", "image", "alt", "published"]
+        "where": {
+          "published": true
+        },
+        "fields": [
+          "key",
+          "image",
+          "alt",
+          "published"
+        ]
       },
       "properties": {
         "key": {
@@ -1048,13 +1024,21 @@
           "label": "جایگاه تصویر",
           "description": "کدام تصویر سایت با عکس جدید عوض شود",
           "enum": [
-            "hero", "intro-main", "intro-small", "studio",
-            "curtain-hero", "curtain-sheer", "curtain-blackout",
-            "fabric-satin", "fabric-linen", "fabric-silk", "fabric-velvet",
-            "project-villa", "project-living", "project-kitchen", "project-bedroom", "project-cafe", "project-house",
-            "service-architecture", "service-interior", "service-renovation", "service-curtain",
-            "team-1", "team-2", "team-3", "team-4",
-            "drawing-plan", "sketch-concept", "render-3d", "construction", "moodboard", "before-room"
+            "hero",
+            "intro-main",
+            "intro-small",
+            "studio",
+            "curtain-hero",
+            "curtain-sheer",
+            "curtain-blackout",
+            "fabric-linen",
+            "fabric-velvet",
+            "drawing-plan",
+            "sketch-concept",
+            "render-3d",
+            "construction",
+            "moodboard",
+            "before-room"
           ],
           "enumLabels": {
             "hero": "تصویر اصلی بالای صفحه نخست",
@@ -1064,24 +1048,8 @@
             "curtain-hero": "بوتیک پرده — تصویر اصلی",
             "curtain-sheer": "پرده حریر",
             "curtain-blackout": "پرده بلک‌اوت (مخمل زرشکی)",
-            "fabric-satin": "پارچه ساتن",
             "fabric-linen": "پارچه لینن",
-            "fabric-silk": "پارچه حریر ابریشمی",
             "fabric-velvet": "پارچه مخمل",
-            "project-villa": "پروژه ویلای حیاط مرکزی",
-            "project-living": "پروژه آپارتمان آرامش",
-            "project-kitchen": "پروژه آشپزخانه سنگی",
-            "project-bedroom": "پروژه سوئیت خواب",
-            "project-cafe": "پروژه کافه باغ",
-            "project-house": "پروژه خانه لبه جنگل",
-            "service-architecture": "خدمت طراحی معماری",
-            "service-interior": "خدمت طراحی داخلی",
-            "service-renovation": "خدمت بازسازی",
-            "service-curtain": "خدمت پرده‌های خاص",
-            "team-1": "عضو تیم ۱",
-            "team-2": "عضو تیم ۲",
-            "team-3": "عضو تیم ۳",
-            "team-4": "عضو تیم ۴",
             "drawing-plan": "نقشه معماری (پلان)",
             "sketch-concept": "اسکیس کانسپت",
             "render-3d": "تصویر سه‌بعدی",
@@ -1110,7 +1078,10 @@
           "description": "اگر خاموش شود، تصویر اصلی سایت دوباره نمایش داده می‌شود"
         }
       },
-      "required": ["key", "image"],
+      "required": [
+        "key",
+        "image"
+      ],
       "exampleRecord": {
         "key": "hero",
         "image": "https://example.com/new-hero.jpg",

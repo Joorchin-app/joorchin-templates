@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowRight, Maximize2, MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { img, numText, text, withMessage } from "@/site/shared";
 import { useCurtains, useStudio } from "@/site/content";
-import { Lightbox, SampleBadge, usePageMeta } from "@/components/danjeh/kit";
+import { Lightbox, usePageMeta } from "@/components/danjeh/kit";
 import MeasureRequest from "@/components/danjeh/MeasureRequest";
 import { CurtainCard } from "@/components/danjeh/sections";
 
@@ -92,7 +92,7 @@ export default function CurtainDetail() {
             <div className="dj-product-info">
               <div className="dj-story-tags dj-story-tags-dark">
                 <span>{text(curtain.collection, locale)}</span>
-                <SampleBadge show={curtain.isSample} />
+
               </div>
               <h1 className="dj-h1">{name}</h1>
               <p className="dj-lead">{text(curtain.description, locale)}</p>

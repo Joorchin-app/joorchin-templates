@@ -10,7 +10,7 @@ import { useLang } from "@/lib/danjeh-i18n";
 import { img, text } from "@/site/shared";
 import { useCurtains, useInstagramPosts, useProjects, useServices, useStudio } from "@/site/content";
 import { SectionHead, useConsult, usePageMeta } from "@/components/danjeh/kit";
-import { FinalCta, ProjectCard, Timeline, useArrows } from "@/components/danjeh/sections";
+import { FinalCta, ProjectCard, useArrows } from "@/components/danjeh/sections";
 
 function Hero() {
   const { t } = useLang();
@@ -44,7 +44,7 @@ function Intro() {
       <div className="dj-container dj-intro">
         <div className="dj-intro-media" data-reveal>
           <div className="dj-intro-main"><img src={img("intro-main", { width: 1400 })} alt={t("intro.title")} loading="lazy" /></div>
-          <div className="dj-intro-small"><img src={img("drawing-plan", { width: 800 })} alt={t("project.drawings")} loading="lazy" /></div>
+          <div className="dj-intro-small"><img src={img("intro-small", { width: 800 })} alt={t("intro.title")} loading="lazy" /></div>
         </div>
         <div className="dj-intro-text" data-reveal>
           <span className="dj-eyebrow">{t("intro.eyebrow")}</span>
@@ -199,7 +199,7 @@ export default function Site() {
       <Intro />
       <Featured />
       <Services />
-      <Timeline />
+
       <Curtains />
       <InstagramGallery />
       <FinalCta />

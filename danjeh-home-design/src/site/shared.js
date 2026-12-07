@@ -62,24 +62,43 @@ function uploadedUrl(value) {
 
 /* ---- Dashboard-managed image replacements (`site_image` model) ---------- */
 
-let imageOverrides = {};
+const IMAGE_CACHE_KEY = `danjeh_site_images:${APP_ID || "local"}`;
+
+function readCachedImages() {
+  if (!isHosted || typeof localStorage === "undefined") return {};
+  try {
+    const raw = localStorage.getItem(IMAGE_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+let imageOverrides = readCachedImages();
 let overridesVersion = 0;
 
 /**
- * Fetch published `site_image` rows via `@joorchin/client-sdk` and return a
- * version number that increments whenever rows arrive so pages re-render.
+ * Fetch `site_image` rows via `@joorchin/client-sdk`, cache them locally for
+ * instant first-paint on repeat visits, and return a version number that
+ * increments whenever rows arrive so pages re-render.
  */
 export function useSiteImagesVersion() {
   const { data } = useQuery({
-    queryKey: ["joorchin", "sdk", APP_ID, "entities", "site_image", "published"],
+    queryKey: ["joorchin", "sdk", APP_ID, "entities", "site_image", "all"],
     queryFn: async () => {
       const client = await getClient();
-      const rows = await client.entities.site_image.filter({ published: true }, undefined, 200);
+      const rows = await client.entities.site_image.list(undefined, 200);
       const next = {};
       for (const row of Array.isArray(rows) ? rows : []) {
-        if (row?.key && row?.image && row.published !== false) next[row.key] = String(row.image);
+        if (row?.key && row?.image) next[row.key] = String(row.image);
       }
       imageOverrides = next;
+      try {
+        localStorage.setItem(IMAGE_CACHE_KEY, JSON.stringify(next));
+      } catch {
+        /* private mode or quota exceeded */
+      }
       overridesVersion += 1;
       return overridesVersion;
     },
@@ -110,7 +129,7 @@ export function img(key) {
 }
 
 function placeholder() {
-  return `${import.meta.env.BASE_URL || "/"}placeholder.svg`;
+  return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E";
 }
 
 /** Keyword search over bilingual title/location/category/name fields. */

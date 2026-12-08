@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { handleImageError, resolveImageKey } from "./artUtils";
 
 const EXHIBITIONS = [
@@ -10,6 +12,36 @@ const EXHIBITIONS = [
 const COLLABORATIONS = ["Vogue Arabia", "Dezeen", "Hahnemühle", "Aesop", "BMW Middle East", "Memari Iran"];
 
 export default function ArtistStatement() {
+  const [exhibitions, setExhibitions] = useState(EXHIBITIONS);
+  const [collaborations, setCollaborations] = useState(COLLABORATIONS);
+
+  useEffect(() => {
+    if (!isJoorchinConfigured()) return;
+    let active = true;
+    listModel("exhibition", { sort: "sortOrder", limit: 30 })
+      .then((rows) => {
+        if (active && Array.isArray(rows) && rows.length > 0) {
+          setExhibitions(rows);
+        }
+      })
+      .catch(() => {
+        /* keep static EXHIBITIONS fallback */
+      });
+
+    listModel("collaboration", { sort: "sortOrder", limit: 30 })
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        const names = rows.map((row) => row.name).filter(Boolean);
+        if (names.length > 0) setCollaborations(names);
+      })
+      .catch(() => {
+        /* keep static COLLABORATIONS fallback */
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
   return (
     <section id="artist" className="atelier-section" style={{ paddingTop: 0 }}>
       <div className="atelier-container">
@@ -48,8 +80,8 @@ export default function ArtistStatement() {
 
             <div className="artist-exhibitions">
               <div className="exh-title">SELECTED EXHIBITIONS &amp; AWARDS</div>
-              {EXHIBITIONS.map((exhibition) => (
-                <div key={`${exhibition.year}-${exhibition.title}`} className="exh-row">
+              {exhibitions.map((exhibition) => (
+                <div key={exhibition._id || `${exhibition.year}-${exhibition.title}`} className="exh-row">
                   <span className="exh-year">{exhibition.year}</span>
                   <span>{exhibition.title}</span>
                   <span className="exh-city">{exhibition.city}</span>
@@ -60,7 +92,7 @@ export default function ArtistStatement() {
             <div className="artist-collabs">
               <div className="collab-title">SELECTED COLLABORATIONS</div>
               <div className="collab-list">
-                {COLLABORATIONS.map((brand) => (
+                {collaborations.map((brand) => (
                   <span key={brand}>{brand}</span>
                 ))}
               </div>

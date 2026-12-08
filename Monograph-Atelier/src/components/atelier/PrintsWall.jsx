@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { listEntities, track } from "@/api/joorchin";
+import { track } from "@/api/joorchin";
+import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { PRINTS } from "@/data/artworks";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
 
@@ -20,9 +21,9 @@ export default function PrintsWall({ standalone = false }) {
   const [prints, setPrints] = useState(PRINTS);
 
   useEffect(() => {
-    if (!import.meta.env.VITE_APP_ID) return;
+    if (!isJoorchinConfigured()) return;
     let active = true;
-    listEntities("print_edition", { sort: "sortOrder", limit: 50 })
+    listModel("print_edition", { sort: "sortOrder", limit: 50 })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         setPrints(

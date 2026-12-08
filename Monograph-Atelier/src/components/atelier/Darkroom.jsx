@@ -1,14 +1,38 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { DARKROOM_PLATES } from "@/data/artworks";
-import { handleImageError, resolveImageKey } from "./artUtils";
+import { handleImageError, resolveArtworkImage } from "./artUtils";
 
 export default function Darkroom({ standalone = false }) {
+  const [plates, setPlates] = useState(DARKROOM_PLATES);
   const [activeId, setActiveId] = useState(DARKROOM_PLATES[0].id);
   const [split, setSplit] = useState(50);
   const stageRef = useRef(null);
   const draggingRef = useRef(false);
-  const plate = DARKROOM_PLATES.find((item) => item.id === activeId) || DARKROOM_PLATES[0];
+
+  useEffect(() => {
+    if (!isJoorchinConfigured()) return;
+    let active = true;
+    listModel("darkroom_plate", { sort: "sortOrder", limit: 30 })
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        const normalized = rows.map((row, idx) => ({
+          ...row,
+          id: row._id || row.id || `plate-${idx}`,
+        }));
+        setPlates(normalized);
+        setActiveId(normalized[0].id);
+      })
+      .catch(() => {
+        /* keep static DARKROOM_PLATES fallback */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const plate = plates.find((item) => item.id === activeId) || plates[0];
 
   const updateFromClientX = useCallback((clientX) => {
     const rect = stageRef.current?.getBoundingClientRect();
@@ -108,7 +132,7 @@ export default function Darkroom({ standalone = false }) {
         )}
 
         <div className="darkroom-plates" role="tablist" aria-label="انتخاب پلیت دارک‌روم">
-          {DARKROOM_PLATES.map((item) => (
+          {plates.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -137,13 +161,13 @@ export default function Darkroom({ standalone = false }) {
           onKeyDown={onKey}
         >
           <div className="dr-layer">
-            <img className="dr-grade" src={resolveImageKey(plate.imageKey)} alt="گرید نهایی" onError={handleImageError} draggable="false" />
+            <img className="dr-grade" src={resolveArtworkImage(plate)} alt="گرید نهایی" onError={handleImageError} draggable="false" />
             <div
               id="dr-raw-overlay"
               className="dr-raw-overlay"
               style={{ clipPath: `inset(0 0 0 ${split}%)` }}
             >
-              <img src={resolveImageKey(plate.imageKey)} alt="فایل خام" onError={handleImageError} draggable="false" />
+              <img src={resolveArtworkImage(plate)} alt="فایل خام" onError={handleImageError} draggable="false" />
             </div>
             <span className="dr-label raw">UNPROCESSED RAW</span>
             <span className="dr-label final">FINAL MONOGRAPH GRADE</span>

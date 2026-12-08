@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
-import { hasAuthToken } from "@/api/plugins/auth";
+import { isJoorchinConfigured, sdkAuth } from "@/lib/joorchin-sdk";
 
 const CHANGE_EVENTS = ["joorchin:preview-auth-ready", "storage"];
 
@@ -16,7 +16,7 @@ const CHANGE_EVENTS = ["joorchin:preview-auth-ready", "storage"];
  * It is display logic only: the server remains authoritative.
  */
 export function useStudioWriter() {
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = isJoorchinConfigured();
 
   const read = useCallback(() => {
     if (!configured) return { configured: false, canWrite: false, mode: "unconfigured" };
@@ -24,7 +24,7 @@ export function useStudioWriter() {
     if (isOwnerStudioPreview() && getPreviewToken()) {
       return { configured: true, canWrite: true, mode: "studio-preview" };
     }
-    if (hasAuthToken()) return { configured: true, canWrite: true, mode: "session" };
+    if (sdkAuth.hasSession()) return { configured: true, canWrite: true, mode: "session" };
     return { configured: true, canWrite: false, mode: "signed-out" };
   }, [configured]);
 

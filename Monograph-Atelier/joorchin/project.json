@@ -1,1 +1,5 @@
-{"contractVersion": 1, "runtime": "native", "scaffoldRevision": "031f35a1397540cd02f2abd199e7f13f33aae4c901248583c171ad6f73175ac4"}
+{
+  "contractVersion": 1,
+  "runtime": "native",
+  "scaffoldRevision": "ef846a14b8c911578af0fd6a06146c40b7a9c9420d899298cf46cf2784207490"
+}

@@ -398,3 +398,54 @@
   cursor: pointer;
   font-size: 13px;
 }
+
+/* API connection strip — which Joorchin deployment this admin talks to. */
+.admin-api-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.15rem;
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1.4rem;
+  border: 1px solid var(--hairline, rgba(255, 255, 255, 0.14));
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, #9a948c);
+}
+
+.admin-api-cell {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.admin-api-cell code {
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text, #f3efe8);
+  overflow-wrap: anywhere;
+}
+
+.admin-api-key {
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted, #9a948c);
+  opacity: 0.8;
+}
+
+.admin-api-note {
+  flex: 1 1 18rem;
+}
+
+@media (max-width: 720px) {
+  .admin-api-strip {
+    font-size: 10px;
+    gap: 0.5rem 0.9rem;
+  }
+  .admin-api-note {
+    flex-basis: 100%;
+  }
+}

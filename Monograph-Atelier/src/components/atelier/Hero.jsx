@@ -1,18 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { HERO_FRAMES, ARTWORKS } from "@/data/artworks";
-import { useArtworks } from "./ArtworksContext";
-import { FALLBACK_IMAGE, handleImageError, resolveArtworkImage, resolveImageKey, toFaDigits } from "./artUtils";
-
-function triggerShutter() {
-  const flash = document.getElementById("hero-shutter-flash");
-  if (!flash) return;
-  flash.classList.remove("shutter-triggered");
-  // force reflow so the animation can re-trigger
-  void flash.offsetWidth;
-  flash.classList.add("shutter-triggered");
-}
-
-export { triggerShutter };
+import { useArtworks } from "./artworks-context";
+import { FALLBACK_IMAGE, handleImageError, resolveArtworkImage, resolveImageKey, toFaDigits, triggerShutter } from "./artUtils";
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);

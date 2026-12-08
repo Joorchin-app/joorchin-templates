@@ -36,7 +36,9 @@ test('editing platform files or forging the supplied hash file cannot pass a tru
 }));
 test('server routes, missing images and undeclared static references fail', () => fixture((root) => {
   mkdirSync(join(root,'src/app/api/leads'),{recursive:true}); writeFileSync(join(root,'src/app/api/leads/route.ts'),'export const POST=()=>{};');
-  rmSync(join(root,'public/images/sample.png'));
+  const assets = JSON.parse(readFileSync(join(root,'joorchin/assets.json')));
+  assets.missingFixture = {file:'public/images/missing-fixture.png'};
+  writeJson(root,'joorchin/assets.json',assets);
   writeFileSync(join(root,'src/pages/Broken.jsx'),'export default()=> <img src="images/not-exported.jpg"/>;');
   const errors = validateRepositoryCompatibility(root);
   assert.ok(errors.some((error) => error.includes('API routes')));

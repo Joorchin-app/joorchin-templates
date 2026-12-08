@@ -27,18 +27,26 @@ export default defineConfig([
     },
   },
   {
-    // Platform-owned bootstrap files intentionally export route helpers and
-    // hydrate persisted browser state in effects. Keep their known framework
-    // noise out of the generated-source advisory baseline; all other ESLint
-    // correctness findings remain visible to the structured lint check.
+    // Platform-owned bootstrap, SDK, push, miniapp, and SEO files are hash-pinned
+    // in joorchin/contracts/native-scaffold.json and must stay byte-identical.
+    // Keep their known framework/SDK lint noise out of the site lint baseline;
+    // all site-owned code remains fully checked.
     files: [
       'src/App.jsx',
+      'src/api/**/*.js',
       'src/components/JoorchinBuiltBy.jsx',
       'src/components/ThemeToggle.jsx',
+      'src/components/push/**/*.jsx',
+      'src/miniapp/**/*.{js,jsx}',
       'src/pwa/PwaInstallBanner.jsx',
+      'src/seo/EnamadSeal.jsx',
     ],
     rules: {
+      'no-control-regex': 'off',
+      'no-unused-vars': 'off',
       'react-refresh/only-export-components': 'off',
+      'react-hooks/refs': 'off',
+      'react-hooks/preserve-manual-memoization': 'off',
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/use-memo': 'off',
       'react-hooks/exhaustive-deps': 'off',

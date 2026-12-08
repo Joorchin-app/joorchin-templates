@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { MessageCircle } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { filterLabel, img, matchesFilter, numText, text, whatsappLink } from "@/site/shared";
+import { filterLabel, img, matchesFilter, numText, text, withMessage } from "@/site/shared";
 import { useCurtainFilters, useCurtains, useFabrics, useStudio } from "@/site/content";
 import { SectionHead, usePageMeta } from "@/components/danjeh/kit";
 import { CurtainCard } from "@/components/danjeh/sections";
@@ -143,9 +143,11 @@ export default function Curtains() {
           </div>
           <div className="dj-actions">
             <button type="button" className="dj-btn dj-btn-light" onClick={() => setMeasureOpen(true)}>{t("curtain.measure")}</button>
-            <a className="dj-btn dj-btn-outline-light" href={whatsappLink(studio.whatsapp, t("curtain.waGeneral"))} target="_blank" rel="noreferrer">
-              <MessageCircle className="h-4 w-4" /> {t("curtain.whatsapp")}
-            </a>
+            {studio.whatsappHref ? (
+              <a className="dj-btn dj-btn-outline-light" href={withMessage(studio.whatsappHref, t("curtain.waGeneral"))} target="_blank" rel="noreferrer">
+                <MessageCircle className="h-4 w-4" /> {t("curtain.whatsapp")}
+              </a>
+            ) : null}
           </div>
         </div>
       </section>

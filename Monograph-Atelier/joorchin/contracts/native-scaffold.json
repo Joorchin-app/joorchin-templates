@@ -1,6 +1,6 @@
 {
   "revision": "031f35a1397540cd02f2abd199e7f13f33aae4c901248583c171ad6f73175ac4",
-  "sourceCommit": "4b490adc1d99bbdc7289737e420b108c1ada6957",
+  "sourceCommit": "e509092337d81ce3e13a05763416acf67ac66857",
   "generatedSiteVersion": "1.0.117",
   "scripts": {
     "dev": "vite --config vite.standalone.config.js",

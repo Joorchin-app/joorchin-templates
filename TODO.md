@@ -34,8 +34,8 @@ Every template in this repository ships bilingual English / Farsi content, follo
       `cd Boiler-plate && pnpm install --frozen-lockfile --ignore-scripts`, then
       `node scripts/check-templates.mjs` and `node --test tests/template-migrations.test.mjs`
       from the repo root. (The check imports `ajv` from Boiler-plate's dependencies, so the
-      install step is required first.) Last passed 2026-12-03 for 67 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
-- [x] Current state: all 67 entries in [templates.json](templates.json) are `framework: "react-vite"`
+      install step is required first.) Last passed 2026-12-05 for 69 entries; see [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md).
+- [x] Current state: all 69 entries in [templates.json](templates.json) are `framework: "react-vite"`
       and [PARITY.md](PARITY.md) reports the 16 non-native apps migrated onto the scaffold.
       No app is currently *not* based on `Boiler-plate`.
 - [x] Audit remains green (standing rule): if a template drifts (missing `joorchin/project.json`, edited protected
@@ -109,7 +109,7 @@ and gets a `templates.json` entry. Priority: **P1** = highest demand / best plat
 
 ## 2. Category coverage
 
-What the 67 current entries already cover (do **not** duplicate — we already have 3× pulsefit
+What the 69 current entries already cover (do **not** duplicate — we already have 3× pulsefit
 and 2× restaurant variants):
 
 | Covered category | Existing templates |
@@ -138,7 +138,7 @@ and 2× restaurant variants):
 | Kids & family | `kindergarten-website` |
 | Sports & leisure | `sports-club` |
 | Yoga & pilates | `yoga-studio` |
-| Niche retail | `furniture-decor-store`, `jewelry-store`, `electronics-store`, `book-store`, `toys-store`, `outdoor-gear-store`, `sneaker-store`, `cosmetics-store`, `plant-nursery-store`, `kitchenware-store`, `art-supplies-store`, `music-instrument-store`, `wellness-supplements-store`, `coffee-roastery-store`, `eyewear-store` |
+| Niche retail | `furniture-decor-store`, `jewelry-store`, `electronics-store`, `book-store`, `toys-store`, `outdoor-gear-store`, `sneaker-store`, `cosmetics-store`, `plant-nursery-store`, `kitchenware-store`, `art-supplies-store`, `music-instrument-store`, `wellness-supplements-store`, `coffee-roastery-store`, `eyewear-store`, `maison-corbeau` |
 | Additional productivity apps | `invoice-expense-app`, `kanban-app`, `scheduling-app`, `inventory-app`, `habit-tracker-app`, `notes-app` |
 | Canonical scaffold | `Boiler-plate` |
 
@@ -161,7 +161,7 @@ Destination configuration and real persistence still require owner acceptance; s
 | Kids & family | ✅ [kindergarten-website](kindergarten-website/) | Kindergarten | enrollment inquiries |
 | Sports & leisure clubs | ✅ [sports-club](sports-club/) | Sports club | membership, fixtures |
 | Wellness (yoga/pilates) | ✅ [yoga-studio](yoga-studio/) | Yoga studio | class schedule UX |
-| Niche retail — 15 shops (furniture, jewelry, electronics, books, toys, outdoor, sneakers, cosmetics, plants, kitchenware, art supplies, instruments, supplements, coffee, eyewear) | ✅ [furniture-decor-store](furniture-decor-store/), [jewelry-store](jewelry-store/), [electronics-store](electronics-store/), [book-store](book-store/), [toys-store](toys-store/), plus the ten second-wave shops | Furniture store | `ecommerce` plugin variants |
+| Niche retail — 16 shops (furniture, jewelry, electronics, books, toys, outdoor, sneakers, cosmetics, plants, kitchenware, art supplies, instruments, supplements, coffee, eyewear, fashion atelier) | ✅ [furniture-decor-store](furniture-decor-store/), [jewelry-store](jewelry-store/), [electronics-store](electronics-store/), [book-store](book-store/), [toys-store](toys-store/), plus the ten second-wave shops | Furniture store | `ecommerce` plugin variants |
 | Productivity apps beyond PM/cheques | ✅ [invoice-expense-app](invoice-expense-app/), [kanban-app](kanban-app/), [scheduling-app](scheduling-app/), [inventory-app](inventory-app/), [habit-tracker-app](habit-tracker-app/), [notes-app](notes-app/) | Invoicing, kanban | canonical models, permissions |
 
 ---

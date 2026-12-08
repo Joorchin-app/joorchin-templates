@@ -1,0 +1,14 @@
+export function listSources(): Promise<unknown>;
+export function previewExport(definition: any): Promise<unknown>;
+export function downloadExport(definition: any): Promise<Blob>;
+export function createExportJob(definition: any, idempotencyKey?: `${string}-${string}-${string}-${string}-${string}`): Promise<unknown>;
+export function listExportJobs(): Promise<unknown>;
+export function getExportJob(id: any): Promise<unknown>;
+export function cancelExportJob(id: any): Promise<unknown>;
+export function downloadExportJob(id: any): Promise<Blob>;
+export function listPresets(): Promise<unknown>;
+export function savePreset(body: any, id: any): Promise<unknown>;
+export function deletePreset(id: any): Promise<unknown>;
+export function listSchedules(): Promise<unknown>;
+export function saveSchedule(body: any, id: any): Promise<unknown>;
+export function deleteSchedule(id: any): Promise<unknown>;

@@ -50,7 +50,17 @@ for (const entry of addedTemplates) {
       assert.match(code, /savePublic/);
       assert.match(code, /language: lang|eventPayload\(values, lang\)/);
     } else {
-      assert.deepEqual(models, [], "commerce models belong to the plugin");
+      // Commerce models belong to the plugin. A storefront may additionally
+      // declare a public write-only capture model (e.g. the newsletter), never a
+      // product/order/cart model of its own.
+      const reserved = /^(?:product|products|order|orders|cart|cartitem|variant|category|collection|inventory|checkout|payment)s?$/i;
+      for (const model of models) {
+        assert.doesNotMatch(model.name, reserved, `${entry.path}: ${model.name}`);
+        assert.deepEqual(model.schemaDefinition.permissions.create, {
+          public: true,
+        });
+        assert.deepEqual(model.schemaDefinition.permissions.read, {});
+      }
       assert.match(
         read(`${entry.path}/src/site/Shop.jsx`),
         /@\/api\/plugins\/ecommerce/,
@@ -62,19 +72,26 @@ for (const entry of addedTemplates) {
       assert.ok(
         existsSync(resolve(root, entry.path, "src/pages/Products/[slug].jsx")),
       );
-      for (const card of config.cards) assert.ok(Number.isFinite(card.price));
+      // Older shops use `cards`; newer ones use `products`. Both price rows.
+      for (const card of config.products || config.cards)
+        assert.ok(Number.isFinite(card.price));
     }
     for (const key of ["brand", "title", "intro"])
       for (const lang of ["en", "fa"]) assert.ok(config[key][lang]);
-    assert.match(
-      read(`${entry.path}/src/site/Chrome.jsx`),
-      /documentElement.dir/,
-    );
+    // Direction switching may live beside the chrome (Chrome.jsx) or in a
+    // colocated state module; both are site-owned.
+    const directionSources = ["src/site/Chrome.jsx", "src/site/state.jsx"]
+      .filter((file) => existsSync(resolve(root, entry.path, file)))
+      .map((file) => read(`${entry.path}/${file}`))
+      .join("\n");
+    assert.match(directionSources, /documentElement\.dir/);
   });
 }
 test("the remaining template backlog is registered exactly once", () => {
-  // 24 backlog templates + 2 professional-services sites + 10 second-wave ecommerce shops.
-  assert.equal(addedTemplates.length, 36);
+  // 24 backlog templates + 2 professional-services sites + 10 second-wave
+  // ecommerce shops + maison-corbeau (fashion ecommerce, 2026-12-05)
+  // + ecommerce-store (full-checkout storefront, 2026-12-05).
+  assert.equal(addedTemplates.length, 38);
   assert.equal(
     addedTemplates.filter(
       (t) => JSON.parse(read(`${t.path}/src/site/config.json`)).type === "site",
@@ -85,7 +102,7 @@ test("the remaining template backlog is registered exactly once", () => {
     addedTemplates.filter(
       (t) => JSON.parse(read(`${t.path}/src/site/config.json`)).type === "shop",
     ).length,
-    15,
+    17,
   );
   assert.equal(
     addedTemplates.filter(

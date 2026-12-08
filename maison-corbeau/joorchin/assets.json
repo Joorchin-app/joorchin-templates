@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "collection-long-coat": {
+    "file": "public/images/collection-long-coat.jpg"
+  },
+  "collection-silk-slip": {
+    "file": "public/images/collection-silk-slip.jpg"
+  },
+  "collection-soft-tailoring": {
+    "file": "public/images/collection-soft-tailoring.jpg"
+  },
+  "product-long-coat": {
+    "file": "public/images/product-long-coat.jpg"
+  },
+  "product-slip-dress": {
+    "file": "public/images/product-slip-dress.jpg"
+  },
+  "product-tailored-trousers": {
+    "file": "public/images/product-tailored-trousers.jpg"
+  },
+  "product-poplin-shirt": {
+    "file": "public/images/product-poplin-shirt.jpg"
+  },
+  "atelier-detail": {
+    "file": "public/images/atelier-detail.jpg"
+  },
+  "newsletter-atelier": {
+    "file": "public/images/newsletter-atelier.jpg"
+  }
+}

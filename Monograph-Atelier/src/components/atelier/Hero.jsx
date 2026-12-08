@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { HERO_FRAMES, ARTWORKS } from "@/data/artworks";
 import { useArtworks } from "./artworks-context";
-import { FALLBACK_IMAGE, handleImageError, resolveArtworkImage, resolveImageKey, toFaDigits, triggerShutter } from "./artUtils";
+import { FALLBACK_IMAGE, handleImageError, resolveArtworkImage, toFaDigits, triggerShutter } from "./artUtils";
 
 export default function Hero() {
+  const [frames, setFrames] = useState(HERO_FRAMES);
   const [activeIndex, setActiveIndex] = useState(0);
   const [cursorVisible, setCursorVisible] = useState(false);
   const heroRef = useRef(null);
@@ -11,13 +13,37 @@ export default function Hero() {
   const cardRef = useRef(null);
   const cursorRef = useRef(null);
   const rafRef = useRef(0);
-  const { openLightbox } = useArtworks();
+  const { artworks, openLightbox } = useArtworks();
 
-  const frame = HERO_FRAMES[activeIndex];
+  useEffect(() => {
+    if (!isJoorchinConfigured()) return;
+    let active = true;
+    listModel("hero_frame", { sort: "sortOrder", limit: 20 })
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        setFrames(
+          rows.map((row, idx) => ({
+            ...row,
+            code: row.code || `${String(idx + 1).padStart(2, "0")}A`,
+          })),
+        );
+        setActiveIndex(0);
+      })
+      .catch(() => {
+        /* keep static HERO_FRAMES fallback */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const safeIndex = activeIndex < frames.length ? activeIndex : 0;
+  const frame = frames[safeIndex] || HERO_FRAMES[0];
+  const liveArtworks = artworks?.length ? artworks : ARTWORKS;
   const plateArtwork =
-    ARTWORKS.find((item) => item.imageKey === frame.imageKey) ||
-    ARTWORKS.find((item) => item.frame === frame.code) ||
-    ARTWORKS[0];
+    liveArtworks.find((item) => frame.imageKey && item.imageKey === frame.imageKey) ||
+    liveArtworks.find((item) => item.frame === frame.code) ||
+    liveArtworks[0];
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -75,13 +101,13 @@ export default function Hero() {
 
   useEffect(() => {
     function onKey(event) {
-      if (event.key === "ArrowLeft") selectFrame((activeIndex + 1) % HERO_FRAMES.length);
-      if (event.key === "ArrowRight") selectFrame((activeIndex - 1 + HERO_FRAMES.length) % HERO_FRAMES.length);
+      if (event.key === "ArrowLeft") selectFrame((safeIndex + 1) % frames.length);
+      if (event.key === "ArrowRight") selectFrame((safeIndex - 1 + frames.length) % frames.length);
     }
     const hero = heroRef.current;
     hero?.addEventListener("keydown", onKey);
     return () => hero?.removeEventListener("keydown", onKey);
-  }, [activeIndex, selectFrame]);
+  }, [safeIndex, frames.length, selectFrame]);
 
   return (
     <section id="hero" className="hero" ref={heroRef} tabIndex={-1} aria-label="ویترین اپتیکال آتلیه">
@@ -89,7 +115,7 @@ export default function Hero() {
         id="hero-bg-layer"
         className="hero-bg-layer"
         ref={bgRef}
-        style={{ backgroundImage: `url("${resolveImageKey(frame.imageKey)}")` }}
+        style={{ backgroundImage: `url("${resolveArtworkImage(frame)}")` }}
       />
       <div className="hero-grid-overlay" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
@@ -116,7 +142,7 @@ export default function Hero() {
             <span>{frame.code}</span>
             <span className="counter-line" aria-hidden="true" />
             <span>
-              {String(activeIndex + 1).padStart(2, "0")} / {String(HERO_FRAMES.length).padStart(2, "0")}
+              {String(safeIndex + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
             </span>
             <span>•</span>
             <span>{frame.location}</span>
@@ -174,30 +200,30 @@ export default function Hero() {
       </div>
 
       <div className="hero-scroll-hint">
-        SCROLL TO EXPLORE — 001 / {String(ARTWORKS.length).padStart(3, "0")}
+        SCROLL TO EXPLORE — 001 / {String(liveArtworks.length).padStart(3, "0")}
       </div>
 
       <div className="hero-contact-strip">
         <div className="hero-contact-inner">
           <span className="hero-contact-label">CONTACT SHEET — SELECT FRAME</span>
           <div className="hero-contact-thumbs" id="hero-contact-strip" role="tablist" aria-label="انتخاب فریم">
-            {HERO_FRAMES.map((item, index) => (
+            {frames.map((item, index) => (
               <button
-                key={item.code}
+                key={item._id || item.id || item.code}
                 type="button"
                 role="tab"
-                aria-selected={index === activeIndex}
-                className={`hero-thumb ${index === activeIndex ? "is-active" : ""}`}
+                aria-selected={index === safeIndex}
+                className={`hero-thumb ${index === safeIndex ? "is-active" : ""}`}
                 onClick={() => selectFrame(index)}
                 aria-label={`فریم ${item.code} — ${item.title}`}
               >
-                <img src={resolveImageKey(item.imageKey)} alt="" onError={handleImageError} loading="eager" />
+                <img src={resolveArtworkImage(item)} alt="" onError={handleImageError} loading="eager" />
                 <span className="thumb-code">{item.code}</span>
               </button>
             ))}
           </div>
           <span className="hero-contact-label" aria-hidden="true">
-            {toFaDigits(activeIndex + 1)} از {toFaDigits(HERO_FRAMES.length)}
+            {toFaDigits(safeIndex + 1)} از {toFaDigits(frames.length)}
           </span>
         </div>
       </div>
@@ -214,8 +240,8 @@ export default function Hero() {
 
       {/* Hidden preloader keeps frame switches instant. */}
       <div style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0 }} aria-hidden="true">
-        {HERO_FRAMES.map((item) => (
-          <img key={item.code} src={resolveImageKey(item.imageKey)} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }} />
+        {frames.map((item) => (
+          <img key={item._id || item.code} src={resolveArtworkImage(item)} alt="" onError={(e) => { e.currentTarget.src = FALLBACK_IMAGE; }} />
         ))}
       </div>
     </section>

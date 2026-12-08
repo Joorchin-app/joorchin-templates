@@ -2,8 +2,16 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import modelsSchema from "../../../joorchin/models.json";
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
-import { createEntity, deleteEntity, listEntities, updateEntity } from "@/api/joorchin";
-import { clearAuthToken, hasAuthToken, logout, me } from "@/api/plugins/auth";
+import {
+  createModel,
+  deleteModel,
+  getAppId,
+  isJoorchinConfigured,
+  listModel,
+  normalizeJoorchinError,
+  sdkAuth,
+  updateModel,
+} from "@/lib/joorchin-sdk";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ApiStatusStrip from "@/components/admin/ApiStatusStrip";
 import ModelCrudDrawer from "@/components/admin/ModelCrudDrawer";
@@ -38,8 +46,8 @@ function formatCellValue(value, propDef) {
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const appId = import.meta.env.VITE_APP_ID || "";
-  const configured = Boolean(appId);
+  const appId = getAppId();
+  const configured = isJoorchinConfigured();
 
   const [authReady, setAuthReady] = useState(() =>
     Boolean(!configured || (isOwnerStudioPreview() && getPreviewToken())),
@@ -73,20 +81,21 @@ export default function AdminDashboard() {
       return;
     }
 
-    if (!hasAuthToken()) {
+    if (!sdkAuth.hasSession()) {
       navigate("/admin/login", { replace: true });
       return;
     }
 
     let active = true;
-    me()
+    sdkAuth
+      .me()
       .then((profile) => {
         if (!active) return;
         setUser(profile?.user || profile || null);
         setAuthReady(true);
       })
       .catch(() => {
-        clearAuthToken();
+        sdkAuth.clearSession();
         if (active) navigate("/admin/login", { replace: true });
       });
 
@@ -101,13 +110,13 @@ export default function AdminDashboard() {
       setLoadingModel(true);
       setError("");
       try {
-        const rows = await listEntities(modelName, { sort: "-created_at", limit: 100 });
+        const rows = await listModel(modelName, { sort: "-created_at", limit: 100 });
         setRecordsByModel((prev) => ({
           ...prev,
           [modelName]: Array.isArray(rows) ? rows : [],
         }));
       } catch (err) {
-        setError(err instanceof Error ? err.message : `خطا در دریافت داده‌های ${modelName}`);
+        setError(normalizeJoorchinError(err, `خطا در دریافت داده‌های ${modelName}`));
       } finally {
         setLoadingModel(false);
       }
@@ -118,7 +127,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!authReady || !configured) return;
     let active = true;
-    listEntities(activeModelName, { sort: "-created_at", limit: 100 })
+    listModel(activeModelName, { sort: "-created_at", limit: 100 })
       .then((rows) => {
         if (!active) return;
         setRecordsByModel((prev) => ({
@@ -129,7 +138,7 @@ export default function AdminDashboard() {
       })
       .catch((err) => {
         if (!active) return;
-        setError(err instanceof Error ? err.message : `خطا در دریافت داده‌های ${activeModelName}`);
+        setError(normalizeJoorchinError(err, `خطا در دریافت داده‌های ${activeModelName}`));
       });
     return () => {
       active = false;
@@ -174,10 +183,10 @@ export default function AdminDashboard() {
     try {
       const id = getRowId(existingRecord);
       if (id) {
-        await updateEntity(activeModel.name, id, payload);
+        await updateModel(activeModel.name, id, payload);
         setToast(`رکورد در «${activeModel.schemaDefinition.label}» به‌روزرسانی شد.`);
       } else {
-        await createEntity(activeModel.name, payload);
+        await createModel(activeModel.name, payload);
         setToast(`رکورد جدید به «${activeModel.schemaDefinition.label}» اضافه شد.`);
       }
       setDrawerOpen(false);
@@ -195,24 +204,20 @@ export default function AdminDashboard() {
     setSaving(true);
     setError("");
     try {
-      await deleteEntity(activeModel.name, id);
+      await deleteModel(activeModel.name, id);
       setConfirmDeleteId(null);
       setToast(`رکورد از «${activeModel.schemaDefinition.label}» حذف شد.`);
       await fetchModelRecords(activeModel.name);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "حذف رکورد ناموفق بود.");
+      setError(normalizeJoorchinError(err, "حذف رکورد ناموفق بود."));
     } finally {
       setSaving(false);
     }
   }
 
   async function handleLogout() {
-    try {
-      if (hasAuthToken()) await logout();
-    } catch {
-      /* ignore logout network errors and clear local session */
-    }
-    clearAuthToken();
+    if (sdkAuth.hasSession()) await sdkAuth.logout();
+    sdkAuth.clearSession();
     navigate("/admin/login", { replace: true });
   }
 
@@ -231,7 +236,7 @@ export default function AdminDashboard() {
       configured={configured}
       appId={appId}
       user={user}
-      onLogout={configured && hasAuthToken() ? handleLogout : null}
+      onLogout={configured && sdkAuth.hasSession() ? handleLogout : null}
     >
       <SeoHead title="پنل مدیریت | MONOGRAPH ATELIER" noindex />
 

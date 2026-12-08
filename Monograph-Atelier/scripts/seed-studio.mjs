@@ -211,21 +211,26 @@ async function obtainToken() {
   if (process.env.JOORCHIN_TOKEN) {
     return normalizeToken(process.env.JOORCHIN_TOKEN);
   }
-  const phone = getArg("phone");
+  const phone = getArg("phone") || process.env.JOORCHIN_STAFF_PHONE;
   if (!phone) {
     return null;
   }
 
-  const password = getArg("password");
+  const password = getArg("password") || process.env.JOORCHIN_STAFF_PASSWORD;
   if (password) {
-    const res = await apiRequest(`/api/v1/apps/${APP_ID}/auth/admin/login/password`, {
-      method: "POST",
-      body: { phone, password },
-    });
-    if (!res.ok) {
-      throw new Error(`Admin password login failed (${res.status}): ${res.text}`);
+    const { createClient } = await import("@joorchin/client-sdk");
+    const sdk = createClient({ appId: APP_ID, serverUrl: SERVER_URL });
+    try {
+      const result = await sdk.auth.loginStaffWithPassword(phone, password);
+      return result?.access_token || sdk.auth.getSession()?.accessToken || null;
+    } catch (staffErr) {
+      const msg = staffErr instanceof Error ? staffErr.message : String(staffErr);
+      if (msg.includes("رمز عبور تنظیم نشده")) {
+        const platformResult = await sdk.platform.auth.loginWithPassword(phone, password);
+        return platformResult?.access_token || platformResult?.token || null;
+      }
+      throw staffErr;
     }
-    return res.json?.token || res.json?.access_token || res.json?.data?.token || null;
   }
 
   console.log(`Requesting admin OTP for ${phone}...`);

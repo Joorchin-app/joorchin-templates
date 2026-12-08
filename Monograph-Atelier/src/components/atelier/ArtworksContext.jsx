@@ -1,6 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { createEntity, deleteEntity, listEntities, track } from "@/api/joorchin";
 import { isOwnerStudioPreview } from "@/api/auth";
+import { track } from "@/api/joorchin";
+import {
+  createModel,
+  deleteModel,
+  isJoorchinConfigured,
+  listModel,
+  normalizeJoorchinError,
+} from "@/lib/joorchin-sdk";
 import { ARTWORKS, CATEGORIES, CATEGORY_NAMES } from "@/data/artworks";
 import { ArtworksContext } from "./artworks-context";
 
@@ -50,7 +57,7 @@ function normalizeArtwork(row, index = 0) {
 }
 
 export function ArtworksProvider({ children }) {
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = isJoorchinConfigured();
   const [artworks, setArtworks] = useState(ARTWORKS);
   const [usingFallback, setUsingFallback] = useState(true);
   const [isLoadingArtworks, setIsLoadingArtworks] = useState(configured);
@@ -86,7 +93,7 @@ export function ArtworksProvider({ children }) {
     setIsLoadingArtworks(true);
     setArtworksError("");
     try {
-      const rows = await listEntities("artwork", { sort: "-created_at", limit: 100 });
+      const rows = await listModel("artwork", { sort: "-created_at", limit: 100 });
       if (Array.isArray(rows) && rows.length > 0) {
         setArtworks(rows.map((row, idx) => normalizeArtwork(row, idx)));
         setUsingFallback(false);
@@ -120,7 +127,7 @@ export function ArtworksProvider({ children }) {
       };
     }
 
-    listEntities("artwork", { sort: "-created_at", limit: 100 })
+    listModel("artwork", { sort: "-created_at", limit: 100 })
       .then((rows) => {
         if (!active) return;
         if (Array.isArray(rows) && rows.length > 0) {
@@ -135,7 +142,7 @@ export function ArtworksProvider({ children }) {
         if (!active) return;
         setArtworks(ARTWORKS);
         setUsingFallback(true);
-        setArtworksError(error instanceof Error ? error.message : "خطا در دریافت آثار از سرور.");
+        setArtworksError(normalizeJoorchinError(error, "خطا در دریافت آثار از سرور."));
       })
       .finally(() => {
         if (active) setIsLoadingArtworks(false);
@@ -183,14 +190,14 @@ export function ArtworksProvider({ children }) {
 
       setIsSavingArtwork(true);
       try {
-        const created = await createEntity("artwork", payload);
+        const created = await createModel("artwork", payload);
         const normalized = normalizeArtwork(created, 0);
         setArtworks((current) => (usingFallback ? [normalized] : [normalized, ...current]));
         setUsingFallback(false);
         track("artwork_created", { category });
         return { ok: true, item: normalized };
       } catch (error) {
-        const message = error instanceof Error ? error.message : "ثبت اثر در سرور ناموفق بود.";
+        const message = normalizeJoorchinError(error, "ثبت اثر در سرور ناموفق بود.");
         notify(message);
         return { ok: false, error: message };
       } finally {
@@ -219,7 +226,7 @@ export function ArtworksProvider({ children }) {
 
       setIsSavingArtwork(true);
       try {
-        await deleteEntity("artwork", id);
+        await deleteModel("artwork", id);
         setArtworks((current) => {
           const next = current.filter((item) => item.id !== id);
           if (next.length === 0) {
@@ -231,7 +238,7 @@ export function ArtworksProvider({ children }) {
         track("artwork_deleted");
         return { ok: true };
       } catch (error) {
-        const message = error instanceof Error ? error.message : "حذف اثر از سرور ناموفق بود.";
+        const message = normalizeJoorchinError(error, "حذف اثر از سرور ناموفق بود.");
         notify(message);
         return { ok: false, error: message };
       } finally {

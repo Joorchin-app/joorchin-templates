@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { createEntity, track } from "@/api/joorchin";
+import { track } from "@/api/joorchin";
+import { createModel, isJoorchinConfigured, normalizeJoorchinError } from "@/lib/joorchin-sdk";
 import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
@@ -23,7 +24,7 @@ export default function BookingSection({ standalone = false }) {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [confirmation, setConfirmation] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = isJoorchinConfigured();
   const formRef = useRef(null);
 
   // Pre-fill from Prints / Services CTAs.
@@ -94,7 +95,7 @@ export default function BookingSection({ standalone = false }) {
         });
         window.localStorage.setItem("monograph_atelier_inquiries_v1", JSON.stringify(drafts.slice(0, 50)));
       } else {
-        await createEntity("inquiry", {
+        await createModel("inquiry", {
           name: values.name.trim().slice(0, 120),
           phone: values.phone.trim().slice(0, 24),
           projectType: values.type.slice(0, 120),
@@ -110,7 +111,7 @@ export default function BookingSection({ standalone = false }) {
       formRef.current?.reset();
     } catch (error) {
       setStatus("error");
-      setErrorMessage(error instanceof Error ? error.message : "ثبت درخواست ناموفق بود. لطفاً دوباره تلاش کنید.");
+      setErrorMessage(normalizeJoorchinError(error, "ثبت درخواست ناموفق بود. لطفاً دوباره تلاش کنید."));
     }
   }
 

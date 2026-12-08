@@ -1,15 +1,39 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { SERIES } from "@/data/artworks";
 import { useArtworks } from "./artworks-context";
-import { handleImageError, resolveImageKey } from "./artUtils";
+import { handleImageError, resolveArtworkImage } from "./artUtils";
 
 export default function SeriesIndex({ standalone = false }) {
+  const [seriesList, setSeriesList] = useState(SERIES);
   const [openId, setOpenId] = useState(SERIES[0].id);
   const [preview, setPreview] = useState(null);
   const previewRef = useRef(null);
   const { setFilter } = useArtworks();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isJoorchinConfigured()) return;
+    let active = true;
+    listModel("series", { sort: "sortOrder", limit: 50 })
+      .then((rows) => {
+        if (!active || !Array.isArray(rows) || rows.length === 0) return;
+        const normalized = rows.map((row, idx) => ({
+          ...row,
+          id: row._id || row.id || `series-${idx}`,
+          num: row.num || String(idx + 1).padStart(2, "0"),
+        }));
+        setSeriesList(normalized);
+        setOpenId(normalized[0].id);
+      })
+      .catch(() => {
+        /* keep static SERIES fallback */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function positionPreview(event) {
     const el = previewRef.current;
@@ -78,7 +102,7 @@ export default function SeriesIndex({ standalone = false }) {
         )}
 
         <div className="series-list">
-          {SERIES.map((series) => {
+          {seriesList.map((series) => {
             const open = openId === series.id;
             return (
               <div
@@ -110,7 +134,7 @@ export default function SeriesIndex({ standalone = false }) {
                   <div className="series-panel-inner">
                     <img
                       className="series-cover"
-                      src={resolveImageKey(series.imageKey)}
+                      src={resolveArtworkImage(series)}
                       alt={series.title}
                       loading="lazy"
                       onError={handleImageError}
@@ -158,7 +182,7 @@ export default function SeriesIndex({ standalone = false }) {
       >
         {preview ? (
           <>
-            <img src={resolveImageKey(preview.imageKey)} alt="" onError={handleImageError} />
+            <img src={resolveArtworkImage(preview)} alt="" onError={handleImageError} />
             <div className="preview-caption">
               <span>{preview.en}</span>
               <span>{preview.lens}</span>

@@ -18,7 +18,7 @@ export default function Hero() {
   useEffect(() => {
     if (!isJoorchinConfigured()) return;
     let active = true;
-    listModel("hero_frame", { sort: "sortOrder", limit: 20 })
+    listModel("hero_frame", { sort: "created_at", limit: 20 })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         setFrames(

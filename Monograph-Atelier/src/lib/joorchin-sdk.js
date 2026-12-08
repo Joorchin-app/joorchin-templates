@@ -18,10 +18,9 @@ function resolveClientServerUrl() {
     import.meta.env.DEV &&
     typeof window !== "undefined" &&
     window.location?.origin &&
-    import.meta.env.VITE_JOORCHIN_DIRECT_API !== "true"
+    import.meta.env.VITE_JOORCHIN_PROXY_API === "true"
   ) {
-    // In local Vite dev (`pnpm dev:local`), proxy `/api/v1` through vite.dev.config.js
-    // to `VITE_JOORCHIN_SERVER_URL` (https://api.joorchin.ai) to avoid browser CORS blocks.
+    // Optional opt-in: proxy `/api/v1` through Vite dev server when CORS is blocked.
     return window.location.origin;
   }
   return CONFIGURED_SERVER_URL || DEFAULT_SERVER_URL;

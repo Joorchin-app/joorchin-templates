@@ -16,7 +16,7 @@ export default function SeriesIndex({ standalone = false }) {
   useEffect(() => {
     if (!isJoorchinConfigured()) return;
     let active = true;
-    listModel("series", { sort: "sortOrder", limit: 50 })
+    listModel("series", { sort: "created_at", limit: 50 })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         const normalized = rows.map((row, idx) => ({

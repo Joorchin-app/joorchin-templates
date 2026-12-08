@@ -14,7 +14,7 @@ export default function Darkroom({ standalone = false }) {
   useEffect(() => {
     if (!isJoorchinConfigured()) return;
     let active = true;
-    listModel("darkroom_plate", { sort: "sortOrder", limit: 30 })
+    listModel("darkroom_plate", { sort: "created_at", limit: 30 })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         const normalized = rows.map((row, idx) => ({

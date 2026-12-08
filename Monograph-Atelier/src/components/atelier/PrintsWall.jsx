@@ -23,7 +23,7 @@ export default function PrintsWall({ standalone = false }) {
   useEffect(() => {
     if (!isJoorchinConfigured()) return;
     let active = true;
-    listModel("print_edition", { sort: "sortOrder", limit: 50 })
+    listModel("print_edition", { sort: "created_at", limit: 50 })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         setPrints(

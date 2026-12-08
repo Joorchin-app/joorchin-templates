@@ -1,7 +1,9 @@
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
 
 const DEFAULT_SERVER_URL = "https://api.joorchin.ai";
-const APP_ID = String(import.meta.env.VITE_APP_ID || "").trim();
+const APP_ID = String(
+  import.meta.env.VITE_APP_ID || import.meta.env.VITE_JOORCHIN_APP_ID || "",
+).trim();
 const TOKEN_STORAGE_KEY = APP_ID ? `joorchin_${APP_ID}` : "joorchin_monograph_atelier";
 
 const CONFIGURED_SERVER_URL = String(

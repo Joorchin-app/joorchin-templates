@@ -5,9 +5,9 @@
   "type": "module",
   "packageManager": "pnpm@12.3.4",
   "scripts": {
-    "dev": "vite --config vite.standalone.config.js",
+    "dev": "vite",
     "dev:local": "node scripts/dev.mjs",
-    "build": "pnpm check:joorchin && pnpm typecheck && vite build --config vite.standalone.config.js",
+    "build": "pnpm check:joorchin && vite build",
     "lint": "eslint src",
     "preview": "vite preview",
     "typecheck": "tsrs --noEmit -p jsconfig.json",

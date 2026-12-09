@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { track } from "@/api/joorchin";
-import { createModel, isJoorchinConfigured, normalizeJoorchinError } from "@/lib/joorchin-sdk";
+import { createEntity, track } from "@/api/joorchin";
+import { isJoorchinConfigured, normalizeJoorchinError } from "@/lib/joorchin-sdk";
 import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
@@ -50,32 +50,44 @@ export default function BookingSection({ standalone = false }) {
 
   function validate() {
     const next = {};
-    if (!values.name.trim() || values.name.trim().length < 2) next.name = "نام و نام خانوادگی را وارد کنید.";
+    if (!values.name.trim() || values.name.trim().length < 2) {
+      next.name = "نام و نام خانوادگی را وارد کنید.";
+    }
     const phone = values.phone.replace(/[\s()-]/g, "");
-    if (!phone || !/^[+\d۰-۹]{8,15}$/.test(phone)) next.phone = "شماره تماس معتبر وارد کنید.";
-    if (!values.message.trim() || values.message.trim().length < 10) {
-      next.message = "لطفاً توضیح کوتاهی درباره پروژه بنویسید (حداقل ۱۰ نویسه).";
+    if (!phone || !/^[+\d۰-۹]{8,15}$/.test(phone)) {
+      next.phone = "شماره تماس معتبر وارد کنید.";
+    }
+    if (!String(values.type || "").trim()) {
+      next.type = "نوع پروژه را انتخاب کنید.";
+    }
+    if (!values.message.trim() || values.message.trim().length < 3) {
+      next.message = "لطفاً یادداشت یا شرح پروژه را بنویسید.";
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    if (Object.keys(next).length > 0) {
+      const firstField = next.name
+        ? "field-name"
+        : next.phone
+          ? "field-phone"
+          : next.type
+            ? "field-type"
+            : "field-message";
+      document.getElementById(firstField)?.focus?.();
+      return false;
+    }
+    return true;
   }
 
   async function submit(event) {
     event.preventDefault();
     if (status === "submitting") return;
-    if (!validate()) return;
+    if (!validate()) {
+      setStatus("idle");
+      return;
+    }
 
     const code = createConfirmationCode();
-    const composedMessage = [
-      `کد پیگیری: ${code}`,
-      `نوع پروژه: ${values.type}`,
-      `شماره تماس: ${values.phone.trim()}`,
-      values.date ? `تاریخ پیشنهادی: ${values.date}` : null,
-      "---",
-      values.message.trim(),
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const cleanNote = values.message.trim();
 
     setStatus("submitting");
     setErrorMessage("");
@@ -85,25 +97,31 @@ export default function BookingSection({ standalone = false }) {
         // Standalone preview: keep the interaction honest and preserve a local draft.
         const drafts = JSON.parse(window.localStorage.getItem("monograph_atelier_inquiries_v1") || "[]");
         drafts.unshift({
+          _id: `local-${Date.now()}`,
           code,
+          trackingCode: code,
           name: values.name.trim(),
           phone: values.phone.trim(),
-          type: values.type,
-          date: values.date,
-          message: values.message.trim(),
+          projectType: values.type,
+          preferredDate: values.date.trim(),
+          message: cleanNote,
           createdAt: new Date().toISOString(),
         });
         window.localStorage.setItem("monograph_atelier_inquiries_v1", JSON.stringify(drafts.slice(0, 50)));
       } else {
-        await createModel("inquiry", {
+        await createEntity("inquiry", {
           name: values.name.trim().slice(0, 120),
           phone: values.phone.trim().slice(0, 24),
-          projectType: values.type.slice(0, 120),
-          ...(values.date ? { preferredDate: values.date.slice(0, 80) } : {}),
+          projectType: String(values.type).trim().slice(0, 120),
+          ...(values.date.trim() ? { preferredDate: values.date.trim().slice(0, 80) } : {}),
           trackingCode: code,
-          message: composedMessage.slice(0, 2000),
+          message: cleanNote.slice(0, 2000),
         });
-        track("inquiry_submitted", { projectType: values.type });
+        try {
+          track("inquiry_submitted", { projectType: values.type });
+        } catch {
+          /* analytics must never block booking confirmation */
+        }
       }
       setConfirmation(code);
       setStatus("success");
@@ -164,7 +182,7 @@ export default function BookingSection({ standalone = false }) {
             <form ref={formRef} className="booking-form" onSubmit={submit} noValidate>
               <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="field-name">NAME — نام و نام خانوادگی</label>
+                  <label htmlFor="field-name">NAME — نام و نام خانوادگی *</label>
                   <input
                     id="field-name"
                     name="name"
@@ -180,7 +198,7 @@ export default function BookingSection({ standalone = false }) {
                   {errors.name ? <span className="field-error">{errors.name}</span> : null}
                 </div>
                 <div className="form-field">
-                  <label htmlFor="field-phone">PHONE — شماره تماس</label>
+                  <label htmlFor="field-phone">PHONE — شماره تماس *</label>
                   <input
                     id="field-phone"
                     name="phone"
@@ -201,14 +219,16 @@ export default function BookingSection({ standalone = false }) {
 
               <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="field-type">PROJECT TYPE — نوع پروژه</label>
+                  <label htmlFor="field-type">PROJECT TYPE — نوع پروژه *</label>
                   <AtelierDropdown
                     id="field-type"
                     name="type"
                     value={values.type}
                     options={PROJECT_TYPES}
+                    invalid={Boolean(errors.type)}
                     onChange={(nextValue) => update("type", nextValue)}
                   />
+                  {errors.type ? <span className="field-error">{errors.type}</span> : null}
                 </div>
                 <div className="form-field">
                   <label htmlFor="field-date">PREFERRED DATE — تاریخ پیشنهادی</label>
@@ -225,7 +245,7 @@ export default function BookingSection({ standalone = false }) {
               </div>
 
               <div className="form-field">
-                <label htmlFor="field-message">PROJECT NOTES — شرح پروژه</label>
+                <label htmlFor="field-message">PROJECT NOTES — شرح پروژه *</label>
                 <textarea
                   id="field-message"
                   name="message"

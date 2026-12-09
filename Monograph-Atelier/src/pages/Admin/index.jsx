@@ -14,9 +14,23 @@ import {
 } from "@/lib/joorchin-sdk";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ApiStatusStrip from "@/components/admin/ApiStatusStrip";
+import BookingRequestsSection from "@/components/admin/BookingRequestsSection";
 import ModelCrudDrawer from "@/components/admin/ModelCrudDrawer";
 import { handleImageError, resolveArtworkImage } from "@/components/atelier/artUtils";
 import SeoHead from "@/seo/SeoHead";
+
+const LOCAL_INQUIRIES_KEY = "monograph_atelier_inquiries_v1";
+
+function readLocalInquiries() {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_INQUIRIES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 const TABLE_COLUMNS = {
   artwork: ["frame", "title", "category", "year"],
@@ -27,7 +41,7 @@ const TABLE_COLUMNS = {
   darkroom_plate: ["slug", "label", "caption"],
   exhibition: ["year", "title", "city"],
   collaboration: ["name", "sortOrder"],
-  inquiry: ["name", "phone", "projectType", "trackingCode"],
+  inquiry: ["name", "phone", "projectType", "message", "trackingCode"],
 };
 
 function getRowId(row) {
@@ -53,8 +67,10 @@ export default function AdminDashboard() {
     Boolean(!configured || (isOwnerStudioPreview() && getPreviewToken())),
   );
   const [user, setUser] = useState(null);
+  const [activeSection, setActiveSection] = useState("bookings"); // bookings | models
   const [activeModelName, setActiveModelName] = useState(modelsSchema[0]?.name || "artwork");
   const [recordsByModel, setRecordsByModel] = useState({});
+  const [localInquiries, setLocalInquiries] = useState(() => (configured ? [] : readLocalInquiries()));
   const [loadingModel, setLoadingModel] = useState(false);
   const [saving, setSaving] = useState(false);
   const [search, setSearch] = useState("");
@@ -127,12 +143,18 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!authReady || !configured) return;
     let active = true;
-    listModel(activeModelName, { sort: "-created_at", limit: 100 })
-      .then((rows) => {
+    const targets = activeModelName === "inquiry" ? ["inquiry"] : ["inquiry", activeModelName];
+    Promise.all(
+      targets.map(async (modelName) => {
+        const rows = await listModel(modelName, { sort: "-created_at", limit: 100 });
+        return [modelName, Array.isArray(rows) ? rows : []];
+      }),
+    )
+      .then((entries) => {
         if (!active) return;
         setRecordsByModel((prev) => ({
           ...prev,
-          [activeModelName]: Array.isArray(rows) ? rows : [],
+          ...Object.fromEntries(entries),
         }));
         setError("");
       })
@@ -215,6 +237,36 @@ export default function AdminDashboard() {
     }
   }
 
+  async function handleDeleteBookingRequest(row) {
+    if (!configured) {
+      const targetId = getRowId(row) || row?.code;
+      const next = localInquiries.filter((item) => (getRowId(item) || item?.code) !== targetId);
+      setLocalInquiries(next);
+      try {
+        window.localStorage.setItem(LOCAL_INQUIRIES_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      setToast("درخواست از حافظه محلی حذف شد.");
+      return;
+    }
+    const id = getRowId(row);
+    if (!id || saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      await deleteModel("inquiry", id);
+      setToast("درخواست رزرو حذف شد.");
+      await fetchModelRecords("inquiry");
+    } catch (err) {
+      setError(normalizeJoorchinError(err, "حذف درخواست ناموفق بود."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const bookingRequests = configured ? recordsByModel.inquiry || [] : localInquiries;
+
   async function handleLogout() {
     if (sdkAuth.hasSession()) await sdkAuth.logout();
     sdkAuth.clearSession();
@@ -262,6 +314,50 @@ export default function AdminDashboard() {
         </div>
       ) : null}
 
+      <div className="admin-section-tabs" role="tablist" aria-label="بخش‌های پنل مدیریت">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === "bookings"}
+          className={`admin-section-tab ${activeSection === "bookings" ? "is-active" : ""}`}
+          onClick={() => setActiveSection("bookings")}
+        >
+          <span>درخواست‌های رزرو و استعلام</span>
+          <span className="admin-count-pill">{bookingRequests.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === "models"}
+          className={`admin-section-tab ${activeSection === "models" ? "is-active" : ""}`}
+          onClick={() => setActiveSection("models")}
+        >
+          <span>مدیریت مدل‌های محتوا</span>
+          <span className="admin-count-pill">{modelsSchema.length}</span>
+        </button>
+      </div>
+
+      {activeSection === "bookings" ? (
+        <BookingRequestsSection
+          requests={bookingRequests}
+          loading={loadingModel}
+          saving={saving}
+          configured={configured}
+          onRefresh={() => {
+            if (configured) {
+              fetchModelRecords("inquiry");
+            } else {
+              setLocalInquiries(readLocalInquiries());
+            }
+          }}
+          onEdit={(row) => {
+            setActiveModelName("inquiry");
+            setEditingRecord(row);
+            setDrawerOpen(true);
+          }}
+          onDelete={handleDeleteBookingRequest}
+        />
+      ) : (
       <div className="admin-grid">
         <aside className="admin-sidebar" aria-label="مدل‌های داده">
           <div className="admin-sidebar-title">MODELS ({modelsSchema.length})</div>
@@ -436,6 +532,7 @@ export default function AdminDashboard() {
           )}
         </section>
       </div>
+      )}
 
       <ModelCrudDrawer
         key={`${activeModel?.name}-${getRowId(editingRecord) || "new"}-${drawerOpen ? "1" : "0"}`}

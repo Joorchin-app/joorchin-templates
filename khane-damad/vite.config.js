@@ -5,8 +5,23 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+function htmlApiHostPlugin() {
+  let apiHost = 'https://api.joorchin.ai';
+  return {
+    name: 'html-api-host',
+    configResolved(config) {
+      const raw = String(config.env?.VITE_JOORCHIN_SERVER_URL ?? '').trim();
+      apiHost = (raw || 'https://api.joorchin.ai').replace(/\/+$/, '');
+    },
+    transformIndexHtml(html) {
+      return html.replace(/__JOORCHIN_API_HOST__/g, apiHost);
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  base: process.env.VITE_BASE || '/',
+  plugins: [react(), htmlApiHostPlugin()],
   css: {
     postcss: path.resolve(__dirname, './postcss.config.js'),
   },

@@ -18,6 +18,12 @@ export const SERVER_URL = String(env.VITE_JOORCHIN_SERVER_URL ?? "").trim() || u
 export const API_HOST = SERVER_URL ?? "https://api.joorchin.ai";
 export const hasBackend = Boolean(APP_ID);
 
+/** Build a Joorchin asset URL against the active API_HOST. */
+export function assetUrl(id, query = "") {
+  const base = `${API_HOST.replace(/\/+$/, "")}/assets/${id}`;
+  return query ? `${base}?${query.replace(/^\?/, "")}` : base;
+}
+
 if (env.DEV && !hasBackend) {
   console.warn("[joorchin] VITE_JOORCHIN_APP_ID is not configured in .env.local.");
 }

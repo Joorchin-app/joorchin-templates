@@ -12,6 +12,8 @@
  * `pexels` ids for the salon's own photos by replacing `src` on any entry.
  */
 
+import { assetUrl } from "@/api/joorchin.js";
+
 export const brand = {
   name: "خانه داماد",
   latinName: "Khaneh Damaad",
@@ -34,8 +36,8 @@ export const nav = [
   { to: "/faq", label: "سوالات متداول" },
 ];
 
-const HERO_IMAGE_URL = "https://api.joorchin.site/assets/c1deb5de-e3e7-4dc8-9f4c-3ec3c7047a32";
-const HERO_IMAGE_360_URL = `${HERO_IMAGE_URL}?width=360&format=webp&quality=80`;
+const HERO_IMAGE_URL = assetUrl("c1deb5de-e3e7-4dc8-9f4c-3ec3c7047a32");
+const HERO_IMAGE_360_URL = assetUrl("c1deb5de-e3e7-4dc8-9f4c-3ec3c7047a32", "width=360&format=webp&quality=80");
 
 export const hero = {
   eyebrow: "استودیو مردانه · لاهیجان",
@@ -110,7 +112,7 @@ export const about = {
     { title: "بهداشت بدون مصالحه", text: "ابزار ضدعفونی‌شده، حوله و شنل یک‌بارمصرف یا شسته‌شده برای هر مشتری." },
   ],
   image: {
-    src: "https://api.joorchin.site/assets/ff4de950-7e1f-4ebb-ab8d-2d71cd38fef2",
+    src: assetUrl("ff4de950-7e1f-4ebb-ab8d-2d71cd38fef2"),
     alt: "صندلی کلاسیک آرایشگاه در فضای استودیو",
   },
 };

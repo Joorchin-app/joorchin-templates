@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Sparkles } from "lucide-react";
 import { Btn, EmptyState, ErrorState, Spinner } from "@/components/salon/ui.jsx";
+import { API_HOST } from "@/api/joorchin.js";
 import { createService, updateService } from "@/api/backoffice/bookings";
 import { formatDuration, formatPrice, toFa } from "@/lib/fa.js";
 import { cn } from "@/lib/utils";
@@ -228,7 +229,7 @@ export function ServicesTab() {
             </Field>
 
             <Field label="نشانی تصویر (URL)" hint="لینک تصویر از Joorchin Assets یا URL مستقیم">
-              <input className={inputCls} dir="ltr" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder="https://api.joorchin.site/assets/..." />
+              <input className={inputCls} dir="ltr" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} placeholder={`${API_HOST.replace(/\/+$/, "")}/assets/...`} />
             </Field>
 
             <div className="grid gap-3 sm:grid-cols-4">
@@ -483,7 +484,7 @@ export function ResourcesTab() {
               <textarea rows={2} className={textareaCls} value={form.bio} onChange={(e) => setForm({ ...form, bio: e.target.value })} />
             </Field>
             <Field label="نشانی تصویر پروفایل (URL)">
-              <input className={inputCls} dir="ltr" value={form.avatar} onChange={(e) => setForm({ ...form, avatar: e.target.value })} placeholder="https://api.joorchin.site/assets/..." />
+              <input className={inputCls} dir="ltr" value={form.avatar} onChange={(e) => setForm({ ...form, avatar: e.target.value })} placeholder={`${API_HOST.replace(/\/+$/, "")}/assets/...`} />
             </Field>
             <div className="grid gap-3 sm:grid-cols-3">
               <Field label="رنگ تقویم">

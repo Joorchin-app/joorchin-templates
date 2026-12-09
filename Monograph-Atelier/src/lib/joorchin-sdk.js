@@ -1,4 +1,5 @@
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
+import { ASSET_IMAGE_MAX_BYTES, buildAssetServePath } from "@/lib/asset-url";
 
 const DEFAULT_SERVER_URL = "https://api.joorchin.ai";
 const APP_ID = String(
@@ -120,6 +121,75 @@ export async function updateModel(model, id, data) {
 export async function deleteModel(model, id) {
   const handler = await entityHandler(model);
   return handler.delete(id);
+}
+
+export function buildAppAssetPath(permalink, options) {
+  if (!APP_ID) {
+    throw new Error("شناسه برنامه (VITE_APP_ID) تنظیم نشده است.");
+  }
+  const clean = String(permalink || "").trim();
+  if (!clean) return "";
+  return `/api/v1/apps/${encodeURIComponent(APP_ID)}${buildAssetServePath(encodeURIComponent(clean), options)}`;
+}
+
+const ALLOWED_IMAGE_EXT = /\.(png|jpe?g|webp|avif|gif|svg)$/i;
+
+export async function uploadStudioAsset(file, { alt } = {}) {
+  if (!APP_ID) {
+    throw new Error("شناسه برنامه (VITE_APP_ID) تنظیم نشده است.");
+  }
+  if (!file) {
+    throw new Error("فایلی برای آپلود انتخاب نشده است.");
+  }
+  const isImage =
+    (typeof file.type === "string" && file.type.startsWith("image/")) ||
+    ALLOWED_IMAGE_EXT.test(file.name || "");
+  if (!isImage) {
+    throw new Error("فقط فایل‌های تصویری (JPG، PNG، WEBP، AVIF، GIF) مجاز هستند.");
+  }
+  if (file.size < 1) {
+    throw new Error("فایل انتخاب‌شده خالی است.");
+  }
+  if (file.size > ASSET_IMAGE_MAX_BYTES) {
+    throw new Error("حجم فایل تصویر نباید بیشتر از ۵۰ مگابایت باشد.");
+  }
+
+  const client = await getJoorchinClient();
+  const uploaded = await client.backoffice.media.uploadAsset(
+    file,
+    alt ? String(alt).trim() : undefined,
+  );
+  return {
+    permalink: uploaded.permalink,
+    hostedName: uploaded.hostedName,
+    url: buildAppAssetPath(uploaded.permalink),
+    rawUrl: uploaded.url,
+  };
+}
+
+export async function listStudioAssets(query = {}) {
+  if (!APP_ID) {
+    throw new Error("شناسه برنامه (VITE_APP_ID) تنظیم نشده است.");
+  }
+  const client = await getJoorchinClient();
+  const response = await client.backoffice.media.listAssets(query);
+  const rawList = Array.isArray(response)
+    ? response
+    : response?.assets || response?.items || response?.data || response?.results || [];
+
+  return rawList
+    .filter((item) => item && typeof item === "object")
+    .map((item) => {
+      const permalink =
+        item.permalink ||
+        (typeof item.hostedName === "string" ? item.hostedName.replace(/\.[^/.]+$/, "") : "");
+      return {
+        ...item,
+        permalink,
+        url: permalink ? buildAppAssetPath(permalink) : item.url || "",
+      };
+    })
+    .filter((item) => Boolean(item.url));
 }
 
 export const sdkAuth = {

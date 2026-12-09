@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import assetsManifest from "../../../joorchin/assets.json";
 import AtelierDropdown from "@/components/atelier/AtelierDropdown";
-import { handleImageError, resolveImageKey } from "@/components/atelier/artUtils";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 
-const ASSET_KEYS = Object.keys(assetsManifest);
 const LONG_TEXT_FIELDS = new Set(["message", "note", "story", "scope", "caption", "headline"]);
 const LTR_FIELDS = new Set([
   "frame",
@@ -56,6 +54,7 @@ export default function ModelCrudDrawer({
   open,
   model,
   record = null,
+  configured = false,
   saving = false,
   onClose,
   onSubmit,
@@ -65,6 +64,7 @@ export default function ModelCrudDrawer({
   const properties = useMemo(() => schema?.properties || {}, [schema]);
   const requiredSet = useMemo(() => new Set(schema?.required || []), [schema]);
   const [values, setValues] = useState(() => buildInitialValues(schema, record));
+  const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -88,7 +88,7 @@ export default function ModelCrudDrawer({
 
   async function handleFormSubmit(event) {
     event.preventDefault();
-    if (saving) return;
+    if (saving || uploading) return;
 
     const payload = {};
     for (const [key, def] of Object.entries(properties)) {
@@ -120,6 +120,9 @@ export default function ModelCrudDrawer({
           setError(`فیلد «${def.label || key}» الزامی است.`);
           return;
         }
+        if (isEditing && (key === "imageUrl" || key === "imageKey") && record?.[key]) {
+          payload[key] = "";
+        }
         continue;
       }
       payload[key] = str;
@@ -132,11 +135,9 @@ export default function ModelCrudDrawer({
     }
   }
 
-  const previewSrc = values.imageUrl
-    ? String(values.imageUrl)
-    : values.imageKey
-      ? resolveImageKey(String(values.imageKey))
-      : null;
+  const hasImageKey = Boolean(properties.imageKey);
+  const hasImageUrl = Boolean(properties.imageUrl);
+  const imageAnchorKey = hasImageKey ? "imageKey" : hasImageUrl ? "imageUrl" : null;
 
   return (
     <div className={`cms-drawer ${open ? "is-open" : ""}`} aria-hidden={!open}>
@@ -161,21 +162,6 @@ export default function ModelCrudDrawer({
           {error ? (
             <div className="admin-alert is-error" role="alert">
               {error}
-            </div>
-          ) : null}
-
-          {previewSrc ? (
-            <div style={{ marginBottom: "1.25rem", display: "flex", alignItems: "center", gap: "0.9rem" }}>
-              <img
-                src={previewSrc}
-                alt="پیش‌نمایش تصویر"
-                className="admin-thumb"
-                style={{ width: 72, height: 72 }}
-                onError={handleImageError}
-              />
-              <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-                پیش‌نمایش تصویر فعلی
-              </div>
             </div>
           ) : null}
 
@@ -219,37 +205,32 @@ export default function ModelCrudDrawer({
                 );
               }
 
-              if (key === "imageKey") {
+              if (key === imageAnchorKey) {
                 return (
-                  <div key={key} className="form-field">
-                    <label htmlFor={`crud-${key}`}>{labelText}</label>
-                    <input
-                      id={`crud-${key}`}
-                      type="text"
-                      dir="ltr"
-                      maxLength={def.maxLength}
-                      placeholder="مثلاً plate_01"
-                      value={values[key] ?? ""}
-                      onChange={(e) => updateField(key, e.target.value)}
-                    />
-                    <div className="cms-presets" style={{ marginTop: "0.5rem" }}>
-                      {ASSET_KEYS.slice(0, 8).map((assetKey) => (
-                        <button
-                          key={assetKey}
-                          type="button"
-                          style={
-                            values[key] === assetKey
-                              ? { borderColor: "var(--accent)", color: "var(--accent)" }
-                              : undefined
-                          }
-                          onClick={() => updateField(key, assetKey)}
-                        >
-                          {assetKey}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  <ImageUploadField
+                    key="image-upload-field"
+                    configured={configured}
+                    hasImageKey={hasImageKey}
+                    hasImageUrl={hasImageUrl}
+                    imageKey={String(values.imageKey ?? "")}
+                    imageUrl={String(values.imageUrl ?? "")}
+                    altHint={String(values.title || values.label || "")}
+                    disabled={saving}
+                    onUploadingChange={setUploading}
+                    onChange={({ imageKey: nextKey, imageUrl: nextUrl }) => {
+                      setValues((current) => ({
+                        ...current,
+                        ...(hasImageKey ? { imageKey: nextKey ?? "" } : {}),
+                        ...(hasImageUrl ? { imageUrl: nextUrl ?? "" } : {}),
+                      }));
+                      setError("");
+                    }}
+                  />
                 );
+              }
+
+              if (key === "imageKey" || key === "imageUrl") {
+                return null;
               }
 
               if (LONG_TEXT_FIELDS.has(key) || (def.maxLength && def.maxLength > 240)) {
@@ -287,10 +268,16 @@ export default function ModelCrudDrawer({
             })}
 
             <div className="cms-form-actions">
-              <button type="submit" className="btn-solid" disabled={saving}>
-                {saving ? "در حال ذخیره..." : isEditing ? "ذخیره تغییرات" : "+ ثبت رکورد جدید"}
+              <button type="submit" className="btn-solid" disabled={saving || uploading}>
+                {uploading
+                  ? "در حال آپلود تصویر..."
+                  : saving
+                    ? "در حال ذخیره..."
+                    : isEditing
+                      ? "ذخیره تغییرات"
+                      : "+ ثبت رکورد جدید"}
               </button>
-              <button type="button" className="btn-ghost" disabled={saving} onClick={() => onClose?.()}>
+              <button type="button" className="btn-ghost" disabled={saving || uploading} onClick={() => onClose?.()}>
                 انصراف
               </button>
             </div>

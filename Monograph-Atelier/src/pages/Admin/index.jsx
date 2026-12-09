@@ -442,6 +442,7 @@ export default function AdminDashboard() {
         open={drawerOpen}
         model={activeModel}
         record={editingRecord}
+        configured={configured}
         saving={saving}
         onClose={() => {
           setDrawerOpen(false);

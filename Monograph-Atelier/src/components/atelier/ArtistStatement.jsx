@@ -18,7 +18,7 @@ export default function ArtistStatement() {
   useEffect(() => {
     if (!isJoorchinConfigured()) return;
     let active = true;
-    listModel("exhibition", { sort: "sortOrder", limit: 30 })
+    listModel("exhibition", { sort: "created_at", limit: 30 })
       .then((rows) => {
         if (active && Array.isArray(rows) && rows.length > 0) {
           setExhibitions(rows);
@@ -28,7 +28,7 @@ export default function ArtistStatement() {
         /* keep static EXHIBITIONS fallback */
       });
 
-    listModel("collaboration", { sort: "sortOrder", limit: 30 })
+    listModel("collaboration", { sort: "created_at", limit: 30 })
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         const names = rows.map((row) => row.name).filter(Boolean);

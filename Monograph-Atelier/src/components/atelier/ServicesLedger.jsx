@@ -26,7 +26,7 @@ export default function ServicesLedger({ standalone = false }) {
     let active = true;
     listModel("service", {
       ...(standalone ? {} : { filter: { featured: true } }),
-      sort: "sortOrder",
+      sort: "created_at",
       limit: 50,
     })
       .then((rows) => {

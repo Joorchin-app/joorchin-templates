@@ -629,8 +629,7 @@
   border: 1px dashed var(--hairline, rgba(255, 255, 255, 0.14));
 }
 
-.admin-media-grid,
-.admin-preset-grid {
+.admin-media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 0.5rem;

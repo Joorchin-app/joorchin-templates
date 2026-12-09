@@ -41,6 +41,7 @@ export default function Hero() {
   const frame = frames[safeIndex] || HERO_FRAMES[0];
   const liveArtworks = artworks?.length ? artworks : ARTWORKS;
   const plateArtwork =
+    liveArtworks.find((item) => frame.imageUrl && item.imageUrl === frame.imageUrl) ||
     liveArtworks.find((item) => frame.imageKey && item.imageKey === frame.imageKey) ||
     liveArtworks.find((item) => item.frame === frame.code) ||
     liveArtworks[0];
@@ -187,7 +188,7 @@ export default function Hero() {
             </div>
             <img
               className="plate-image"
-              src={resolveArtworkImage(plateArtwork)}
+              src={resolveArtworkImage(frame)}
               alt={frame.plateTitle}
               onError={handleImageError}
             />

@@ -1,13 +1,10 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import assetsManifest from "../../../joorchin/assets.json";
 import { handleImageError, resolveImageKey } from "@/components/atelier/artUtils";
 import {
   listStudioAssets,
   normalizeJoorchinError,
   uploadStudioAsset,
 } from "@/lib/joorchin-sdk";
-
-const ASSET_KEYS = Object.keys(assetsManifest);
 
 /**
  * Unified image selector & Studio uploader for admin model drawers.
@@ -28,11 +25,7 @@ export default function ImageUploadField({
   const inputId = useId();
   const fileInputRef = useRef(null);
 
-  const [tab, setTab] = useState(() => {
-    if (imageUrl) return "upload";
-    if (imageKey && hasImageKey) return "preset";
-    return "upload";
-  });
+  const [tab, setTab] = useState("upload");
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState("");
@@ -195,17 +188,6 @@ export default function ImageUploadField({
         >
           رسانه‌های استودیو
         </button>
-        {hasImageKey ? (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === "preset"}
-            className={`admin-upload-tab ${tab === "preset" ? "is-active" : ""}`}
-            onClick={() => setTab("preset")}
-          >
-            تصاویر آماده آتلیه
-          </button>
-        ) : null}
         {hasImageUrl ? (
           <button
             type="button"
@@ -318,39 +300,6 @@ export default function ImageUploadField({
               })}
             </div>
           )}
-        </div>
-      ) : null}
-
-      {tab === "preset" && hasImageKey ? (
-        <div className="admin-preset-grid">
-          {ASSET_KEYS.map((assetKey) => {
-            const isSelected = !imageUrl && imageKey === assetKey;
-            let thumb = "";
-            try {
-              thumb = resolveImageKey(assetKey);
-            } catch {
-              thumb = "";
-            }
-            return (
-              <button
-                key={assetKey}
-                type="button"
-                className={`admin-media-tile ${isSelected ? "is-selected" : ""}`}
-                onClick={() => {
-                  setUploadError("");
-                  setUploadStatus("");
-                  onChange?.({ imageKey: assetKey, imageUrl: "" });
-                }}
-              >
-                {thumb ? (
-                  <img src={thumb} alt={assetKey} loading="lazy" onError={handleImageError} />
-                ) : null}
-                <span className="admin-media-tile-name" dir="ltr">
-                  {assetKey}
-                </span>
-              </button>
-            );
-          })}
         </div>
       ) : null}
 

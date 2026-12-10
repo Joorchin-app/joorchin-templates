@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync, existsSync } from 'node:fs';
+import { cpSync, mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync, existsSync, readdirSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -47,4 +47,43 @@ test('the exporter fails before producing an artifact when protected code is mis
   rmSync(join(root,'src/main.jsx'));
   assert.throws(() => execFileSync(process.execPath,[join(process.cwd(),'scripts/export-source.mjs'),join(root,'rejected.tar.gz')],{cwd:root,stdio:'pipe'}));
   assert.ok(!existsSync(join(root,'rejected.tar.gz')));
+}));
+// Start from the scaffold, not the finished site's authored source, so these
+// regression tests stay independent of its pages, components, models and plugins.
+function removeAuthoredSource(root, relative, scaffoldFiles) {
+  for (const name of readdirSync(join(root, relative))) {
+    const path = `${relative}/${name}`;
+    if (path === 'src/api' || path.startsWith('src/api/')) continue;
+    const info = lstatSync(join(root, path));
+    if (info.isDirectory()) {
+      removeAuthoredSource(root, path, scaffoldFiles);
+    } else if (/\.(?:[jt]sx?|mjs|cjs)$/.test(path) && !scaffoldFiles.has(path)) {
+      rmSync(join(root, path));
+    }
+  }
+}
+function pristine(root) {
+  const manifest = JSON.parse(readFileSync(join(root,'joorchin/contracts/native-scaffold.json'),'utf8'));
+  const scaffoldFiles = new Set([...Object.keys(manifest.files ?? {}), ...(manifest.scaffoldFiles ?? [])]);
+  removeAuthoredSource(root, 'src', scaffoldFiles);
+  rmSync(join(root,'src/pages'),{recursive:true,force:true}); mkdirSync(join(root,'src/pages'),{recursive:true});
+  writeFileSync(join(root,'src/pages/Home.jsx'),'export default () => null;');
+  writeJson(root,'joorchin/models.json',[]); writeJson(root,'joorchin/plugins.json',{plugins:[]});
+}
+test('bypassing the SDK (invented client, raw /api/v1, direct app id, undeclared plugin) is rejected', () => fixture((root) => {
+  pristine(root);
+  writeFileSync(join(root,'src/api/admin-client.js'),'export const x = 1;');
+  writeFileSync(join(root,'src/pages/Leads.jsx'),'import { submitForm } from "@/api/plugins/forms";\nconst id = import.meta.env.VITE_APP_ID;\nexport default () => { fetch("/api/v1/apps/" + id + "/entities/lead"); return null; };');
+  const errors = validateRepositoryCompatibility(root);
+  assert.ok(errors.some((error) => error.includes('Hand-written API client')));
+  assert.ok(errors.some((error) => error.includes('backend URLs')));
+  assert.ok(errors.some((error) => error.includes('app id directly')));
+  assert.ok(errors.some((error) => error.includes('without declaring it')));
+}));
+test('declaring a model that no page reads or writes is reported as not connected', () => fixture((root) => {
+  pristine(root);
+  writeJson(root,'joorchin/models.json',[{ name: 'lead', schemaDefinition: { properties: { name: { type: 'string' } } } }]);
+  assert.ok(validateRepositoryCompatibility(root).some((error) => error.includes('not connected to the SDK')));
+  writeFileSync(join(root,'src/pages/Leads.jsx'),'import { useEntityList } from "@/api/hooks";\nexport default () => { useEntityList("lead"); return null; };');
+  assert.deepEqual(validateRepositoryCompatibility(root), []);
 }));

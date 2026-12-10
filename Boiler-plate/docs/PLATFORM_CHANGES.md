@@ -15,13 +15,26 @@ about it, and which files here are affected. Newest first.
    scaffold is behind.
 2. Read the entries below dated after your scaffold's refresh.
 3. Maintainers refresh the scaffold with
-   `bun scripts/export-native-starter.ts /path/to/J-T` from the Joorchin monorepo,
+   `bun scripts/export-native-starter.ts /path/to/Boiler-plate` from the Joorchin monorepo,
    regenerate the public schemas, then install, test, build and export. The
    plugin snapshot in `joorchin/contracts/plugin-catalog.json` is updated in the
    same pass; the server stays authoritative.
 4. When a Joorchin change affects generated sites (new or changed plugin, SDK
    surface, route, contract or required step), add an entry here in the same
    change, so this repository does not drift.
+
+## 2026-12: SDK wiring enforced; every plugin client ships here
+
+External builders were producing sites that were not connected to the SDK: hand-written
+`src/api/*` clients, raw `/api/v1` calls, `@joorchin/client-sdk` mixed into native sites,
+data kept in `localStorage`, and plugin imports that could not resolve before import.
+
+- **Every catalog plugin client** (`src/api/plugins/*.js` + `.d.ts`) is now shipped and typechecked
+  here. Declare only what the brief needs in `joorchin/plugins.json`; importing an undeclared plugin fails.
+- **Validator (local and server):** rejects new files under `src/api/`, `/api/v1` literals and
+  `VITE_APP_ID` reads in authored code, `@joorchin/client-sdk` in native sites, and declared
+  models/plugins that no authored page imports through `@/api/*`.
+- **Docs:** `AGENTS.md` is the single contract; `docs/SDK_GUIDE.md` has the patterns; `examples/` is typechecked by `pnpm test`.
 
 ## 2026-12: Contact info plugin (`contact-info`)
 

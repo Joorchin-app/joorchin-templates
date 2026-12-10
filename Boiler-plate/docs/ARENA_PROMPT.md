@@ -1,12 +1,13 @@
 # Prompt for an external builder
 
-Connect this repository before generation and use this exact task:
+Connect this repository before generation and use this task:
 
-> Build [BRIEF] inside the existing native Joorchin starter at the repository root.
-> First read AGENTS.md and docs/REPOSITORY_CONTRACT.md. Preserve the real Vite,
-> React, routing, SDK and platform files; implement pages under src/pages/*.jsx.
-> Do not start from your own Next.js/server/database template. If this environment
-> cannot use the connected checkout, stop and report the limitation. Declare
-> models and local image files using the repository contract. Run the required
-> checks and both exporters, and return their actual tarballs and validation
-> results. Do not claim completion if any mandatory check fails.
+> Build [BRIEF] in the existing Joorchin native scaffold at the repository root.
+> First read AGENTS.md, then docs/SDK_GUIDE.md. Decide the data first: write
+> joorchin/models.json for owner-editable content and list needed plugin ids in
+> joorchin/plugins.json. Build pages in src/pages/*.jsx using only the delivered
+> SDK (@/api/hooks, @/api/joorchin, @/api/plugins/*). Do not use fetch, localStorage
+> as a database, fixtures, your own API client, or your own template. Do not edit
+> platform files. Run pnpm test, pnpm build, pnpm export:joorchin and
+> pnpm export:bundle, fill in JOORCHIN_INTEGRATION.md, and return the real results.
+> Do not claim completion if any check fails.

@@ -68,7 +68,8 @@ const { byPlacement, byKind, loading } = useContactInfo();
 ## Models
 
 Declare the models your app actually uses in `joorchin/models.json`. The starter
-has no model by default. Put fields under `schemaDefinition.properties` and name
+has no model by default; `examples/projects/models.json` is a complete one. A declared
+model must be used by a page through `@/api/hooks` or `@/api/joorchin`. Put fields under `schemaDefinition.properties` and name
 required fields in `required`. Give each model and field an owner-facing label
 and description in the site's language. Names start with a letter and contain
 only letters, numbers and underscores. Use lowercase model names in SDK calls.

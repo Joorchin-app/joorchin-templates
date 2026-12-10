@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { NAV, CREDENTIALS } from "@/site/data/seed";
 import { Monogram, useActiveSection } from "@/site/components/ui";
 import { getStatus, onStatus, subscribe, backendConfig } from "@/site/lib/backend";
@@ -137,6 +138,8 @@ function BackendBadge({ className = "" }) {
     </span>;
 }
 function Footer() {
+  const { byKind, channels } = useContactInfo();
+  const footerEmail = (byKind.email && byKind.email[0]) || channels.find((c) => c.group === "email") || null;
   const [email, setEmail] = useState("");
   const [state, setState] = useState("idle");
   const [note, setNote] = useState("");
@@ -175,11 +178,13 @@ function Footer() {
             <address className="mt-4 space-y-1 text-sm not-italic text-paper/70">
               <p>Unit 7, Ossory Road</p>
               <p>Bermondsey, London SE1 5AN</p>
-              <p className="pt-3">
-                <a className="hover:text-flame" href="mailto:dara@halftimestrength.co.uk">
-                  dara@halftimestrength.co.uk
-                </a>
-              </p>
+              {footerEmail ? (
+                <p className="pt-3">
+                  <a className="hover:text-flame" href={footerEmail.href || `mailto:${footerEmail.value}`}>
+                    {footerEmail.value}
+                  </a>
+                </p>
+              ) : null}
               <p>
                 <a className="hover:text-flame" href="tel:+442079460188">
                   +44 20 7946 0188
@@ -233,7 +238,7 @@ function Footer() {
         <div className="mt-12 flex flex-col gap-3 border-t border-paper/20 pt-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {(/* @__PURE__ */ new Date()).getFullYear()} Halftime Strength Ltd · Company no. 11284497</p>
           <p className="tnum">
-            Built on Joorchin · app {backendConfig.appId} · {backendConfig.serverUrl}
+            Built on Joorchin · app {backendConfig.appId}
           </p>
         </div>
       </div>

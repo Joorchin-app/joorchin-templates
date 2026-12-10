@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { triggerShutter } from "./artUtils";
+import { useContactInfo } from "@/api/plugins/contact-info";
 
 const FOOTER_LINKS = [
   { to: "/portfolio-wall", label: "منتخب آثار" },
@@ -11,6 +12,10 @@ const FOOTER_LINKS = [
 ];
 
 export default function SiteFooter() {
+  const { byKind, channels } = useContactInfo();
+  const emailChannel =
+    (byKind.email && byKind.email[0]) || channels.find((c) => c.group === "email") || null;
+  const email = emailChannel ? emailChannel.value : null;
   function shutterTop() {
     triggerShutter();
     window.setTimeout(() => {
@@ -42,7 +47,9 @@ export default function SiteFooter() {
           <div>
             <div className="footer-col-title">CONTACT</div>
             <a className="footer-ltr" href="tel:+982122447788">+98 21 2244 7788</a>
-            <a className="footer-ltr" href="mailto:studio@monograph.atelier">STUDIO@MONOGRAPH.ATELIER</a>
+            {email ? (
+              <a className="footer-ltr" href={`mailto:${email}`}>{email}</a>
+            ) : null}
             <span className="footer-ltr">TEHRAN · 35.6892° N, 51.3890° E</span>
           </div>
         </div>

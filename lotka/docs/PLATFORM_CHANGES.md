@@ -23,6 +23,13 @@ about it, and which files here are affected. Newest first.
    surface, route, contract or required step), add an entry here in the same
    change, so this repository does not drift.
 
+## 2026-12: Local tooling and stricter site checks
+
+- `node scripts/dev-mock.mjs`: in-memory mock of the model and forms APIs behind `pnpm dev` (staff code 123456). Not a substitute for a Joorchin preview.
+- `pnpm test` renders every authored page's first frame (`scripts/check-routes.mjs`) and typechecks `examples/`.
+- `pnpm build` also fails on hard-coded contact data, undefined CSS variables, unknown or unused models, back-office imports outside the dashboard, unindexed `sortOrder`, and unfilled `TODO(agent)` markers in `JOORCHIN_INTEGRATION.md` and `DESIGN.md` (`scripts/site-lint.mjs`, local only; Joorchin's importer does not run it).
+- New guides: `docs/BRIEF_TYPES.md`, `docs/QUALITY.md`, `examples/dashboard/`, `DESIGN.md`.
+
 ## 2026-12: SDK wiring enforced; every plugin client ships here
 
 External builders were producing sites that were not connected to the SDK: hand-written

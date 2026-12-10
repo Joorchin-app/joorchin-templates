@@ -8,8 +8,8 @@ import {
 
 /**
  * Unified image selector & Studio uploader for admin model drawers.
- * Syncs uploaded files directly to Joorchin Studio (`/api/v1/apps/:appId/assets/upload`)
- * and writes the resulting `/api/v1/apps/:appId/assets/:permalink` path to `imageUrl`.
+ * Syncs uploaded files directly to Joorchin Studio (`apps/:appId/assets/upload`)
+ * and writes the resulting `apps/:appId/assets/:permalink` path to `imageUrl`.
  */
 export default function ImageUploadField({
   configured = false,
@@ -84,7 +84,7 @@ export default function ImageUploadField({
     if (!file || uploading || disabled) return;
     if (!configured) {
       setUploadError(
-        "برای آپلود تصویر به استودیو جورچین، شناسه اپ (VITE_APP_ID) باید تنظیم شده باشد.",
+        "برای آپلود تصویر به استودیو جورچین، شناسه اپ (Joorchin app id) باید تنظیم شده باشد.",
       );
       return;
     }
@@ -262,7 +262,7 @@ export default function ImageUploadField({
 
           {!configured ? (
             <div className="admin-media-library-empty">
-              در حالت پیش‌نمایش محلی بدون VITE_APP_ID دسترسی به رسانه‌های استودیو وجود ندارد.
+              در حالت پیش‌نمایش محلی بدون Joorchin app id دسترسی به رسانه‌های استودیو وجود ندارد.
             </div>
           ) : libraryError ? (
             <div className="admin-alert is-error" role="alert">
@@ -311,7 +311,7 @@ export default function ImageUploadField({
             type="text"
             dir="ltr"
             maxLength={500}
-            placeholder="/api/v1/apps/.../assets/... یا https://..."
+            placeholder="apps/.../assets/... یا https://..."
             value={imageUrl}
             onChange={(e) => {
               setUploadError("");

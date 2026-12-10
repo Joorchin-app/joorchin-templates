@@ -31,11 +31,13 @@ export function usePluginRecord<P extends string, E extends string>(pluginId: P,
 export function usePluginMutation<P extends string, E extends string>(pluginId: P, entity: E): MutationState<PluginRowOf<P, E>>;
 /** Rows of an app entity collection (the site's own data models). Pass a row
  * type for typed fields: `useEntityList<{ title: string }>('todo')`.
+ * Sorting follows `listEntities`. For manual order, use an indexed numeric
+ * `sortOrder` field that is readable by the list's caller.
  * @template {Record<string, unknown>} [T=DataRow]
  * @param {string} entity @param {ListParams} [params] @param {HookOptions} [options]
  * @returns {QueryState<RowsResult<T>>}
  * @example
- * const { data: todos } = useEntityList('todo', { sort: '-created_at', limit: 20 });
+ * const { data: projects } = useEntityList('project', { sort: 'sortOrder', limit: 20 });
  */
 export function useEntityList<T extends Record<string, unknown> = DataRow>(entity: string, params?: ListParams, options?: HookOptions): QueryState<RowsResult<T>>;
 /** One app entity row. Disabled until `id` is set.

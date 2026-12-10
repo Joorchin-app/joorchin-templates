@@ -183,3 +183,103 @@ Destination configuration and real persistence still require owner acceptance; s
    template, then the repo-wide checks from §0.
 6. Ship demo content clearly labeled as preview state (carts/wishlists stay local; no fabricated
    successful writes, prices or orders), per [PARITY.md](PARITY.md).
+
+---
+
+## 4. Boiler-plate refresh 2026-12-10 — update every app to scaffold `13446e7c…`
+
+The HEAD commit refreshed **Boiler-plate** (delivered-SDK refresh plus mock backend, site lint,
+first-frame route check, dashboard example, brief types, design and quality guides).
+The audit (`node scripts/check-templates.mjs`) is red for **67 native templates** still pinned
+to scaffold `031f35a1…`; `Boiler-plate`, `lotka` and `Monograph-Atelier` (byf) already pass.
+
+### Phase A — shared refresh (scripted across all 67)
+
+- [x] A1 Copy the 147 protected scaffold files + `joorchin/contracts/native-scaffold.json` from `Boiler-plate`; bump `joorchin/project.json` `scaffoldRevision` to `13446e7c…`.
+- [x] A2 Refresh shared tooling: `scripts/check-compat.mjs` (now runs internal-links + site-lint), `scripts/{site-lint,internal-links,mock-backend,dev-mock,check-routes,examples.test}.mjs` + tests, `joorchin/contracts/compatibility.mjs`.
+- [x] A3 Copy new docs/examples: `docs/{SDK_GUIDE,QUALITY,BRIEF_TYPES,PLATFORM_CHANGES,PORTING,REPOSITORY_CONTRACT}.md`, `examples/{README.md,bookings.md,projects/,dashboard/}` (per-app `AGENTS.md`, `README.md`, `JOORCHIN_INTEGRATION.md`, `docs/ARENA_PROMPT.md`, `DESIGN.md` when already filled stay untouched).
+- [x] A4 Copy the full delivered plugin-client catalog `src/api/plugins/*`, `joorchin/contracts/{plugin-catalog,plugins.schema}.json`, `joorchin/plugins.json` when missing.
+- [x] A5 `package.json`: version `1.0.118`, `react-router-dom ^7.18.5`, drop `@joorchin/client-sdk` (danjeh); keep app-specific deps.
+- [x] A6 Authored code: replace every direct `VITE_APP_ID` read with `APP_ID` from `@/api/joorchin` (~110 files across 65 apps), reword comments/messages.
+- [x] A7 Special refactors: `danjeh-home-design` (BYF client-sdk → delivered SDK + `/admin/login`), `fitness-coach`/`gym` (`backendConfig.serverUrl`), `demo-repository` (wire the declared `inquiry` model), root `tests/template-migrations.test.mjs` `loadServices` harness (inject `APP_ID`).
+- [x] A8 Repo contract green: `node scripts/check-templates.mjs` + `node --test tests/template-migrations.test.mjs` + `node --test tests/new-templates.test.mjs`.
+
+### Phase B — per-app verification, one by one (install → check → test → build → run)
+
+Each app: `pnpm install` → `pnpm check:joorchin` (new site-lint + internal links) → `pnpm test`
+(now includes first-frame render of every page) → `pnpm build` → fix fallout → run
+`node scripts/dev-mock.mjs` so the pages are live-previewable.
+
+- [x] `auto-service-garage`
+- [x] `aurora-beauty-lounge`
+- [x] `beauty-salon`
+- [x] `car-parts-e-commerce-website`
+- [x] `checkovara`
+- [x] `clinic-website`
+- [x] `clothing-ecommerce-with-marketing-psychology`
+- [x] `coffee-with-kian-website`
+- [x] `danjeh-home-design`
+- [x] `demo-repository`
+- [x] `fitness-coach-website-development`
+- [x] `gym-website-with-sdk-integration`
+- [x] `haven-realty`
+- [x] `hotel-boutique-stay`
+- [x] `juno-park`
+- [x] `law-firm-website`
+- [x] `lotka-fresh-food-store`
+- [x] `maya-torres`
+- [x] `morrow-and-moss`
+- [x] `Petshop-store`
+- [x] `pulsefit-studio-website-design`
+- [x] `pulsefit-studio-website-design-2`
+- [x] `pulsefit-studio-website-design-3`
+- [x] `restaurant-website-design-brief`
+- [x] `restaurant-website-design-brief-2`
+- [x] `skillforge-academy`
+- [x] `terra-and-thread`
+- [x] `travel-tour-operator`
+- [x] `versatile-project-management-app`
+- [x] `wedding-event-planner`
+- [x] `news-magazine`
+- [x] `podcast-website`
+- [x] `nonprofit-charity`
+- [x] `coworking-space`
+- [x] `home-services-cleaning`
+- [x] `vet-clinic`
+- [x] `music-dance-school`
+- [x] `photo-studio-booking`
+- [x] `job-board`
+- [x] `kindergarten-website`
+- [x] `sports-club`
+- [x] `yoga-studio`
+- [x] `furniture-decor-store`
+- [x] `jewelry-store`
+- [x] `ecommerce-store`
+- [x] `electronics-store`
+- [x] `book-store`
+- [x] `toys-store`
+- [x] `invoice-expense-app`
+- [x] `kanban-app`
+- [x] `scheduling-app`
+- [x] `inventory-app`
+- [x] `habit-tracker-app`
+- [x] `notes-app`
+- [x] `accounting-firm`
+- [x] `insurance-agency`
+- [x] `outdoor-gear-store`
+- [x] `sneaker-store`
+- [x] `cosmetics-store`
+- [x] `plant-nursery-store`
+- [x] `kitchenware-store`
+- [x] `art-supplies-store`
+- [x] `music-instrument-store`
+- [x] `wellness-supplements-store`
+- [x] `coffee-roastery-store`
+- [x] `eyewear-store`
+- [x] `maison-corbeau`
+- [x] `lotka`
+- [x] `Monograph-Atelier`
+
+### Done
+
+- [x] A0 Diagnose: audit lists 1430 errors — 67× (revision + 20 protected files) plus ~110 authored `VITE_APP_ID`/`/api/v1`/`client-sdk` violations; new lint/link checks affect 42 apps (60 unused-model, 24 broken links, 13 hard-coded contact, 9 `sortOrder` index, 1 CSS var).

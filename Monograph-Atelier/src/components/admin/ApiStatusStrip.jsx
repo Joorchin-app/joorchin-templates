@@ -51,7 +51,7 @@ export default function ApiStatusStrip({ appId = "", configured = false, user = 
       </span>
       <span className="admin-api-cell admin-api-note">
         <span className="admin-api-key">ENDPOINTS</span>
-        <code dir="ltr">/api/v1/apps/{configured ? appId : "{appId}"}/entities/*</code>
+        <code dir="ltr">apps/{configured ? appId : "{appId}"}/entities/*</code>
       </span>
     </div>
   );

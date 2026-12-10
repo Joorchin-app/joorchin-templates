@@ -476,12 +476,5 @@ export const clients = [
   "Onda Surf Co.",
 ];
 
-/** Social profiles (placeholder handles for this demo). */
-export const socials = [
-  { name: "LinkedIn", handle: "/mayatorresdesign", url: "https://www.linkedin.com/in/mayatorresdesign" },
-  { name: "Dribbble", handle: "/mayatorres", url: "https://dribbble.com/mayatorres" },
-  { name: "Instagram", handle: "@mayatorres.design", url: "https://www.instagram.com/mayatorres.design" },
-  { name: "Behance", handle: "/mayatorres", url: "https://www.behance.net/mayatorres" },
-];
-
-export const EMAIL = "hello@mayatorres.design";
+// Social profiles and email come from the contact-info plugin
+// (@/api/plugins/contact-info) — see src/lib/use-site-contact.js.

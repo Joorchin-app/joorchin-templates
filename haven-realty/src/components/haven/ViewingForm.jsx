@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { useLang } from "@/lib/haven-i18n";
 import { fmtDate } from "@/lib/format";
 import { publishToast } from "./HeartButton";
 import Icon from "./Icon";
 
-const configured = Boolean(import.meta.env.VITE_APP_ID);
+const configured = Boolean(APP_ID);
 
 function isoDate(d) {
   return d.toISOString().split("T")[0];

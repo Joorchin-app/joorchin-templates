@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { Button } from "@/components/ui/button";
 import { savePublic } from "./persistence";
 import { text, words, localDay } from "./shared";
 import config from "./config.json";
 export default function Inquiry({ lang, selected = "" }) {
   const t = words[lang],
-    configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+    configured = Boolean(APP_ID?.trim());
   const [pending, setPending] = useState(false),
     [status, setStatus] = useState("");
   const newsletter = config.model === "subscriber";
@@ -24,8 +24,8 @@ export default function Inquiry({ lang, selected = "" }) {
     setStatus("");
     try {
       await savePublic(
-        createEntity,
-        import.meta.env.VITE_APP_ID,
+        (model, data) => createEntity("coveragerequest", data),
+        APP_ID,
         config.model,
         payload,
       );

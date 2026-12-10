@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { listEntities } from "@/api/joorchin";
 import { useNavigate } from "react-router-dom";
 import modelsSchema from "../../../joorchin/models.json";
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
@@ -7,7 +8,6 @@ import {
   deleteModel,
   getAppId,
   isJoorchinConfigured,
-  listModel,
   normalizeJoorchinError,
   sdkAuth,
   updateModel,
@@ -19,6 +19,18 @@ import ModelCrudDrawer from "@/components/admin/ModelCrudDrawer";
 import { handleImageError, resolveArtworkImage } from "@/components/atelier/artUtils";
 import SeoHead from "@/seo/SeoHead";
 
+
+const MODEL_LISTERS = {
+  inquiry: (opts) => listEntities("inquiry", opts),
+  artwork: (opts) => listEntities("artwork", opts),
+  print_edition: (opts) => listEntities("print_edition", opts),
+  service: (opts) => listEntities("service", opts),
+  series: (opts) => listEntities("series", opts),
+  hero_frame: (opts) => listEntities("hero_frame", opts),
+  darkroom_plate: (opts) => listEntities("darkroom_plate", opts),
+  exhibition: (opts) => listEntities("exhibition", opts),
+  collaboration: (opts) => listEntities("collaboration", opts),
+};
 const LOCAL_INQUIRIES_KEY = "monograph_atelier_inquiries_v1";
 
 function readLocalInquiries() {
@@ -126,7 +138,7 @@ export default function AdminDashboard() {
       setLoadingModel(true);
       setError("");
       try {
-        const rows = await listModel(modelName, { sort: "-created_at", limit: 100 });
+        const rows = await MODEL_LISTERS[modelName]({ sort: "-created_at", limit: 100 });
         setRecordsByModel((prev) => ({
           ...prev,
           [modelName]: Array.isArray(rows) ? rows : [],
@@ -143,10 +155,10 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!authReady || !configured) return;
     let active = true;
-    const targets = activeModelName === "inquiry" ? ["inquiry"] : ["inquiry", activeModelName];
+  const targets = activeModelName === "inquiry" ? ["inquiry"] : ["inquiry", activeModelName];
     Promise.all(
       targets.map(async (modelName) => {
-        const rows = await listModel(modelName, { sort: "-created_at", limit: 100 });
+        const rows = await MODEL_LISTERS[modelName]({ sort: "-created_at", limit: 100 });
         return [modelName, Array.isArray(rows) ? rows : []];
       }),
     )
@@ -296,7 +308,7 @@ export default function AdminDashboard() {
 
       {!configured ? (
         <div className="admin-alert is-warn">
-          متغیر <code>VITE_APP_ID</code> در محیط فعلی تنظیم نشده است. برای همگام‌سازی زنده و انجام عملیات
+          متغیر <code>Joorchin app id</code> در محیط فعلی تنظیم نشده است. برای همگام‌سازی زنده و انجام عملیات
           افزودن، ویرایش و حذف با دیتابیس استودیو جورچین (<code>6b13b071bd228a81e55375cd</code>)، اپلیکیشن را
           با شناسه اپ اجرا کنید.
         </div>
@@ -438,7 +450,7 @@ export default function AdminDashboard() {
             <div className="admin-empty">
               {configured
                 ? "هیچ رکوردی در این مدل ثبت نشده است. با دکمه «افزودن رکورد جدید» اولین مورد را بسازید."
-                : "در حالت پیش‌نمایش محلی بدون VITE_APP_ID داده‌ای از سرور دریافت نمی‌شود."}
+                : "در حالت پیش‌نمایش محلی بدون Joorchin app id داده‌ای از سرور دریافت نمی‌شود."}
             </div>
           ) : (
             <div className="admin-table-wrap">

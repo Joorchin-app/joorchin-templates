@@ -1,7 +1,9 @@
-<!-- Platform-maintained projection of docs/AUTH.md; contract 0d0104732840a07da735a0729cdb0cae7ea0ef66ea4e9d2bd683cb29535e2d12. Do not edit this copy. -->
+<!-- Platform-maintained projection of docs/AUTH.md; contract 99b730698820a9e48bbd6d74aa9b69f71afd55ca1e964eae063ac932235428ff. Do not edit this copy. -->
 # Generated-site authentication
 
 This guide describes website login for one generated site. Install the auth plugin before importing its client. Use SDK helpers; never construct login endpoints in page code.
+
+Forms are public by default. A form definition with `requireLogin: true` requires a `site_user` session issued for that site before the backend accepts a submission. The built-in contact form reads the setting from the form definition keyed `contact`. The backend takes the submitter ID from the verified session and records it as the submission's `user`.
 
 | Audience | Import and sign-in helpers | Token audience and operations |
 | --- | --- | --- |

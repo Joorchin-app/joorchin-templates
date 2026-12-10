@@ -42,11 +42,13 @@ test('financial and course actions never acknowledge the removed local simulator
 });
 
 function loadServices(app, appId, createEntity) {
+  // services.js imports { createEntity, APP_ID } from "@/api/joorchin"; the
+  // harness strips that import and injects both bindings, so an empty appId
+  // exercises the unconfigured path exactly like a standalone `pnpm dev`.
   const source=read(`${app}/src/site/services.js`)
     .replace(/^import .*?;\n/m,'')
-    .replaceAll('import.meta.env.VITE_APP_ID',JSON.stringify(appId))
     .replace(/\bexport /g,'');
-  return new Function('createEntity',`${source};return {saveInquiry,saveSubscriber};`)(createEntity);
+  return new Function('createEntity','APP_ID',`${source};return {saveInquiry,saveSubscriber};`)(createEntity, appId);
 }
 test('unconfigured lead/newsletter writes never call the SDK',async()=> {
   let writes=0;

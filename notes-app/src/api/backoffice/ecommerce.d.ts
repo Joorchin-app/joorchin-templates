@@ -1,5 +1,7 @@
-/** Every order in the shop, newest first. Filters: status, fulfillmentStatus, couponCode (orders that redeemed a code), q, limit, offset. */
-export function listShopOrders(query?: {}): Promise<import("@/api/joorchin.js").RowList<any>>;
+/** Every order in the shop, newest first. Use `sort: '-created_at'` for explicit ordering.
+ * @param {import('@/api/ecommerce-order-list.js').OrderListOptions} [query]
+ * @returns {Promise<import('@/api/joorchin.js').RowList<Record<string, unknown>>>} */
+export function listShopOrders(query?: import("@/api/ecommerce-order-list.js").OrderListOptions): Promise<import("@/api/joorchin.js").RowList<Record<string, unknown>>>;
 export function getShopOrder(orderId: any): Promise<unknown>;
 /** Hand a paid order to fulfilment. `force` ships an unpaid order (COD-style). Requires `order:fulfil`. */
 export function fulfillOrder(orderId: any, { force }?: {

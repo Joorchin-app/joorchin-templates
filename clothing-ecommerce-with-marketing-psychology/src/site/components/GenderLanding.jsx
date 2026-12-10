@@ -2,8 +2,8 @@ import { Link } from "@/site/lib/router";
 import { listProducts } from "@/site/lib/data";
 import { ProductCard, Eyebrow, Reveal } from "@/site/components/ui";
 const dynamic = "force-dynamic";
-async function GenderLanding({ config }) {
-  const items = await listProducts({ gender: config.gender, sort: "featured" });
+function GenderLanding({ config }) {
+  const items = listProducts({ gender: config.gender, sort: "featured" });
   return <main>
       {
     /* hero */

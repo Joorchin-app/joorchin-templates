@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { createEntity } from "@/api/joorchin.js";
@@ -26,9 +27,12 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Footer() {
   const { t, locale, digits } = useCopy();
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
   const [email, setEmail] = useState("");
   const [state, setState] = useState("idle");
+  const [inqName, setInqName] = useState("");
+  const [inqMessage, setInqMessage] = useState("");
+  const [inqState, setInqState] = useState("idle");
 
   const subscribe = async (event) => {
     event.preventDefault();
@@ -48,6 +52,30 @@ export default function Footer() {
     } catch (error) {
       console.warn("[newsletter] subscription failed", error);
       setState("error");
+    }
+  };
+
+  const sendInquiry = async (event) => {
+    event.preventDefault();
+    const name = inqName.trim();
+    const message = inqMessage.trim();
+    if (!name || !message) {
+      setInqState("invalid");
+      return;
+    }
+    if (!configured) {
+      setInqState("error");
+      return;
+    }
+    setInqState("sending");
+    try {
+      await createEntity("inquiry", { name, message });
+      setInqName("");
+      setInqMessage("");
+      setInqState("done");
+    } catch (error) {
+      console.warn("[inquiry] message failed", error);
+      setInqState("error");
     }
   };
 
@@ -152,6 +180,51 @@ export default function Footer() {
                 </div>
                 {state === "invalid" && <p role="alert" className="mt-2 text-sm text-blaze">{t("footer.invalid")}</p>}
                 {state === "error" && <p role="alert" className="mt-2 text-sm text-blaze">{t("footer.failed")}</p>}
+              </form>
+            )}
+            {inqState === "done" ? (
+              <p role="status" className="mt-6 flex items-center gap-2 font-cond text-base font-bold uppercase tracking-[0.14em] text-volt">
+                <Check className="size-5" strokeWidth={3} aria-hidden /> {t("footer.inquirySent")}
+              </p>
+            ) : (
+              <form onSubmit={sendInquiry} className="mt-6">
+                <label htmlFor="inquiry-name" className="sr-only">
+                  {t("footer.inquiryName")}
+                </label>
+                <input
+                  id="inquiry-name"
+                  type="text"
+                  value={inqName}
+                  onChange={(e) => {
+                    setInqName(e.target.value);
+                    if (inqState !== "sending") setInqState("idle");
+                  }}
+                  placeholder={t("footer.inquiryName")}
+                  className="h-11 w-full border border-white/15 bg-white/5 px-4 text-white placeholder:text-white/30 focus:border-volt focus:outline-none"
+                />
+                <label htmlFor="inquiry-message" className="sr-only">
+                  {t("footer.inquiryMessage")}
+                </label>
+                <textarea
+                  id="inquiry-message"
+                  rows={3}
+                  value={inqMessage}
+                  onChange={(e) => {
+                    setInqMessage(e.target.value);
+                    if (inqState !== "sending") setInqState("idle");
+                  }}
+                  placeholder={t("footer.inquiryMessage")}
+                  className="mt-2 w-full border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-volt focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={inqState === "sending"}
+                  className="mt-2 h-11 bg-blaze px-5 font-cond text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-volt hover:text-black disabled:opacity-60"
+                >
+                  {t("footer.inquirySend")}
+                </button>
+                {inqState === "invalid" && <p role="alert" className="mt-2 text-sm text-blaze">{t("footer.invalid")}</p>}
+                {inqState === "error" && <p role="alert" className="mt-2 text-sm text-blaze">{t("footer.failed")}</p>}
               </form>
             )}
           </div>

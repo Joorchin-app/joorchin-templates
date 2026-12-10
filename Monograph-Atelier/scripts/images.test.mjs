@@ -15,10 +15,14 @@ async function helper(appId, mappedAppId, mapped = { hero: "managed-permalink" }
 test("local image resolution respects the preview base", async () => {
   assert.equal((await helper("", null)).image("hero"), "/app/local/images/hero.webp");
 });
+test("the native fallback ID points to the standalone command", async () => {
+  const { image } = await helper("test-id", null);
+  assert.throws(() => image("hero"), /pnpm dev without VITE_APP_ID/);
+});
 test("hosted resolution uses the destination app-scoped asset endpoint", async () => {
   assert.equal((await helper("new-app", "new-app")).image("hero",{width:600}), "/api/v1/apps/new-app/assets/managed-permalink?width=600");
 });
-test("missing or foreign hosted mappings fall back to bundled image in BYF mode", async () => {
+test("missing or foreign hosted mappings fail without a local fallback", async () => {
   for (const [app, map] of [["foreign-app", {hero: "old"}], ["new-app", {}]])
-    assert.equal((await helper("new-app", app, map)).image("hero"), "/app/local/images/hero.webp");
+    assert.throws((await helper("new-app", app, map)).image.bind(null,"hero"), /has not been imported/);
 });

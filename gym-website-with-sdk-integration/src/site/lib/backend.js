@@ -1,6 +1,7 @@
+import { APP_ID } from "@/api/joorchin";
 import {saveInquiry} from "@/site/services";
-export const backendConfig={appId:import.meta.env.VITE_APP_ID ?? null,serverUrl:"/api/v1"};
-export async function pingBackend() { return import.meta.env.VITE_APP_ID ? "checking" : "offline"; }
+export const backendConfig={appId:APP_ID ?? null};
+export async function pingBackend() { return APP_ID ? "checking" : "offline"; }
 export async function fetchPlans() { return null; } // Static membership board is marketing, not paid entitlement.
 export function queuedLeadCount() { return 0; }
 export async function flushLeadQueue() { return 0; }

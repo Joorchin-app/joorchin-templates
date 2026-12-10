@@ -130,7 +130,7 @@ export default function AdminLogin() {
 
           {!configured ? (
             <div className="admin-alert is-warn" style={{ marginTop: "1.2rem" }}>
-              متغیر <code>VITE_APP_ID</code> تنظیم نشده است. احراز هویت واقعی و همگام‌سازی با داده‌های جورچین
+              متغیر <code>Joorchin app id</code> تنظیم نشده است. احراز هویت واقعی و همگام‌سازی با داده‌های جورچین
               فقط در محیط متصل به اپلیکیشن (<code>6b13b071bd228a81e55375cd</code>) فعال می‌شود.
             </div>
           ) : null}
@@ -190,7 +190,7 @@ export default function AdminLogin() {
                       type="tel"
                       dir="ltr"
                       required
-                      placeholder="09123456789"
+                      placeholder="09xx xxx xxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />
@@ -226,7 +226,7 @@ export default function AdminLogin() {
                       dir="ltr"
                       required
                       disabled={otpSent}
-                      placeholder="09123456789"
+                      placeholder="09xx xxx xxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />

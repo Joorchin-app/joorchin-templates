@@ -22,7 +22,10 @@ import {
   Trash2,
 } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { getClient, isHosted, resetClient, TOKEN_STORAGE_KEY } from "@/lib/joorchin-sdk";
+import { getAuthHeaders } from "@/api/auth";
+import { createEntity, deleteEntity, listEntities, updateEntity } from "@/api/joorchin";
+import { logout, me, SITE_ADMIN_LOGIN_PATH } from "@/api/plugins/auth";
+import { isHosted } from "@/lib/joorchin-sdk";
 import { img, numText, text } from "@/site/shared";
 import { DASHBOARD_CATEGORIES, MODEL_META, SITE_IMAGE_SLOTS, slotLabel } from "@/features/dashboard/schema";
 import EntityModal from "@/features/dashboard/EntityModal";
@@ -53,22 +56,23 @@ export default function Dashboard() {
   const [actionError, setActionError] = useState("");
 
   useEffect(() => {
-    let active = true;
     if (!isHosted) return undefined;
-    getClient()
-      .then((client) => client.auth.me())
-      .then((me) => {
+    if (!getAuthHeaders()?.Authorization) {
+      setAuthState("unauth");
+      return undefined;
+    }
+    let active = true;
+    me()
+      .then((profile) => {
         if (!active) return;
-        setUser(me?.user || me || null);
+        setUser(profile?.user || profile || null);
         setAuthState("ready");
       })
       .catch(() => {
-        if (!active) return;
-        setAuthState("unauth");
-        navigate("/dashboard/login", { replace: true });
+        if (active) setAuthState("unauth");
       });
     return () => { active = false; };
-  }, [navigate]);
+  }, []);
 
   const meta = MODEL_META[activeModel];
   const category = DASHBOARD_CATEGORIES.find((c) => c.id === activeCat) || DASHBOARD_CATEGORIES[0];
@@ -77,8 +81,7 @@ export default function Dashboard() {
     queryKey: ["dashboard", "entities", activeModel],
     enabled: authState === "ready",
     queryFn: async () => {
-      const client = await getClient();
-      const list = await client.entities[activeModel].list("-updated_at", 200);
+      const list = await listEntities(activeModel, { sort: "-updated_at", limit: 200 });
       return Array.isArray(list) ? list : [];
     },
   });
@@ -136,11 +139,10 @@ export default function Dashboard() {
   };
 
   const handleSave = async (payload) => {
-    const client = await getClient();
     if (editingItem?._id) {
-      await client.entities[activeModel].update(editingItem._id, payload);
+      await updateEntity(activeModel, editingItem._id, payload);
     } else {
-      await client.entities[activeModel].create(payload);
+      await createEntity(activeModel, payload);
     }
     await invalidateModel();
   };
@@ -148,8 +150,7 @@ export default function Dashboard() {
   const handleTogglePublished = async (row) => {
     setActionError("");
     try {
-      const client = await getClient();
-      await client.entities[activeModel].update(row._id, { published: !row.published });
+      await updateEntity(activeModel, row._id, { published: !row.published });
       await invalidateModel();
     } catch (err) {
       setActionError(err?.message || (isFa ? "تغییر وضعیت ناموفق بود" : "Could not update status"));
@@ -159,8 +160,7 @@ export default function Dashboard() {
   const handleDelete = async (row) => {
     setActionError("");
     try {
-      const client = await getClient();
-      await client.entities[activeModel].delete(row._id);
+      await deleteEntity(activeModel, row._id);
       setConfirmDeleteId(null);
       await invalidateModel();
     } catch (err) {
@@ -170,18 +170,11 @@ export default function Dashboard() {
 
   const handleLogout = async () => {
     try {
-      const client = await getClient();
-      await client.auth.logout();
+      await logout();
     } catch {
       /* ignore */
     }
-    try {
-      localStorage.removeItem(TOKEN_STORAGE_KEY);
-    } catch {
-      /* ignore */
-    }
-    resetClient();
-    navigate("/dashboard/login", { replace: true });
+    navigate(SITE_ADMIN_LOGIN_PATH, { replace: true });
   };
 
   if (authState === "checking") {
@@ -199,7 +192,7 @@ export default function Dashboard() {
           {isFa ? "برای دسترسی به داشبورد باید وارد شوید" : "Please sign in to access the dashboard"}
         </p>
         <Link
-          to="/dashboard/login"
+          to={SITE_ADMIN_LOGIN_PATH}
           className="inline-flex min-h-[42px] cursor-pointer items-center rounded-xl bg-[#8C5A3C] px-6 py-2 text-sm font-medium text-white transition-[transform,background-color] duration-150 ease-out hover:bg-[#76492F] active:scale-[0.97]"
         >
           {isFa ? "ورود به پنل" : "Go to login"}

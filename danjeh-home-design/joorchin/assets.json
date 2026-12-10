@@ -1,4 +1,7 @@
 {
+  "sample": {
+    "file": "public/images/sample.png"
+  },
   "hero": {
     "file": "public/images/hero.jpg"
   },

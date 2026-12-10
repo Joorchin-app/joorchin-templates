@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { motion, useScroll } from "framer-motion";
 import { SECTIONS } from "../lib/data";
 import { backendConfig } from "../lib/backend";
@@ -99,7 +100,7 @@ function StatusChip({ status }) {
   const text = status === "connected" ? "API live" : status === "checking" ? "Connecting" : "API offline";
   return <span
     className="label hidden items-center gap-2 bg-ink px-2.5 py-1.5 text-[9px] text-paper/75 xl:inline-flex"
-    title={`Joorchin API \xB7 ${backendConfig.serverUrl} \xB7 app ${backendConfig.appId}`}
+    title={`Joorchin API \xB7 app ${backendConfig.appId}`}
   >
       <span
     className={`h-1.5 w-1.5 rounded-full ${status === "connected" ? "bg-forge" : status === "checking" ? "animate-pulse bg-paper/60" : "border border-paper/50"}`}
@@ -230,6 +231,8 @@ function MobileCta() {
     </div>;
 }
 function Footer() {
+  const { byKind, channels } = useContactInfo();
+  const footerEmail = (byKind.email && byKind.email[0]) || channels.find((c) => c.group === "email") || null;
   return <footer className="relative overflow-hidden bg-char text-paper">
       <div className="border-b border-paper/15 px-4 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-4">
@@ -286,9 +289,11 @@ function Footer() {
                 </a>
               </li>
               <li>
-                <a href="mailto:hello@cruciblestrength.co.uk" className="hover:text-paper">
-                  hello@cruciblestrength.co.uk
-                </a>
+                {footerEmail ? (
+                  <a href={footerEmail.href || `mailto:${footerEmail.value}`} className="hover:text-paper">
+                    {footerEmail.value}
+                  </a>
+                ) : null}
               </li>
               <li className="text-paper/55">Instagram · @cruciblesheffield</li>
               <li className="text-paper/55">Strava · Crucible Strength Co.</li>
@@ -313,7 +318,7 @@ function Footer() {
           © 2026 Crucible Strength Co. · Company 09128441 · VAT GB 214 5590 11
         </p>
         <p className="label text-[9px]">
-          Backend: Joorchin API · app {backendConfig.appId} · {backendConfig.serverUrl}
+          Backend: Joorchin API · app {backendConfig.appId}
         </p>
       </div>
     </footer>;

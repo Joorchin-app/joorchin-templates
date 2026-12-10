@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { Link } from "@/site/lib/router";
 import {
   getProduct,
@@ -15,6 +16,8 @@ import ProductDetail from "@/site/components/product/ProductDetail";
 import ReviewSection from "@/site/components/product/ReviewSection";
 import { ProductCard } from "@/site/components/ui";
 function ProductPage({ slug }) {
+  const { byKind, channels } = useContactInfo();
+  const atelierEmail = (byKind.email || channels.find((c) => c.group === "email") && [channels.find((c) => c.group === "email")] || [])[0] || null;
   const [product, setProduct] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [related, setRelated] = useState(null);
@@ -126,11 +129,21 @@ function ProductPage({ slug }) {
           <div>
             <Eyebrow tone="vermilion">House note 03</Eyebrow>
             <p className="mt-3 text-sm leading-relaxed text-muted">
-              Questions on fit? The atelier answers within four hours, Monday to Saturday —{" "}
-              <a href="mailto:atelier@j-t.example" className="underline underline-offset-4 hover:text-vermilion">
-                atelier@j-t.example
-              </a>
-              .
+              Questions on fit? The atelier answers within four hours, Monday to Saturday
+              {atelierEmail ? (
+                <>
+                  {" — "}
+                  <a
+                    href={atelierEmail.href || `mailto:${atelierEmail.value}`}
+                    className="underline underline-offset-4 hover:text-vermilion"
+                  >
+                    {atelierEmail.value}
+                  </a>
+                  .
+                </>
+              ) : (
+                "."
+              )}
             </p>
           </div>
         </div>

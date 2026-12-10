@@ -11,6 +11,7 @@
  * customer-account page. Platform-owned: re-synced from the template.
  */
 import { getAuthHeaders as getSessionHeaders } from "../auth.js";
+import { orderListQuery } from "../ecommerce-order-list.js";
 import {
   APP_ID,
   asRowList,
@@ -64,6 +65,13 @@ export async function backofficeRequest(path, /** @type {{method?: string, body?
 /** A back-office list call, normalised to the shared row-list shape. */
 export async function backofficeList(path, query) {
   return asRowList(await backofficeRequest(path, { query }));
+}
+
+/** @param {string} path
+ * @param {import('@/api/ecommerce-order-list.js').OrderListOptions} options
+ * @returns {Promise<import('@/api/joorchin.js').RowList<Record<string, unknown>>>} */
+export function backofficeOrderList(path, options) {
+  return backofficeList(path, orderListQuery(options));
 }
 
 /**

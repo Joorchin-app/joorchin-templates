@@ -1,19 +1,28 @@
-# App integration notes
+# App integration report
 
-Default: native website app; author pages in src/pages/*.jsx and use delivered SDKs.
-Fill this in for each app with the target environment and the setup and test
-results. Import provisions declared models and images. Complete required plugin,
-record and credential setup on the destination app.
+TODO(agent): fill in every section below, then delete each TODO(agent) marker. `pnpm build` fails while one remains.
 
-| Record | What to include |
-|---|---|
-| Editable content | Model names, public fields, who creates/edits records, and where. Include initial records and how they are created. |
-| Plugins | Required plugin IDs, what needs configuration, and whether each was verified on the destination. |
-| Permissions | Visitor, owner and staff access. Record which legitimate actors can write and verify a visitor cannot change editorial content or read private submissions. |
-| Managed images | Confirm that declared keys appear in the app's Asset Library. Where an image is meant to be editable, verify that replacing or reselecting it changes the hosted page. |
-| Hosted preview | Follow listing-to-detail links and reload a detail URL. Create or edit one real record with the intended role and check the public display. Submit any guest form while signed out and verify the stored record in the authorized inbox. |
+Default: native website app; author pages in `src/pages/**/*.jsx` and use the delivered SDK (`docs/SDK_GUIDE.md`).
 
-The external Vite adapter leaves the protected platform config unchanged and
-removes its test identity for standalone development. Set JOORCHIN_LOCAL_API_URL
-to your local Core origin to proxy `/api/v1` during local testing; it is never an
-API credential. Hosted previews use the ordinary platform Vite config and identity.
+## Models and initial records
+TODO(agent): each model, its public fields, who creates/edits records, the initial records the owner must add and where.
+
+## Plugins
+TODO(agent): each declared plugin id, what needs owner configuration, and whether it was verified on a real preview.
+
+## Permissions
+TODO(agent): visitor, owner and staff access. Which actors can write, and how you confirmed a visitor cannot change editorial content or read private submissions.
+
+## Managed images
+TODO(agent): declared keys, and which ones the owner can replace in the Asset Library.
+
+## Dashboard
+TODO(agent): which screens exist (or "none: plugin-installed admin only"), who signs in and how.
+
+## Not verified
+TODO(agent): everything you could not check (hosted preview, persistence, plugin setup). Say so plainly.
+
+## Hosted checks to run after import
+Follow a listing link to a detail page and reload it. Create or edit one record with the intended role and check the public page. Submit any signed-out form and find it in the authorized inbox.
+
+Local development: `node scripts/dev-mock.mjs` serves an in-memory mock of the model and forms APIs (staff sign-in code 123456). It does not prove real persistence. `JOORCHIN_LOCAL_API_URL` points `pnpm dev` at a real local Core instead; it is never a credential.

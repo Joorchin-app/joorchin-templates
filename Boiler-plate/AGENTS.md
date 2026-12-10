@@ -10,6 +10,7 @@ Joorchin provisions the backend from the files you declare, and hosts the build.
 
 ## Order of work (do not reorder)
 
+0. **Pick the brief type** in `docs/BRIEF_TYPES.md` and fill in `DESIGN.md` (direction, color, type) before writing pages.
 1. **Read the brief and decide the data first.** For each thing the owner must edit or the site must
    store (projects, posts, menu, leads), write a model in `joorchin/models.json`.
    Commerce, bookings, sign-in, push, forms and the other catalog capabilities are **plugins**, not models:
@@ -17,8 +18,14 @@ Joorchin provisions the backend from the files you declare, and hosts the build.
 2. **Build pages against the SDK**, never against fixtures. Copy the matching pattern from
    `docs/SDK_GUIDE.md` and `examples/`. Every list, detail, form and account screen uses an SDK call.
 3. **Images**: put bytes in `public/images/`, declare keys in `joorchin/assets.json`, render with `image(key)`.
-4. **Run** `pnpm test`, `pnpm build`, `pnpm export:joorchin`, `pnpm export:bundle`. Fix failures; never weaken a check.
-5. **Fill in `JOORCHIN_INTEGRATION.md`** (models, initial records, plugins, permissions, what you could not verify).
+4. **Owner dashboard**: plugin-backed features (shop, bookings, support, forms inbox) already get an admin on install.
+   For your own models, build `src/pages/Dashboard/**` from `examples/dashboard/` (staff sign-in is the plugin's `/admin/login`).
+5. **Try it with data**: `node scripts/dev-mock.mjs` serves an in-memory mock of models and forms (staff code 123456; optional
+   `joorchin/seed.mock.json`). Click through every list, detail, form and the dashboard. Walk `docs/QUALITY.md` (RTL, SEO, a11y).
+6. **Run** `pnpm test` (includes a first-frame render of every page), `pnpm build`, `pnpm export:joorchin`, `pnpm export:bundle`.
+   Fix failures; never weaken a check. The build also fails on hard-coded contact data, undefined CSS variables,
+   unknown or unused models, back-office imports outside the dashboard, and unfilled `TODO(agent)` markers.
+7. **Fill in `JOORCHIN_INTEGRATION.md`** (models, initial records, plugins, permissions, dashboard, what you could not verify).
 
 ## The only ways to reach the backend
 
@@ -67,6 +74,10 @@ declare in `joorchin/plugins.json` fails validation. Never invent an id: ids are
 ## Reference
 
 - `docs/SDK_GUIDE.md`: patterns for list, detail, create, forms, auth, plugins, errors.
+- `docs/BRIEF_TYPES.md`: which plugins, models and pages each kind of site needs.
+- `docs/QUALITY.md`: RTL, SEO and accessibility checklist.
+- `examples/`: typechecked list/detail, contact form, bookings and owner-dashboard patterns.
+- `docs/PLATFORM_CHANGES.md`: platform changes a site should know about.
 - `docs/REPOSITORY_CONTRACT.md`: models, permissions, images, plugins, delivery limits.
 - `docs/PORTING.md`: moving an existing repository onto this scaffold (skill: `.claude/skills/port-to-joorchin`).
 - `docs/ARENA_PROMPT.md`: the task text to start an external builder with.

@@ -48,7 +48,14 @@ test('the exporter fails before producing an artifact when protected code is mis
   assert.throws(() => execFileSync(process.execPath,[join(process.cwd(),'scripts/export-source.mjs'),join(root,'rejected.tar.gz')],{cwd:root,stdio:'pipe'}));
   assert.ok(!existsSync(join(root,'rejected.tar.gz')));
 }));
+// Start from the untouched starter so these tests hold for any finished site.
+function pristine(root) {
+  rmSync(join(root,'src/pages'),{recursive:true,force:true}); mkdirSync(join(root,'src/pages'),{recursive:true});
+  writeFileSync(join(root,'src/pages/Home.jsx'),'export default () => null;');
+  writeJson(root,'joorchin/models.json',[]); writeJson(root,'joorchin/plugins.json',{plugins:[]});
+}
 test('bypassing the SDK (invented client, raw /api/v1, direct app id, undeclared plugin) is rejected', () => fixture((root) => {
+  pristine(root);
   writeFileSync(join(root,'src/api/admin-client.js'),'export const x = 1;');
   writeFileSync(join(root,'src/pages/Leads.jsx'),'import { submitForm } from "@/api/plugins/forms";\nconst id = import.meta.env.VITE_APP_ID;\nexport default () => { fetch("/api/v1/apps/" + id + "/entities/lead"); return null; };');
   const errors = validateRepositoryCompatibility(root);
@@ -58,6 +65,7 @@ test('bypassing the SDK (invented client, raw /api/v1, direct app id, undeclared
   assert.ok(errors.some((error) => error.includes('without declaring it')));
 }));
 test('declaring a model that no page reads or writes is reported as not connected', () => fixture((root) => {
+  pristine(root);
   writeJson(root,'joorchin/models.json',[{ name: 'lead', schemaDefinition: { properties: { name: { type: 'string' } } } }]);
   assert.ok(validateRepositoryCompatibility(root).some((error) => error.includes('not connected to the SDK')));
   writeFileSync(join(root,'src/pages/Leads.jsx'),'import { useEntityList } from "@/api/hooks";\nexport default () => { useEntityList("lead"); return null; };');

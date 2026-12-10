@@ -83,14 +83,21 @@ export function asRowList<T>(value: T[] | {
 /**
  * List rows of an entity collection. Pass a row type for typed fields:
  * `listEntities<{ title: string }>('todo')`.
+ *
+ * `sort: 'sortOrder'` sends `sort=sortOrder` and puts smaller numeric ranks
+ * first. Use `'-sortOrder'` for descending order or comma-separated fields
+ * such as `'sortOrder,-created_at'` for secondary sorting. Custom models must
+ * declare the numeric `sortOrder` property with `index: true`, save a rank
+ * on each record, and include the field in any public read allowlist used
+ * by the list. Sorting runs on the server before limit/skip.
  * @template {Record<string,unknown>} [T=Record<string,unknown>]
  * @param {string | (EntityListOptions & {entity:string})} entity
  * @param {EntityListOptions} [params]
  * @returns {Promise<RowList<T>>} an Array — the rows. Also readable as `.items` / `.data` /
  *   `.results` / `.rows`, with `.total` — see `asRowList`.
  * @example
- * const todos = await listEntities('todo', { filter: { done: false }, sort: '-created_at', limit: 20 });
- * todos.total; // unpaged count
+ * const projects = await listEntities('project', { sort: 'sortOrder', limit: 20, envelope: true });
+ * projects.total; // unpaged count
  */
 export function listEntities<T extends Record<string, unknown> = Record<string, unknown>>(entity: string | (EntityListOptions & {
     entity: string;

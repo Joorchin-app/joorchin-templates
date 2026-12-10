@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CalendarPlus, Check, ChevronDown, Clock, LoaderCircle, Mail, MapPin, Phone } from "lucide-react";
 import { CAT_STYLE, Container, LevelMeter, SectionHeading, Slant } from "./ui.jsx";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { BOOKING_BG, useSite } from "@/lib/pulsefit/data.js";
 import { downloadIcs, firstAvailableSessionId, nextOccurrence, upcomingSessions } from "@/lib/pulsefit/time.js";
 import { fmt } from "@/lib/pulsefit/i18n.jsx";
 import { useBooking } from "@/lib/pulsefit/booking-context.jsx";
 import { cn } from "@/lib/pulsefit/cn.js";
 
-/** Joorchin injects VITE_APP_ID for hosted sites; without it there is no backend. */
-const CONFIGURED = Boolean(import.meta.env.VITE_APP_ID);
+/** Joorchin injects Joorchin app id for hosted sites; without it there is no backend. */
+const CONFIGURED = Boolean(APP_ID);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const INITIAL = { name: "", email: "", phone: "", classId: "", sessionId: "", experience: "new", goals: [], plan: "trial", notes: "", agree: false };

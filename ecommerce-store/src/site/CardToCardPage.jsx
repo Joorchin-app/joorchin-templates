@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -23,7 +24,7 @@ export default function CardToCardPage() {
   const t = words[lang];
   const { authority = "" } = useParams();
   const navigate = useNavigate();
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+  const configured = Boolean(APP_ID?.trim());
   const [file, setFile] = useState(null);
   const [tracking, setTracking] = useState("");
   const [uploading, setUploading] = useState(false);

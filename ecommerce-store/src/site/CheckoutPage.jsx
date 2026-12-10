@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { Link, useNavigate } from "react-router-dom";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -46,7 +47,7 @@ export default function CheckoutPage() {
   const t = words[lang];
   const navigate = useNavigate();
   const ecommerceEnabled = platformConfig?.enabledPlugins?.ecommerce === true;
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+  const configured = Boolean(APP_ID?.trim());
 
   if (!ecommerceEnabled || !configured) {
     return (

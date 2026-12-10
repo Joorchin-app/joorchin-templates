@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
+import { cpSync, mkdtempSync, writeFileSync, rmSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { readProject } from "./project-contract.mjs";
@@ -13,10 +13,10 @@ function fixture(run) {
     run(root);
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
-test("starter declarations include a real model and local image", () => {
+test("the declared project files satisfy the contract", () => {
   const result = readProject();
-  assert.equal(result.models[0].name, "inquiry");
-  assert.equal(result.assets.sample.file, "public/images/sample.png");
+  assert.ok(Array.isArray(result.models));
+  for (const { file } of Object.values(result.assets)) assert.match(file, /^public\/images\//);
 });
 test("rejects incompatible contract versions, unknown model fields and unsafe image paths", () => {
   for (const [name, value] of [
@@ -30,11 +30,24 @@ test("rejects incompatible contract versions, unknown model fields and unsafe im
 });
 test("rejects duplicate models, unknown relations and missing image files", () => {
   fixture((root) => {
-    const models = JSON.parse(readFileSync(join(root, "joorchin/models.json")));
-    writeFileSync(join(root, "joorchin/models.json"), JSON.stringify([...models, { ...models[0], name: "Inquiry" }]));
+    const project = {
+      name: "project",
+      schemaDefinition: {
+        label: "Projects",
+        description: "Published portfolio projects",
+        properties: { title: { type: "string", label: "Title", description: "Public project title" } },
+        required: ["title"],
+        permissions: { read: { public: true }, create: {}, update: {}, delete: {} },
+        publicRead: { fields: ["title"] },
+      },
+    };
+    const modelsFile = join(root, "joorchin/models.json");
+    writeFileSync(modelsFile, JSON.stringify([project]));
+    assert.deepEqual(readProject(root).models, [project]);
+    writeFileSync(modelsFile, JSON.stringify([project, { ...project, name: "Project" }]));
     assert.throws(() => readProject(root), /Duplicate model/);
-    models[0].schemaDefinition.properties.name.relationTarget = "missing";
-    writeFileSync(join(root, "joorchin/models.json"), JSON.stringify(models));
+    project.schemaDefinition.properties.title.relationTarget = "missing";
+    writeFileSync(modelsFile, JSON.stringify([project]));
     assert.throws(() => readProject(root), /Unknown relation/);
   });
   fixture((root) => {

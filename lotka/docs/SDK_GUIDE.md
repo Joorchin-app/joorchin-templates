@@ -66,6 +66,11 @@ declared content, no image bytes in JS.
 - Standalone `pnpm dev` has no app id, so calls fail by design; the page must still render its
   loading/empty/error state. Real data is verified on the Joorchin preview after import.
 
+## 5b. Owner dashboard
+
+Plugins bring their own admin. For custom models follow `examples/dashboard/`: staff sign in through the `auth` plugin's
+`/admin/login`, then the same hooks read and write. Never build a login or call back-office modules outside the dashboard.
+
 ## 6. Self-check before you deliver
 
 Search your own code. Every hit needs a reason (`localStorage` only for UI preferences such as theme):

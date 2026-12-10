@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -55,7 +56,7 @@ export default function Shop({ detail = false }) {
   const [products, setProducts] = useState([]);
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+  const configured = Boolean(APP_ID?.trim());
   // Detail view never shows the live list; derive the mode during render
   // instead of syncing state in an effect.
   const live = detail ? false : liveState;

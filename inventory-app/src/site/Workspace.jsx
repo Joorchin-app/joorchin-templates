@@ -5,6 +5,7 @@ import {
   listEntities,
   updateEntity,
   deleteEntity,
+  APP_ID
 } from "@/api/joorchin";
 import Chrome, { useLanguage } from "./Chrome";
 import {
@@ -31,6 +32,9 @@ const seed = () =>
     ]),
   );
 const api = { create: createEntity, update: updateEntity };
+const listByModel = {
+  item: () => listEntities("item"),
+};
 export default function Workspace() {
   const [lang, setLang] = useLanguage(),
     t = words[lang];
@@ -44,7 +48,7 @@ export default function Workspace() {
     [editing, setEditing] = useState(null),
     [values, setValues] = useState({}),
     [parent, setParent] = useState("all");
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim()),
+  const configured = Boolean(APP_ID?.trim()),
     model = config.models.find((m) => m.name === active);
   function shown(value, row) {
     return !live && row?._id?.startsWith("demo-") && lang === "fa"
@@ -79,8 +83,8 @@ export default function Workspace() {
     try {
       setData(
         await loadWorkspace(
-          listEntities,
-          import.meta.env.VITE_APP_ID,
+          (name) => listByModel[name](),
+          APP_ID,
           config.models,
         ),
       );
@@ -118,7 +122,7 @@ export default function Workspace() {
     if (live) {
       const row = await writeRecord(
         api,
-        import.meta.env.VITE_APP_ID,
+        APP_ID,
         modelName,
         id,
         { ...payload, language: lang },

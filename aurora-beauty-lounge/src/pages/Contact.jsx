@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Clock, Mail, MapPin, Phone, Send } from "lucide-react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import SalonLayout from "@/sections/salon/Layout.jsx";
 import { useSalonI18n } from "@/sections/salon/i18n.jsx";
 import { PageHero } from "@/sections/salon/blocks.jsx";
@@ -8,7 +8,7 @@ import { PageHero } from "@/sections/salon/blocks.jsx";
 function ContactContent() {
   const { t } = useSalonI18n();
   const [state, setState] = useState("idle");
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   async function submit(event) {
     event.preventDefault();

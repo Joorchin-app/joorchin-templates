@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { image } from "@/lib/images";
 
 export default function Home() {
   const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
   async function submit(event) {
     event.preventDefault();
     const form = event.currentTarget;

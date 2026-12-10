@@ -68,7 +68,8 @@ const { byPlacement, byKind, loading } = useContactInfo();
 ## Models
 
 Declare the models your app actually uses in `joorchin/models.json`. The starter
-has no model by default. Put fields under `schemaDefinition.properties` and name
+has no model by default; `examples/projects/models.json` is a complete one. A declared
+model must be used by a page through `@/api/hooks` or `@/api/joorchin`. Put fields under `schemaDefinition.properties` and name
 required fields in `required`. Give each model and field an owner-facing label
 and description in the site's language. Names start with a letter and contain
 only letters, numbers and underscores. Use lowercase model names in SDK calls.
@@ -146,10 +147,20 @@ import { image } from "@/lib/images";
 ```
 
 Use `image()` for every declared image, including CSS backgrounds and `srcSet`.
+The standalone `pnpm dev` entry resolves bundled images without an app ID.
+An app-bound run uses the matching destination asset map from import. A missing
+or foreign map is an error. Because URL resolution happens during render,
+an image element's `onError` handler cannot catch this exception.
 Do not import those files into JS or reference `/images/` directly. Vite's base URL
 is respected locally. Supported managed inputs: PNG, JPEG, WebP, GIF, AVIF; at most
 500 declared images, 50 MiB per image, within the archive's overall limits.
 Ordinary favicon/font assets can remain static.
+
+Platform-owned list URL names use `snake_case`. For ecommerce orders,
+`listOrders({ sort: '-created_at', fulfillment_status: 'shipped' })`
+uses the same field names as the wire contract. Model-defined fields retain
+their exact schema names. Staff exports use the back-office SDK with an
+authenticated site manager holding `data:export`.
 
 On import, Joorchin validates image bytes, uploads through the asset service,
 bills the app owner's storage, and writes `src/joorchin-assets.generated.json`.

@@ -213,7 +213,7 @@ export default function Checkout() {
             {t("checkout.place")} · {formatMoney(total, "IRT")}
           </button>
           <p style={{ textAlign: "center", marginTop: ".9rem" }}>
-            <button type="button" className="linklike" onClick={cart.openCart} style={{ fontSize: ".85rem", fontWeight: 800, color: "var(--sage-600)", background: "none", border: 0, cursor: "pointer" }}>
+            <button type="button" className="linklike" onClick={cart.openCart} style={{ fontSize: ".85rem", fontWeight: 800, color: "var(--tt-sage-600)", background: "none", border: 0, cursor: "pointer" }}>
               ← {t("checkout.back")}
             </button>
           </p>

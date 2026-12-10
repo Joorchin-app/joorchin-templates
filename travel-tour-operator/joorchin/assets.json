@@ -1,7 +1,20 @@
 {
-  "hero": { "file": "public/images/hero.jpg" },
-  "desert": { "file": "public/images/tour-desert.jpg" },
-  "forest": { "file": "public/images/tour-forest.jpg" },
-  "island": { "file": "public/images/tour-island.jpg" },
-  "teahouse": { "file": "public/images/gallery-teahouse.jpg" }
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "desert": {
+    "file": "public/images/tour-desert.jpg"
+  },
+  "forest": {
+    "file": "public/images/tour-forest.jpg"
+  },
+  "island": {
+    "file": "public/images/tour-island.jpg"
+  },
+  "teahouse": {
+    "file": "public/images/gallery-teahouse.jpg"
+  }
 }

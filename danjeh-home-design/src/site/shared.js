@@ -3,7 +3,9 @@
  * resolution, filtering and contact-link builders used across the pages.
  */
 import { useQuery } from "@tanstack/react-query";
-import { APP_ID, getClient, isHosted } from "@/lib/joorchin-sdk";
+import { listEntities } from "@/api/joorchin";
+import { getAssetUrl } from "@/api/plugins/media";
+import { APP_ID, isHosted } from "@/lib/joorchin-sdk";
 import { fmtNum } from "@/lib/danjeh-format";
 
 /** Resolve a bilingual field ({en, fa}) or a plain string. */
@@ -47,16 +49,14 @@ const UUID_ASSET = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 /**
  * Images uploaded from the dashboard are stored as an asset permalink
- * ("/assets/<id>", "assets/<id>" or a bare "<id>"); those need the app-scoped
- * API prefix to load. Full URLs and already-prefixed paths pass through.
+ * ("/assets/<id>", "assets/<id>" or a bare "<id>"); those resolve through the
+ * media plugin's public asset URL. Full URLs and other paths pass through.
  */
 function uploadedUrl(value) {
-  const appId = import.meta.env.VITE_APP_ID || "";
-  if (!appId) return value;
-  const prefix = `/api/v1/apps/${encodeURIComponent(appId)}`;
-  if (UUID_ASSET.test(value)) return `${prefix}/assets/${value}`;
-  if (value.startsWith("/assets/")) return `${prefix}${value}`;
-  if (value.startsWith("assets/")) return `${prefix}/${value}`;
+  if (!APP_ID) return value;
+  if (UUID_ASSET.test(value)) return getAssetUrl(value);
+  if (value.startsWith("/assets/")) return value;
+  if (value.startsWith("assets/")) return getAssetUrl(value.slice("assets/".length));
   return value;
 }
 
@@ -79,7 +79,7 @@ let imageOverrides = readCachedImages();
 let overridesVersion = 0;
 
 /**
- * Fetch `site_image` rows via `@joorchin/client-sdk`, cache them locally for
+ * Fetch `site_image` rows through the delivered SDK, cache them locally for
  * instant first-paint on repeat visits, and return a version number that
  * increments whenever rows arrive so pages re-render.
  */
@@ -87,8 +87,7 @@ export function useSiteImagesVersion() {
   const { data } = useQuery({
     queryKey: ["joorchin", "sdk", APP_ID, "entities", "site_image", "all"],
     queryFn: async () => {
-      const client = await getClient();
-      const rows = await client.entities.site_image.list(undefined, 200);
+      const rows = await listEntities("site_image", { limit: 200 });
       const next = {};
       for (const row of Array.isArray(rows) ? rows : []) {
         if (row?.key && row?.image) next[row.key] = String(row.image);

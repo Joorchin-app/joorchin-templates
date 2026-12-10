@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import process from "node:process";
 import { createRequire } from "node:module";
@@ -7,36 +7,36 @@ import { VitePWA } from "vite-plugin-pwa";
 import joorchinVitePlugin from "./vite-plugin/index.js";
 import { pwaConfig } from "./src/config/pwa.js";
 
+process.env.MODAL_SANDBOX_ID = process.env.MODAL_SANDBOX_ID || "test-id";
+
 const packageDependencies = Object.keys(
   createRequire(import.meta.url)("./package.json").dependencies,
-).filter((name) => !name.startsWith("@babel/") && name !== "@joorchin/site-ui");
+).filter((name) => !name.startsWith("@babel/"));
 const optimizedDependencies = [
   ...packageDependencies,
   "react-dom/client",
   "react/jsx-runtime",
 ];
 
-export default defineConfig(async ({ command, mode }) => {
-  const env = loadEnv(mode || "development", process.cwd(), "");
+export default defineConfig(async ({ command }) => {
   const localSiteUi = process.env.APP_ENV === "development"
     ? "/opt/joorchin-site-ui/src"
     : null;
   const base = process.env.VITE_BASE || "/";
-  const apiProxyTarget = (
-    process.env.JOORCHIN_LOCAL_API_URL ||
-    process.env.VITE_JOORCHIN_SERVER_URL ||
-    env.JOORCHIN_LOCAL_API_URL ||
-    env.VITE_JOORCHIN_SERVER_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "")
-    .replace(/\/api\/v1$/i, "");
+  const appId =
+    process.env.VITE_APP_ID || process.env.MODAL_SANDBOX_ID || "test-id";
 
   return {
     base,
-    define: {},
-    ...(process.env.MODAL_SANDBOX_ID ? { cacheDir: "/tmp/.vite" } : {}),
+    // Preview containers run as uid 1000 on a --read-only rootfs, with the
+    // node_modules named volume seeded root-owned from the image. Vite's default
+    // cacheDir (node_modules/.vite) is therefore unwritable → EACCES on the dep
+    // optimizer's deps_temp mkdir, which blanks the preview. /tmp is a writable
+    // tmpfs in every preview container, so put the optimizer cache there.
+    cacheDir: "/tmp/.vite",
+    define: {
+      "import.meta.env.VITE_APP_ID": JSON.stringify(appId),
+    },
     // Pre-bundle the core runtime libs at server boot in a single optimize
     // pass. Without this, Vite lazily re-optimizes react-router-dom (and other
     // deps) on first navigation, producing mixed `?v=<hash>` chunks where
@@ -73,14 +73,6 @@ export default defineConfig(async ({ command, mode }) => {
       } : { "@": resolve(import.meta.dirname, "src") },
     },
     server: {
-      ...(apiProxyTarget ? {
-        proxy: {
-          "/api/v1": {
-            target: apiProxyTarget,
-            changeOrigin: true,
-          },
-        },
-      } : {}),
       fs: {
         ...(localSiteUi ? { allow: [resolve(import.meta.dirname), localSiteUi] } : {}),
         deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.joorchin/**"],
@@ -145,7 +137,6 @@ export default defineConfig(async ({ command, mode }) => {
           // Platform push handlers (public/push-sw.js) run inside this worker
           // so precaching and navigation fallback stay vite-plugin-pwa's.
           importScripts: ["push-sw.js"],
-          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
           navigateFallback: "/index.html",
           navigateFallbackDenylist: [/^\/api\//, /^\/miniapp(?:\/|$)/],
           globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,webmanifest}"],

@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Link2, Loader2, Trash2, Upload } from "lucide-react";
-import { APP_ID, getClient } from "@/lib/joorchin-sdk";
+import { backofficeFetch, BACKOFFICE_APP_BASE } from "@/api/backoffice/client";
+import { normalizeUploadResult } from "@/api/plugins/media";
 import { img } from "@/site/shared";
 import { compressImage } from "@/features/dashboard/compressImage";
 
 async function uploadImageFile(file) {
   const compressed = await compressImage(file, { maxSize: 1600, quality: 0.8 });
-  const client = await getClient();
-  const res = await client.backoffice.media.uploadAsset(compressed, compressed.name);
-  if (res?.permalink && APP_ID) {
-    return `/api/v1/apps/${encodeURIComponent(APP_ID)}/assets/${encodeURIComponent(res.permalink)}`;
-  }
-  return res?.permalink || res?.url || res?.hostedName || "";
+  const body = new FormData();
+  body.append("files", compressed);
+  const raw = await backofficeFetch(`${BACKOFFICE_APP_BASE}/assets/upload`, {
+    method: "POST",
+    body,
+  });
+  return normalizeUploadResult(raw, compressed).url;
 }
 
 function resolvePreviewSrc(value, localPreview) {

@@ -1,20 +1,18 @@
+import { APP_ID } from "@/api/joorchin";
 /**
  * Danjeh Home persistence seam.
  * Site forms submit through the platform entity API into the
  * `consult_request` model (joorchin/models.json: public create only).
  *
- * - Hosted in Joorchin (VITE_APP_ID present): the record is created through
- *   `@joorchin/client-sdk` (`client.entities.consult_request.create`) via the
- *   `@/lib/joorchin-sdk` seam. If the server rejects it, the error is surfaced
- *   to the visitor — it is never silently swapped for a local save, so no
- *   success is faked.
+ * - Hosted in Joorchin (app id present): the record is created through the
+ *   delivered SDK (`createEntity` from `@/api/joorchin`). If the server rejects
+ *   it, the error is surfaced to the visitor — it is never silently swapped for
+ *   a local save, so no success is faked.
  * - Outside Joorchin (local preview): the record is kept in localStorage and
  *   the result is flagged `local: true` so the UI can say it is a demo.
  */
-import { getClient } from "@/lib/joorchin-sdk";
+import { createEntity } from "@/api/joorchin";
 
-const APP_ID = import.meta.env.VITE_APP_ID || "";
-const MODEL = "consult_request";
 const LS_KEY = "danjeh.consultRequests";
 
 export const KINDS = Object.freeze({
@@ -109,10 +107,10 @@ export function loadLocalRequests() {
  * Create a submit handler for site forms. Resolves to `{ id, local }`.
  * Hosted failures reject so the form can show an error and offer WhatsApp.
  *
- * Submissions go through `@joorchin/client-sdk` (`client.entities.consult_request
- * .create`) via `@/lib/joorchin-sdk`, so the platform client owns the transport,
- * bearer and error shape. The argument is accepted for callers that still pass
- * the delivered `createEntity` helper; the SDK is the single writer.
+ * Submissions go through the delivered SDK (`createEntity` on the declared
+ * `consult_request` model), so the platform owns the transport, session and
+ * error shape. The optional argument is accepted for signature compatibility
+ * with older call sites; the delivered helper is the single writer.
  * @param {unknown} [create] unused — kept for signature compatibility
  */
 // eslint-disable-next-line no-unused-vars
@@ -127,8 +125,7 @@ export function createRequestSubmitter(create) {
       if (!data.consent) {
         throw new Error("Consent is required before submitting the request.");
       }
-      const client = await getClient();
-      const record = await client.entities[MODEL].create(data);
+      const record = await createEntity("consult_request", data);
       const recordId = record?._id || record?.id;
       if (!recordId) throw new Error("The request was rejected by the server.");
       return { id: recordId, local: false };

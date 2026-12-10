@@ -5,6 +5,7 @@ Copy-ready patterns that use only the delivered SDK. They are typechecked by `pn
 | Folder | Pattern | Needs |
 | --- | --- | --- |
 | `projects/` | Owner-editable list -> detail by slug, plus a signed-out contact form | `project` model (`models.json`), `forms` plugin |
+| `dashboard/` | Owner dashboard for a custom model (staff login is the auth plugin's) | `auth` plugin, `project` model |
 | `bookings.md` | Public booking flow with the bookings plugin | `bookings` plugin |
 
 Examples are not part of the app: copy a file into `src/pages/`, merge the model into

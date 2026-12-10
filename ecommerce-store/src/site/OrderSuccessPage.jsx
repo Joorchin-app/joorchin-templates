@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
@@ -16,10 +17,11 @@ export default function OrderSuccessPage() {
   const t = words[lang];
   const [searchParams] = useSearchParams();
   const orderId = searchParams.get("order") || "";
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+  const configured = Boolean(APP_ID?.trim());
+  const search = searchParams.toString() ? `?${searchParams.toString()}` : "";
   const result = useOrderPaymentResult({
     orderId: orderId || undefined,
-    search: window.location.search,
+    search,
   });
 
   return (

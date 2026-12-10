@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Bath, BedDouble, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Coffee, Flower2, Globe2, KeyRound, Leaf, Mail, MapPin, Menu, Phone, ShieldCheck, Sparkles, Users, Wifi, X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { createEntity } from '@/api/joorchin';
+import { createEntity, APP_ID} from '@/api/joorchin';
 import { image } from '@/lib/images';
 import '@/styles/hotel.css';
 
@@ -40,7 +40,7 @@ const copy = {
     faqLabel: 'BEFORE YOUR STAY', faqTitle: 'A few things guests ask.', faqs: [['How do I request a stay?', 'Choose “Book a stay”, pick your room, dates, and guests, then send the request. Our team will contact you to confirm availability and price. A request is not a confirmed reservation.'], ['Is breakfast included?', 'Yes. Every rate includes breakfast from the oven — barbari bread, feta, fresh herbs, dates, and as much tea as you can drink.'], ['Can you help with the rest of the trip?', 'Happily. Tell us what you like in the note field and we will send honest suggestions for the old city — the ones we give friends, not the ones apps sell.'], ['Do you welcome guests in Persian and English?', 'Yes. The whole team welcomes you in both Persian and English, in person and in every message.']],
     visitLabel: 'FIND THE HOUSE', visitTitle: 'An old quarter,\na green door.', visitText: 'The green door is between the bakery and the carpet shop. Ring the bell — someone always answers.', address: 'No. 12, Saray Alley, Old Quarter, Tehran (demo address)', hours1: 'Check-in from 14:00 — check-out until 12:00', hours2: 'Tea house 08:00–22:00, breakfast until 11:00', phone: '+98 21 0000 0000', email: 'stay@saray-demo.example',
     bookLabel: 'YOUR STAY AT SARAY', bookTitle: 'Ask for your room.', bookDesc: 'Tell us when you would like to stay. We will confirm availability by phone — nothing is charged online.',
-    room: 'Your room', anyRoom: 'No preference', checkIn: 'Check-in', checkOut: 'Check-out', guests: 'Guests', name: 'Your name', phone: 'Phone number', note: 'Anything we should know? (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '+98 912 000 0000', notePlaceholder: 'Arrival time, dietary needs, or what brings you to the city…', request: 'Request my stay', sending: 'Sending your request…', unconfigured: 'Stay requests will be available when this house is connected to Joorchin. You can still explore the rooms and plan your visit.', successTitle: 'Your request is on its way.', successText: 'Thank you. Our team will contact you to confirm your dates, room, and price. Your reservation is not confirmed until then.', done: 'Lovely, thank you', failure: 'We couldn’t send your request. Please try again.', selectDates: 'Please choose a valid date range.', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'A small house, kept the old way.', footerNote: 'Saray is a demonstration brand — replace the address, prices, and contacts before publishing.', copyright: '© Saray Boutique Hotel (demo template)', madeWith: 'MADE WITH CARE',
+    room: 'Your room', anyRoom: 'No preference', checkIn: 'Check-in', checkOut: 'Check-out', guests: 'Guests', name: 'Your name', phone: 'Phone number', note: 'Anything we should know? (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '09xx xxx xxxx', notePlaceholder: 'Arrival time, dietary needs, or what brings you to the city…', request: 'Request my stay', sending: 'Sending your request…', unconfigured: 'Stay requests will be available when this house is connected to Joorchin. You can still explore the rooms and plan your visit.', successTitle: 'Your request is on its way.', successText: 'Thank you. Our team will contact you to confirm your dates, room, and price. Your reservation is not confirmed until then.', done: 'Lovely, thank you', failure: 'We couldn’t send your request. Please try again.', selectDates: 'Please choose a valid date range.', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'A small house, kept the old way.', footerNote: 'Saray is a demonstration brand — replace the address, prices, and contacts before publishing.', copyright: '© Saray Boutique Hotel (demo template)', madeWith: 'MADE WITH CARE',
   },
   fa: {
     announcement: 'خانه‌ای کوچک در دل شهر، به سبک قدیم.', discover: 'برنامه‌ریزی اقامت',
@@ -81,7 +81,7 @@ export default function Home() {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState('');
   const [success, setSuccess] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   const fa = lang === 'fa';
   const t = copy[lang];

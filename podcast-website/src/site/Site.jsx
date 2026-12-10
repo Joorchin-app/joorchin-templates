@@ -132,16 +132,6 @@ export default function Site({ view = "home" }) {
                       aria-label={text(card.title, lang)}
                     />
                   )}
-                  {card.author && (
-                    <Link to={`/authors/${card.author}`}>
-                      {t.author}: {text(people[card.author], lang)}
-                    </Link>
-                  )}
-                  {card.employer && (
-                    <Link to={`/employers/${card.employer}`}>
-                      {t.employer}: {text(people[card.employer], lang)}
-                    </Link>
-                  )}
                   <div className="card-actions">
                     {detailPath(card) && view !== "detail" && (
                       <Link to={detailPath(card)}>{t.details} ↗</Link>

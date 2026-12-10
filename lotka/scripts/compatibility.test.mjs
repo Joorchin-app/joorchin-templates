@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync, existsSync, readdirSync, lstatSync } from 'node:fs';
+import { cpSync, mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
@@ -48,27 +48,24 @@ test('the exporter fails before producing an artifact when protected code is mis
   assert.throws(() => execFileSync(process.execPath,[join(process.cwd(),'scripts/export-source.mjs'),join(root,'rejected.tar.gz')],{cwd:root,stdio:'pipe'}));
   assert.ok(!existsSync(join(root,'rejected.tar.gz')));
 }));
-// Start from the scaffold, not the finished site's authored source, so these
-// regression tests stay independent of its pages, components, models and plugins.
-function removeAuthoredSource(root, relative, scaffoldFiles) {
-  for (const name of readdirSync(join(root, relative))) {
-    const path = `${relative}/${name}`;
-    if (path === 'src/api' || path.startsWith('src/api/')) continue;
-    const info = lstatSync(join(root, path));
-    if (info.isDirectory()) {
-      removeAuthoredSource(root, path, scaffoldFiles);
-    } else if (/\.(?:[jt]sx?|mjs|cjs)$/.test(path) && !scaffoldFiles.has(path)) {
-      rmSync(join(root, path));
-    }
-  }
-}
+// Start from the untouched starter so these tests hold for any finished site.
 function pristine(root) {
-  const manifest = JSON.parse(readFileSync(join(root,'joorchin/contracts/native-scaffold.json'),'utf8'));
-  const scaffoldFiles = new Set([...Object.keys(manifest.files ?? {}), ...(manifest.scaffoldFiles ?? [])]);
-  removeAuthoredSource(root, 'src', scaffoldFiles);
   rmSync(join(root,'src/pages'),{recursive:true,force:true}); mkdirSync(join(root,'src/pages'),{recursive:true});
   writeFileSync(join(root,'src/pages/Home.jsx'),'export default () => null;');
   writeJson(root,'joorchin/models.json',[]); writeJson(root,'joorchin/plugins.json',{plugins:[]});
+  // Finished sites import the SDK from components, sections and features too.
+  // Strip every authored file that does so, reaching the starter state this
+  // fixture assumes; protected/scaffold files are never touched.
+  const protectedFiles = new Set(Object.keys(JSON.parse(readFileSync(join(root,'joorchin/contracts/native-scaffold.json'),'utf8')).files));
+  const strip = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, entry.name);
+      const rel = p.slice(root.length + 1);
+      if (entry.isDirectory()) { if (entry.name !== 'api') strip(p); }
+      else if (/\.(?:[jt]sx?|mjs|cjs)$/.test(entry.name) && !protectedFiles.has(rel) && readFileSync(p, 'utf8').includes('@/api/')) rmSync(p);
+    }
+  };
+  strip(join(root, 'src'));
 }
 test('bypassing the SDK (invented client, raw /api/v1, direct app id, undeclared plugin) is rejected', () => fixture((root) => {
   pristine(root);

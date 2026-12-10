@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Apple, ArrowUpRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, FlaskConical, Globe2, HeartPulse, Mail, MapPin, Menu, Microscope, Phone, ShieldCheck, Smile, Sparkles, Stethoscope, Syringe, X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { createEntity } from '@/api/joorchin';
+import { createEntity, APP_ID} from '@/api/joorchin';
 import { image } from '@/lib/images';
 import '@/styles/clinic.css';
 
@@ -44,7 +44,7 @@ const copy = {
     faqLabel: 'BEFORE YOUR VISIT', faqTitle: 'A few things patients ask.', faqs: [['How do I request a visit?', 'Choose “Request a visit”, pick the service and a date. We call you back within one working day to confirm. A request is not a confirmed appointment until we speak.'], ['Do you take walk-ins?', 'General practice keeps daily walk-in slots before noon. Dental, skin and nutrition visits are booked in advance.'], ['What about insurance?', 'We work with the major Iranian supplementary insurers. Bring your booklet or card; reception confirms coverage before your visit.'], ['Can I visit in Persian or English?', 'Yes. The whole team welcomes you in both Persian and English — tell us your preference when we call.']],
     visitLabel: 'FIND THE CLINIC', visitTitle: 'On Rooz Street,\nsecond floor.', visitText: 'The entrance is next to the pharmacy. Take the stairs or the lift to the second floor — reception is straight ahead.', address: 'No. 8, Rooz Street, Tehran (demo address)', hours1: 'Saturday–Wednesday 08:00–20:00', hours2: 'Thursday 08:00–14:00 — Friday closed', phone: '+98 21 0000 0000', email: 'visit@rooz-demo.example',
     bookLabel: 'REQUEST A VISIT', bookTitle: 'Ask for your slot.', bookDesc: 'Tell us what you need. We call you back to confirm — nothing is charged online and no diagnosis happens here.',
-    service: 'Service', doctor: 'Doctor', anyDoctor: 'No preference', date: 'Preferred date', time: 'Preferred time', name: 'Your name', phone: 'Phone number', note: 'Anything the doctor should know? (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '+98 912 000 0000', notePlaceholder: 'Symptoms, questions, or preferred language…', request: 'Request my visit', sending: 'Sending your request…', unconfigured: 'Visit requests will be available when this clinic is connected to Joorchin. You can still explore services and prepare your questions.', successTitle: 'Your request is on its way.', successText: 'Thank you. Our team will call you within one working day to confirm your slot. Your appointment is not confirmed until then.', done: 'Lovely, thank you', failure: 'We couldn’t send your request. Please try again.', selectDate: 'Please choose today or a future date.', close: 'Close', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'Family care, six days a week.', footerNote: 'Rooz is a demonstration brand — replace the address, doctors, hours, and contacts before publishing. Nothing here offers medical advice.', copyright: '© Rooz Clinic (demo template)', madeWith: 'MADE WITH CARE', emergency: 'In an emergency, call 115 — do not use this form.',
+    service: 'Service', doctor: 'Doctor', anyDoctor: 'No preference', date: 'Preferred date', time: 'Preferred time', name: 'Your name', phone: 'Phone number', note: 'Anything the doctor should know? (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '09xx xxx xxxx', notePlaceholder: 'Symptoms, questions, or preferred language…', request: 'Request my visit', sending: 'Sending your request…', unconfigured: 'Visit requests will be available when this clinic is connected to Joorchin. You can still explore services and prepare your questions.', successTitle: 'Your request is on its way.', successText: 'Thank you. Our team will call you within one working day to confirm your slot. Your appointment is not confirmed until then.', done: 'Lovely, thank you', failure: 'We couldn’t send your request. Please try again.', selectDate: 'Please choose today or a future date.', close: 'Close', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'Family care, six days a week.', footerNote: 'Rooz is a demonstration brand — replace the address, doctors, hours, and contacts before publishing. Nothing here offers medical advice.', copyright: '© Rooz Clinic (demo template)', madeWith: 'MADE WITH CARE', emergency: 'In an emergency, call 115 — do not use this form.',
   },
   fa: {
     announcement: 'نوبت‌های همین هفته. تا یک روز کاری با شما تماس می‌گیریم.', discover: 'درخواست ویزیت',
@@ -85,7 +85,7 @@ export default function Home() {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState('');
   const [success, setSuccess] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   const fa = lang === 'fa';
   const t = copy[lang];

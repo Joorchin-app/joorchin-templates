@@ -7,7 +7,9 @@
 | Plugins required | e.g. `bookings` (list them) |
 | Models / entities used | list names and fields |
 | Customer vs staff auth | which surface each page uses |
-| Test data needed | what the owner must create in Joorchin to exercise the app |
+| Test data needed | persisted initial records, who creates or edits them and where |
+| Managed images | confirm key ingestion and verify an intended owner image edit appears in preview |
+| Hosted preview | follow and reload detail links, exercise intended editor permissions, verify public forms while signed out and confirm persisted submissions in the authorized inbox |
 
 Import provisions models from `joorchin/models.json` and images declared in
 `joorchin/assets.json` when `joorchin/project.json` opts into contract v1.

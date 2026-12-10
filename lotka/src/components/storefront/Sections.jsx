@@ -10,6 +10,7 @@
 import { useState } from "react";
 import { useLanguage } from "./LanguageContext";
 import { image } from "@/lib/images";
+import { submitForm } from "@/api/plugins/forms";
 import {
   ArrowRight,
   Truck,
@@ -409,9 +410,8 @@ export function Newsletter({ onDone }) {
     setStatus("loading");
     setError("");
     try {
-      // Newsletter subscribes via the inquiry-style public entity create.
-      const { createEntity } = await import("@/api/joorchin");
-      await createEntity("newsletter_subscriber", { email: email.trim(), language: lang });
+      // The owner configures the newsletter form in Forms after import.
+      await submitForm("newsletter", { email: email.trim(), language: lang });
       setStatus("done");
       setEmail("");
       onDone?.();

@@ -36,8 +36,8 @@ export const nav = [
   { to: "/faq", label: "سوالات متداول" },
 ];
 
-const HERO_IMAGE_URL = assetUrl("c1deb5de-e3e7-4dc8-9f4c-3ec3c7047a32");
-const HERO_IMAGE_360_URL = assetUrl("c1deb5de-e3e7-4dc8-9f4c-3ec3c7047a32", "width=360&format=webp&quality=80");
+const HERO_IMAGE_URL = "https://api.joorchin.ai/assets/a748636e-195e-4a4a-a612-f5de663be877";
+const HERO_IMAGE_360_URL = assetUrl("https://api.joorchin.ai/assets/a748636e-195e-4a4a-a612-f5de663be877?width=360&format=webp&quality=80");
 
 export const hero = {
   eyebrow: "استودیو مردانه · لاهیجان",

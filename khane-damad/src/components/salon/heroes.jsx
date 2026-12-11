@@ -122,7 +122,7 @@ export function ServicesHero({ groups = [] }) {
           <div className="relative mx-auto w-full max-w-sm pb-10 pe-4 sm:pe-6 lg:max-w-md lg:pb-14">
             <div aria-hidden className="paper-canvas pointer-events-none absolute inset-x-6 top-6 bottom-16 rounded-t-[999px] rounded-b-[2rem] opacity-80" />
             <div className="enter-clip relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-[1.75rem] border border-brass-400/50 shadow-[0_30px_60px_-30px_rgb(15_32_25/0.55)]" style={{ "--i": 2 }}>
-              <Photo src={assetUrl("58d547f2-d3a9-4cab-a8cb-d5c698a99d80", "width=360&format=webp&quality=80")} alt="فرم‌دهی ریش با قیچی در خانه داماد" fill priority />
+              <Photo src="https://api.joorchin.ai/assets/995ffc37-4b0d-49c7-9cea-c3dd49c96c02?width=360&format=webp&quality=80" alt="فرم‌دهی ریش با قیچی در خانه داماد" fill priority />
               <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/35 via-transparent to-transparent" />
             </div>
             <ArchFrame className="-inset-x-2 inset-y-3 rounded-t-[999px] rounded-b-[2rem]" />

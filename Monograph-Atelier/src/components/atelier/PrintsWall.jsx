@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { track } from "@/api/joorchin";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { PRINTS } from "@/data/artworks";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
+import { ATELIER_VIEWPORT, plateReveal, sectionHeaderReveal } from "./atelierMotion";
 
 function requestPrint(print) {
   track("print_inquiry_click", { frame: String(print.frame || "") });
@@ -55,8 +57,12 @@ export default function PrintsWall({ standalone = false }) {
     >
       <div className="atelier-container">
         {!standalone && (
-          <div
+          <Motion.div
             className="prints-head"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -89,12 +95,20 @@ export default function PrintsWall({ standalone = false }) {
             >
               OPEN DEDICATED PRINTS WALL ←
             </Link>
-          </div>
+          </Motion.div>
         )}
 
         <div className="prints-grid">
-          {prints.map((print) => (
-            <article key={print.id} className="print-card">
+          {prints.map((print, index) => (
+            <Motion.article
+              key={print.id}
+              className="print-card"
+              variants={plateReveal}
+              custom={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={ATELIER_VIEWPORT}
+            >
               <div className="print-image-wrap">
                 <img src={resolveArtworkImage(print)} alt={print.title} loading="lazy" onError={handleImageError} />
                 <span className="print-edition">{print.edition}</span>
@@ -132,7 +146,7 @@ export default function PrintsWall({ standalone = false }) {
                   استعلام خرید اثر <span aria-hidden="true">←</span>
                 </button>
               </div>
-            </article>
+            </Motion.article>
           ))}
         </div>
 

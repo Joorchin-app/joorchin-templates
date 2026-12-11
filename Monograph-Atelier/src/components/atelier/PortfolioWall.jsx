@@ -1,8 +1,10 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { CATEGORIES } from "@/data/artworks";
 import { useArtworks } from "./artworks-context";
 import { handleImageError, resolveArtworkImage, toFaDigits } from "./artUtils";
+import { ATELIER_EASE, ATELIER_VIEWPORT, sectionHeaderReveal } from "./atelierMotion";
 
 export default function PortfolioWall({ standalone = false }) {
   const {
@@ -26,7 +28,13 @@ export default function PortfolioWall({ standalone = false }) {
     >
       <div className="atelier-container">
         {!standalone && (
-          <div className="portfolio-head">
+          <Motion.div
+            className="portfolio-head"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
+          >
             <div>
               <span className="section-kicker">02 — CURATED PORTFOLIO WALL</span>
               <h2 className="section-title">
@@ -53,7 +61,7 @@ export default function PortfolioWall({ standalone = false }) {
                 OPEN DEDICATED PORTFOLIO WALL ←
               </Link>
             </div>
-          </div>
+          </Motion.div>
         )}
 
         <div className="portfolio-controls">
@@ -71,6 +79,14 @@ export default function PortfolioWall({ standalone = false }) {
                 <span className="tab-count">
                   {String(counts[category.id] || 0).padStart(2, "0")}
                 </span>
+                {filter === category.id && (
+                  <Motion.span
+                    layoutId="portfolio-tab-indicator"
+                    className="filter-tab-indicator"
+                    aria-hidden="true"
+                    transition={{ duration: 0.25, ease: ATELIER_EASE }}
+                  />
+                )}
               </button>
             ))}
           </div>
@@ -108,55 +124,69 @@ export default function PortfolioWall({ standalone = false }) {
         {visible.length === 0 ? (
           <div className="portfolio-empty">در این دسته اثری ثبت نشده است.</div>
         ) : (
-          <div className={`portfolio-grid layout-${layoutMode}`} id="portfolio-wall-grid">
-            {visible.map((artwork) => {
-              const isMuseum = layoutMode === "museum";
-              const spanClass = isMuseum ? artwork.span || "md:col-span-6" : "";
-              const aspectClass = isMuseum
-                ? artwork.aspect || "aspect-[4/3]"
-                : layoutMode === "contact"
-                  ? "aspect-square"
-                  : "aspect-[4/3]";
-              return (
-                <article key={artwork.id} className={`portfolio-item ${spanClass}`}>
-                  <div
-                    className={`plate-frame ${aspectClass}`}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`بازکردن ${artwork.title}`}
-                    onClick={() => openLightbox(artwork.id, filter)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        openLightbox(artwork.id, filter);
-                      }
+          <Motion.div layout className={`portfolio-grid layout-${layoutMode}`} id="portfolio-wall-grid">
+            <AnimatePresence mode="popLayout">
+              {visible.map((artwork, index) => {
+                const isMuseum = layoutMode === "museum";
+                const spanClass = isMuseum ? artwork.span || "md:col-span-6" : "";
+                const aspectClass = isMuseum
+                  ? artwork.aspect || "aspect-[4/3]"
+                  : layoutMode === "contact"
+                    ? "aspect-square"
+                    : "aspect-[4/3]";
+                return (
+                  <Motion.article
+                    key={artwork.id}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.42,
+                      delay: Math.min(index * 0.04, 0.24),
+                      ease: ATELIER_EASE,
                     }}
+                    className={`portfolio-item ${spanClass}`}
                   >
-                    <img
-                      src={resolveArtworkImage(artwork)}
-                      alt={artwork.title}
-                      loading="lazy"
-                      onError={handleImageError}
-                    />
-                    <span className="frame-corner fc-tl" aria-hidden="true" />
-                    <span className="frame-corner fc-br" aria-hidden="true" />
-                    <span className="frame-expand">[ + ] {artwork.frame} — VIEW</span>
-                  </div>
-                  <div className="plate-caption">
-                    <div>
-                      <div className="cap-title">{artwork.title}</div>
-                      <div className="cap-note">{artwork.note}</div>
+                    <div
+                      className={`plate-frame ${aspectClass}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`بازکردن ${artwork.title}`}
+                      onClick={() => openLightbox(artwork.id, filter)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          openLightbox(artwork.id, filter);
+                        }
+                      }}
+                    >
+                      <img
+                        src={resolveArtworkImage(artwork)}
+                        alt={artwork.title}
+                        loading="lazy"
+                        onError={handleImageError}
+                      />
+                      <span className="frame-corner fc-tl" aria-hidden="true" />
+                      <span className="frame-corner fc-br" aria-hidden="true" />
+                      <span className="frame-expand">[ + ] {artwork.frame} — VIEW</span>
                     </div>
-                    <div className="cap-meta">
-                      <div>{artwork.frame}</div>
-                      <div>{artwork.year}</div>
-                      <div>{artwork.location}</div>
+                    <div className="plate-caption">
+                      <div>
+                        <div className="cap-title">{artwork.title}</div>
+                        <div className="cap-note">{artwork.note}</div>
+                      </div>
+                      <div className="cap-meta">
+                        <div>{artwork.frame}</div>
+                        <div>{artwork.year}</div>
+                        <div>{artwork.location}</div>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                  </Motion.article>
+                );
+              })}
+            </AnimatePresence>
+          </Motion.div>
         )}
       </div>
     </section>

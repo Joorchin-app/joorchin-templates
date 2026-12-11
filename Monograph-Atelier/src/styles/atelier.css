@@ -902,6 +902,7 @@ body.atelier-body {
 }
 .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .filter-tab {
+  position: relative;
   appearance: none;
   background: transparent;
   border: 1px solid transparent;
@@ -2341,4 +2342,45 @@ body.atelier-body {
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 0.15rem;
   white-space: nowrap;
+}
+
+/* Optical scroll progress & shared layoutId indicators */
+.atelier-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: right center;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.hero-thumb-indicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.filter-tab-indicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.atelier-html {
+    scroll-behavior: auto;
+  }
+  .atelier-scroll-progress {
+    display: none;
+  }
 }

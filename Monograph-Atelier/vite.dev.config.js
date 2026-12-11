@@ -45,9 +45,20 @@ export default async function devConfig(env) {
 
   const origin = apiOrigin();
   if (origin && !config.server.proxy?.['/api/v1']) {
+    const proxyEntry = { target: origin, changeOrigin: true };
+    Object.defineProperty(proxyEntry, 'configure', {
+      value(proxy) {
+        proxy.on('proxyRes', (proxyRes, req) => {
+          console.log(`[api-proxy] ${req.method} ${req.url} -> ${origin} (${proxyRes.statusCode})`);
+        });
+        proxy.on('error', (err, req) => {
+          console.error(`[api-proxy] ${req.method} ${req.url} -> ${origin} ERROR: ${err.message}`);
+        });
+      },
+    });
     config.server.proxy = {
       ...config.server.proxy,
-      '/api/v1': { target: origin, changeOrigin: true },
+      '/api/v1': proxyEntry,
     };
   }
 

@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { track } from "@/api/joorchin";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { ALL_SERVICES, SERVICES } from "@/data/artworks";
+import { ATELIER_VIEWPORT, ledgerRowReveal, sectionHeaderReveal } from "./atelierMotion";
 
 function bookService(service) {
   track("service_booking_click", { service: String(service.num || service.title || "") });
@@ -55,8 +57,12 @@ export default function ServicesLedger({ standalone = false }) {
     >
       <div className="atelier-container">
         {!standalone && (
-          <div
+          <Motion.div
             className="services-head"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -85,12 +91,20 @@ export default function ServicesLedger({ standalone = false }) {
             >
               OPEN FULL SERVICES LEDGER ←
             </Link>
-          </div>
+          </Motion.div>
         )}
 
         <div className="services-ledger">
-          {items.map((service) => (
-            <div key={service.id} className="service-row">
+          {items.map((service, index) => (
+            <Motion.div
+              key={service.id}
+              className="service-row"
+              variants={ledgerRowReveal}
+              custom={index}
+              initial="hidden"
+              whileInView="visible"
+              viewport={ATELIER_VIEWPORT}
+            >
               <span className="srv-num">{service.num}</span>
               <div className="srv-title">
                 {service.title}
@@ -113,7 +127,7 @@ export default function ServicesLedger({ standalone = false }) {
                   رزرو <span aria-hidden="true">←</span>
                 </button>
               </div>
-            </div>
+            </Motion.div>
           ))}
         </div>
       </div>

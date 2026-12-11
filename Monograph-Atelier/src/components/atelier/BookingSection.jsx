@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { createEntity, track } from "@/api/joorchin";
 import { isJoorchinConfigured, normalizeJoorchinError } from "@/lib/joorchin-sdk";
 import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
+import { ATELIER_EASE, ATELIER_VIEWPORT, sectionHeaderReveal } from "./atelierMotion";
 
 const INITIAL = {
   name: "",
@@ -141,7 +143,13 @@ export default function BookingSection({ standalone = false }) {
     >
       <div className="atelier-container">
         <div className="booking-grid">
-          <div className="booking-intro">
+          <Motion.div
+            className="booking-intro"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
+          >
             {!standalone && (
               <>
                 <span className="section-kicker">08 — COMMISSION A PROJECT</span>
@@ -176,9 +184,14 @@ export default function BookingSection({ standalone = false }) {
               <span>EMAIL — STUDIO@MONOGRAPH.ATELIER</span>
               <span>HOURS — SAT–WED · 10:00–18:00</span>
             </div>
-          </div>
+          </Motion.div>
 
-          <div>
+          <Motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={ATELIER_VIEWPORT}
+            transition={{ duration: 0.6, delay: 0.08, ease: ATELIER_EASE }}
+          >
             <form ref={formRef} className="booking-form" onSubmit={submit} noValidate>
               <div className="form-row">
                 <div className="form-field">
@@ -293,7 +306,7 @@ export default function BookingSection({ standalone = false }) {
                 </p>
               ) : null}
             </form>
-          </div>
+          </Motion.div>
         </div>
       </div>
     </section>

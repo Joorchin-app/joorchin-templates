@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { DARKROOM_PLATES } from "@/data/artworks";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
+import { ATELIER_EASE, ATELIER_VIEWPORT, sectionHeaderReveal } from "./atelierMotion";
 
 export default function Darkroom({ standalone = false }) {
   const [plates, setPlates] = useState(DARKROOM_PLATES);
@@ -94,8 +96,12 @@ export default function Darkroom({ standalone = false }) {
     >
       <div className="atelier-container">
         {!standalone && (
-          <div
+          <Motion.div
             className="darkroom-head"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -128,7 +134,7 @@ export default function Darkroom({ standalone = false }) {
             >
               OPEN DEDICATED DARKROOM ←
             </Link>
-          </div>
+          </Motion.div>
         )}
 
         <div className="darkroom-plates" role="tablist" aria-label="انتخاب پلیت دارک‌روم">
@@ -146,10 +152,14 @@ export default function Darkroom({ standalone = false }) {
           ))}
         </div>
 
-        <div
+        <Motion.div
           id="darkroom-slider-box"
           className="darkroom-stage"
           ref={stageRef}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ATELIER_VIEWPORT}
+          transition={{ duration: 0.65, ease: ATELIER_EASE }}
           onMouseDown={startDrag}
           onTouchStart={startDrag}
           role="slider"
@@ -179,7 +189,7 @@ export default function Darkroom({ standalone = false }) {
               SPLIT: {Math.round(split)}%
             </div>
           </div>
-        </div>
+        </Motion.div>
 
         <div className="darkroom-hint">
           <span>DRAG TO COMPARE — {plate.caption}</span>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { motion as Motion } from "framer-motion";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { handleImageError, resolveImageKey } from "./artUtils";
+import { ATELIER_EASE, ATELIER_VIEWPORT, ledgerRowReveal, sectionHeaderReveal } from "./atelierMotion";
 
 const EXHIBITIONS = [
   { year: "۱۴۰۴", title: "هندسه سکوت — نمایشگاه انفرادی", city: "TEHRAN · ASAR GALLERY" },
@@ -46,7 +48,13 @@ export default function ArtistStatement() {
     <section id="artist" className="atelier-section" style={{ paddingTop: 0 }}>
       <div className="atelier-container">
         <div className="artist-grid">
-          <div className="artist-portrait">
+          <Motion.div
+            className="artist-portrait"
+            initial={{ opacity: 0, clipPath: "inset(10% 0 0 0)", scale: 0.98 }}
+            whileInView={{ opacity: 1, clipPath: "inset(0% 0 0 0)", scale: 1 }}
+            viewport={ATELIER_VIEWPORT}
+            transition={{ duration: 0.75, ease: ATELIER_EASE }}
+          >
             <img
               src={resolveImageKey("plate_07")}
               alt="پرتره هنرمند در آتلیه"
@@ -54,9 +62,15 @@ export default function ArtistStatement() {
               onError={handleImageError}
             />
             <span className="portrait-tag">LEICA M11 MONOCHROM · 50MM · SELF PORTRAIT</span>
-          </div>
+          </Motion.div>
 
-          <div className="artist-statement">
+          <Motion.div
+            className="artist-statement"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
+          >
             <span className="section-kicker">07 — ARTIST STATEMENT</span>
             <h3 style={{ marginTop: "1rem" }}>
               عکاسی برای من ثبت زیبایی نیست؛ <strong>تمرین دیدن</strong> است.
@@ -80,12 +94,20 @@ export default function ArtistStatement() {
 
             <div className="artist-exhibitions">
               <div className="exh-title">SELECTED EXHIBITIONS &amp; AWARDS</div>
-              {exhibitions.map((exhibition) => (
-                <div key={exhibition._id || `${exhibition.year}-${exhibition.title}`} className="exh-row">
+              {exhibitions.map((exhibition, index) => (
+                <Motion.div
+                  key={exhibition._id || `${exhibition.year}-${exhibition.title}`}
+                  className="exh-row"
+                  variants={ledgerRowReveal}
+                  custom={index}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={ATELIER_VIEWPORT}
+                >
                   <span className="exh-year">{exhibition.year}</span>
                   <span>{exhibition.title}</span>
                   <span className="exh-city">{exhibition.city}</span>
-                </div>
+                </Motion.div>
               ))}
             </div>
 
@@ -97,7 +119,7 @@ export default function ArtistStatement() {
                 ))}
               </div>
             </div>
-          </div>
+          </Motion.div>
         </div>
       </div>
     </section>

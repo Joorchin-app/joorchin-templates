@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { HERO_FRAMES, ARTWORKS } from "@/data/artworks";
 import { useArtworks } from "./artworks-context";
 import { FALLBACK_IMAGE, handleImageError, resolveArtworkImage, toFaDigits, triggerShutter } from "./artUtils";
+import { ATELIER_EASE, shutterSwap } from "./atelierMotion";
 
 export default function Hero() {
   const [frames, setFrames] = useState(HERO_FRAMES);
@@ -121,52 +123,100 @@ export default function Hero() {
       <div className="hero-grid-overlay" aria-hidden="true" />
       <div className="hero-grain" aria-hidden="true" />
 
-      <span className="hero-crop tl" aria-hidden="true" />
-      <span className="hero-crop tr" aria-hidden="true" />
-      <span className="hero-crop bl" aria-hidden="true" />
-      <span className="hero-crop br" aria-hidden="true" />
+      <Motion.span
+        className="hero-crop tl"
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 1.15 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.1, ease: ATELIER_EASE }}
+      />
+      <Motion.span
+        className="hero-crop tr"
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 1.15 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.14, ease: ATELIER_EASE }}
+      />
+      <Motion.span
+        className="hero-crop bl"
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 1.15 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.18, ease: ATELIER_EASE }}
+      />
+      <Motion.span
+        className="hero-crop br"
+        aria-hidden="true"
+        initial={{ opacity: 0, scale: 1.15 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.65, delay: 0.22, ease: ATELIER_EASE }}
+      />
 
       <div id="hero-shutter-flash" className="hero-shutter-flash" aria-hidden="true" />
 
       <div className="hero-inner">
-        <div className="hero-copy">
-          <div className="hero-telemetry">
-            <span className="telemetry-dot" aria-hidden="true" />
-            <span>{frame.camera}</span>
-            <span>•</span>
-            <span>{frame.lens}</span>
-            <span>•</span>
-            <span>{frame.exposure}</span>
-          </div>
+        <Motion.div
+          className="hero-copy"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.08, ease: ATELIER_EASE }}
+        >
+          <AnimatePresence mode="wait">
+            <Motion.div
+              key={frame.code}
+              initial={shutterSwap.initial}
+              animate={shutterSwap.animate}
+              exit={shutterSwap.exit}
+            >
+              <div className="hero-telemetry">
+                <span className="telemetry-dot" aria-hidden="true" />
+                <span>{frame.camera}</span>
+                <span>•</span>
+                <span>{frame.lens}</span>
+                <span>•</span>
+                <span>{frame.exposure}</span>
+              </div>
 
-          <div className="hero-frame-counter" aria-live="polite">
-            <span>{frame.code}</span>
-            <span className="counter-line" aria-hidden="true" />
-            <span>
-              {String(safeIndex + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
-            </span>
-            <span>•</span>
-            <span>{frame.location}</span>
-          </div>
+              <div className="hero-frame-counter" aria-live="polite">
+                <span>{frame.code}</span>
+                <span className="counter-line" aria-hidden="true" />
+                <span>
+                  {String(safeIndex + 1).padStart(2, "0")} / {String(frames.length).padStart(2, "0")}
+                </span>
+                <span>•</span>
+                <span>{frame.location}</span>
+              </div>
 
-          <h1
-            className="hero-headline"
-            dangerouslySetInnerHTML={{ __html: frame.headline.replace("<em>", '<span class="headline-accent">').replace("</em>", "</span>") }}
-          />
+              <h1
+                className="hero-headline"
+                dangerouslySetInnerHTML={{ __html: frame.headline.replace("<em>", '<span class="headline-accent">').replace("</em>", "</span>") }}
+              />
 
-          <p className="hero-caption">{frame.caption}</p>
+              <p className="hero-caption">{frame.caption}</p>
+            </Motion.div>
+          </AnimatePresence>
 
-          <div className="hero-ctas">
+          <Motion.div
+            className="hero-ctas"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.24, ease: ATELIER_EASE }}
+          >
             <a className="btn-solid" href="#portfolio">
               مشاهده منتخب آثار <span aria-hidden="true">←</span>
             </a>
             <a className="btn-ghost" href="#booking">
               رزرو جلسه عکاسی
             </a>
-          </div>
-        </div>
+          </Motion.div>
+        </Motion.div>
 
-        <div className="hero-plate-wrap">
+        <Motion.div
+          className="hero-plate-wrap"
+          initial={{ opacity: 0, y: 22, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.75, delay: 0.16, ease: ATELIER_EASE }}
+        >
           <div
             id="hero-curatorial-card"
             className="hero-curatorial-card"
@@ -182,29 +232,49 @@ export default function Hero() {
               }
             }}
           >
-            <div className="plate-tag">
-              <span>{frame.plateMeta}</span>
-              <span>100% FOCUS</span>
-            </div>
-            <img
-              className="plate-image"
-              src={resolveArtworkImage(frame)}
-              alt={frame.plateTitle}
-              onError={handleImageError}
-            />
-            <div className="plate-meta">
-              <span className="plate-title">{frame.plateTitle}</span>
-              <span className="plate-open">[ + ] OPEN PLATE</span>
-            </div>
+            <AnimatePresence mode="wait">
+              <Motion.div
+                key={frame.code}
+                initial={{ opacity: 0.25, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.25, scale: 1.01 }}
+                transition={{ duration: 0.28, ease: ATELIER_EASE }}
+              >
+                <div className="plate-tag">
+                  <span>{frame.plateMeta}</span>
+                  <span>100% FOCUS</span>
+                </div>
+                <img
+                  className="plate-image"
+                  src={resolveArtworkImage(frame)}
+                  alt={frame.plateTitle}
+                  onError={handleImageError}
+                />
+                <div className="plate-meta">
+                  <span className="plate-title">{frame.plateTitle}</span>
+                  <span className="plate-open">[ + ] OPEN PLATE</span>
+                </div>
+              </Motion.div>
+            </AnimatePresence>
           </div>
-        </div>
+        </Motion.div>
       </div>
 
-      <div className="hero-scroll-hint">
+      <Motion.div
+        className="hero-scroll-hint"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 0.45, ease: ATELIER_EASE }}
+      >
         SCROLL TO EXPLORE — 001 / {String(liveArtworks.length).padStart(3, "0")}
-      </div>
+      </Motion.div>
 
-      <div className="hero-contact-strip">
+      <Motion.div
+        className="hero-contact-strip"
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.3, ease: ATELIER_EASE }}
+      >
         <div className="hero-contact-inner">
           <span className="hero-contact-label">CONTACT SHEET — SELECT FRAME</span>
           <div className="hero-contact-thumbs" id="hero-contact-strip" role="tablist" aria-label="انتخاب فریم">
@@ -220,6 +290,14 @@ export default function Hero() {
               >
                 <img src={resolveArtworkImage(item)} alt="" onError={handleImageError} loading="eager" />
                 <span className="thumb-code">{item.code}</span>
+                {index === safeIndex && (
+                  <Motion.span
+                    layoutId="hero-thumb-active"
+                    className="hero-thumb-indicator"
+                    aria-hidden="true"
+                    transition={{ duration: 0.28, ease: ATELIER_EASE }}
+                  />
+                )}
               </button>
             ))}
           </div>
@@ -227,7 +305,7 @@ export default function Hero() {
             {toFaDigits(safeIndex + 1)} از {toFaDigits(frames.length)}
           </span>
         </div>
-      </div>
+      </Motion.div>
 
       <div
         id="hero-focus-cursor"

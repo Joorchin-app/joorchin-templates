@@ -902,6 +902,7 @@ body.atelier-body {
 }
 .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .filter-tab {
+  position: relative;
   appearance: none;
   background: transparent;
   border: 1px solid transparent;
@@ -1078,6 +1079,11 @@ body.atelier-body {
   width: 40px;
 }
 .series-trigger .series-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.9rem;
+  min-width: 0;
   font-size: clamp(1.25rem, 2.6vw, 2rem);
   font-weight: 300;
   letter-spacing: -0.01em;
@@ -1088,7 +1094,7 @@ body.atelier-body {
   color: var(--text-muted);
   font-size: clamp(0.95rem, 1.5vw, 1.2rem);
   direction: ltr;
-  margin-inline-start: 0.8rem;
+  unicode-bidi: isolate;
   font-weight: 400;
 }
 .series-trigger .series-meta {
@@ -2021,7 +2027,8 @@ body.atelier-body {
   .hero-scroll-hint { display: none; }
   .series-trigger { grid-template-columns: auto 1fr auto; gap: 0.7rem; padding-block: 1.2rem; }
   .series-trigger .series-meta { display: none; }
-  .series-trigger .series-en { display: block; margin: 2px 0 0; }
+  .series-trigger .series-name { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .series-trigger .series-en { margin: 0; }
   .lightbox-stage { padding-inline: 0.75rem; }
 }
 
@@ -2335,4 +2342,45 @@ body.atelier-body {
   border-bottom: 1px solid var(--hairline);
   padding-bottom: 0.15rem;
   white-space: nowrap;
+}
+
+/* Optical scroll progress & shared layoutId indicators */
+.atelier-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: right center;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.hero-thumb-indicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.filter-tab-indicator {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.atelier-html {
+    scroll-behavior: auto;
+  }
+  .atelier-scroll-progress {
+    display: none;
+  }
 }

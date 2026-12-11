@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
 import { SERIES } from "@/data/artworks";
 import { useArtworks } from "./artworks-context";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
+import { ATELIER_VIEWPORT, ledgerRowReveal, sectionHeaderReveal } from "./atelierMotion";
 
 export default function SeriesIndex({ standalone = false }) {
   const [seriesList, setSeriesList] = useState(SERIES);
@@ -68,8 +70,12 @@ export default function SeriesIndex({ standalone = false }) {
     >
       <div className="atelier-container">
         {!standalone && (
-          <div
+          <Motion.div
             className="series-head"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
             style={{
               display: "flex",
               flexWrap: "wrap",
@@ -98,16 +104,21 @@ export default function SeriesIndex({ standalone = false }) {
             >
               OPEN DEDICATED SERIES INDEX ←
             </Link>
-          </div>
+          </Motion.div>
         )}
 
         <div className="series-list">
-          {seriesList.map((series) => {
+          {seriesList.map((series, index) => {
             const open = openId === series.id;
             return (
-              <div
+              <Motion.div
                 key={series.id}
                 className={`series-row ${open ? "is-open" : ""}`}
+                variants={ledgerRowReveal}
+                custom={index}
+                initial="hidden"
+                whileInView="visible"
+                viewport={ATELIER_VIEWPORT}
               >
                 <button
                   type="button"
@@ -168,7 +179,7 @@ export default function SeriesIndex({ standalone = false }) {
                     </div>
                   </div>
                 </div>
-              </div>
+              </Motion.div>
             );
           })}
         </div>

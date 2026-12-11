@@ -2,34 +2,34 @@ import { image as managedImage } from "@/lib/images";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
-import { money } from "@/site/lib/catalog";
+import { irr, money } from "@/site/lib/catalog";
 import { submitLead } from "@/site/lib/api";
 const FOOTPRINTS = [
-  { id: "kiosk", label: "\u06A9\u06CC\u0648\u0633\u06A9", seats: 4, base: 12e3 },
-  { id: "cafe", label: "\u06A9\u0627\u0641\u0647 \u06AF\u0648\u0634\u0647\u200C\u0627\u06CC", seats: 16, base: 38e3 },
-  { id: "house", label: "\u0633\u0627\u0644\u0646 \u06A9\u0627\u0645\u0644", seats: 40, base: 75e3 }
+  { id: "kiosk", label: "\u06A9\u06CC\u0648\u0633\u06A9", seats: 4, base: irr(12e3) },
+  { id: "cafe", label: "\u06A9\u0627\u0641\u0647 \u06AF\u0648\u0634\u0647\u200C\u0627\u06CC", seats: 16, base: irr(38e3) },
+  { id: "house", label: "\u0633\u0627\u0644\u0646 \u06A9\u0627\u0645\u0644", seats: 40, base: irr(75e3) }
 ];
 const TIERS = [
   { id: "entry", label: "\u0648\u0631\u0648\u062F\u06CC \u0645\u0637\u0645\u0626\u0646", add: 0, note: "\u062A\u06A9\u200C\u06AF\u0631\u0648\u0647 + \u0622\u0633\u06CC\u0627\u0628 \u062A\u062E\u062A" },
   {
     id: "signature",
     label: "\u067E\u06CC\u0634\u062E\u0648\u0627\u0646 \u0627\u0645\u0636\u0627\u06CC\u06CC",
-    add: 6500,
+    add: irr(6500),
     note: "\u062F\u0648\u06AF\u0631\u0648\u0647 \u062F\u0648\u062F\u06CC\u06AF + \u062F\u0648 \u0622\u0633\u06CC\u0627\u0628"
   },
   {
     id: "pro",
     label: "\u067E\u0631\u062D\u062C\u0645 \u062D\u0631\u0641\u0647\u200C\u0627\u06CC",
-    add: 15500,
+    add: irr(15500),
     note: "\u0633\u0647\u200C\u06AF\u0631\u0648\u0647 \u0627\u062A\u0648\u0645\u0627\u0633\u06CC\u0648\u0646 + \u0633\u0647 \u0622\u0633\u06CC\u0627\u0628"
   }
 ];
 const EXTRAS = [
-  { id: "brand", label: "\u0647\u0648\u06CC\u062A \u0628\u0635\u0631\u06CC \u0648 \u062A\u0627\u0628\u0644\u0648", price: 3500 },
-  { id: "training", label: "\u062F\u0648 \u0647\u0641\u062A\u0647 \u0622\u0645\u0648\u0632\u0634 \u0628\u0627\u0631\u06CC\u0633\u062A\u0627", price: 2500 },
-  { id: "water", label: "\u0641\u06CC\u0644\u062A\u0631 \u0648 \u062A\u0635\u0641\u06CC\u0647 \u0622\u0628", price: 1200 },
-  { id: "pos", label: "\u0635\u0646\u062F\u0648\u0642\u060C \u0645\u0648\u062C\u0648\u062F\u06CC \u0648 \u0634\u06CC\u0641\u062A", price: 1800 },
-  { id: "retainer", label: "\u0645\u0634\u0627\u0648\u0631\u0647 \u06F9\u06F0 \u0631\u0648\u0632\u0647", price: 6e3 }
+  { id: "brand", label: "\u0647\u0648\u06CC\u062A \u0628\u0635\u0631\u06CC \u0648 \u062A\u0627\u0628\u0644\u0648", price: irr(3500) },
+  { id: "training", label: "\u062F\u0648 \u0647\u0641\u062A\u0647 \u0622\u0645\u0648\u0632\u0634 \u0628\u0627\u0631\u06CC\u0633\u062A\u0627", price: irr(2500) },
+  { id: "water", label: "\u0641\u06CC\u0644\u062A\u0631 \u0648 \u062A\u0635\u0641\u06CC\u0647 \u0622\u0628", price: irr(1200) },
+  { id: "pos", label: "\u0635\u0646\u062F\u0648\u0642\u060C \u0645\u0648\u062C\u0648\u062F\u06CC \u0648 \u0634\u06CC\u0641\u062A", price: irr(1800) },
+  { id: "retainer", label: "\u0645\u0634\u0627\u0648\u0631\u0647 \u06F9\u06F0 \u0631\u0648\u0632\u0647", price: irr(6e3) }
 ];
 function Studio() {
   const [footprint, setFootprint] = useState(FOOTPRINTS[1].id);
@@ -42,15 +42,15 @@ function Studio() {
   const fp = FOOTPRINTS.find((f) => f.id === footprint);
   const tr = TIERS.find((t) => t.id === tier);
   const estimate = useMemo(() => {
-    const seatCost = Math.max(0, seats - fp.seats) * 950;
+    const seatCost = Math.max(0, seats - fp.seats) * irr(950);
     const extraCost = EXTRAS.filter((e) => extras.includes(e.id)).reduce(
       (s, e) => s + e.price,
       0
     );
     const total = fp.base + seatCost + tr.add + extraCost;
     return {
-      low: Math.round(total * 0.92 / 500) * 500,
-      high: Math.round(total * 1.11 / 500) * 500,
+      low: Math.round(total * 0.92 / irr(500)) * irr(500),
+      high: Math.round(total * 1.11 / irr(500)) * irr(500),
       weeks: footprint === "kiosk" ? "\u06F8 \u062A\u0627 \u06F1\u06F0" : footprint === "cafe" ? "\u06F1\u06F0 \u062A\u0627 \u06F1\u06F4" : "\u06F1\u06F4 \u062A\u0627 \u06F2\u06F0"
     };
   }, [fp, tr, seats, extras, footprint]);

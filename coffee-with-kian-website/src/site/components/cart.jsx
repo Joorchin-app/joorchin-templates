@@ -8,10 +8,11 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, X, ShoppingBag, Check } from "lucide-react";
-import { money } from "@/site/lib/catalog";
+import { irr, money } from "@/site/lib/catalog";
 import { submitOrder } from "@/site/lib/api";
 const Ctx = createContext(null);
-const KEY = "cwk-cart-v1";
+// Separate Rial carts from previously stored dollar amounts.
+const KEY = "cwk-cart-irr-v2";
 function useCart() {
   const ctx = useContext(Ctx);
   if (!ctx) throw new Error("useCart must be used inside CartProvider");
@@ -79,7 +80,7 @@ function CartDrawer() {
   const [ref, setRef] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const shipping = subtotal > 0 && subtotal < 60 ? 8 : 0;
+  const shipping = subtotal > 0 && subtotal < irr(60) ? irr(8) : 0;
   useEffect(() => {
     if (open && lines.length === 0 && step === "checkout") setStep("cart");
   }, [open, lines.length, step]);

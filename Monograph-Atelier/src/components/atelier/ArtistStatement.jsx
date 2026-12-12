@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion as Motion } from "framer-motion";
 import { isJoorchinConfigured, listModel } from "@/lib/joorchin-sdk";
-import { handleImageError, resolveImageKey } from "./artUtils";
+import { handleImageError, resolveArtworkImage } from "./artUtils";
 import { ATELIER_EASE, ATELIER_VIEWPORT, ledgerRowReveal, sectionHeaderReveal } from "./atelierMotion";
 
 const EXHIBITIONS = [
@@ -56,7 +56,9 @@ export default function ArtistStatement() {
             transition={{ duration: 0.75, ease: ATELIER_EASE }}
           >
             <img
-              src={resolveImageKey("plate_07")}
+              src={resolveArtworkImage({
+                imageUrl: "https://api.jooorchin.ir/assets/74c72d22-5800-440b-bd17-8922d6ea8d31",
+              })}
               alt="پرتره هنرمند در آتلیه"
               loading="lazy"
               onError={handleImageError}

@@ -90,11 +90,11 @@ sign-in reports the server error instead of pretending to succeed.
 
 ## Images
 
-18 managed images are declared in `joorchin/assets.json` and read through
-`image(key)` from `@/lib/images`. Joorchin ingests the bytes on import and
-writes `src/joorchin-assets.generated.json` for the destination app. A missing
-mapping is an error by design (no silent local fallback); `artUtils.js` only
-covers a broken remote URL, not a missing import.
+The static bundled plate images were removed in favor of Studio-hosted `imageUrl`
+assets; `joorchin/assets.json` retains `sample` (`public/images/sample.png`).
+`artUtils.js` resolves `imageUrl` first (prefixing relative `/assets/...` paths
+with the dev API origin during `pnpm dev:local`) and falls back to `FALLBACK_IMAGE`
+when a declared `imageKey` has not been mapped in `src/joorchin-assets.generated.json`.
 
 ## Verification performed in this checkout
 

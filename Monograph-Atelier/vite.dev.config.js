@@ -32,6 +32,47 @@ function apiOrigin() {
   return withScheme.replace(/\/+$/, '').replace(/\/api\/v1$/i, '');
 }
 
+function directApiPlugin(origin) {
+  // Rewrite relative `/api/v1/...` fetch calls directly to `VITE_JOORCHIN_SERVER_URL`
+  // during `pnpm dev:local` so browser Network requests hit `https://api.joorchin.ai`
+  // directly (CORS is enabled upstream) without touching hash-pinned SDK files.
+  const script = [
+    '(function(){',
+    `var target=${JSON.stringify(origin)};`,
+    'window.__JOORCHIN_DEV_API_ORIGIN__=target;',
+    'var origFetch=window.fetch&&window.fetch.bind(window);',
+    'if(!origFetch)return;',
+    'window.fetch=function(input,init){',
+    'try{',
+    'var raw=typeof input==="string"?input:input instanceof URL?input.href:input&&typeof input.url==="string"?input.url:"";',
+    'if(raw){',
+    'var u=new URL(raw,window.location.origin);',
+    'if(u.origin===window.location.origin&&(u.pathname==="/api/v1"||u.pathname.startsWith("/api/v1/"))){',
+    'var nextUrl=target+u.pathname+u.search;',
+    'if(typeof Request!=="undefined"&&input instanceof Request){',
+    'return origFetch(new Request(nextUrl,input),init);',
+    '}',
+    'return origFetch(nextUrl,init);',
+    '}',
+    '}',
+    '}catch(_){}',
+    'return origFetch(input,init);',
+    '};',
+    '})();',
+  ].join('');
+
+  return {
+    name: 'joorchin-dev-direct-api',
+    apply: 'serve',
+    transformIndexHtml: {
+      order: 'pre',
+      handler() {
+        return [{ tag: 'script', children: script, injectTo: 'head-prepend' }];
+      },
+    },
+  };
+}
+
 export default async function devConfig(env) {
   const config = await standaloneConfig(env);
 
@@ -45,10 +86,22 @@ export default async function devConfig(env) {
 
   const origin = apiOrigin();
   if (origin && !config.server.proxy?.['/api/v1']) {
+    const proxyEntry = { target: origin, changeOrigin: true };
+    Object.defineProperty(proxyEntry, 'configure', {
+      value(proxy) {
+        proxy.on('proxyRes', (proxyRes, req) => {
+          console.log(`[api-proxy] ${req.method} ${req.url} -> ${origin} (${proxyRes.statusCode})`);
+        });
+        proxy.on('error', (err, req) => {
+          console.error(`[api-proxy] ${req.method} ${req.url} -> ${origin} ERROR: ${err.message}`);
+        });
+      },
+    });
     config.server.proxy = {
       ...config.server.proxy,
-      '/api/v1': { target: origin, changeOrigin: true },
+      '/api/v1': proxyEntry,
     };
+    config.plugins = [...(config.plugins || []), directApiPlugin(origin)];
   }
 
   return config;

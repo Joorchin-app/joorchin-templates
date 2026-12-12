@@ -47,9 +47,10 @@ export function getAppId() {
   return APP_ID;
 }
 
-/** Origin the delivered SDK calls — always this document's own origin. */
+/** Origin the delivered SDK calls (direct dev origin when set by vite.dev.config.js, else same origin). */
 export function getApiServerUrl() {
-  return typeof window === "undefined" ? "" : window.location.origin;
+  if (typeof window === "undefined") return "";
+  return window.__JOORCHIN_DEV_API_ORIGIN__ || window.location.origin;
 }
 
 export function normalizeJoorchinError(error, fallback = "درخواست انجام نشد. لطفاً دوباره تلاش کنید.") {

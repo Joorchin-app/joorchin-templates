@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { handleImageError, resolveImageKey } from "@/components/atelier/artUtils";
+import { handleImageError, resolveArtworkImage, resolveImageKey } from "@/components/atelier/artUtils";
 import {
   listStudioAssets,
   normalizeJoorchinError,
@@ -42,7 +42,7 @@ export default function ImageUploadField({
   }, [uploading, onUploadingChange]);
 
   const previewSrc = useMemo(() => {
-    if (imageUrl) return String(imageUrl);
+    if (imageUrl) return resolveArtworkImage({ imageUrl: String(imageUrl) });
     if (imageKey && hasImageKey) {
       try {
         return resolveImageKey(String(imageKey));
@@ -291,7 +291,12 @@ export default function ImageUploadField({
                       onChange?.({ imageUrl: asset.url, imageKey: "" });
                     }}
                   >
-                    <img src={asset.url} alt={label} loading="lazy" onError={handleImageError} />
+                    <img
+                      src={resolveArtworkImage({ imageUrl: asset.url })}
+                      alt={label}
+                      loading="lazy"
+                      onError={handleImageError}
+                    />
                     <span className="admin-media-tile-name" dir="ltr">
                       {label}
                     </span>

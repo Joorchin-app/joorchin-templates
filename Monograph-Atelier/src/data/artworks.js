@@ -35,7 +35,7 @@ export const ARTWORKS = [
     exposure: "1/400S · ISO 64",
     span: "md:col-span-8",
     aspect: "aspect-[16/10]",
-    imageKey: "plate_01",
+    imageUrl: "https://api.jooorchin.ir/assets/b4629b47-d093-4d25-a983-c9983a722f6e",
     note: "نمای شبانگاهی خانه مدرن دوطبقه با چوب تیره، شیشه‌های سراسری و درخت اکالیپتوس در پیش‌زمینه.",
   },
   {
@@ -51,7 +51,7 @@ export const ARTWORKS = [
     exposure: "1/250S · ISO 100",
     span: "md:col-span-4",
     aspect: "aspect-[3/4]",
-    imageKey: "hero_03",
+    imageUrl: "https://api.jooorchin.ir/assets/1672c23f-8566-465b-bc06-b19fc134dc49",
     note: "پرتره استودیویی سیاه‌وسفید با نورپردازی نرم، نگاه فروافتاده و تارهای مو بر چهره.",
   },
   {
@@ -67,7 +67,7 @@ export const ARTWORKS = [
     exposure: "1/500S · ISO 64",
     span: "md:col-span-4",
     aspect: "aspect-[4/5]",
-    imageKey: "plate_03",
+    imageUrl: "https://api.jooorchin.ir/assets/c4692853-3fce-4e8e-81c3-67f5d99a2911",
     note: "ادیتوریال مد مینیمال روی پس‌زمینه سفید یکدست با ترنچ‌کت بژ ساختارمند و کفش پاشنه‌دار مشکی.",
   },
   {
@@ -83,7 +83,7 @@ export const ARTWORKS = [
     exposure: "1/320S · ISO 125",
     span: "md:col-span-8",
     aspect: "aspect-[16/10]",
-    imageKey: "hero_02",
+    imageUrl: "https://api.jooorchin.ir/assets/4269c571-391e-47f3-a491-443560f0da7e",
     note: "پرتره ادیتوریال در کنار پنجره چوبی؛ خطوط سایه روی چهره و بلوز کرم در نور گرم عصرگاهی.",
   },
   {
@@ -99,7 +99,7 @@ export const ARTWORKS = [
     exposure: "1/125S · ISO 200",
     span: "md:col-span-5",
     aspect: "aspect-[1/1]",
-    imageKey: "plate_05",
+    imageUrl: "https://api.jooorchin.ir/assets/c69c1fe2-afed-4554-83f6-2ccb2e4bd210",
     note: "طبیعت بی‌جان مینیمال از گلدان سرامیکی سفید براق و یک پرتقال بر چین‌های پارچه کتان کرم.",
   },
   {
@@ -115,7 +115,7 @@ export const ARTWORKS = [
     exposure: "1/1000S · ISO 64",
     span: "md:col-span-7",
     aspect: "aspect-[4/3]",
-    imageKey: "hero_04",
+    imageUrl: "https://api.jooorchin.ir/assets/ec937b44-fddc-474f-b62f-c16e18c0ff88",
     note: "پرتره سیاه‌وسفید پرکنتراست از مردی با موهای فر و عینک فلزی در نورپردازی تک‌منبعی استودیو.",
   },
   {
@@ -131,7 +131,7 @@ export const ARTWORKS = [
     exposure: "1/180S · ISO 320",
     span: "md:col-span-6",
     aspect: "aspect-[4/5]",
-    imageKey: "plate_07",
+    imageUrl: "https://api.jooorchin.ir/assets/74c72d22-5800-440b-bd17-8922d6ea8d31",
     note: "پرتره آرام در نور طبیعی روز؛ زن با پیراهن دکمه‌دار سفید نشسته بر صندلی چوبی کلاسیک.",
   },
   {
@@ -147,7 +147,7 @@ export const ARTWORKS = [
     exposure: "1/640S · ISO 100",
     span: "md:col-span-6",
     aspect: "aspect-[4/5]",
-    imageKey: "plate_08",
+    imageKey: "sample",
     note: "عکاسی استریت‌ویر در فضای باز با هودی و شلوار زرد درخشان و بوت سفید در زمین بسکتبال کنار دریا.",
   },
   {
@@ -163,7 +163,7 @@ export const ARTWORKS = [
     exposure: "1/500S · ISO 64",
     span: "md:col-span-4",
     aspect: "aspect-[3/4]",
-    imageKey: "plate_09",
+    imageUrl: "https://api.jooorchin.ir/assets/c0f5bbc0-da63-4576-8b06-238920e13b83",
     note: "نگاه رو به بالا میان آسمان‌خراش‌های شیشه‌ای و فولادی تیره با سقف مشبک گرم در طبقه همکف.",
   },
   {
@@ -179,7 +179,7 @@ export const ARTWORKS = [
     exposure: "1/250S · ISO 64",
     span: "md:col-span-8",
     aspect: "aspect-[16/10]",
-    imageKey: "hero_01",
+    imageUrl: "https://api.jooorchin.ir/assets/9acee884-3949-46e8-9514-ea992d462661",
     note: "فضای نشیمن مینیمال با مبل کتان سفید، کف‌پوش پارکت جناغی و درهای شیشه‌ای رو به حیاط آفتاب‌گیر.",
   },
   {
@@ -195,7 +195,7 @@ export const ARTWORKS = [
     exposure: "1/60S · ISO 50",
     span: "md:col-span-5",
     aspect: "aspect-[4/5]",
-    imageKey: "plate_11",
+    imageUrl: "https://api.jooorchin.ir/assets/c39f2d42-a13c-40a9-8742-bfc82c06f8aa",
     note: "تندیس سفالین لعاب‌دار سبز-خاکستری با سایه گرد و تند روی سطح صورتی چرک و پس‌زمینه خاکستری.",
   },
   {
@@ -211,7 +211,7 @@ export const ARTWORKS = [
     exposure: "1/400S · ISO 400",
     span: "md:col-span-7",
     aspect: "aspect-[4/3]",
-    imageKey: "plate_12",
+    imageUrl: "https://api.jooorchin.ir/assets/758019b4-b9d7-4f2f-9917-92730b8c3a47",
     note: "پرتره استودیویی مینیمال از مرد جوان با کت‌وشلوار، پیراهن و کراوات یکدست مشکی در برابر پس‌زمینه زغالی.",
   },
   {
@@ -227,7 +227,7 @@ export const ARTWORKS = [
     exposure: "1/800S · ISO 100",
     span: "md:col-span-4",
     aspect: "aspect-[1/1]",
-    imageKey: "plate_13",
+    imageUrl: "https://api.jooorchin.ir/assets/5abcb46b-7952-4fb8-9054-aae83421ba6c",
     note: "ادیتوریال مد خیابانی مقابل کلیسای دوئوموی میلان با پالتوی آبی روشن، شال طوسی و پرواز کبوترها.",
   },
   {
@@ -243,7 +243,7 @@ export const ARTWORKS = [
     exposure: "1/90S · ISO 64",
     span: "md:col-span-8",
     aspect: "aspect-[16/10]",
-    imageKey: "plate_14",
+    imageUrl: "https://api.jooorchin.ir/assets/29b8e310-6489-4008-b3dc-12007727f6ff",
     note: "مطالعه معماری رو به آسمان از دو نمای منحنی سفید و فلزی با خطوط افقی موازی.",
   },
   {
@@ -259,7 +259,7 @@ export const ARTWORKS = [
     exposure: "1/500S · ISO 200",
     span: "md:col-span-5",
     aspect: "aspect-[4/3]",
-    imageKey: "plate_15",
+    imageUrl: "https://api.jooorchin.ir/assets/8faf7e36-8741-4224-8219-9f151181293d",
     note: "عکاسی خیابانی از بلوار شلوغ منهتن با تاکسی‌های زرد، عابران پیاده و پرسپکتیو برج‌های شهری.",
   },
   {
@@ -275,7 +275,7 @@ export const ARTWORKS = [
     exposure: "1/350S · ISO 100",
     span: "md:col-span-7",
     aspect: "aspect-[16/9]",
-    imageKey: "plate_16",
+    imageUrl: "https://api.jooorchin.ir/assets/abc5e0aa-43e5-4654-be92-17e5bba4c4f3",
     note: "جزئیات معماری از پوسته فلزی بافته و موج‌دار ساختمان در تقابل با آسمان آبی یکدست.",
   },
   {
@@ -291,7 +291,7 @@ export const ARTWORKS = [
     exposure: "1/200S · ISO 64",
     span: "md:col-span-6",
     aspect: "aspect-[4/5]",
-    imageKey: "hero_05",
+    imageUrl: "https://api.jooorchin.ir/assets/02cb3ab6-042d-44e4-b729-aa2d355b5830",
     note: "پرتره نیم‌رخ با موهای باب بلوند و یقه چین‌دار کرم در نورپردازی تند استودیویی و پس‌زمینه تیره.",
   },
   {
@@ -307,14 +307,15 @@ export const ARTWORKS = [
     exposure: "1/320S · ISO 100",
     span: "md:col-span-6",
     aspect: "aspect-[4/3]",
-    imageKey: "hero_06",
+    imageUrl: "https://api.jooorchin.ir/assets/ecd134d1-56c9-498e-ba7d-23d138ff94c9",
     note: "کلوزآپ گرم با چشمان بسته، دست در موها و هاله نور طلایی بر بافت ژاکت بافتنی تیره.",
   },
 ];
 
 /** Resolve the managed/local URL for an artwork or raw key. */
 export function artworkImage(artwork, options) {
-  return image(artwork.imageKey, options);
+  if (artwork?.imageUrl) return artwork.imageUrl;
+  return image(artwork?.imageKey || "sample", options);
 }
 export function imageFor(key, options) {
   return image(key, options);
@@ -323,7 +324,7 @@ export function imageFor(key, options) {
 export const HERO_FRAMES = [
   {
     code: "01A",
-    imageKey: "hero_01",
+    imageUrl: "https://api.jooorchin.ir/assets/9acee884-3949-46e8-9514-ea992d462661",
     title: "نشیمن روشن و حیاط مینیمال",
     headline: "هندسه‌ی <em>نور</em> در فضای نشیمن",
     caption: "Where daylight meets quiet architectural living",
@@ -336,7 +337,7 @@ export const HERO_FRAMES = [
   },
   {
     code: "02A",
-    imageKey: "hero_02",
+    imageUrl: "https://api.jooorchin.ir/assets/4269c571-391e-47f3-a491-443560f0da7e",
     title: "سایه‌پنجره در نور طلایی",
     headline: "پرتره در <em>نور</em> طلایی پنجره",
     caption: "Window-pane shadows across a quiet gaze",
@@ -349,7 +350,7 @@ export const HERO_FRAMES = [
   },
   {
     code: "03A",
-    imageKey: "hero_03",
+    imageUrl: "https://api.jooorchin.ir/assets/1672c23f-8566-465b-bc06-b19fc134dc49",
     title: "نگاه در سکوت مونوکروم",
     headline: "پرتره در <em>سکوت</em> مونوکروم",
     caption: "A quiet monochrome study of presence and shadow",
@@ -362,7 +363,7 @@ export const HERO_FRAMES = [
   },
   {
     code: "04A",
-    imageKey: "hero_04",
+    imageUrl: "https://api.jooorchin.ir/assets/ec937b44-fddc-474f-b62f-c16e18c0ff88",
     title: "پرتره کیاروسکورو با عینک خلبانی",
     headline: "تضاد <em>نور</em> و سایه در پرتره",
     caption: "Chiaroscuro portrait sculpted by a single studio beam",
@@ -385,7 +386,7 @@ export const SERIES = [
     count: "۰۴ قاب",
     year: "۱۴۰۳ — ۱۴۰۵",
     lens: "28MM · F/4",
-    imageKey: "plate_01",
+    imageUrl: "https://api.jooorchin.ir/assets/b4629b47-d093-4d25-a983-c9983a722f6e",
     story:
       "مجموعه‌ای از خانه‌های مدرن با تلفیق چوب تیره، شیشه‌های سراسری و درختان حیاط در گرگ‌ومیش. هر قاب گفت‌وگوی نور گرم داخلی با سکون طبیعت پیرامون را ثبت می‌کند.",
   },
@@ -398,7 +399,7 @@ export const SERIES = [
     count: "۰۶ قاب",
     year: "۱۴۰۴ — ۱۴۰۵",
     lens: "85MM · F/1.4",
-    imageKey: "hero_03",
+    imageUrl: "https://api.jooorchin.ir/assets/1672c23f-8566-465b-bc06-b19fc134dc49",
     story:
       "پرتره‌های استودیویی سیاه‌وسفید با نور نرم و کنتراست کنترل‌شده. بدون رتوش اغراق‌آمیز؛ فقط بافت پوست، تارهای مو و نگاهی آرام در برابر پس‌زمینه تیره.",
   },
@@ -411,7 +412,7 @@ export const SERIES = [
     count: "۰۵ قاب",
     year: "۱۴۰۳ — ۱۴۰۵",
     lens: "55MM · F/2.5",
-    imageKey: "hero_04",
+    imageUrl: "https://api.jooorchin.ir/assets/ec937b44-fddc-474f-b62f-c16e18c0ff88",
     story:
       "پرتره‌های پرکنتراست با یک منبع نور جهت‌دار در استودیو تاریک. تمرکز بر حجم چهره، انعکاس نور روی عینک و سایه‌های عمیقی که شخصیت سوژه را برجسته می‌کنند.",
   },
@@ -424,7 +425,7 @@ export const SERIES = [
     count: "۰۸ قاب",
     year: "۱۴۰۴",
     lens: "80MM · F/2.8",
-    imageKey: "plate_03",
+    imageUrl: "https://api.jooorchin.ir/assets/c4692853-3fce-4e8e-81c3-67f5d99a2911",
     story:
       "عکاسی مد مینیمال روی پس‌زمینه سفید یکدست با پالت خنثی و برش‌های ساختارمند. تمرکز بر ایستایی پارچه، خطوط دوخت و حرکت کنترل‌شده بدن.",
   },
@@ -437,7 +438,7 @@ export const SERIES = [
     count: "۰۶ قاب",
     year: "۱۴۰۴ — ۱۴۰۵",
     lens: "90MM · MACRO",
-    imageKey: "plate_05",
+    imageUrl: "https://api.jooorchin.ir/assets/c69c1fe2-afed-4554-83f6-2ccb2e4bd210",
     story:
       "طبیعت بی‌جان‌هایی از ظروف سرامیکی براق، میوه و چین‌خوردگی پارچه کتان در نور گرم عصرگاهی؛ مطالعه تضاد بافت مات و سطوح صیقلی.",
   },
@@ -450,7 +451,7 @@ export const SERIES = [
     count: "۰۴ قاب",
     year: "۱۴۰۳",
     lens: "24MM · F/2.8",
-    imageKey: "plate_09",
+    imageUrl: "https://api.jooorchin.ir/assets/c0f5bbc0-da63-4576-8b06-238920e13b83",
     story:
       "مطالعه نماهای شیشه‌ای و فولادی شهر از زاویه پایین. تکرار ماژول‌های عمودی، انعکاس آسمان و تقابل نور گرم لابی با تیرگی سازه‌های مدرن.",
   },
@@ -460,19 +461,19 @@ export const DARKROOM_PLATES = [
   {
     id: "architecture",
     label: "معماری مدرن",
-    imageKey: "plate_01",
+    imageUrl: "https://api.jooorchin.ir/assets/b4629b47-d093-4d25-a983-c9983a722f6e",
     caption: "ویلای چوب و شیشه در گرگ‌ومیش — HASSELBLAD X2D 100C",
   },
   {
     id: "portrait",
     label: "پرتره استودیو",
-    imageKey: "hero_03",
+    imageUrl: "https://api.jooorchin.ir/assets/1672c23f-8566-465b-bc06-b19fc134dc49",
     caption: "نگاه در سکوت مونوکروم — LEICA SL2-S · 85MM",
   },
   {
     id: "texture",
     label: "نور و بافت",
-    imageKey: "plate_05",
+    imageUrl: "https://api.jooorchin.ir/assets/c69c1fe2-afed-4554-83f6-2ccb2e4bd210",
     caption: "گلدان سرامیکی و نارنج روی کتان — SONY A7R V · 90MM MACRO",
   },
 ];
@@ -483,7 +484,7 @@ export const PRINTS = [
     frame: "11A",
     title: "ظرف سرامیکی سلادون و سایه",
     en: "Celadon Vessel & Shadow",
-    imageKey: "plate_11",
+    imageUrl: "https://api.jooorchin.ir/assets/c39f2d42-a13c-40a9-8742-bfc82c06f8aa",
     edition: "نسخه ۲ از ۱۰",
     size: "100 × 150 CM",
     paper: "HAHNEMÜHLE PHOTO RAG 308G",
@@ -496,7 +497,7 @@ export const PRINTS = [
     frame: "06A",
     title: "پرتره کیاروسکورو با عینک خلبانی",
     en: "Chiaroscuro Portrait Study",
-    imageKey: "hero_04",
+    imageUrl: "https://api.jooorchin.ir/assets/ec937b44-fddc-474f-b62f-c16e18c0ff88",
     edition: "نسخه ۴ از ۱۰",
     size: "120 × 180 CM",
     paper: "HAHNEMÜHLE FINEART BARYTA 325G",
@@ -509,7 +510,7 @@ export const PRINTS = [
     frame: "14A",
     title: "نماهای منحنی و خطوط موازی",
     en: "Curved Facades & Parallel Lines",
-    imageKey: "plate_14",
+    imageUrl: "https://api.jooorchin.ir/assets/29b8e310-6489-4008-b3dc-12007727f6ff",
     edition: "نسخه ۱ از ۱۰",
     size: "80 × 120 CM",
     paper: "HAHNEMÜHLE GERMAN ETCHING 310G",

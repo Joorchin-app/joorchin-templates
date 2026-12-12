@@ -2,13 +2,26 @@ import { image } from "@/lib/images";
 
 /** Resolve a stored artwork's image URL. Custom CMS plates may carry a URL. */
 export function resolveArtworkImage(artwork, options) {
-  if (artwork?.imageUrl) return artwork.imageUrl;
-  if (artwork?.imageKey) return image(artwork.imageKey, options);
-  return image("plate_01", options);
+  if (artwork?.imageUrl) {
+    const url = String(artwork.imageUrl);
+    if (
+      typeof window !== "undefined" &&
+      window.__JOORCHIN_DEV_API_ORIGIN__ &&
+      url.startsWith("/assets/")
+    ) {
+      return `${window.__JOORCHIN_DEV_API_ORIGIN__}${url}`;
+    }
+    return url;
+  }
+  return resolveImageKey(artwork?.imageKey || "sample", options);
 }
 
 export function resolveImageKey(key, options) {
-  return image(key, options);
+  try {
+    return image(key, options);
+  } catch {
+    return FALLBACK_IMAGE;
+  }
 }
 
 /** Persian digits, preserving non-digit characters. */

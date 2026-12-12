@@ -93,3 +93,51 @@ test("the SDK seam builds same-origin app-scoped URLs", () => {
   assert.match(source, /const base = `\/api\/v1\/apps\/\$\{APP_ID\}\/entities\//);
   assert.doesNotMatch(source, /https?:\/\//, "no absolute API origin in the visitor SDK seam");
 });
+
+test("vite.dev.config.js injects a dev-only fetch rewrite to VITE_JOORCHIN_SERVER_URL", async () => {
+  const previous = {
+    VITE_JOORCHIN_SERVER_URL: process.env.VITE_JOORCHIN_SERVER_URL,
+    JOORCHIN_LOCAL_API_URL: process.env.JOORCHIN_LOCAL_API_URL,
+  };
+  delete process.env.JOORCHIN_LOCAL_API_URL;
+  process.env.VITE_JOORCHIN_SERVER_URL = "https://api.joorchin.ai";
+  try {
+    const { default: devConfig } = await import("../vite.dev.config.js");
+    const config = await devConfig({ command: "serve", mode: "development" });
+    const plugin = config.plugins.find((entry) => entry?.name === "joorchin-dev-direct-api");
+    assert.ok(plugin, "direct API rewrite plugin is registered for dev:local");
+    const tags = plugin.transformIndexHtml.handler();
+    assert.equal(tags.length, 1);
+
+    const calls = [];
+    const mockWindow = {
+      location: { origin: "http://localhost:5173" },
+      fetch: (input, init) => {
+        calls.push([typeof input === "string" ? input : input.url, init]);
+        return Promise.resolve({ ok: true });
+      },
+    };
+    new Function("window", "URL", "Request", tags[0].children)(mockWindow, URL, Request);
+
+    assert.equal(mockWindow.__JOORCHIN_DEV_API_ORIGIN__, "https://api.joorchin.ai");
+    await mockWindow.fetch("/api/v1/apps/x/entities/artwork?limit=2", { method: "GET" });
+    await mockWindow.fetch("http://localhost:5173/api/v1/auth/initiate", { method: "POST" });
+    await mockWindow.fetch(new Request("http://localhost:5173/api/v1/apps/x/site-settings/public"));
+    await mockWindow.fetch("/src/main.jsx");
+
+    assert.deepEqual(
+      calls.map(([url]) => url),
+      [
+        "https://api.joorchin.ai/api/v1/apps/x/entities/artwork?limit=2",
+        "https://api.joorchin.ai/api/v1/auth/initiate",
+        "https://api.joorchin.ai/api/v1/apps/x/site-settings/public",
+        "/src/main.jsx",
+      ],
+    );
+  } finally {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});

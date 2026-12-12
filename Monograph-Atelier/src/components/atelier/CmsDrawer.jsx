@@ -16,12 +16,12 @@ const ASPECT_OPTIONS = [
 ];
 
 const PRESETS = [
-  { key: "plate_01", label: "PLATE 01A · CONCRETE" },
-  { key: "hero_02", label: "PLATE 04A · MUSEUM" },
-  { key: "hero_03", label: "PLATE 02A · PORTRAIT" },
-  { key: "plate_03", label: "PLATE 03A · FASHION" },
-  { key: "plate_05", label: "PLATE 05A · CERAMIC" },
-  { key: "hero_04", label: "PLATE 06A · DESERT" },
+  { url: "https://api.jooorchin.ir/assets/b4629b47-d093-4d25-a983-c9983a722f6e", label: "PLATE 01A · CONCRETE" },
+  { url: "https://api.jooorchin.ir/assets/4269c571-391e-47f3-a491-443560f0da7e", label: "PLATE 04A · WINDOWLIGHT" },
+  { url: "https://api.jooorchin.ir/assets/1672c23f-8566-465b-bc06-b19fc134dc49", label: "PLATE 02A · PORTRAIT" },
+  { url: "https://api.jooorchin.ir/assets/c4692853-3fce-4e8e-81c3-67f5d99a2911", label: "PLATE 03A · FASHION" },
+  { url: "https://api.jooorchin.ir/assets/c69c1fe2-afed-4554-83f6-2ccb2e4bd210", label: "PLATE 05A · CERAMIC" },
+  { url: "https://api.jooorchin.ir/assets/ec937b44-fddc-474f-b62f-c16e18c0ff88", label: "PLATE 06A · CHIAROSCURO" },
 ];
 
 const EMPTY_FORM = {
@@ -34,8 +34,8 @@ const EMPTY_FORM = {
   lens: "55MM F/2.5",
   exposure: "1/250S · ISO 64",
   aspect: "aspect-[4/3]",
-  imageKey: "plate_01",
-  imageUrl: "",
+  imageKey: "",
+  imageUrl: PRESETS[0].url,
   note: "",
 };
 
@@ -93,8 +93,8 @@ export default function CmsDrawer() {
     const result = await addArtwork({
       ...form,
       frame: form.frame.trim() || nextFrame,
-      imageKey: useCustomUrl ? undefined : form.imageKey,
-      imageUrl: useCustomUrl ? form.imageUrl.trim() : undefined,
+      imageKey: useCustomUrl ? undefined : (form.imageKey || undefined),
+      imageUrl: form.imageUrl.trim() || undefined,
     });
     if (result?.ok) {
       notify(`«${form.title.trim()}» به مجموعه اضافه شد.`);
@@ -280,10 +280,10 @@ export default function CmsDrawer() {
                 <div className="cms-presets">
                   {PRESETS.map((preset) => (
                     <button
-                      key={preset.key}
+                      key={preset.url}
                       type="button"
-                      style={form.imageKey === preset.key ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
-                      onClick={() => update("imageKey", preset.key)}
+                      style={form.imageUrl === preset.url ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
+                      onClick={() => update("imageUrl", preset.url)}
                     >
                       {preset.label}
                     </button>

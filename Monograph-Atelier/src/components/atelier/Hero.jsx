@@ -24,10 +24,15 @@ export default function Hero() {
       .then((rows) => {
         if (!active || !Array.isArray(rows) || rows.length === 0) return;
         setFrames(
-          rows.map((row, idx) => ({
-            ...row,
-            code: row.code || `${String(idx + 1).padStart(2, "0")}A`,
-          })),
+          rows.map((row, idx) => {
+            const code = row.code || `${String(idx + 1).padStart(2, "0")}A`;
+            const fallbackFrame = HERO_FRAMES.find((item) => item.code === code);
+            return {
+              ...row,
+              code,
+              imageUrl: row.imageUrl || fallbackFrame?.imageUrl || "",
+            };
+          }),
         );
         setActiveIndex(0);
       })

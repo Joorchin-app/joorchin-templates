@@ -13,7 +13,7 @@ export function resolveArtworkImage(artwork, options) {
     }
     return url;
   }
-  return resolveImageKey(artwork?.imageKey || "plate_01", options);
+  return resolveImageKey(artwork?.imageKey || "sample", options);
 }
 
 export function resolveImageKey(key, options) {

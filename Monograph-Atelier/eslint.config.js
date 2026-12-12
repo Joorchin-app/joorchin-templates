@@ -41,8 +41,12 @@ export default defineConfig([
       'src/pwa/PwaInstallBanner.jsx',
       'src/seo/EnamadSeal.jsx',
     ],
+    linterOptions: {
+      reportUnusedDisableDirectives: 'off',
+    },
     rules: {
       'no-control-regex': 'off',
+      'no-empty': 'off',
       'no-unused-vars': 'off',
       'react-refresh/only-export-components': 'off',
       'react-hooks/refs': 'off',

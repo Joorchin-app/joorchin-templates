@@ -18,6 +18,22 @@ const ARGS = new Set(process.argv.slice(2));
 const SKIP_SLOTS = ARGS.has("--no-slots");
 const INCLUDE_BOOKINGS = ARGS.has("--with-bookings");
 const DRY_RUN = ARGS.has("--dry-run");
+const SRC_STUDIO_AUTH = ARGS.has("--src-studio") || process.env.SRC_AUTH === "studio";
+
+const SYSTEM_FIELDS = new Set([
+  "_id",
+  "id",
+  "appId",
+  "merchant_id",
+  "created_at",
+  "updated_at",
+  "createdAt",
+  "updatedAt",
+  "createdBy",
+  "updatedBy",
+  "__v",
+  "data",
+]);
 
 const idOf = (r) =>
   r && typeof r === "object" ? String(r._id ?? r.id ?? "") : String(r ?? "");
@@ -53,6 +69,15 @@ function pickDefined(obj) {
   );
 }
 
+function stripSystemFields(row) {
+  const clean = {};
+  for (const [k, v] of Object.entries(unwrapRow(row))) {
+    if (SYSTEM_FIELDS.has(k) || v === undefined || v === null) continue;
+    clean[k] = v;
+  }
+  return clean;
+}
+
 function httpStatus(err) {
   return Number(err?.status ?? err?.response?.status ?? 0);
 }
@@ -69,53 +94,58 @@ async function ensureOldAppAuth(client, rl) {
   } catch {
     // Not authenticated yet — fall through to phone + OTP
   }
-  const phone = (process.env.SRC_PHONE || (await rl.question("[OLD] Staff phone: "))).trim();
+  const phone = (process.env.SRC_PHONE || (await rl.question("[OLD (jooorchin.ir)] Staff/Owner phone: "))).trim();
   if (process.env.SRC_PASSWORD) {
     await client.auth.loginStaffWithPassword(phone, process.env.SRC_PASSWORD.trim());
     return;
   }
+  if (SRC_STUDIO_AUTH) {
+    await client.platform.auth.registerOrLogin(phone, SRC.appId);
+    const code = (await rl.question("[OLD (jooorchin.ir)] Studio OTP code: ")).trim();
+    const res = await client.platform.auth.verifyOtp(phone, code);
+    if (!res?.token) throw new Error("Studio OTP verification returned no token");
+    client.auth.setToken(res.token, false);
+    return;
+  }
   await client.auth.requestStaffOtp(phone);
-  const code = (await rl.question("[OLD] OTP code: ")).trim();
+  const code = (await rl.question("[OLD (jooorchin.ir)] OTP code: ")).trim();
   await client.auth.loginStaffViaPhoneOtp(phone, code);
 }
 
 async function ensureNewAppAuth(client, rl) {
   let token = DST.token.trim();
   if (!token) {
-    token = (await rl.question("[NEW] Auth token (leave empty for phone/OTP): ")).trim();
+    token = (
+      await rl.question("[NEW (joorchin.ai)] Studio Auth token (leave empty for Studio phone/OTP): ")
+    ).trim();
   }
   if (token) {
     client.auth.setToken(token, false);
     return;
   }
-  try {
-    await client.auth.me();
-    return;
-  } catch {
-    // Not authenticated yet — fall through to staff login
-  }
-  const phone = (process.env.DST_PHONE || (await rl.question("[NEW] Staff phone: "))).trim();
+  const phone = (process.env.DST_PHONE || (await rl.question("[NEW (joorchin.ai)] Studio phone: "))).trim();
   const password = (
     process.env.DST_PASSWORD ||
-    (await rl.question("[NEW] Password (leave empty for OTP): "))
+    (await rl.question("[NEW (joorchin.ai)] Studio password (leave empty for Studio OTP): "))
   ).trim();
   if (password) {
     try {
-      await client.auth.loginStaffWithPassword(phone, password);
-      return;
-    } catch (err) {
-      const code = err?.data?.error?.code ?? err?.code;
-      if (code !== "PASSWORD_NOT_SET") throw err;
       const res = await client.platform.auth.loginWithPassword(phone, password);
       if (res?.token) {
         client.auth.setToken(res.token, false);
         return;
       }
+    } catch (err) {
+      console.warn(
+        `[NEW] Studio password login failed (${err?.message || err}); trying Studio OTP...`,
+      );
     }
   }
-  await client.auth.requestStaffOtp(phone);
-  const code = (await rl.question("[NEW] OTP code: ")).trim();
-  await client.auth.loginStaffViaPhoneOtp(phone, code);
+  await client.platform.auth.registerOrLogin(phone, DST.appId);
+  const code = (await rl.question("[NEW (joorchin.ai)] Studio OTP code: ")).trim();
+  const res = await client.platform.auth.verifyOtp(phone, code);
+  if (!res?.token) throw new Error("New app Studio OTP verification returned no token");
+  client.auth.setToken(res.token, false);
 }
 
 async function listPluginRows(client, pluginId, entity, fallbackAction) {
@@ -139,7 +169,7 @@ async function listPluginRows(client, pluginId, entity, fallbackAction) {
 }
 
 async function createPluginRow(client, pluginId, entity, body, fallbackAction) {
-  if (DRY_RUN) return { _id: `dry-${Date.now()}`, ...body };
+  if (DRY_RUN) return { _id: `dry-${Date.now()}-${Math.random()}`, ...body };
   try {
     const res = await client.backoffice.plugin(pluginId).records(entity).create(body);
     return unwrapRow(res?.data && !Array.isArray(res.data) ? res.data : res);
@@ -172,15 +202,21 @@ async function updatePluginRow(client, pluginId, entity, id, body, fallbackActio
 
 async function listEntityRows(client, entity) {
   try {
-    return extractRows(await client.entities[entity].list(undefined, 500)).map(unwrapRow);
+    return {
+      rows: extractRows(await client.entities[entity].list(undefined, 500)).map(unwrapRow),
+      errorStatus: 0,
+    };
   } catch (err) {
-    if (isUnavailableError(err)) return null;
+    const status = httpStatus(err);
+    if ([403, 404].includes(status)) {
+      return { rows: null, errorStatus: status, errorMessage: err?.message };
+    }
     throw err;
   }
 }
 
 async function createEntityRow(client, entity, body) {
-  if (DRY_RUN) return { _id: `dry-${Date.now()}`, ...body };
+  if (DRY_RUN) return { _id: `dry-${Date.now()}-${Math.random()}`, ...body };
   return unwrapRow(await client.entities[entity].create(body));
 }
 
@@ -199,8 +235,57 @@ function toHeroSlidePayload(row) {
     ctaTo: row.ctaTo,
     secondaryCtaLabel: row.secondaryCtaLabel,
     secondaryCtaTo: row.secondaryCtaTo,
-    sortOrder: row.sortOrder !== undefined ? Number(row.sortOrder) : row.order !== undefined ? Number(row.order) : undefined,
-    order: row.order !== undefined ? Number(row.order) : row.sortOrder !== undefined ? Number(row.sortOrder) : undefined,
+    sortOrder:
+      row.sortOrder !== undefined
+        ? Number(row.sortOrder)
+        : row.order !== undefined
+          ? Number(row.order)
+          : undefined,
+    order:
+      row.order !== undefined
+        ? Number(row.order)
+        : row.sortOrder !== undefined
+          ? Number(row.sortOrder)
+          : undefined,
+    active: row.active ?? true,
+  });
+}
+
+function toSiteSettingPayload(row) {
+  return pickDefined({
+    name: row.name,
+    tagline: row.tagline,
+    logoUrl: row.logoUrl,
+    address: row.address,
+    phone: row.phone,
+    hours: Array.isArray(row.hours) ? row.hours : undefined,
+    facilities: Array.isArray(row.facilities) ? row.facilities : undefined,
+  });
+}
+
+function toStaffEntityPayload(row) {
+  return pickDefined({
+    name: row.name,
+    title: row.title,
+    bio: row.bio,
+    color: row.color,
+    image: row.image,
+    hours: Array.isArray(row.hours) ? row.hours : undefined,
+    active: row.active ?? true,
+  });
+}
+
+function toFaqEntityPayload(row) {
+  return pickDefined({
+    question: row.question,
+    answer: row.answer,
+    category: row.category,
+    order:
+      row.order !== undefined
+        ? Number(row.order)
+        : row.sortOrder !== undefined
+          ? Number(row.sortOrder)
+          : undefined,
     active: row.active ?? true,
   });
 }
@@ -416,9 +501,8 @@ function toCategoryPayload(row) {
 }
 
 function toProductPayload(row, serviceMap, categoryMap) {
-  let attributes = row.attributes && typeof row.attributes === "object"
-    ? { ...row.attributes }
-    : undefined;
+  const attributes =
+    row.attributes && typeof row.attributes === "object" ? { ...row.attributes } : undefined;
   if (attributes?.serviceId) {
     const mappedServiceId = serviceMap.get(String(attributes.serviceId));
     if (mappedServiceId) {
@@ -452,13 +536,18 @@ function toProductPayload(row, serviceMap, categoryMap) {
   });
 }
 
-function toFaqPayload(row) {
+function toFaqPluginPayload(row) {
   return pickDefined({
     question: row.question,
     answer: row.answer,
     category: row.category,
     tags: Array.isArray(row.tags) ? row.tags : undefined,
-    sortOrder: row.sortOrder !== undefined ? Number(row.sortOrder) : row.order !== undefined ? Number(row.order) : undefined,
+    sortOrder:
+      row.sortOrder !== undefined
+        ? Number(row.sortOrder)
+        : row.order !== undefined
+          ? Number(row.order)
+          : undefined,
     active: row.active ?? true,
   });
 }
@@ -483,12 +572,42 @@ function toReviewPayload(row, targetMaps) {
   });
 }
 
+async function migrateCustomEntity(src, dst, entityName, { toPayload, isSame, silentIfEmpty = false }) {
+  const srcRes = await listEntityRows(src, entityName);
+  const dstRes = await listEntityRows(dst, entityName);
+  if (!srcRes.rows || !dstRes.rows) {
+    const side = !srcRes.rows ? `OLD (${srcRes.errorStatus})` : `NEW (${dstRes.errorStatus})`;
+    const hint =
+      srcRes.errorStatus === 403 || dstRes.errorStatus === 403
+        ? " — 403 means the token lacks entity read permission; use a Studio owner token (or --src-studio for OLD)"
+        : "";
+    if (!silentIfEmpty || srcRes.errorStatus === 403 || dstRes.errorStatus === 403) {
+      console.warn(`[entity:${entityName}] Skipped on ${side}${hint}`);
+    }
+    return;
+  }
+  if (silentIfEmpty && srcRes.rows.length === 0) return;
+
+  let created = 0;
+  for (const row of srcRes.rows) {
+    const payload = toPayload(row);
+    const exists = dstRes.rows.some((d) => isSame(d, payload, row));
+    if (exists) continue;
+    await createEntityRow(dst, entityName, payload);
+    created++;
+  }
+  console.log(
+    `Migrated entity ${entityName}: ${created} new (skipped ${srcRes.rows.length - created})`,
+  );
+}
+
 // --- Migration runner --------------------------------------------------------
 
 async function main() {
-  console.log(`Source:      ${SRC.serverUrl} (app ${SRC.appId})`);
-  console.log(`Destination: ${DST.serverUrl} (app ${DST.appId})`);
-  if (DRY_RUN) console.log("Mode:        DRY RUN (no writes will be sent to destination)");
+  console.log(`=== Booking-Clinic Migration ===`);
+  console.log(`Source (OLD):      ${SRC.serverUrl} (app ${SRC.appId})`);
+  console.log(`Destination (NEW): ${DST.serverUrl} (app ${DST.appId})`);
+  if (DRY_RUN) console.log("Mode:              DRY RUN (no writes will be sent to destination)");
 
   const rl = readline.createInterface({ input, output });
   const src = createClient(SRC);
@@ -498,30 +617,31 @@ async function main() {
   await ensureNewAppAuth(dst, rl);
   rl.close();
 
-  // 1. Custom Entity: hero_slide
-  {
-    const srcSlides = await listEntityRows(src, "hero_slide");
-    const dstSlides = await listEntityRows(dst, "hero_slide");
-    if (!srcSlides || !dstSlides) {
-      console.warn("[hero_slide] Skipped (entity missing or inaccessible on source/destination)");
-    } else {
-      let created = 0;
-      for (const s of srcSlides) {
-        const payload = toHeroSlidePayload(s);
-        const exists = dstSlides.some(
-          (d) =>
-            (payload.slideKey && d.slideKey === payload.slideKey) ||
-            (d.title === payload.title && d.image === payload.image),
-        );
-        if (exists) continue;
-        await createEntityRow(dst, "hero_slide", payload);
-        created++;
-      }
-      console.log(`Migrated hero_slide: ${created} new (skipped ${srcSlides.length - created})`);
-    }
-  }
+  // 1. Custom Entities (/data/* models from new.model.json)
+  await migrateCustomEntity(src, dst, "hero_slide", {
+    toPayload: toHeroSlidePayload,
+    isSame: (d, p) =>
+      (p.slideKey && d.slideKey === p.slideKey) ||
+      (d.title === p.title && (d.image || "") === (p.image || "")),
+  });
 
-  // 2. Bookings plugin: booking_setting (update singleton if present)
+  await migrateCustomEntity(src, dst, "faq", {
+    toPayload: toFaqEntityPayload,
+    isSame: (d, p) => d.question === p.question,
+  });
+
+  await migrateCustomEntity(src, dst, "staff", {
+    toPayload: toStaffEntityPayload,
+    isSame: (d, p) => d.name === p.name,
+  });
+
+  await migrateCustomEntity(src, dst, "site_setting", {
+    toPayload: toSiteSettingPayload,
+    isSame: (d, p) => d.name === p.name,
+    silentIfEmpty: true,
+  });
+
+  // 2. Bookings plugin (/manage/bookings): booking_setting
   {
     const srcSettings = await listPluginRows(src, "bookings", "booking_setting");
     const dstSettings = await listPluginRows(dst, "bookings", "booking_setting");
@@ -566,7 +686,7 @@ async function main() {
     }
   }
 
-  // 4. Bookings plugin: booking_resource (staff / rooms)
+  // 4. Bookings plugin: booking_resource (doctors / staff / rooms)
   const resourceMap = new Map();
   {
     const srcRes = await listPluginRows(src, "bookings", "booking_resource");
@@ -750,7 +870,6 @@ async function main() {
       let skipped = 0;
       for (const b of srcBookings) {
         const mappedService = b.service ? serviceMap.get(String(b.service)) : undefined;
-        const mappedResource = b.resource ? resourceMap.get(String(b.resource)) : undefined;
         const exists = dstBookings.some(
           (d) =>
             d.startsAt === b.startsAt &&
@@ -816,9 +935,7 @@ async function main() {
           continue;
         }
         const payload = toProductPayload(p, serviceMap, categoryMap);
-        const saved = DRY_RUN
-          ? { _id: `dry-${Date.now()}`, ...payload }
-          : await createPluginRow(dst, "ecommerce", "product", payload);
+        const saved = await createPluginRow(dst, "ecommerce", "product", payload);
         productMap.set(idOf(p), idOf(saved));
         created++;
       }
@@ -826,7 +943,7 @@ async function main() {
     }
   }
 
-  // 12. FAQ plugin: faq
+  // 12. FAQ plugin: faq-kb
   {
     const srcFaqs = await listPluginRows(src, "faq-kb", "faq");
     const dstFaqs = await listPluginRows(dst, "faq-kb", "faq");
@@ -837,10 +954,10 @@ async function main() {
       for (const f of srcFaqs) {
         const exists = dstFaqs.some((d) => d.question === f.question);
         if (exists) continue;
-        await createPluginRow(dst, "faq-kb", "faq", toFaqPayload(f));
+        await createPluginRow(dst, "faq-kb", "faq", toFaqPluginPayload(f));
         created++;
       }
-      console.log(`Migrated faq: ${created} new (skipped ${srcFaqs.length - created})`);
+      console.log(`Migrated plugin faq-kb/faq: ${created} new (skipped ${srcFaqs.length - created})`);
     }
   }
 
@@ -864,11 +981,23 @@ async function main() {
         await createPluginRow(dst, "reviews", "review", payload);
         created++;
       }
-      console.log(`Migrated review: ${created} new (skipped ${srcReviews.length - created})`);
+      console.log(`Migrated plugin reviews/review: ${created} new (skipped ${srcReviews.length - created})`);
     }
   }
 
-  // 14. Generate bookable slots on destination from migrated schedules & timeoff
+  // 14. Check any other custom entities from new.model.json if populated on source
+  for (const extraEntity of ["service", "client", "time_off", "event", "review"]) {
+    await migrateCustomEntity(src, dst, extraEntity, {
+      toPayload: stripSystemFields,
+      isSame: (d, p) =>
+        (p.name && d.name === p.name) ||
+        (p.title && d.title === p.title) ||
+        (p.phoneNumber && d.phoneNumber === p.phoneNumber),
+      silentIfEmpty: true,
+    });
+  }
+
+  // 15. Generate bookable slots on destination from migrated schedules & timeoff
   if (!SKIP_SLOTS && !DRY_RUN) {
     try {
       const result = await dst.backoffice

@@ -3696,7 +3696,7 @@ html {
   inset-block-end: 1rem;
   display: grid;
   gap: .08rem;
-  max-width: 70%;
+  max-width: 46%;
   padding: .75rem 1rem;
   border: 1px solid rgb(255 255 255 / .25);
   border-radius: 14px;
@@ -3710,11 +3710,12 @@ html {
   position: absolute;
   z-index: 2;
   inset-inline-start: -1rem;
-  inset-block-start: 1rem;
+  inset-block-start: auto;
+  inset-block-end: 1rem;
   display: flex;
   align-items: flex-start;
   gap: .65rem;
-  width: min(15rem, 72%);
+  width: min(14.5rem, 46%);
   padding: .85rem;
   border: 1px solid rgb(255 255 255 / .85);
   border-radius: 16px;
@@ -4039,9 +4040,9 @@ html {
   .cl-team-directory-head { align-items: flex-start; flex-direction: column; }
   .cl-team-filter-bar { margin-bottom: 1rem; }
   .cl-team-hero-media { height: 15rem; border-radius: 20px; }
-  .cl-team-image-caption { inset-inline-end: .6rem; inset-block-end: .6rem; padding: .55rem .7rem; }
+  .cl-team-image-caption { inset-inline-end: .6rem; inset-block-end: .6rem; max-width: 46%; padding: .55rem .7rem; }
   .cl-team-image-caption strong { font-size: .78rem; }
-  .cl-team-trust-card { inset-inline-start: .5rem; inset-block-start: .5rem; width: min(13rem, 75%); padding: .65rem; }
+  .cl-team-trust-card { inset-inline-start: .5rem; inset-block-start: auto; inset-block-end: .6rem; width: min(12.5rem, 46%); padding: .6rem; }
   .cl-team-trust-card > div span { font-size: .67rem; }
   .cl-person-art { height: 9rem; }
   .cl-standards-band { padding-block: 2.5rem; }

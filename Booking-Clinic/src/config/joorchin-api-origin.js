@@ -1,4 +1,4 @@
-export const DEFAULT_JOORCHIN_API_ORIGIN = "https://api.joorchin.site";
+export const DEFAULT_JOORCHIN_API_ORIGIN = "https://api.joorchin.ai";
 
 const PINGGY_FREE_HOST = /(^|\.)pinggy-free\.link$/i;
 

@@ -27,7 +27,11 @@ function getCallbackUrl(routePath = '/order-success') {
     } catch {
       throw new Error('آدرس بازگشت پرداخت معتبر نیست؛ یک آدرس عمومی HTTPS وارد کنید.');
     }
-    if (publicUrl.protocol !== 'https:' || publicUrl.hostname === 'api.joorchin.site') {
+    if (
+      publicUrl.protocol !== 'https:' ||
+      publicUrl.hostname === 'api.joorchin.site' ||
+      publicUrl.hostname === 'api.joorchin.ai'
+    ) {
       throw new Error('آدرس بازگشت پرداخت باید HTTPS و مربوط به سایت باشد، نه API.');
     }
     const base = `${publicUrl.origin}${publicUrl.pathname.replace(/\/+$/, '')}`;

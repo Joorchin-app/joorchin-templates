@@ -11,7 +11,7 @@ import {
   APP_ID,
   getUserAuthHeaders,
   storeSession,
-} from './auth';
+} from './auth.js';
 import { joorchinResponseError } from '@/api/joorchin';
 
 async function parse(response) {

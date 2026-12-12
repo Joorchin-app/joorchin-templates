@@ -1,0 +1,32 @@
+/* Staff panel interactions stay crisp; operational data appears without entrance motion. */
+.pn-root {
+  --pn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pn-shadow: 0 1px 0 rgb(15 23 20 / 0.03), 0 14px 28px -22px rgb(15 77 70 / 0.35);
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted-foreground) 45%, transparent) transparent;
+}
+.pn-root ::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); }
+.pn-root :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+.pn-root * { scrollbar-width: thin; }
+.pn-root input, .pn-root textarea, .pn-root select { caret-color: var(--primary); }
+.pn-root input[type='checkbox'] { accent-color: var(--primary); }
+.pn-root ul, .pn-root ol { list-style: none; margin: 0; padding: 0; }
+.pn-root p, .pn-root dl, .pn-root dd { margin: 0; }
+
+.pn-card { box-shadow: var(--pn-shadow); }
+.pn-press:active { transform: scale(0.97); }
+.pn-root button, .pn-root a { transition: transform 0.15s var(--pn-ease), background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s, box-shadow 0.2s; }
+.pn-skeleton {
+  background: var(--subtle);
+}
+.pn-now::before {
+  content: ''; position: absolute; inset-inline-start: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%;
+  background: #e11d48;
+}
+.pn-nav-active { box-shadow: 0 10px 18px -12px color-mix(in srgb, var(--primary) 80%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pn-press:active { transform: none; }
+  .pn-root button, .pn-root a { transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها و رزروها",
+      "description": "پیام‌ها و درخواست‌های رزرو عکاسی یا خرید نسخه محدود ثبت‌شده از فرم سایت",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام ارسال‌کننده درخواست"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "label": "شماره تماس",
+          "description": "شماره تماس متقاضی"
+        },
+        "projectType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نوع پروژه",
+          "description": "نوع خدمت یا استعلام انتخاب‌شده در فرم"
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "تاریخ پیشنهادی",
+          "description": "بازه زمانی یا تاریخ پیشنهادی متقاضی"
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 24,
+          "label": "کد پیگیری",
+          "description": "کد پیگیری یکتای ثبت درخواست"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "شرح درخواست",
+          "description": "متن کامل پیام و جزئیات پروژه"
+        }
+      },
+      "required": [
+        "name",
+        "phone",
+        "projectType",
+        "message"
+      ]
+    }
+  }
+]

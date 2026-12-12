@@ -63,6 +63,7 @@ If a plugin is required, record it in `JOORCHIN_INTEGRATION.md`. Plugins, record
 - Convert each page to a plain React component in `src/pages/`. Next `Link` becomes the router's link; `next/image` becomes `<img src={image("key")}>`; `next/font` becomes self-hosted fonts already in the scaffold or files under `public/fonts`; server components become client components that fetch through hooks.
 - Remove `getServerSideProps`, `getStaticProps`, route handlers and `"use server"`. Data is fetched client-side through the SDK. If the page needs data at build time that cannot come from a model, bake it into source.
 - Styling: Tailwind is already configured. Port styles into site/theme styles and compose the existing primitives (`@joorchin/site-ui`). Do not add a second styling system or a CDN font.
+- Contact and social data in the source (footer social icons, contact-page phone/email, about-page address, postal code, hours) moves to the `contact-info` plugin: declare it in `joorchin/plugins.json`, read it with `@/api/plugins/contact-info`, and list the values for the owner to enter in `JOORCHIN_INTEGRATION.md`. Never copy them into JSX. See `docs/PLATFORM_CHANGES.md`.
 - Keep `dir="rtl"` and Persian copy for Persian sites. Check inputs inherit alignment.
 - Never write root-absolute asset paths. Use `image(key)` for declared images and respect `VITE_BASE`.
 - Do not touch `src/App.jsx`, `src/main.jsx`, `vite*.config.js`, `src/api/**`, `src/platform/**`, `vendor/**`, `scripts/**`.

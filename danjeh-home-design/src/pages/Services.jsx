@@ -9,7 +9,7 @@ import { useLang } from "@/lib/danjeh-i18n";
 import { img, text } from "@/site/shared";
 import { useServices } from "@/site/content";
 import { useConsult, usePageMeta } from "@/components/danjeh/kit";
-import { FinalCta, Timeline } from "@/components/danjeh/sections";
+import { FinalCta } from "@/components/danjeh/sections";
 
 export default function Services() {
   const { locale, t, dir } = useLang();
@@ -66,7 +66,7 @@ export default function Services() {
         </div>
       </section>
 
-      <Timeline />
+
       <FinalCta title={t("servicesPage.noStartTitle")} lead={t("servicesPage.noStartLead")} />
     </>
   );

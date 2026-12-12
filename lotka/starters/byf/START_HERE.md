@@ -29,6 +29,10 @@ Read `docs/REPOSITORY_CONTRACT.md`. Author canonical models and permissions in
 `public/images/`, declare stable keys in `joorchin/assets.json`, and reference them
 through `image()` from `src/lib/images.ts`. Do not import managed image files or
 hardcode image URLs. Never edit the generated destination asset map.
+Use actual models for owner-editable content. Record who can edit, what plugins
+and initial records must be set up, and hosted test results in
+`JOORCHIN_INTEGRATION.md`. Generic model writes require a session. Use a
+documented plugin public submission surface for guest forms.
 Use `pnpm export:bundle` for a full app bundle; it is distinct from source upload.
 
 ## Before you finish

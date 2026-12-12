@@ -1,20 +1,17 @@
 # Bookings (public customer flow)
 
-Requires the `bookings` plugin installed and a schedule with slots in the
-Joorchin app. Verify method names against the installed `@joorchin/client-sdk`
-types before use.
+Declare `{"plugins":["bookings"]}` in `joorchin/plugins.json`. The owner configures services,
+schedules and slots in Joorchin after import. Signatures: `src/api/plugins/bookings.d.ts`.
 
-```ts
-import { getClient, configured } from "@/lib/joorchin";
+```jsx
+import { useEffect, useState } from "react";
+import { listServices, listAvailability, bookSlot } from "@/api/plugins/bookings";
 
-if (!configured) { /* show setup message, disable booking UI */ }
-
-const c = getClient();
-const slots = await c.bookings.listAvailability({ from: isoFrom, to: isoTo });
-// slots: array or { items: [...] }
-
-const booking = await c.bookings.bookSlot(slot._id, {
-  customerName, customerPhone, customerEmail, notes,
-});
+const services = await listServices();
+const slots = await listAvailability({ from: isoFrom, to: isoTo, serviceId });
+const booking = await bookSlot({ slotId: slot._id, customerName, customerPhone, customerEmail, notes });
 ```
-Errors must surface to the user. Do not catch and substitute fake success.
+
+Show every error to the user. Do not catch a failure and substitute fake success or store the
+booking locally. When `bookings` is installed, Joorchin also writes ready-made pages under
+`src/pages/Bookings/`; link to them instead of rebuilding the flow unless the brief needs a custom one.

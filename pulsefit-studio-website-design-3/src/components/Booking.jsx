@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarPlus, Check, ChevronDown, Clock, LoaderCircle, Mail, MapPin, Phone } from "lucide-react";
 import { createEntity } from "@/api/joorchin.js";
@@ -145,7 +146,7 @@ function SuccessView({ confirmed, onReset }) {
 
 export default function Booking({ request }) {
   const { t, num, digits, locale } = useCopy();
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");

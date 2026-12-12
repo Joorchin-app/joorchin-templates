@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Clock3, Compass, Globe2, Mail, Map, MapPin, Menu, Moon, Mountain, Phone, ShieldCheck, Sparkles, TreePine, Users, Waves, X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { createEntity } from '@/api/joorchin';
+import { createEntity, APP_ID} from '@/api/joorchin';
 import { image } from '@/lib/images';
 import '@/styles/travel.css';
 
@@ -41,7 +41,7 @@ const copy = {
     faqLabel: 'BEFORE YOU BOOK', faqTitle: 'A few things travellers ask.', faqs: [['How big are the groups?', 'Eight to fourteen travellers, never more. Small groups move easier, eat better, and actually meet the places they pass through.'], ['What is included?', 'Transport from the meeting point, stays, breakfasts and the meals listed per tour, permits, and your licensed guide. Flights to the meeting point and personal spending are yours.'], ['How does booking work?', 'Send a request with your date and group size. We call within one working day, confirm places, and a deposit secures them. A request is not a confirmed booking.'], ['Do guides speak English?', 'Yes. Every departure runs with a licensed guide who guides in Persian and English, and our office answers in both.']],
     contactLabel: 'TALK TO A HUMAN', contactTitle: 'A small office,\na kettle on.', contactText: 'Call, write, or drop by for tea. We would rather answer one honest question than send you ten brochures.', address: 'Unit 3, No. 21, Navvab Street, Tehran (demo address)', hours1: 'Saturday–Wednesday 09:00–18:00', hours2: 'Thursday 09:00–13:00 — Friday on the road', phone: '+98 21 0000 0000', email: 'hello@safarnameh-demo.example',
     bookLabel: 'REQUEST YOUR PLACE', bookTitle: 'Ask for your journey.', bookDesc: 'Tell us which tour and when. We call you back to confirm places and details — nothing is charged online.',
-    tour: 'Tour', anyTour: 'No preference', depart: 'Preferred departure', travellers: 'Travellers', name: 'Your name', phone: 'Phone number', note: 'Anything we should know? (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '+98 912 000 0000', notePlaceholder: 'Group members, diet, or what you want from the trip…', request: 'Request my place', sending: 'Sending your request…', unconfigured: 'Tour requests will be available when this travel house is connected to Joorchin. You can still explore the tours and dream a little.', successTitle: 'Your request is on the road.', successText: 'Thank you. Our team will contact you within one working day to confirm places and details. Your booking is not confirmed until then.', done: 'Lovely, thank you', failure: 'We couldn’t send your request. Please try again.', selectDate: 'Please choose today or a future date.', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'Slow journeys, honest prices.', footerNote: 'Safarnameh is a demonstration brand — replace the itineraries, prices, address, and contacts before publishing.', copyright: '© Safarnameh Journeys (demo template)', madeWith: 'MADE WITH CARE',
+    tour: 'Tour', anyTour: 'No preference', depart: 'Preferred departure', travellers: 'Travellers', name: 'Your name', phone: 'Phone number', note: 'Anything we should know? (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '09xx xxx xxxx', notePlaceholder: 'Group members, diet, or what you want from the trip…', request: 'Request my place', sending: 'Sending your request…', unconfigured: 'Tour requests will be available when this travel house is connected to Joorchin. You can still explore the tours and dream a little.', successTitle: 'Your request is on the road.', successText: 'Thank you. Our team will contact you within one working day to confirm places and details. Your booking is not confirmed until then.', done: 'Lovely, thank you', failure: 'We couldn’t send your request. Please try again.', selectDate: 'Please choose today or a future date.', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'Slow journeys, honest prices.', footerNote: 'Safarnameh is a demonstration brand — replace the itineraries, prices, address, and contacts before publishing.', copyright: '© Safarnameh Journeys (demo template)', madeWith: 'MADE WITH CARE',
   },
   fa: {
     announcement: 'گروه‌های کوچک، راهنمای مجاز، قیمت شفاف.', discover: 'برنامه سفرم',
@@ -83,7 +83,7 @@ export default function Home() {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState('');
   const [success, setSuccess] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   const fa = lang === 'fa';
   const t = copy[lang];

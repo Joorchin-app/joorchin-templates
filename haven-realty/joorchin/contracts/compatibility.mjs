@@ -42,6 +42,51 @@ function checkRuntime(root, files, pkg, errors) {
   if (/\bssr\s*:/.test(config)) errors.push('SSR configuration is not supported');
 }
 
+
+const authoredSource = /^src\/.+\.(?:[jt]sx?|mjs|cjs)$/;
+const DELIVERED_PLUGIN_FILE = /^src\/api\/plugins\/[a-z0-9-]+(?:-contracts)?\.(?:js|d\.ts)$/;
+
+function readJson(root, files, path, fallback) {
+  if (!files.includes(path)) return fallback;
+  try { return JSON.parse(readFileSync(join(root, path), 'utf8')); } catch { return fallback; }
+}
+
+/**
+ * A native site reaches its backend only through the delivered SDK files. This
+ * rejects the ways external builders bypass it: invented API clients, raw
+ * `/api/v1` URLs, reading the app id directly, the BYF-only client package,
+ * plugins that were never declared, and a site that declares data but never
+ * calls the SDK.
+ */
+export function checkSdkWiring(root, files, pkg, errors, protectedFiles = trusted.files, scaffoldFiles = trusted.scaffoldFiles ?? []) {
+  const scaffold = new Set(scaffoldFiles);
+  const dependencies = { ...pkg.dependencies, ...pkg.devDependencies };
+  if (dependencies['@joorchin/client-sdk'])
+    errors.push('@joorchin/client-sdk is for customer-hosted (BYF) apps; native sites use the delivered @/api/* files');
+  for (const path of files)
+    if (path.startsWith('src/api/') && !protectedFiles[path] && !scaffold.has(path) && !DELIVERED_PLUGIN_FILE.test(path))
+      errors.push(`Hand-written API client is not permitted: ${path}. Use @/api/hooks, @/api/joorchin and @/api/plugins/*`);
+  const plugins = readJson(root, files, 'joorchin/plugins.json', { plugins: [] }).plugins ?? [];
+  const models = readJson(root, files, 'joorchin/models.json', []);
+  const declared = new Set(plugins);
+  let usesSdk = false;
+  for (const path of files) {
+    if (!authoredSource.test(path) || path.startsWith('src/api/') || protectedFiles[path] || scaffold.has(path)) continue;
+    const text = readFileSync(join(root, path), 'utf8');
+    if (/(?:from\s+|import\s*\(\s*)["']@\/api\/(?:hooks|joorchin|plugins\/)/.test(text)) usesSdk = true;
+    if (/@joorchin\/client-sdk/.test(text)) errors.push(`Native sites must not import @joorchin/client-sdk: ${path}`);
+    if (/\/api\/v1\b/.test(text)) errors.push(`Do not build backend URLs or call fetch on /api/v1; use the SDK: ${path}`);
+    if (/VITE_(?:JOORCHIN_)?APP_ID/.test(text)) errors.push(`Do not read the app id directly; the SDK supplies it: ${path}`);
+    for (const match of text.matchAll(/["']@\/api\/plugins\/([a-z0-9-]+)["']/g)) {
+      const id = match[1];
+      if (!declared.has(id) && !protectedFiles[`src/api/plugins/${id}.js`])
+        errors.push(`Imports plugin "${id}" without declaring it in joorchin/plugins.json: ${path}`);
+    }
+  }
+  if (!usesSdk && (models.length > 0 || declared.size > 0))
+    errors.push('joorchin/models.json or plugins.json declares backend data, but no page or component imports @/api/hooks, @/api/joorchin or @/api/plugins/*. The site is not connected to the SDK');
+}
+
 function checkNative(root, files, pkg, declaration, errors) {
   if (declaration.scaffoldRevision !== trusted.revision) errors.push('Unknown native scaffold revision; refresh the starter');
   for (const [path, expected] of Object.entries(trusted.files)) {
@@ -89,6 +134,7 @@ export function validateRepositoryCompatibility(root, options = {}) {
     checkRuntime(root, files, pkg, errors);
     if (declaration?.runtime === 'native') checkNative(root, files, pkg, declaration, errors);
     else if (declaration && declaration.runtime && declaration.runtime !== 'byf') errors.push('Unsupported repository runtime');
+    if (declaration?.runtime === 'native') checkSdkWiring(root, files, pkg, errors);
     checkImages(root, files, errors);
   } catch (error) {
     errors.push(error instanceof Error ? error.message : String(error));

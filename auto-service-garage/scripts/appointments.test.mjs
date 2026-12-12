@@ -71,7 +71,7 @@ test("invalid required values, service IDs, windows and language never reach the
         {
           appId: "test-fixture",
           now,
-          create: async () => {
+          createEntity: async () => {
             writes++;
           },
         },
@@ -88,7 +88,7 @@ test("missing identity disables writes even if submit is invoked programmaticall
       submitAppointment(valid, {
         appId,
         now,
-        create: async () => {
+        createEntity: async () => {
           writes++;
         },
       }),
@@ -103,7 +103,7 @@ test("success waits for SDK persistence; failures propagate with no fallback", a
   const saving = submitAppointment(valid, {
     appId: "test-fixture",
     now,
-    create: (model, payload) => {
+    createEntity: (model, payload) => {
       calls.push({ model, payload });
       return new Promise((resolve) => {
         finish = resolve;
@@ -123,7 +123,7 @@ test("success waits for SDK persistence; failures propagate with no fallback", a
     submitAppointment(valid, {
       appId: "test-fixture",
       now,
-      create: async () => {
+      createEntity: async () => {
         throw new Error("Permission denied");
       },
     }),

@@ -2,7 +2,8 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import SeoHead from "@/seo/SeoHead";
 import "@/styles/atelier.css";
-import { ArtworksProvider, useArtworks } from "@/components/atelier/ArtworksContext";
+import { ArtworksProvider } from "@/components/atelier/ArtworksContext";
+import { useArtworks } from "@/components/atelier/artworks-context";
 import ThemeDock from "@/components/atelier/ThemeDock";
 import SiteHeader from "@/components/atelier/SiteHeader";
 import PortfolioWallSection from "@/components/atelier/PortfolioWall";
@@ -69,7 +70,7 @@ function PortfolioMasthead() {
             </h1>
             <p
               style={{
-                fontFamily: "var(--font-serif)",
+                fontFamily: "var(--font-serif-en)",
                 fontStyle: "italic",
                 fontSize: "clamp(1.1rem, 2vw, 1.45rem)",
                 color: "var(--text-muted)",

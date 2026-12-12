@@ -1,4 +1,7 @@
 {
+  "sample": {
+    "file": "public/images/sample.png"
+  },
   "workshop": {
     "file": "public/images/workshop.webp"
   }

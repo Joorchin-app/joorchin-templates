@@ -79,7 +79,7 @@ export default function Projects() {
               ))}
             </div>
           )}
-          <p className="dj-note">{t("common.sampleNote")}</p>
+
         </div>
       </section>
       <FinalCta />

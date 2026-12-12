@@ -7,7 +7,7 @@ import { pageRoutePath } from '../Boiler-plate/src/lib/page-routes.js';
 const read = p => readFileSync(resolve(root,p),'utf8');
 test('every registered app satisfies the canonical contracts, not its own forged hashes',()=> {
   assert.deepEqual(checkTemplates(),[]);
-  assert.equal(templates.length,69);
+  assert.equal(templates.length,70);
 });
 test('nested preview wrappers are replaced by real, independently installable app roots',()=> {
   for (const path of ['juno-park','morrow-and-moss']) {
@@ -42,11 +42,13 @@ test('financial and course actions never acknowledge the removed local simulator
 });
 
 function loadServices(app, appId, createEntity) {
+  // services.js imports { createEntity, APP_ID } from "@/api/joorchin"; the
+  // harness strips that import and injects both bindings, so an empty appId
+  // exercises the unconfigured path exactly like a standalone `pnpm dev`.
   const source=read(`${app}/src/site/services.js`)
     .replace(/^import .*?;\n/m,'')
-    .replaceAll('import.meta.env.VITE_APP_ID',JSON.stringify(appId))
     .replace(/\bexport /g,'');
-  return new Function('createEntity',`${source};return {saveInquiry,saveSubscriber};`)(createEntity);
+  return new Function('createEntity','APP_ID',`${source};return {saveInquiry,saveSubscriber};`)(createEntity, appId);
 }
 test('unconfigured lead/newsletter writes never call the SDK',async()=> {
   let writes=0;

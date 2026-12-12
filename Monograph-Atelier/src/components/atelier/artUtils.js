@@ -2,13 +2,26 @@ import { image } from "@/lib/images";
 
 /** Resolve a stored artwork's image URL. Custom CMS plates may carry a URL. */
 export function resolveArtworkImage(artwork, options) {
-  if (artwork?.imageUrl) return artwork.imageUrl;
-  if (artwork?.imageKey) return image(artwork.imageKey, options);
-  return image("plate_01", options);
+  if (artwork?.imageUrl) {
+    const url = String(artwork.imageUrl);
+    if (
+      typeof window !== "undefined" &&
+      window.__JOORCHIN_DEV_API_ORIGIN__ &&
+      url.startsWith("/assets/")
+    ) {
+      return `${window.__JOORCHIN_DEV_API_ORIGIN__}${url}`;
+    }
+    return url;
+  }
+  return resolveImageKey(artwork?.imageKey || "sample", options);
 }
 
 export function resolveImageKey(key, options) {
-  return image(key, options);
+  try {
+    return image(key, options);
+  } catch {
+    return FALLBACK_IMAGE;
+  }
 }
 
 /** Persian digits, preserving non-digit characters. */
@@ -33,4 +46,13 @@ export const FALLBACK_IMAGE =
 export function handleImageError(event) {
   const target = event.currentTarget;
   if (target.src !== FALLBACK_IMAGE) target.src = FALLBACK_IMAGE;
+}
+
+export function triggerShutter() {
+  const flash = document.getElementById("hero-shutter-flash");
+  if (!flash) return;
+  flash.classList.remove("shutter-triggered");
+  // force reflow so the animation can re-trigger
+  void flash.offsetWidth;
+  flash.classList.add("shutter-triggered");
 }

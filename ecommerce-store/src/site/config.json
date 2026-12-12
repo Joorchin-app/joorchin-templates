@@ -1,0 +1,124 @@
+{
+  "slug": "ecommerce-store",
+  "brand": {
+    "en": "Meridian Goods",
+    "fa": "کالاهای میریدین"
+  },
+  "title": {
+    "en": "Everyday essentials, thoughtfully sourced.",
+    "fa": "کالاهای روزمره با انتخابی آگاهانه."
+  },
+  "intro": {
+    "en": "A general-purpose storefront for household and personal essentials. Illustrated demo products, a local preview bag and a live catalog mode backed by the Joorchin ecommerce plugin — ready for your real products.",
+    "fa": "فروشگاه عام‌المنفعه برای لوازم خانگی و فردی. کالاهای تصویری نمونه، سبد پیش‌نمایش محلی و کاتالوگ زنده مبتنی بر افزونه فروشگاه جورچین؛ آماده برای محصولات واقعی شما."
+  },
+  "accent": "#0f6e5c",
+  "note": {
+    "en": "Demo content: products, prices, sizes and origins are illustrative samples. Replace them with verified records before publishing.",
+    "fa": "محتوای نمایشی: کالاها، قیمت‌ها، سایزها و منشاهای نمونه هستند. پیش از انتشار، آن‌ها را با رکوردهای تأییدشده جایگزین کنید."
+  },
+  "cards": [
+    {
+      "id": "linen-throw",
+      "title": {
+        "en": "Soft Linen Throw",
+        "fa": "گپ لینن نرم"
+      },
+      "body": {
+        "en": "Woven from washed linen for a relaxed drape. A staff-pick essential for cool evenings. Illustrated demo product.",
+        "fa": "از لینِ شسته‌شده گِرد‌بافت برای افتادی راحت. یک کالای پیشنهادی برای شب‌های خنک. محصول تصویری نمونه."
+      },
+      "category": {
+        "en": "Home",
+        "fa": "خانه"
+      },
+      "price": 48,
+      "variants": [
+        { "en": "Oat", "fa": "发誓ی" },
+        { "en": "Slate", "fa": "قویی" }
+      ],
+      "specs": {
+        "Material / جنس": "100% washed linen",
+        "Size / سایز": "130 × 180 cm",
+        "Care / نگهداری": "Cold wash, line dry"
+      }
+    },
+    {
+      "id": "ceramic-pour",
+      "title": {
+        "en": "Ceramic Pour Pitcher",
+        "fa": "قمقمه سراغ سِرامیکی"
+      },
+      "body": {
+        "en": "Hand-finished stoneware with a steady pour and a comfortable handle. Illustrated demo product.",
+        "fa": "سِرامیک سَنگ‌تخلیص‌شده با ریختی یکنواخت و دسته‌ای راحت. محصول تصویری نمونه."
+      },
+      "category": {
+        "en": "Kitchen",
+        "fa": "آشپزخانه"
+      },
+      "price": 36,
+      "variants": [
+        { "en": "0.9 L", "fa": "۰.۹ لیتر" },
+        { "en": "1.5 L", "fa": "۱.۵ لیتر" }
+      ],
+      "specs": {
+        "Material / جنس": "Glazed stoneware",
+        "Capacity / ظرفیت": "0.9 L or 1.5 L",
+        "Care / نگهداری": "Dishwasher safe"
+      }
+    },
+    {
+      "id": "leather-card",
+      "title": {
+        "en": "Vegetable-tanned Card Holder",
+        "fa": "بر رايونلۇق کارت‌هولدرِ دب‌شده"
+      },
+      "body": {
+        "en": "A slim card holder in vegetable-tanned leather that ages gracefully. Illustrated demo product.",
+        "fa": "یک کیلومتره نازک از جنس چرم دب‌شده گیاهی که با گذر زمان زیبا می‌شود. محصول تصویری نمونه."
+      },
+      "category": {
+        "en": "Accessories",
+        "fa": "آکسسواری"
+      },
+      "price": 29,
+      "variants": [
+        { "en": "Tan", "fa": "تان" },
+        { "en": "Espresso", "fa": "اسپرسو" }
+      ],
+      "specs": {
+        "Material / جنس": "Vegetable-tanned leather",
+        "Dimensions / ابعاد": "10 × 7 cm",
+        "Origin / منشا": "Illustrated sample"
+      }
+    },
+    {
+      "id": "notebook-dot",
+      "title": {
+        "en": "Dot-grid Notebook",
+        "fa": "دفتر نقطه‌ریز"
+      },
+      "body": {
+        "en": "A lay-flat notebook with a subtle dot grid for notes, lists and sketches. Illustrated demo product.",
+        "fa": "دفتری هدجی با خطوط نقطه‌ای ملایم برای یادداشت، فهرست و طرح. محصول تصویری نمونه."
+      },
+      "category": {
+        "en": "Stationery",
+        "fa": "نوشت‌افزار"
+      },
+      "price": 14,
+      "variants": [
+        { "en": "A5", "fa": "A5" },
+        { "en": "A6", "fa": "A6" }
+      ],
+      "specs": {
+        "Pages / برگ": "160 pages",
+        "Paper / کاغذ": "100 gsm dot grid",
+        "Binding / بندی": "Lay-flat binding"
+      }
+    }
+  ],
+  "compare": true,
+  "type": "shop"
+}

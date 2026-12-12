@@ -1,21 +1,28 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useArtworks } from "./ArtworksContext";
+import { useArtworks } from "./artworks-context";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
 
 export default function Lightbox() {
   const { lightbox, closeLightbox, artworks, filtered } = useArtworks();
-  const [zoomed, setZoomed] = useState(false);
-  const [currentId, setCurrentId] = useState(null);
+  const openKey = lightbox.open ? String(lightbox.id ?? "") : null;
+  const [override, setOverride] = useState({ key: null, id: null, zoomed: false });
+  const currentId = override.key === openKey ? override.id : lightbox.id;
+  const zoomed = override.key === openKey ? override.zoomed : false;
 
   const list = lightbox.context === "all" ? artworks : filtered;
   const activeList = list.length ? list : artworks;
 
-  useEffect(() => {
-    if (lightbox.open) {
-      setCurrentId(lightbox.id);
-      setZoomed(false);
-    }
-  }, [lightbox.open, lightbox.id]);
+  const setZoomed = useCallback(
+    (updater) => {
+      setOverride((prev) => {
+        const prevZoomed = prev.key === openKey ? prev.zoomed : false;
+        const prevId = prev.key === openKey ? prev.id : lightbox.id;
+        const nextZoomed = typeof updater === "function" ? updater(prevZoomed) : updater;
+        return { key: openKey, id: prevId, zoomed: nextZoomed };
+      });
+    },
+    [openKey, lightbox.id],
+  );
 
   const index = useMemo(
     () => Math.max(0, activeList.findIndex((item) => item.id === currentId)),
@@ -26,15 +33,15 @@ export default function Lightbox() {
   const step = useCallback(
     (direction) => {
       if (!activeList.length) return;
-      setZoomed(false);
-      setCurrentId((id) => {
-        const current = activeList.findIndex((item) => item.id === id);
+      setOverride((prev) => {
+        const activeId = prev.key === openKey ? prev.id : lightbox.id;
+        const current = activeList.findIndex((item) => item.id === activeId);
         const base = current === -1 ? 0 : current;
         const next = (base + direction + activeList.length) % activeList.length;
-        return activeList[next].id;
+        return { key: openKey, id: activeList[next].id, zoomed: false };
       });
     },
-    [activeList],
+    [activeList, openKey, lightbox.id],
   );
 
   useEffect(() => {
@@ -55,7 +62,7 @@ export default function Lightbox() {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = previous;
     };
-  }, [lightbox.open, closeLightbox, step]);
+  }, [lightbox.open, closeLightbox, step, setZoomed]);
 
   if (!artwork) return null;
 

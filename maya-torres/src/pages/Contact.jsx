@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import Reveal from "@/components/Reveal";
 import { useLang } from "@/content/i18n";
-import { EMAIL, socials } from "@/content/copy";
+import { useSiteContact } from "@/lib/use-site-contact";
 
 export default function Contact() {
+  const { email, socials } = useSiteContact();
   const { d } = useLang();
   const f = d.contact.form;
   const [status, setStatus] = useState(""); // "" | "sent" | "error"
   const [pending, setPending] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   async function submit(event) {
     event.preventDefault();
@@ -57,7 +58,7 @@ export default function Contact() {
           <p>{d.contact.intro}</p>
           <div className="page-intro-meta">
             <span>{d.contact.meta1}</span>
-            <span>{EMAIL}</span>
+            {email ? <span>{email}</span> : null}
           </div>
         </div>
       </section>
@@ -149,9 +150,13 @@ export default function Contact() {
 
           <Reveal className="contact-block">
             <span className="label">{d.contact.aside.email}</span>
-            <a className="contact-big-link" href={`mailto:${EMAIL}`}>
-              {EMAIL}
-            </a>
+            {email ? (
+              <a className="contact-big-link" href={`mailto:${email}`}>
+                {email}
+              </a>
+            ) : (
+              <span className="contact-big-link">{d.contact.aside.email}</span>
+            )}
             <p>{d.contact.aside.emailDesc}</p>
           </Reveal>
 

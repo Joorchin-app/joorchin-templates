@@ -8,8 +8,8 @@
  * product / delivery / tracking / contact / privacy dialogs.
  *
  * Persistence is Joorchin's: products + cart + orders via the ecommerce plugin,
- * inquiries via the `inquiry` model, newsletter via `newsletter_subscriber`.
- * No backend code is written here — only the visitor UI.
+ * contact messages and newsletter submissions via the Forms plugin. The owner
+ * configures the `newsletter` form after import; no backend code is written here.
  */
 
 import { useCallback, useState } from "react";

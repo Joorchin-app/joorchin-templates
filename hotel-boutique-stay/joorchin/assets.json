@@ -1,8 +1,23 @@
 {
-  "hero": { "file": "public/images/hero.jpg" },
-  "garden": { "file": "public/images/room-garden.jpg" },
-  "terrace": { "file": "public/images/room-terrace.jpg" },
-  "courtyard": { "file": "public/images/room-courtyard.jpg" },
-  "tea": { "file": "public/images/tea-house.jpg" },
-  "breakfast": { "file": "public/images/breakfast.jpg" }
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "hero": {
+    "file": "public/images/hero.jpg"
+  },
+  "garden": {
+    "file": "public/images/room-garden.jpg"
+  },
+  "terrace": {
+    "file": "public/images/room-terrace.jpg"
+  },
+  "courtyard": {
+    "file": "public/images/room-courtyard.jpg"
+  },
+  "tea": {
+    "file": "public/images/tea-house.jpg"
+  },
+  "breakfast": {
+    "file": "public/images/breakfast.jpg"
+  }
 }

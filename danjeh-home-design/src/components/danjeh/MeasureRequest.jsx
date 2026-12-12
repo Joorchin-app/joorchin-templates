@@ -8,7 +8,6 @@ import { Check, X } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { createEntity } from "@/api/joorchin";
 import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
-import { whatsappLink } from "@/site/shared";
 import { useStudio } from "@/site/content";
 
 const submit = createRequestSubmitter(createEntity);
@@ -111,8 +110,10 @@ export default function MeasureRequest({ open, onClose, model = "", size = "" })
             </label>
             {status === "error" ? (
               <p className="dj-error" role="alert">
-                {t("contact.error")}{" "}
-                <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a>
+                {t("contact.error")}
+                {studio.whatsappHref ? (
+                  <>{" "}<a href={studio.whatsappHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></>
+                ) : null}
               </p>
             ) : null}
             <button type="submit" disabled={status === "submitting"} className="dj-btn dj-btn-primary w-full">

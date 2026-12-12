@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { LangProvider, useLang } from "@/content/i18n";
 import { NavProvider, AppLink, useNav } from "./nav";
-import { EMAIL, socials } from "@/content/copy";
+import { useSiteContact } from "@/lib/use-site-contact";
 
 const NAV_ITEMS = [
   { path: "/", key: "home" },
@@ -17,6 +17,7 @@ const NAV_ITEMS = [
 ];
 
 function SiteChrome({ children }) {
+  const { email, socials } = useSiteContact();
   const { d, locale, setLocale } = useLang();
   const { wipe, label } = useNav();
   const location = useLocation();
@@ -272,7 +273,7 @@ function SiteChrome({ children }) {
           </ul>
         </nav>
         <div className="mobile-menu-foot">
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          {email ? <a href={`mailto:${email}`}>{email}</a> : null}
           <span>{d.hero.place}</span>
         </div>
       </div>
@@ -284,9 +285,11 @@ function SiteChrome({ children }) {
           <p className="footer-kicker">
             <span className="status-dot" aria-hidden="true" /> {d.footer.kicker}
           </p>
-          <a className="footer-mail" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
+          {email ? (
+            <a className="footer-mail" href={`mailto:${email}`}>
+              {email}
+            </a>
+          ) : null}
           <ul className="footer-social">
             {socials.map((s) => (
               <li key={s.name}>

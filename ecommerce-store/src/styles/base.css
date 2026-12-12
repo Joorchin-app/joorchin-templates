@@ -1,0 +1,157 @@
+/* Surface and ink come from the theme (components.css aliases them onto
+   tokens.css roles). A hardcoded #ffffff here ignored every tinted-surface
+   palette and dark mode. */
+/* Tailwind v4 made a bare `border` currentColor; shadcn primitives (Card,
+   Dialog) and agent pages written against v3/shadcn expect the theme border.
+   In the base layer: this file is imported unlayered, and an unlayered rule
+   would beat every layered `border-*` utility. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: var(--background);
+}
+
+/* Base fallback must not outrank component focus utilities. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand-500, #163737) 28%, transparent);
+}
+
+input,
+textarea,
+select {
+  text-align: inherit;
+}
+
+/* Baseline for bare form controls. Agent pages sometimes ship a raw <select>,
+   <input> or <textarea> instead of @/components/ui; without this they render
+   as unthemed UA widgets (blue 13px radios, grey boxes, mismatched radii).
+   Zero-specificity (:where) inside the base layer, so every Tailwind utility
+   and the ui primitives still win. NativeSelect marks itself
+   data-native-select because it draws its own chevron. */
+@layer base {
+  :where(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"], [type="submit"], [type="button"], [type="reset"], [type="image"])) {
+    min-height: var(--spacing-control, 2.5rem);
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius-control, 0.5rem);
+    background-color: var(--background);
+    color: inherit;
+    font: inherit;
+    line-height: 1.4;
+    /* Named properties only: `transition: all` also animates layout. */
+    transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+  }
+  :where(textarea) {
+    min-height: 5rem;
+    line-height: 1.7;
+  }
+  :where(select:not([data-native-select], [multiple], [size])) {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-size: 0.3125rem 0.3125rem;
+    background-position:
+      calc(100% - 1.125rem) 50%,
+      calc(100% - 0.8125rem) 50%;
+  }
+  :where([dir="rtl"] select:not([data-native-select], [multiple], [size])) {
+    background-position:
+      calc(0.8125rem) 50%,
+      calc(1.125rem) 50%;
+  }
+  :where(input[type="checkbox"], input[type="radio"]) {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    flex-shrink: 0;
+    margin: 0;
+    vertical-align: middle;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+  :where(input, textarea)::placeholder {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  :where(select, textarea, input):where(:focus-visible) {
+    outline: none;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 25%, transparent);
+  }
+  :where(select, textarea, input):where(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  :where(select, textarea, input):where([aria-invalid="true"]) {
+    border-color: var(--destructive);
+  }
+}
+/* The chevron above is background-drawn, so this file owns its reserved lane.
+   Unlayered on purpose: a page's `px-3` utility (layered) would otherwise
+   shrink the end padding and put the text under the arrow. */
+:where(select:not([data-native-select], [multiple], [size])) {
+  padding-inline-end: 2.25rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  @layer base {
+    :where(select, textarea, input:not([type="checkbox"], [type="radio"])):where(:hover:not(:focus-visible, :disabled)) {
+      border-color: color-mix(in srgb, var(--input) 60%, var(--foreground));
+    }
+  }
+}
+
+/* iOS Safari zooms into any focused field under 16px and keeps the page
+   zoomed/panned afterwards. Touch devices only; pinch-zoom stays allowed. */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* System colors need an outline: forced-colors discards box-shadow rings. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

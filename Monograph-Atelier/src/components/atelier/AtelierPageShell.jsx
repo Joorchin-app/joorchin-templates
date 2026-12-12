@@ -102,7 +102,7 @@ export default function AtelierPageShell({
                   {subtitle ? (
                     <p
                       style={{
-                        fontFamily: "var(--font-serif)",
+                        fontFamily: "var(--font-serif-en)",
                         fontStyle: "italic",
                         fontSize: "clamp(1.1rem, 2vw, 1.45rem)",
                         color: "var(--text-muted)",

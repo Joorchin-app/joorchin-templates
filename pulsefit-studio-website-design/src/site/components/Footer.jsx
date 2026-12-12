@@ -1,4 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { STUDIO } from "@/site/data/content";
 import { Logo } from "./ui/Logo";
 const SECTIONS = [
@@ -9,26 +10,32 @@ const SECTIONS = [
   { id: "stories", label: "Results" },
   { id: "book", label: "Free class" }
 ];
-const SOCIALS = [
-  {
-    label: "PulseFit Studio on Instagram",
-    href: "https://www.instagram.com/",
-    icon: <>
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
-      </>
-  },
-  {
-    label: "PulseFit Studio on YouTube",
-    href: "https://www.youtube.com/",
-    icon: <>
-        <path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-        <path d="m10 15 5-3-5-3z" />
-      </>
-  }
-];
+// Social hrefs/labels come from the contact-info plugin; only the icons live here.
+const SOCIAL_ICONS = {
+  instagram: <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </>,
+  youtube: <>
+      <path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+      <path d="m10 15 5-3-5-3z" />
+    </>,
+  generic: <>
+      <circle cx="12" cy="12" r="9" />
+    </>,
+};
 function Footer() {
+  const { byKind, channels } = useContactInfo();
+  const socialChannels =
+    byKind.social && byKind.social.length
+      ? byKind.social
+      : channels.filter((c) => c.group === "social");
+  const socialLinks = socialChannels.map((c) => ({
+    label: c.label || c.kind,
+    href: c.href || c.value,
+    icon: SOCIAL_ICONS[c.kind] ?? SOCIAL_ICONS.generic,
+  }));
   return <footer className="relative overflow-hidden border-t border-bone/10 bg-ink-900 pb-24 md:pb-0">
       <div className="flex h-1.5" aria-hidden>
         <span className="w-1/4 bg-neon" />
@@ -43,7 +50,7 @@ function Footer() {
             Williamsburg.
           </p>
           <div className="mt-6 flex gap-2">
-            {SOCIALS.map((social) => <a
+            {socialLinks.map((social) => <a
     key={social.label}
     href={social.href}
     target="_blank"

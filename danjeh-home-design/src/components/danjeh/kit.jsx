@@ -44,7 +44,10 @@ export function SampleBadge({ show = true, className = "" }) {
   return <span className={`dj-sample ${className}`}>{t("common.sampleBadge")}</span>;
 }
 
-export function SectionHead({ eyebrow, title, lead, align = "start", as: H = "h2", children }) {
+export function SectionHead({ eyebrow, title, lead, align = "start", as = "h2", children }) {
+  // `as` arrives as a lowercase prop; the element alias stays uppercase so
+  // JSX renders it as a component/element of the caller's choosing.
+  const H = as;
   return (
     <header className={`dj-head ${align === "center" ? "dj-head-center" : ""}`} data-reveal>
       {eyebrow ? <span className="dj-eyebrow">{eyebrow}</span> : null}

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { HavenI18nProvider, useLang } from "@/lib/haven-i18n";
 import { useFavorites, ToastHost } from "@/components/haven/HeartButton";
@@ -68,6 +69,8 @@ function Header() {
 }
 
 function Footer() {
+  const { byKind, channels } = useContactInfo();
+  const footerEmail = (byKind.email && byKind.email[0]) || channels.find((c) => c.group === "email") || null;
   const { locale, t } = useLang();
   const year = new Date().getFullYear();
   return (
@@ -106,7 +109,9 @@ function Footer() {
             <ul className="footer-contact">
               <li><Icon name="pin" /><span>{t("footer.address")}</span></li>
               <li><Icon name="phone" /><a href="tel:+13055550140"><bdi>(305) 555-0140</bdi></a></li>
-              <li><Icon name="mail" /><a href="mailto:hello@havenrealty.miami"><bdi dir="ltr">hello@havenrealty.miami</bdi></a></li>
+              {footerEmail ? (
+                <li><Icon name="mail" /><a href={footerEmail.href || `mailto:${footerEmail.value}`}><bdi dir="ltr">{footerEmail.value}</bdi></a></li>
+              ) : null}
               <li><Icon name="clock" /><span>{t("footer.hours")}</span></li>
             </ul>
           </div>

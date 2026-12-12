@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID } from "@/api/joorchin";
 import config from "./config.json";
 import { subscribe } from "./persistence";
 import { EMAIL_RE, text, words } from "./shared";
 
-const APP_ID = import.meta.env.VITE_APP_ID || "";
 
 /**
  * Newsletter sign-up against the declared `newsletter` model. Success is only
@@ -41,7 +40,7 @@ export default function NewsletterForm({ lang }) {
     }
     setState("sending");
     try {
-      await subscribe(createEntity, APP_ID, {
+      await subscribe((model, data) => createEntity("newsletter", data), APP_ID, {
         email,
         consent: true,
         language: lang,

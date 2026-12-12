@@ -2,20 +2,18 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
 import {
-  clearAuthToken,
-  hasAuthToken,
-  loginAdminWithPassword,
-  me,
-  requestAdminOtp,
-  verifyAdminOtp,
-} from "@/api/plugins/auth";
+  getAppId,
+  isJoorchinConfigured,
+  normalizeJoorchinError,
+  sdkAuth,
+} from "@/lib/joorchin-sdk";
 import AdminLayout from "@/components/admin/AdminLayout";
 import SeoHead from "@/seo/SeoHead";
 
 export default function AdminLogin() {
   const navigate = useNavigate();
-  const appId = import.meta.env.VITE_APP_ID || "";
-  const configured = Boolean(appId);
+  const appId = getAppId();
+  const configured = isJoorchinConfigured();
 
   const [mode, setMode] = useState("password"); // password | otp
   const [phone, setPhone] = useState("");
@@ -24,7 +22,7 @@ export default function AdminLogin() {
   const [otpSent, setOtpSent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [checkingSession, setCheckingSession] = useState(() =>
-    Boolean(configured && !(isOwnerStudioPreview() && getPreviewToken()) && hasAuthToken()),
+    Boolean(configured && !(isOwnerStudioPreview() && getPreviewToken()) && sdkAuth.hasSession()),
   );
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -44,15 +42,16 @@ export default function AdminLogin() {
       return;
     }
 
-    if (!hasAuthToken()) return;
+    if (!sdkAuth.hasSession()) return;
 
     let active = true;
-    me()
+    sdkAuth
+      .me()
       .then(() => {
         if (active) navigate("/admin", { replace: true });
       })
       .catch(() => {
-        clearAuthToken();
+        sdkAuth.clearSession();
         if (active) setCheckingSession(false);
       });
 
@@ -68,10 +67,10 @@ export default function AdminLogin() {
     setNotice("");
     setLoading(true);
     try {
-      await loginAdminWithPassword(phone.trim(), password);
+      await sdkAuth.loginStaffWithPassword(phone.trim(), password);
       navigate("/admin", { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ورود ناموفق بود. شماره تماس یا رمز عبور را بررسی کنید.");
+      setError(normalizeJoorchinError(err, "ورود ناموفق بود. شماره تماس یا رمز عبور را بررسی کنید."));
     } finally {
       setLoading(false);
     }
@@ -84,11 +83,11 @@ export default function AdminLogin() {
     setNotice("");
     setLoading(true);
     try {
-      await requestAdminOtp(phone.trim());
+      await sdkAuth.requestStaffOtp(phone.trim());
       setOtpSent(true);
       setNotice("کد تایید به شماره مدیر ارسال شد.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ارسال کد تایید ناموفق بود.");
+      setError(normalizeJoorchinError(err, "ارسال کد تایید ناموفق بود."));
     } finally {
       setLoading(false);
     }
@@ -101,10 +100,10 @@ export default function AdminLogin() {
     setNotice("");
     setLoading(true);
     try {
-      await verifyAdminOtp(phone.trim(), otp.trim());
+      await sdkAuth.loginStaffViaPhoneOtp(phone.trim(), otp.trim());
       navigate("/admin", { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "کد تایید نادرست یا منقضی است.");
+      setError(normalizeJoorchinError(err, "کد تایید نادرست یا منقضی است."));
     } finally {
       setLoading(false);
     }
@@ -131,7 +130,7 @@ export default function AdminLogin() {
 
           {!configured ? (
             <div className="admin-alert is-warn" style={{ marginTop: "1.2rem" }}>
-              متغیر <code>VITE_APP_ID</code> تنظیم نشده است. احراز هویت واقعی و همگام‌سازی با داده‌های جورچین
+              متغیر <code>Joorchin app id</code> تنظیم نشده است. احراز هویت واقعی و همگام‌سازی با داده‌های جورچین
               فقط در محیط متصل به اپلیکیشن (<code>6b13b071bd228a81e55375cd</code>) فعال می‌شود.
             </div>
           ) : null}
@@ -191,7 +190,7 @@ export default function AdminLogin() {
                       type="tel"
                       dir="ltr"
                       required
-                      placeholder="09123456789"
+                      placeholder="09xx xxx xxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />
@@ -227,7 +226,7 @@ export default function AdminLogin() {
                       dir="ltr"
                       required
                       disabled={otpSent}
-                      placeholder="09123456789"
+                      placeholder="09xx xxx xxxx"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                     />

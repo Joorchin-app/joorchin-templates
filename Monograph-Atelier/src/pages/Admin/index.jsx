@@ -1,13 +1,48 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { listEntities } from "@/api/joorchin";
 import { useNavigate } from "react-router-dom";
 import modelsSchema from "../../../joorchin/models.json";
 import { getPreviewToken, isOwnerStudioPreview } from "@/api/auth";
-import { createEntity, deleteEntity, listEntities, updateEntity } from "@/api/joorchin";
-import { clearAuthToken, hasAuthToken, logout, me } from "@/api/plugins/auth";
+import {
+  createModel,
+  deleteModel,
+  getAppId,
+  isJoorchinConfigured,
+  normalizeJoorchinError,
+  sdkAuth,
+  updateModel,
+} from "@/lib/joorchin-sdk";
 import AdminLayout from "@/components/admin/AdminLayout";
+import ApiStatusStrip from "@/components/admin/ApiStatusStrip";
+import BookingRequestsSection from "@/components/admin/BookingRequestsSection";
 import ModelCrudDrawer from "@/components/admin/ModelCrudDrawer";
 import { handleImageError, resolveArtworkImage } from "@/components/atelier/artUtils";
 import SeoHead from "@/seo/SeoHead";
+
+
+const MODEL_LISTERS = {
+  inquiry: (opts) => listEntities("inquiry", opts),
+  artwork: (opts) => listEntities("artwork", opts),
+  print_edition: (opts) => listEntities("print_edition", opts),
+  service: (opts) => listEntities("service", opts),
+  series: (opts) => listEntities("series", opts),
+  hero_frame: (opts) => listEntities("hero_frame", opts),
+  darkroom_plate: (opts) => listEntities("darkroom_plate", opts),
+  exhibition: (opts) => listEntities("exhibition", opts),
+  collaboration: (opts) => listEntities("collaboration", opts),
+};
+const LOCAL_INQUIRIES_KEY = "monograph_atelier_inquiries_v1";
+
+function readLocalInquiries() {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(LOCAL_INQUIRIES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 const TABLE_COLUMNS = {
   artwork: ["frame", "title", "category", "year"],
@@ -18,7 +53,7 @@ const TABLE_COLUMNS = {
   darkroom_plate: ["slug", "label", "caption"],
   exhibition: ["year", "title", "city"],
   collaboration: ["name", "sortOrder"],
-  inquiry: ["name", "phone", "projectType", "trackingCode"],
+  inquiry: ["name", "phone", "projectType", "message", "trackingCode"],
 };
 
 function getRowId(row) {
@@ -37,15 +72,17 @@ function formatCellValue(value, propDef) {
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  const appId = import.meta.env.VITE_APP_ID || "";
-  const configured = Boolean(appId);
+  const appId = getAppId();
+  const configured = isJoorchinConfigured();
 
   const [authReady, setAuthReady] = useState(() =>
     Boolean(!configured || (isOwnerStudioPreview() && getPreviewToken())),
   );
   const [user, setUser] = useState(null);
+  const [activeSection, setActiveSection] = useState("bookings"); // bookings | models
   const [activeModelName, setActiveModelName] = useState(modelsSchema[0]?.name || "artwork");
   const [recordsByModel, setRecordsByModel] = useState({});
+  const [localInquiries, setLocalInquiries] = useState(() => (configured ? [] : readLocalInquiries()));
   const [loadingModel, setLoadingModel] = useState(false);
   const [saving, setSaving] = useState(false);
   const [search, setSearch] = useState("");
@@ -72,20 +109,21 @@ export default function AdminDashboard() {
       return;
     }
 
-    if (!hasAuthToken()) {
+    if (!sdkAuth.hasSession()) {
       navigate("/admin/login", { replace: true });
       return;
     }
 
     let active = true;
-    me()
+    sdkAuth
+      .me()
       .then((profile) => {
         if (!active) return;
         setUser(profile?.user || profile || null);
         setAuthReady(true);
       })
       .catch(() => {
-        clearAuthToken();
+        sdkAuth.clearSession();
         if (active) navigate("/admin/login", { replace: true });
       });
 
@@ -100,13 +138,13 @@ export default function AdminDashboard() {
       setLoadingModel(true);
       setError("");
       try {
-        const rows = await listEntities(modelName, { sort: "-created_at", limit: 100 });
+        const rows = await MODEL_LISTERS[modelName]({ sort: "-created_at", limit: 100 });
         setRecordsByModel((prev) => ({
           ...prev,
           [modelName]: Array.isArray(rows) ? rows : [],
         }));
       } catch (err) {
-        setError(err instanceof Error ? err.message : `خطا در دریافت داده‌های ${modelName}`);
+        setError(normalizeJoorchinError(err, `خطا در دریافت داده‌های ${modelName}`));
       } finally {
         setLoadingModel(false);
       }
@@ -117,18 +155,24 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (!authReady || !configured) return;
     let active = true;
-    listEntities(activeModelName, { sort: "-created_at", limit: 100 })
-      .then((rows) => {
+  const targets = activeModelName === "inquiry" ? ["inquiry"] : ["inquiry", activeModelName];
+    Promise.all(
+      targets.map(async (modelName) => {
+        const rows = await MODEL_LISTERS[modelName]({ sort: "-created_at", limit: 100 });
+        return [modelName, Array.isArray(rows) ? rows : []];
+      }),
+    )
+      .then((entries) => {
         if (!active) return;
         setRecordsByModel((prev) => ({
           ...prev,
-          [activeModelName]: Array.isArray(rows) ? rows : [],
+          ...Object.fromEntries(entries),
         }));
         setError("");
       })
       .catch((err) => {
         if (!active) return;
-        setError(err instanceof Error ? err.message : `خطا در دریافت داده‌های ${activeModelName}`);
+        setError(normalizeJoorchinError(err, `خطا در دریافت داده‌های ${activeModelName}`));
       });
     return () => {
       active = false;
@@ -173,10 +217,10 @@ export default function AdminDashboard() {
     try {
       const id = getRowId(existingRecord);
       if (id) {
-        await updateEntity(activeModel.name, id, payload);
+        await updateModel(activeModel.name, id, payload);
         setToast(`رکورد در «${activeModel.schemaDefinition.label}» به‌روزرسانی شد.`);
       } else {
-        await createEntity(activeModel.name, payload);
+        await createModel(activeModel.name, payload);
         setToast(`رکورد جدید به «${activeModel.schemaDefinition.label}» اضافه شد.`);
       }
       setDrawerOpen(false);
@@ -194,24 +238,50 @@ export default function AdminDashboard() {
     setSaving(true);
     setError("");
     try {
-      await deleteEntity(activeModel.name, id);
+      await deleteModel(activeModel.name, id);
       setConfirmDeleteId(null);
       setToast(`رکورد از «${activeModel.schemaDefinition.label}» حذف شد.`);
       await fetchModelRecords(activeModel.name);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "حذف رکورد ناموفق بود.");
+      setError(normalizeJoorchinError(err, "حذف رکورد ناموفق بود."));
     } finally {
       setSaving(false);
     }
   }
 
-  async function handleLogout() {
-    try {
-      if (hasAuthToken()) await logout();
-    } catch {
-      /* ignore logout network errors and clear local session */
+  async function handleDeleteBookingRequest(row) {
+    if (!configured) {
+      const targetId = getRowId(row) || row?.code;
+      const next = localInquiries.filter((item) => (getRowId(item) || item?.code) !== targetId);
+      setLocalInquiries(next);
+      try {
+        window.localStorage.setItem(LOCAL_INQUIRIES_KEY, JSON.stringify(next));
+      } catch {
+        /* ignore */
+      }
+      setToast("درخواست از حافظه محلی حذف شد.");
+      return;
     }
-    clearAuthToken();
+    const id = getRowId(row);
+    if (!id || saving) return;
+    setSaving(true);
+    setError("");
+    try {
+      await deleteModel("inquiry", id);
+      setToast("درخواست رزرو حذف شد.");
+      await fetchModelRecords("inquiry");
+    } catch (err) {
+      setError(normalizeJoorchinError(err, "حذف درخواست ناموفق بود."));
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const bookingRequests = configured ? recordsByModel.inquiry || [] : localInquiries;
+
+  async function handleLogout() {
+    if (sdkAuth.hasSession()) await sdkAuth.logout();
+    sdkAuth.clearSession();
     navigate("/admin/login", { replace: true });
   }
 
@@ -230,13 +300,15 @@ export default function AdminDashboard() {
       configured={configured}
       appId={appId}
       user={user}
-      onLogout={configured && hasAuthToken() ? handleLogout : null}
+      onLogout={configured && sdkAuth.hasSession() ? handleLogout : null}
     >
       <SeoHead title="پنل مدیریت | MONOGRAPH ATELIER" noindex />
 
+      <ApiStatusStrip appId={appId} configured={configured} user={user} />
+
       {!configured ? (
         <div className="admin-alert is-warn">
-          متغیر <code>VITE_APP_ID</code> در محیط فعلی تنظیم نشده است. برای همگام‌سازی زنده و انجام عملیات
+          متغیر <code>Joorchin app id</code> در محیط فعلی تنظیم نشده است. برای همگام‌سازی زنده و انجام عملیات
           افزودن، ویرایش و حذف با دیتابیس استودیو جورچین (<code>6b13b071bd228a81e55375cd</code>)، اپلیکیشن را
           با شناسه اپ اجرا کنید.
         </div>
@@ -254,6 +326,50 @@ export default function AdminDashboard() {
         </div>
       ) : null}
 
+      <div className="admin-section-tabs" role="tablist" aria-label="بخش‌های پنل مدیریت">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === "bookings"}
+          className={`admin-section-tab ${activeSection === "bookings" ? "is-active" : ""}`}
+          onClick={() => setActiveSection("bookings")}
+        >
+          <span>درخواست‌های رزرو و استعلام</span>
+          <span className="admin-count-pill">{bookingRequests.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === "models"}
+          className={`admin-section-tab ${activeSection === "models" ? "is-active" : ""}`}
+          onClick={() => setActiveSection("models")}
+        >
+          <span>مدیریت مدل‌های محتوا</span>
+          <span className="admin-count-pill">{modelsSchema.length}</span>
+        </button>
+      </div>
+
+      {activeSection === "bookings" ? (
+        <BookingRequestsSection
+          requests={bookingRequests}
+          loading={loadingModel}
+          saving={saving}
+          configured={configured}
+          onRefresh={() => {
+            if (configured) {
+              fetchModelRecords("inquiry");
+            } else {
+              setLocalInquiries(readLocalInquiries());
+            }
+          }}
+          onEdit={(row) => {
+            setActiveModelName("inquiry");
+            setEditingRecord(row);
+            setDrawerOpen(true);
+          }}
+          onDelete={handleDeleteBookingRequest}
+        />
+      ) : (
       <div className="admin-grid">
         <aside className="admin-sidebar" aria-label="مدل‌های داده">
           <div className="admin-sidebar-title">MODELS ({modelsSchema.length})</div>
@@ -334,7 +450,7 @@ export default function AdminDashboard() {
             <div className="admin-empty">
               {configured
                 ? "هیچ رکوردی در این مدل ثبت نشده است. با دکمه «افزودن رکورد جدید» اولین مورد را بسازید."
-                : "در حالت پیش‌نمایش محلی بدون VITE_APP_ID داده‌ای از سرور دریافت نمی‌شود."}
+                : "در حالت پیش‌نمایش محلی بدون Joorchin app id داده‌ای از سرور دریافت نمی‌شود."}
             </div>
           ) : (
             <div className="admin-table-wrap">
@@ -428,12 +544,14 @@ export default function AdminDashboard() {
           )}
         </section>
       </div>
+      )}
 
       <ModelCrudDrawer
         key={`${activeModel?.name}-${getRowId(editingRecord) || "new"}-${drawerOpen ? "1" : "0"}`}
         open={drawerOpen}
         model={activeModel}
         record={editingRecord}
+        configured={configured}
         saving={saving}
         onClose={() => {
           setDrawerOpen(false);

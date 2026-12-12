@@ -20,6 +20,11 @@ export function Footer() {
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
   const [pending, setPending] = useState(false);
+  const [inqName, setInqName] = useState("");
+  const [inqMessage, setInqMessage] = useState("");
+  const [inqPending, setInqPending] = useState(false);
+  const [inqDone, setInqDone] = useState(false);
+  const [inqError, setInqError] = useState("");
   const links = [
     { href: "#classes", label: t.nav.classes },
     { href: "#schedule", label: t.nav.schedule },
@@ -44,6 +49,28 @@ export function Footer() {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
       setPending(false);
+    }
+  };
+
+  const sendInquiry = async (e) => {
+    e.preventDefault();
+    const name = inqName.trim();
+    const message = inqMessage.trim();
+    if (!name || !message) {
+      setInqError(t.footer.inquiryName);
+      return;
+    }
+    setInqError("");
+    setInqPending(true);
+    try {
+      await createEntity("inquiry", { name, message });
+      setInqDone(true);
+      setInqName("");
+      setInqMessage("");
+    } catch (err) {
+      setInqError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setInqPending(false);
     }
   };
 
@@ -117,6 +144,44 @@ export function Footer() {
                   </button>
                 </div>
                 {error && <p className="mt-2 text-sm text-blaze">{error}</p>}
+              </form>
+            )}
+            {inqDone ? (
+              <p className="mt-6 flex items-center gap-2 font-cond text-base font-bold uppercase tracking-[0.14em] text-volt" role="status">
+                <Check className="size-5" strokeWidth={3} /> {t.footer.inquirySent}
+              </p>
+            ) : (
+              <form onSubmit={sendInquiry} className="mt-6">
+                <label htmlFor="inquiry-name" className="sr-only">
+                  {t.footer.inquiryName}
+                </label>
+                <input
+                  id="inquiry-name"
+                  type="text"
+                  value={inqName}
+                  onChange={(e) => setInqName(e.target.value)}
+                  placeholder={t.footer.inquiryName}
+                  className="h-11 w-full border border-white/15 bg-white/5 px-4 text-white placeholder:text-white/30 focus:border-volt focus:outline-none"
+                />
+                <label htmlFor="inquiry-message" className="sr-only">
+                  {t.footer.inquiryMessage}
+                </label>
+                <textarea
+                  id="inquiry-message"
+                  rows={3}
+                  value={inqMessage}
+                  onChange={(e) => setInqMessage(e.target.value)}
+                  placeholder={t.footer.inquiryMessage}
+                  className="mt-2 w-full border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/30 focus:border-volt focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={inqPending}
+                  className="mt-2 h-11 bg-blaze px-5 font-cond text-sm font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-volt hover:text-black disabled:opacity-60"
+                >
+                  {t.footer.inquirySend}
+                </button>
+                {inqError && <p className="mt-2 text-sm text-blaze">{inqError}</p>}
               </form>
             )}
           </div>

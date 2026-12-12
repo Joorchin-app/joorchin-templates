@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { Mail } from "lucide-react";
 import { goToSection, Link } from "@/site/lib/router";
 import { useStore } from "@/site/lib/store";
@@ -48,6 +49,8 @@ const SOCIALS = [
   }
 ];
 function Footer() {
+  const { byKind, channels } = useContactInfo();
+  const footerEmail = (byKind.email && byKind.email[0]) || channels.find((c) => c.group === "email") || null;
   const { t, l } = useT();
   const { notify } = useStore();
   const [email, setEmail] = useState("");
@@ -113,9 +116,11 @@ function Footer() {
               </button>
             </li>
             <li>
-              <a href="mailto:hello@skillforge.academy" className={`${linkClass} inline-flex max-w-full items-center gap-1.5`} dir="ltr">
-                <Mail size={15} className="shrink-0" /> <span className="break-all">hello@skillforge.academy</span>
-              </a>
+              {footerEmail ? (
+                <a href={footerEmail.href || `mailto:${footerEmail.value}`} className={`${linkClass} inline-flex max-w-full items-center gap-1.5`} dir="ltr">
+                  <Mail size={15} className="shrink-0" /> <span className="break-all">{footerEmail.value}</span>
+                </a>
+              ) : null}
             </li>
           </ul>
         </div>

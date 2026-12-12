@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { formatMoney } from "@/lib/money";
 import { LocaleProvider, useT } from "@/lib/store-i18n";
 import { StoreCartProvider, useStoreCart } from "@/lib/store-cart";
@@ -326,7 +326,7 @@ function Newsletter() {
   const { t } = useT();
   const cart = useStoreCart();
   const [email, setEmail] = useState("");
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   async function submit(e) {
     e.preventDefault();

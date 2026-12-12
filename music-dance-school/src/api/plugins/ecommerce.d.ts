@@ -364,10 +364,10 @@ export function useOrderPaymentResult(options?: {
  */
 export function watchOrderPayment(orderId: string, onChange: (order: Record<string, unknown>) => void): () => void;
 /**
- * @param {Record<string,unknown>=} params
+ * @param {import('../ecommerce-order-list.js').OrderListOptions} [params]
  * @returns {Promise<import('./ecommerce-contracts.js').OrdersResponse>}
  */
-export function listOrders(params?: Record<string, unknown> | undefined): Promise<import("./ecommerce-contracts.js").OrdersResponse>;
+export function listOrders(params?: import("../ecommerce-order-list.js").OrderListOptions): Promise<import("./ecommerce-contracts.js").OrdersResponse>;
 /** @typedef {{enabled?: boolean}} ShopHookOptions */
 /** @template T @typedef {{data: T|undefined, error: Error|null, isLoading: boolean, isPending: boolean, isError: boolean, isFetching: boolean, isSuccess: boolean, refetch: Function}} ShopQuery */
 /**
@@ -421,10 +421,10 @@ export function useCategory(id: string | undefined, options?: ShopHookOptions): 
  */
 export function useStorefront(options?: ShopHookOptions): ShopQuery<import("./ecommerce-contracts.js").StorefrontResponse>;
 /** The signed-in customer's orders.
- * @param {Record<string,unknown>} [params] @param {ShopHookOptions} [options]
+ * @param {import('../ecommerce-order-list.js').OrderListOptions} [params] @param {ShopHookOptions} [options]
  * @returns {ShopQuery<import('./ecommerce-contracts.js').OrdersResponse>}
  */
-export function useOrders(params?: Record<string, unknown>, options?: ShopHookOptions): ShopQuery<import("./ecommerce-contracts.js").OrdersResponse>;
+export function useOrders(params?: import("../ecommerce-order-list.js").OrderListOptions, options?: ShopHookOptions): ShopQuery<import("./ecommerce-contracts.js").OrdersResponse>;
 /** One order of the signed-in customer. Disabled until `id` is set.
  * @param {string|undefined} id @param {ShopHookOptions} [options]
  * @returns {ShopQuery<import('./ecommerce-contracts.js').OrderResponse>}

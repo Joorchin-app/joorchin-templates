@@ -1,6 +1,24 @@
 # Destination setup
 
-No plugin or separate backend is required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+One platform plugin is declared (`contact-info`); no separate backend is needed. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+
+## Contact & social channels (`contact-info` plugin)
+
+The site declares the `contact-info` plugin in `joorchin/plugins.json`. All
+phone, WhatsApp, email, Instagram, address, postal code, map-pin and
+opening-hours data is read from that plugin through `src/site/contact.js` —
+nothing is hard-coded and no contact model exists in `joorchin/models.json`.
+
+**After import, the studio enters its channels in Joorchin** (the plugin
+starts empty):
+
+- Instagram profile, WhatsApp number, phone, email.
+- Address with map pin and postal code; opening hours.
+
+While a kind has no channel yet, the site renders nothing for it (no dead
+links, no placeholder numbers). The `contact-info` client is written by the
+platform on install and is not part of this scaffold; local previews simply
+start with no channels (see `docs/PLATFORM_CHANGES.md`).
 
 ## Visitor requests: `consult_request`
 
@@ -35,7 +53,7 @@ No plugin or separate backend is required. Records are provisioned from `joorchi
 - Writes are owner-only, and public reads return only rows where `published: true`.
 - Text fields are bilingual `{en, fa}`.
 - Image fields hold a key from `joorchin/assets.json` or a full URL.
-- Ordering uses `sortOrder`.
+- Ordering uses `sortOrder`. The API's `sort` parameter only accepts `_id`, `created_at` and `updated_at` in `field` / `-field` syntax, so `src/site/content.js` fetches rows with `sort=-updated_at` and re-orders them client-side by `sortOrder`.
 
 **Models:**
 
@@ -52,19 +70,25 @@ No plugin or separate backend is required. Records are provisioned from `joorchi
 - `team_member`: name, role, bio, image, `isSample`.
 - `timeline_step`: title, desc, image.
 - `instagram_post`: image, caption, url (a direct post link).
-- `studio_settings`
-  - One published row holds: phone, whatsapp (international digits), email, instagramUrl, address, addressConfirmed, hours, mapLat, mapLng.
-  - It is publicly readable on purpose: these are the studio's own public channels.
 
 **How pages use the content (`src/site/content.js`):**
 
 - In a hosted site, published rows replace the sample catalog in `src/site/data.js`, one model at a time.
 - A model with no published rows keeps showing its labelled samples.
 
+## Replacing images from the dashboard
+
+Every image on the site can be changed without code:
+
+- **Per record:** the image fields of `project`, `curtain`, `service`, `team_member`, `timeline_step`, `instagram_post`, `curtain_collection` and `fabric` (and the gallery / drawings / moodboard / renders / before / after lists) use the dashboard image uploader (`format: "image"`). An uploaded file's URL is used as-is.
+- **Fixed page images** (home hero, studio photo, curtain hero, fabric textures, built-in sample projects and so on): add a row to **`site_image`** («تصاویر سایت»), choose the placement in `key`, and upload the new photo in `image`. It replaces that image everywhere on the site. Turning `published` off restores the original.
+- **Listing every image in the dashboard:** the first time the signed-in owner opens the site, one `site_image` row is created for each bundled image that has none yet (holding the current photo), so all 31 images appear in «تصاویر سایت» and can be replaced by uploading a new file. Visitors never trigger this.
+
 ## Before going live
 
 - Replace the sample records.
-- Set real contact details in `studio_settings`. The phone and WhatsApp numbers shipped in `data.js` are placeholders.
-- Confirm the address «لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه» and the map pin, then set `addressConfirmed: true`.
+- Enter the studio's contact channels in Joorchin (`contact-info` plugin):
+  Instagram, WhatsApp, phone, email, address with map pin and postal code,
+  and opening hours. The template ships no contact values.
 
 All app IDs are intentionally unmapped. Import into the confirmed destination, verify permissions, authenticate through the platform, and test real persistence there. Local tests and exports do not prove server acceptance.

@@ -22,12 +22,14 @@
         },
         "phone": {
           "type": "string",
+          "minLength": 1,
           "maxLength": 24,
           "label": "شماره تماس",
           "description": "شماره تماس متقاضی"
         },
         "projectType": {
           "type": "string",
+          "minLength": 1,
           "maxLength": 120,
           "label": "نوع پروژه",
           "description": "نوع خدمت یا استعلام انتخاب‌شده در فرم"
@@ -54,6 +56,8 @@
       },
       "required": [
         "name",
+        "phone",
+        "projectType",
         "message"
       ]
     }
@@ -274,7 +278,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش در شبکه نسخه‌های چاپی"
+          "description": "ترتیب نمایش در شبکه نسخه‌های چاپی",
+          "index": true
         }
       },
       "required": [
@@ -355,7 +360,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش در دفتر خدمات"
+          "description": "ترتیب نمایش در دفتر خدمات",
+          "index": true
         }
       },
       "required": [
@@ -459,7 +465,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش در فهرست سری‌ها"
+          "description": "ترتیب نمایش در فهرست سری‌ها",
+          "index": true
         }
       },
       "required": [
@@ -565,7 +572,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش فریم در ویترین هیرو"
+          "description": "ترتیب نمایش فریم در ویترین هیرو",
+          "index": true
         }
       },
       "required": [
@@ -629,7 +637,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش تب‌های دارک‌روم"
+          "description": "ترتیب نمایش تب‌های دارک‌روم",
+          "index": true
         }
       },
       "required": [
@@ -682,7 +691,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش در فهرست نمایشگاه‌ها"
+          "description": "ترتیب نمایش در فهرست نمایشگاه‌ها",
+          "index": true
         }
       },
       "required": [
@@ -722,7 +732,8 @@
         "sortOrder": {
           "type": "number",
           "label": "ترتیب نمایش",
-          "description": "ترتیب نمایش در فهرست همکاری‌ها"
+          "description": "ترتیب نمایش در فهرست همکاری‌ها",
+          "index": true
         }
       },
       "required": [

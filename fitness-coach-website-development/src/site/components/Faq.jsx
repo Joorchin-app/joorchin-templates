@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useContactInfo } from "@/api/plugins/contact-info";
 import { FAQS } from "@/site/data/seed";
 import { Reveal, SectionHead } from "@/site/components/ui";
 function Faq() {
+  const { byKind, channels } = useContactInfo();
+  const faqEmail = (byKind.email && byKind.email[0]) || channels.find((c) => c.group === "email") || null;
   const [open, setOpen] = useState(0);
   return <section id="faq" className="border-b border-ink bg-paper-2/60">
       <div className="px-4 py-16 sm:px-6 lg:pl-24 lg:pr-10 lg:py-24">
@@ -76,12 +79,14 @@ function Faq() {
   >
                 Book the free call
               </a>
-              <a
-    href="mailto:dara@halftimestrength.co.uk"
-    className="label border border-ink px-6 py-4 text-center transition-colors hover:border-flame hover:text-flame"
-  >
-                Email Dara
-              </a>
+              {faqEmail ? (
+                <a
+                  href={faqEmail.href || `mailto:${faqEmail.value}`}
+                  className="label border border-ink px-6 py-4 text-center transition-colors hover:border-flame hover:text-flame"
+                >
+                  Email Dara
+                </a>
+              ) : null}
             </div>
           </div>
         </Reveal>

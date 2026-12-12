@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useArtworks } from "./ArtworksContext";
+import { useArtworks } from "./artworks-context";
 
 const NAV_LINKS = [
   { to: "/portfolio-wall", label: "آثار", index: "01" },
@@ -58,14 +58,14 @@ export default function SiteHeader({ overHero = true }) {
           </nav>
 
           <div className="header-actions">
-            <button
+            {/* <button
               type="button"
               className="cms-trigger"
               onClick={() => setCmsOpen(true)}
               aria-label="مدیریت آثار"
             >
               [ + مدیریت آثار ]
-            </button>
+            </button> */}
             <button
               type="button"
               className="mobile-toggle"

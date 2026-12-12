@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Briefcase, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, FileText, Globe2, HeartHandshake, Landmark, Mail, MapPin, Menu, Phone, ScrollText, Shield, ShieldCheck, UserCheck, X } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { createEntity } from '@/api/joorchin';
+import { createEntity, APP_ID} from '@/api/joorchin';
 import { image } from '@/lib/images';
 import '@/styles/legal.css';
 
@@ -44,7 +44,7 @@ const copy = {
     faqLabel: 'BEFORE THE FIRST MEETING', faqTitle: 'A few things clients ask.', faqs: [['What does the first consultation cost?', 'A fixed fee, agreed when you book — no hourly surprises in the first meeting. If we cannot help you, we say so and point you to someone who can.'], ['How are fees structured after that?', 'In writing before any work begins: fixed fees where the work is predictable, clear hourly terms where it is not. You always know what the next step costs.'], ['Can I consult in English?', 'Yes. Consultations, drafts, and filings are handled in Persian and English; counsel in both languages is one of the firm’s founding promises.'], ['Is this website legal advice?', 'No. The site describes the practice. A lawyer-client relationship begins with a signed agreement after the first consultation — nothing here changes that.']],
     contactLabel: 'THE OFFICE', contactTitle: 'North of the city,\nfourth floor.', contactText: 'The building is across from the park entrance. Ring at “Andisheh” — reception expects you before every first meeting.', address: 'Tower 4, Valiasr Avenue, Tehran (demo address)', hours1: 'Saturday–Wednesday 09:00–18:00', hours2: 'Thursday 09:00–13:00 — Friday closed', phone: '+98 21 0000 0000', email: 'consult@andisheh-demo.example',
     bookLabel: 'BOOK A CONSULTATION', bookTitle: 'Ask for the first meeting.', bookDesc: 'Tell us the area and your preferred time. The office confirms the fixed fee and the slot by phone — nothing is charged online.',
-    area: 'Practice area', lawyer: 'Counsel', anyLawyer: 'No preference', date: 'Preferred date', time: 'Preferred time', name: 'Your name', phone: 'Phone number', note: 'A few words about your matter (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '+98 912 000 0000', notePlaceholder: 'A short summary — details stay for the consultation…', request: 'Request my consultation', sending: 'Sending your request…', unconfigured: 'Consultation requests will be available when this firm is connected to Joorchin. You can still explore the practice and prepare your questions.', successTitle: 'Your request has reached the office.', successText: 'Thank you. The office will call you to confirm the fixed fee and your slot. Your consultation is not confirmed until then.', done: 'Very well, thank you', failure: 'We couldn’t send your request. Please try again.', selectDate: 'Please choose today or a future date.', close: 'Close', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'Plain counsel, written fees.', footerNote: 'Andisheh & Partners is a demonstration brand — replace the lawyers, areas, fees, address, and contacts before publishing. This site is information, not legal advice.', copyright: '© Andisheh & Partners (demo template)', madeWith: 'MADE WITH CARE',
+    area: 'Practice area', lawyer: 'Counsel', anyLawyer: 'No preference', date: 'Preferred date', time: 'Preferred time', name: 'Your name', phone: 'Phone number', note: 'A few words about your matter (optional)', namePlaceholder: 'First and last name', phonePlaceholder: '09xx xxx xxxx', notePlaceholder: 'A short summary — details stay for the consultation…', request: 'Request my consultation', sending: 'Sending your request…', unconfigured: 'Consultation requests will be available when this firm is connected to Joorchin. You can still explore the practice and prepare your questions.', successTitle: 'Your request has reached the office.', successText: 'Thank you. The office will call you to confirm the fixed fee and your slot. Your consultation is not confirmed until then.', done: 'Very well, thank you', failure: 'We couldn’t send your request. Please try again.', selectDate: 'Please choose today or a future date.', close: 'Close', language: 'Change language', openMenu: 'Open navigation', previous: 'Previous review', next: 'Next review', back: 'Back to top', footerTag: 'Plain counsel, written fees.', footerNote: 'Andisheh & Partners is a demonstration brand — replace the lawyers, areas, fees, address, and contacts before publishing. This site is information, not legal advice.', copyright: '© Andisheh & Partners (demo template)', madeWith: 'MADE WITH CARE',
   },
   fa: {
     announcement: 'مشاوره حضوری یا تلفنی — به فارسی و انگلیسی.', discover: 'رزرو مشاوره',
@@ -85,7 +85,7 @@ export default function Home() {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState('');
   const [success, setSuccess] = useState(false);
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   const fa = lang === 'fa';
   const t = copy[lang];

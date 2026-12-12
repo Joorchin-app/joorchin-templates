@@ -35,13 +35,13 @@ Read the raw files, not the README. The README describes intent; the code is wha
 | Page / route | `src/pages/**/*.jsx` |
 | Dynamic route `/product/[id]` | `src/pages/Product/[id].jsx` (path params) |
 | Shared layout | `src/components/**/Layout.jsx` (discovered by the platform router) |
-| Table of site-owned records (inquiries, posts, FAQs) | model in `joorchin/models.json` |
+| Table of owner-editable content (projects, posts, FAQs) | model in `joorchin/models.json` |
 | Products, cart, orders, checkout, tracking, payments | `ecommerce` plugin. Do not model commerce as generic records |
 | Appointments, availability | `bookings` plugin |
-| Login, signup, sessions | platform auth (`@/api/auth`, `.joorchin/AUTH.md`). Never port password tables or JWT code |
+| Login, signup, sessions | Install Auth when the app needs sign-in and use platform auth (`@/api/auth`, `.joorchin/AUTH.md`) |
 | Delivery / pickup | `delivery` plugin |
 | Push notifications | `push` plugin |
-| Contact / newsletter form | model with `create` public, `read` empty |
+| Signed-out contact / signup form | Forms public submission API with an authorized inbox. Use the actual provider integration if the brief also requires mailing-list delivery |
 | Static catalog or marketing content | keep as data in `src/` (components or a content module) |
 | Local images | `public/images/` + `joorchin/assets.json` + `image(key)` |
 | Custom server logic with no plugin equivalent | **gap**: stop, report, do not invent an endpoint |
@@ -52,17 +52,18 @@ If a plugin is required, record it in `JOORCHIN_INTEGRATION.md`. Plugins, record
 
 - One entry per table in `joorchin/models.json`: `{name, schemaDefinition}`. Names start with a letter, use letters/digits/underscores, lowercase in SDK calls, max 25 models.
 - Every model and field gets a `label` and `description` (Persian for Persian sites).
-- Declare `permissions` for read/create/update/delete explicitly. `{}` denies. `{ "public": true }` allows anonymous. Never make contact details or orders publicly readable.
+- Declare `permissions` for read/create/update/delete explicitly. For anonymous reads, use `permissions.read.public` and an explicit `publicRead.fields` allowlist. Generic model writes require a session. Keep contact details and orders private.
 - Relations reference another model declared in the same file.
 - Drop ORM artefacts: auto-increment ids, `createdAt`/`updatedAt` (the platform provides them), join tables that a relation replaces, password/session/token columns.
-- Seed rows are not imported. If the source seeds a catalog, put that content in source as static data, or record it as a manual provisioning step.
-- Replace `await db.insert(...)` with `createEntity('model', {...})`, `useEntityMutation('model')`, or the plugin API. Replace reads with `useEntityList` / `useEntity` / `usePluginList`.
+- Seed rows are not imported. If a catalog needs to stay editable, record which role loads its initial rows and where. Keep sample content in source only for sections that are intentionally static.
+- For authorized writes use `createEntity('model', {...})`, `useEntityMutation('model')`, or the owning plugin API. For guest writes use the plugin’s explicit public submission API. Replace reads with `useEntityList` / `useEntity` / `usePluginList`.
 
 ### 4. Rebuild the UI
 
 - Convert each page to a plain React component in `src/pages/`. Next `Link` becomes the router's link; `next/image` becomes `<img src={image("key")}>`; `next/font` becomes self-hosted fonts already in the scaffold or files under `public/fonts`; server components become client components that fetch through hooks.
 - Remove `getServerSideProps`, `getStaticProps`, route handlers and `"use server"`. Data is fetched client-side through the SDK. If the page needs data at build time that cannot come from a model, bake it into source.
 - Styling: Tailwind is already configured. Port styles into site/theme styles and compose the existing primitives (`@joorchin/site-ui`). Do not add a second styling system or a CDN font.
+- Contact and social data in the source (footer social icons, contact-page phone/email, about-page address, postal code, hours) moves to the `contact-info` plugin: declare it in `joorchin/plugins.json`, read it with `@/api/plugins/contact-info`, and list the values for the owner to enter in `JOORCHIN_INTEGRATION.md`. Never copy them into JSX. See `docs/PLATFORM_CHANGES.md`.
 - Keep `dir="rtl"` and Persian copy for Persian sites. Check inputs inherit alignment.
 - Never write root-absolute asset paths. Use `image(key)` for declared images and respect `VITE_BASE`.
 - Do not touch `src/App.jsx`, `src/main.jsx`, `vite*.config.js`, `src/api/**`, `src/platform/**`, `vendor/**`, `scripts/**`.
@@ -84,7 +85,7 @@ pnpm export:joorchin
 pnpm export:bundle
 ```
 
-A passing build proves structure only. It does not prove persistence, plugin setup or that the pages look right. Say so, and list the manual acceptance checks the owner must run: each form saves a real row, each route renders at mobile and desktop widths, RTL is correct, permissions deny what they should.
+A passing build proves structure only. It does not prove persistence, plugin setup or that the pages look right. Run the hosted checks in `JOORCHIN_INTEGRATION.md` and check mobile, desktop and RTL as applicable. Report any destination setup or acceptance check that remains.
 
 ### 7. Deliver
 
@@ -137,8 +138,8 @@ Source: Next 16 app with `src/app/page.tsx`, `src/app/api/{products,orders,order
 | `page.tsx` + `components/*` | `src/pages/Home.jsx` plus components, as client components |
 | `api/products` + products table | `ecommerce` plugin products; catalog content that is only marketing copy stays in source |
 | `api/orders`, `orders/track` | `ecommerce` plugin checkout and order tracking APIs. Pay-on-delivery becomes a plugin payment setting, recorded in `JOORCHIN_INTEGRATION.md` |
-| `api/contact` | `inquiry` model (public create, no public read) |
-| `api/newsletter` | `newsletter_subscriber` model (public create, no public read) |
+| `api/contact` | Forms `submitContactMessage`, then confirm the message in the authorized inbox |
+| `api/newsletter` | Configured Forms public submission for capturing interest. Set up and verify the provider separately if subscribers must receive mail |
 | `api/health`, `drizzle.config.json`, `src/db/**`, `next.config.ts` | Dropped |
 | `public/fonts`, `public/images` | Fonts under `public/fonts`; images declared in `joorchin/assets.json` |
 

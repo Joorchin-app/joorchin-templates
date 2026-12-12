@@ -5,6 +5,7 @@ import {
   deleteEntity,
   listEntities,
   updateEntity,
+  APP_ID
 } from "@/api/joorchin";
 import {
   addDaysToKey,
@@ -14,7 +15,6 @@ import {
   todayKey,
 } from "./jalali.js";
 
-const ENTITY = "cheque";
 const LS_LIST_KEY = "checkovara-cheques-v1";
 const LS_SEED_KEY = "checkovara-cheques-seeded-v1";
 const MAX_ROWS = 1000;
@@ -129,10 +129,10 @@ function toServerPayload(cheque) {
 /* -------------------------------------------------------------------------- */
 
 export function isLocalMode() { return false; }
-function requireIdentity() { if (!import.meta.env.VITE_APP_ID) throw new Error("برای ذخیره چک، ابتدا برنامه را در جورچین راه‌اندازی کنید."); }
-export async function fetchCheques() { if (!import.meta.env.VITE_APP_ID) return []; const rows=await listEntities(ENTITY,{limit:MAX_ROWS}); return rows.map(normalizeCheque).filter(c=>c.id); }
-export async function saveCheque(cheque) { requireIdentity(); const payload=toServerPayload(cheque); const saved=cheque.id ? await updateEntity(ENTITY,cheque.id,payload) : await createEntity(ENTITY,payload); return normalizeCheque(saved); }
-export async function removeCheque(id) { requireIdentity(); await deleteEntity(ENTITY,id); return id; }
+function requireIdentity() { if (!APP_ID) throw new Error("برای ذخیره چک، ابتدا برنامه را در جورچین راه‌اندازی کنید."); }
+export async function fetchCheques() { if (!APP_ID) return []; const rows=await listEntities("cheque",{limit:MAX_ROWS}); return rows.map(normalizeCheque).filter(c=>c.id); }
+export async function saveCheque(cheque) { requireIdentity(); const payload=toServerPayload(cheque); const saved=cheque.id ? await updateEntity("cheque",cheque.id,payload) : await createEntity("cheque",payload); return normalizeCheque(saved); }
+export async function removeCheque(id) { requireIdentity(); await deleteEntity("cheque",id); return id; }
 
 /* -------------------------------------------------------------------------- */
 /*  خلاصه‌ها و مشتقات برای داشبورد                                             */

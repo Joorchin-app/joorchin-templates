@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { image } from "@/lib/images";
@@ -39,7 +40,7 @@ export default function Shop({ detail = false }) {
     [products, setProducts] = useState([]),
     [pending, setPending] = useState(false),
     [status, setStatus] = useState("");
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+  const configured = Boolean(APP_ID?.trim());
   function saveBag(next) {
     setBag(next);
     try {

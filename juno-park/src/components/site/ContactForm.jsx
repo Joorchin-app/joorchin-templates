@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/select";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { useSite } from "./locale";
 import { ActionButton } from "./ui";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,7 @@ export function ContactForm() {
   const { c } = useSite();
   const f = c.form;
   // Without an app identity the entity API cannot write; the form then composes an email instead of pretending.
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
 
   const [values, setValues] = useState(EMPTY);
   const [errors, setErrors] = useState({});

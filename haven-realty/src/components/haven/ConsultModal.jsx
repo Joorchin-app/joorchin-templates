@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { useLang } from "@/lib/haven-i18n";
 import Icon from "./Icon";
 import { publishToast } from "./HeartButton";
@@ -7,7 +7,7 @@ import { publishToast } from "./HeartButton";
 const ConsultContext = createContext({ openConsult: () => {} });
 export const useConsult = () => useContext(ConsultContext);
 
-const configured = Boolean(import.meta.env.VITE_APP_ID);
+const configured = Boolean(APP_ID);
 
 export function ConsultProvider({ children }) {
   const [open, setOpen] = useState(false);

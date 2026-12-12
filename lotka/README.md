@@ -1,42 +1,27 @@
-# J-T: native Joorchin site starter
+# Lotka — tazeh market
 
-Start from this repository. Its root is the actual generated-site scaffold:
-platform entry points, page discovery, visitor/staff SDK files, Tailwind primitives,
-fonts, SEO, PWA and Mini App runtime. Site UI is vendored unchanged under
-`vendor/site-ui`; installation needs no private repository or registry access.
+A bilingual Persian/English fresh-food storefront for the Joorchin native website runtime. The home page presents seafood, chicken and meat, with an ecommerce-backed catalog, cart and checkout plus editorial delivery, recipe and freshness sections.
 
-The default target is a normal Joorchin **website** app. Author `src/pages/**/*.jsx`,
-components, content, theme/site styles, `joorchin/models.json`, and named images in
-`public/images/` + `joorchin/assets.json`. Do not replace the framework or entry files.
-Read `START_HERE.md` and `docs/REPOSITORY_CONTRACT.md` before building.
-To port an existing repository (Next.js, Nuxt, any server/database app) onto this
-scaffold, follow `docs/PORTING.md`.
+This app uses the current native scaffold from [`Boiler-plate`](../Boiler-plate/). Keep the platform SDK, routes, Vite configuration and scaffold manifest intact; build the store in `src/pages/`, `src/components/storefront/` and the site styles.
+
+## Data and integrations
+
+- Products, cart and orders are managed by the `ecommerce` plugin. The platform installs its required dependencies.
+- Guest contact messages and newsletter signups use the `forms` plugin. The owner must configure the `newsletter` form key and its `email` and `language` fields after import.
+- There are no custom entity models. Product images and editorial photos are declared in `joorchin/assets.json` and rendered through `image(key)`.
+- Store policies, delivery areas, slots and fees in the storefront are editorial defaults, not a live carrier integration. Confirm them against the destination business before publishing.
+
+See [`JOORCHIN_INTEGRATION.md`](JOORCHIN_INTEGRATION.md) for owner setup and hosted-preview checks, and [`START_HERE.md`](START_HERE.md) for the working contract.
+
+## Develop and validate
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm dev
+pnpm dev --host 0.0.0.0
 pnpm test
 pnpm build
 pnpm export:joorchin
 pnpm export:bundle
 ```
 
-Both exporters validate compatibility and build at `/` and `/app/joorchin-compat/`
-before producing an artifact. CI runs the same checks. Joorchin independently
-validates imports with its trusted copy of the validator and scaffold hashes;
-editing/removing this repository's checker or hash manifest cannot bypass it.
-
-Import source/Git into a **website** app; full bundles declare `appMode: website`.
-The earlier standalone BYF starter is under `starters/byf/`; use it only for an
-explicit BYF target. Its checks/exports run from that directory. Root exports omit
-all alternative starters.
-
-This needs the matching local Joorchin importer; these backend changes have not
-been deployed. Import/build checks do not establish plugin setup, real persistence
-or rendered acceptance. Plugins and credentials remain separate setup operations.
-
-Upstream refresh (Joorchin maintainers only):
-`bun scripts/export-native-starter.ts /path/to/J-T`, then regenerate public schemas,
-install, test, build and export. `joorchin/contracts/native-scaffold.json` records
-per-file hashes and the source commit; hashes also describe uncommitted local
-scaffold changes, so the commit alone is not a claim of byte equality.
+Standalone development has no Joorchin app identity, so API-backed shop and form actions cannot be verified locally. Confirm real catalog, checkout and form persistence in the hosted preview after importing into a **website** app. Both exporters run compatibility checks and builds before producing artifacts.

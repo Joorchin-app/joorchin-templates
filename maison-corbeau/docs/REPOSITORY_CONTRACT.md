@@ -6,16 +6,70 @@ revision. The separate BYF starter declares `runtime: "byf"`. These files are in
 - `joorchin/project.json`: contract version, runtime and native scaffold revision.
 - `joorchin/models.json`: an array of canonical `{name, schemaDefinition}` entries.
 - `joorchin/assets.json`: a map from stable keys to `{file: "public/images/hero.webp"}`.
+- `joorchin/plugins.json`: `{"plugins": ["forms"]}`, the catalog plugins the site needs (see below).
 
 The JSON schemas in `joorchin/contracts/` are exported from Joorchin's canonical
 contracts. They are bundled here so agents need no private repository access.
 The server applies additional semantic, permission, relation, image-content,
 quota and existing-data checks. Local checks do not prove server acceptance.
 
+## Plugins
+
+Plugins add backend features (forms, Telegram, ecommerce, bookings and more). The
+available ids, names and descriptions are in `joorchin/contracts/plugin-catalog.json`
+(a snapshot; the server is authoritative). Declare only what the brief needs in
+`joorchin/plugins.json`. On import Joorchin rejects unknown or duplicate ids before
+writing source, then installs each declared plugin on the app: it writes the client
+under `src/api/plugins/`, records the install and updates `src/config/plugins.js`.
+Dependencies install automatically. A failed install is reported as a warning on the
+import result and does not undo the import. Removing an id never uninstalls a plugin.
+Credentials and owner setup (bot tokens, tax ids) happen in Joorchin after import;
+record them in `JOORCHIN_INTEGRATION.md`.
+
+### Contact and social links (`contact-info`)
+
+Every site shows contact data somewhere: social buttons in the footer or header,
+phone and email on the contact page, address and postal code on the about page.
+All of it comes from one source, the `contact-info` plugin. Declare it whenever
+the site shows any of these, and never hard-code a social URL, phone number,
+email, address, postal code or opening hours in JSX (a placeholder such as
+`instagram.com/yourbrand` is a defect, not a stub).
+
+```json
+{"plugins": ["contact-info"]}
+```
+
+Read it through the delivered client, which Joorchin writes on import:
+
+```js
+import { useContactInfo, getContactChannel } from "@/api/plugins/contact-info";
+
+const { byPlacement, byKind, loading } = useContactInfo();
+// byPlacement.footer, byPlacement.contact, byKind.instagram[0] ...
+// each channel: { kind, label, value, href, icon, placements, data }
+```
+
+- Use `href` for the link (already built and safe: `https`, `tel`, `sms`, `mailto`,
+  `geo` only) and `value` for display. Render nothing for a kind that is absent.
+- Placements are `header`, `footer`, `contact`, `about`, `floating`; the owner
+  chooses where each channel shows, so render each place from `byPlacement[...]`.
+- Kinds include `instagram`, `telegram`, `whatsapp`, `sms`, `phone`, `email`,
+  `address`, `postal_code`, `map`, `hours`, `website`, plus Iranian messengers
+  (`eitaa`, `bale`, `rubika`, `aparat`) and `custom`. An address keeps its
+  coordinates and postal code in `data`.
+- The bundle is cached for a week on the server and purged the moment the owner
+  edits, so do not add your own long-lived cache or copy values into the repo.
+- The owner enters the channels in Joorchin after import (the plugin starts
+  empty). Record that step in `JOORCHIN_INTEGRATION.md`, and show an empty state
+  or nothing while no channel exists. Do not invent starter values.
+- Do not model contact details in `joorchin/models.json`; that would fork the
+  single source this plugin exists to provide.
+
 ## Models
 
 Declare the models your app actually uses in `joorchin/models.json`. The starter
-has no model by default. Put fields under `schemaDefinition.properties` and name
+has no model by default; `examples/projects/models.json` is a complete one. A declared
+model must be used by a page through `@/api/hooks` or `@/api/joorchin`. Put fields under `schemaDefinition.properties` and name
 required fields in `required`. Give each model and field an owner-facing label
 and description in the site's language. Names start with a letter and contain
 only letters, numbers and underscores. Use lowercase model names in SDK calls.
@@ -45,6 +99,29 @@ Imported models start empty on a fresh app. `exampleRecord` only documents a
 record shape. Record any required initial data and the owner or authorized setup
 step that creates it. Show an empty state while there are no real records.
 
+### Owner-managed display order
+
+When editors control the order of a custom model such as `project`, add
+`"sortOrder": { "type": "number", "index": true }` under
+`schemaDefinition.properties` in `joorchin/models.json`. Store a numeric rank
+on each ordered record and include `sortOrder` in `publicRead.fields` for
+public lists. Document the initial ranks and any backfill of existing records
+in `JOORCHIN_INTEGRATION.md`.
+
+```jsx
+import { useEntityList } from "@/api/hooks";
+
+// Inside the listing component.
+const { data: projects } = useEntityList("project", { sort: "sortOrder", limit: 20 });
+```
+
+Outside React, call `listEntities("project", { sort: "sortOrder", limit: 20 })`
+from `@/api/joorchin`. These calls send `sort=sortOrder`, which puts lower
+ranks first on the server before pagination. Keep the sort on every page
+request. Use `-sortOrder` for descending order or `sortOrder,-created_at` to
+order equal ranks by newest first. For a paginated list, verify the order
+across two pages with ranks assigned out of creation order.
+
 ## Public forms
 
 For a contact form that accepts signed-out visitors, install Forms on the target
@@ -70,10 +147,20 @@ import { image } from "@/lib/images";
 ```
 
 Use `image()` for every declared image, including CSS backgrounds and `srcSet`.
+The standalone `pnpm dev` entry resolves bundled images without an app ID.
+An app-bound run uses the matching destination asset map from import. A missing
+or foreign map is an error. Because URL resolution happens during render,
+an image element's `onError` handler cannot catch this exception.
 Do not import those files into JS or reference `/images/` directly. Vite's base URL
 is respected locally. Supported managed inputs: PNG, JPEG, WebP, GIF, AVIF; at most
 500 declared images, 50 MiB per image, within the archive's overall limits.
 Ordinary favicon/font assets can remain static.
+
+Platform-owned list URL names use `snake_case`. For ecommerce orders,
+`listOrders({ sort: '-created_at', fulfillment_status: 'shipped' })`
+uses the same field names as the wire contract. Model-defined fields retain
+their exact schema names. Staff exports use the back-office SDK with an
+authenticated site manager holding `data:export`.
 
 On import, Joorchin validates image bytes, uploads through the asset service,
 bills the app owner's storage, and writes `src/joorchin-assets.generated.json`.

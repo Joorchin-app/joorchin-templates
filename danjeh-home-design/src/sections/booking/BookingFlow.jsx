@@ -59,9 +59,14 @@ export function BookingFlow({
     if (!listSlots) return undefined;
     let cancelled = false;
     setLoadingSlots(true);
-    Promise.resolve(listSlots({ filter: { available: true }, sort: 'startsAt' }))
+    Promise.resolve(listSlots({ filter: { available: true } }))
       .then((rows) => {
-        if (!cancelled) setSlots(Array.isArray(rows) ? rows : (rows?.items ?? []));
+        if (!cancelled) {
+          // The API only accepts _id / created_at / updated_at as sort fields,
+          // so bookable slots are ordered by their startsAt time client-side.
+          const list = Array.isArray(rows) ? rows : (rows?.items ?? []);
+          setSlots([...list].sort((a, b) => new Date(a.startsAt || 0) - new Date(b.startsAt || 0)));
+        }
       })
       .catch(() => {
         if (!cancelled) setSlots([]);

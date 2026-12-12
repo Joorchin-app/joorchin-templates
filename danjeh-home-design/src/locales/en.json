@@ -303,11 +303,8 @@
     "whatsappSub": "Quick replies for consultations and curtain quotes",
     "instagram": "Instagram",
     "phone": "Call directly",
-    "phoneSample": "Sample number — awaiting confirmation",
     "address": "Studio address",
-    "addressPending": "Provisional address; awaiting confirmation",
     "map": "Studio location on the map",
-    "mapNote": "The map pin is approximate and will be updated once the exact address is confirmed.",
     "directions": "Directions on Google Maps",
     "neshan": "Directions on Neshan",
     "formTitle": "Consultation request",
@@ -335,7 +332,8 @@
     "filesWa": "Hello, I'm sending the files for consultation request {code}.",
     "newRequest": "New request",
     "error": "The request could not be submitted. Please try again or contact us on WhatsApp.",
-    "localTitle": "Saved in preview only"
+    "localTitle": "Saved in preview only",
+    "email": "Email"
   },
   "consult": {
     "title": "Request a consultation",

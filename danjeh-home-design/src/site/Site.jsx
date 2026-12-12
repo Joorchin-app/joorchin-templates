@@ -10,7 +10,7 @@ import { useLang } from "@/lib/danjeh-i18n";
 import { img, text } from "@/site/shared";
 import { useCurtains, useInstagramPosts, useProjects, useServices, useStudio } from "@/site/content";
 import { SectionHead, useConsult, usePageMeta } from "@/components/danjeh/kit";
-import { FinalCta, ProjectCard, Timeline, useArrows } from "@/components/danjeh/sections";
+import { FinalCta, ProjectCard, useArrows } from "@/components/danjeh/sections";
 
 function Hero() {
   const { t } = useLang();
@@ -44,7 +44,7 @@ function Intro() {
       <div className="dj-container dj-intro">
         <div className="dj-intro-media" data-reveal>
           <div className="dj-intro-main"><img src={img("intro-main", { width: 1400 })} alt={t("intro.title")} loading="lazy" /></div>
-          <div className="dj-intro-small"><img src={img("drawing-plan", { width: 800 })} alt={t("project.drawings")} loading="lazy" /></div>
+          <div className="dj-intro-small"><img src={img("intro-small", { width: 800 })} alt={t("intro.title")} loading="lazy" /></div>
         </div>
         <div className="dj-intro-text" data-reveal>
           <span className="dj-eyebrow">{t("intro.eyebrow")}</span>
@@ -160,16 +160,20 @@ function InstagramGallery() {
       <div className="dj-container">
         <div className="dj-head-row">
           <SectionHead eyebrow={t("instagram.eyebrow")} title={<span id="dj-ig-title">{t("instagram.title")}</span>} lead={t("instagram.lead")} />
-          <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-btn dj-btn-primary">
-            <Instagram className="h-4 w-4" /> {t("instagram.follow")}
-          </a>
+          {studio.instagramUrl ? (
+            <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-btn dj-btn-primary">
+              <Instagram className="h-4 w-4" /> {t("instagram.follow")}
+            </a>
+          ) : null}
         </div>
-        <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-ig-handle" dir="ltr">@{studio.instagramHandle}</a>
+        {studio.instagramUrl ? (
+          <a href={studio.instagramUrl} target="_blank" rel="noreferrer" className="dj-ig-handle" dir="ltr">@{studio.instagramHandle}</a>
+        ) : null}
         <div className="dj-ig">
           {items.slice(0, 6).map((post, i) => (
             <a
               key={i}
-              href={post.url || studio.instagramUrl}
+              href={post.url || studio.instagramUrl || undefined}
               target="_blank"
               rel="noreferrer"
               className="dj-ig-tile"
@@ -195,7 +199,7 @@ export default function Site() {
       <Intro />
       <Featured />
       <Services />
-      <Timeline />
+
       <Curtains />
       <InstagramGallery />
       <FinalCta />

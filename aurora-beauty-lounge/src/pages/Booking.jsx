@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { CalendarCheck, CheckCircle2, Clock, Phone } from "lucide-react";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { image } from "@/lib/images";
 import SalonLayout from "@/sections/salon/Layout.jsx";
 import { useSalonI18n } from "@/sections/salon/i18n.jsx";
@@ -26,7 +26,7 @@ function BookingContent() {
   const [serviceId, setServiceId] = useState(initial);
   const [time, setTime] = useState("");
   const [state, setState] = useState("idle");
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = Boolean(APP_ID);
   const selected = services.find((s) => s.id === serviceId) || services[0];
   const today = new Date().toISOString().slice(0, 10);
 

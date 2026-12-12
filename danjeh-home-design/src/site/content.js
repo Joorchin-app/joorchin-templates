@@ -2,29 +2,20 @@
  * Danjeh Home content layer.
  *
  * Pages read editorial content through these hooks. When the template runs in
- * a Joorchin-hosted site (VITE_APP_ID present) the hooks list the published
- * rows of the editorial models declared in joorchin/models.json — so studio
- * administrators manage projects, curtains, team, Instagram links and contact
- * details from the Joorchin data panel. While a model has no published rows
- * (or outside Joorchin) the hooks return the built-in sample catalog from
- * src/site/data.js, so the site is never empty.
+ * a Joorchin-hosted site (app id present) the hooks list the published rows of
+ * the editorial models declared in joorchin/models.json via the delivered SDK
+ * (`@/api/hooks`). No bundled sample data is returned when the backend is
+ * unavailable or empty.
  */
+import { useMemo } from "react";
 import { useEntityList } from "@/api/hooks";
-import {
-  CURTAINS,
-  CURTAIN_FILTERS,
-  FABRICS,
-  INSTAGRAM_POSTS,
-  PROJECTS,
-  PROJECT_FILTERS,
-  SERVICES,
-  STUDIO,
-  TEAM,
-  TIMELINE,
-} from "@/site/data";
+import { isHosted } from "@/lib/joorchin-sdk";
+import { studioFromBundle, useContactBundle } from "@/site/contact";
 
-const HOSTED = Boolean(import.meta.env.VITE_APP_ID);
-const LIST = { filter: { published: true }, sort: "sortOrder", limit: 100 };
+const ALL_FILTER = { slug: "all", label: { fa: "همه", en: "All" } };
+
+/** Shared list params: only published rows, newest first (paged client-side by sortOrder). */
+const PUBLISHED = { filter: { published: true }, sort: "-updated_at", limit: 100 };
 
 /** Normalise a DB row onto the shape the pages already render. */
 function toItem(row) {
@@ -33,46 +24,40 @@ function toItem(row) {
 }
 
 /**
- * List published rows of `model`, falling back to `fallback` when the site is
- * not hosted, the request fails, or the studio has not published rows yet.
+ * Shape one `useEntityList` result into the `{ items, fromDb, isLoading }`
+ * the pages already render. Empty/failed/unhosted reads keep the page on its
+ * neutral empty state instead of inventing content.
  */
-function useCollection(model, fallback) {
-  const query = useEntityList(model, LIST, { enabled: HOSTED });
+function useCollection(query) {
   const rows = Array.isArray(query.data) ? query.data : [];
-  if (!HOSTED || !rows.length) return { items: fallback, fromDb: false, isLoading: HOSTED && query.isLoading };
-  return { items: rows.map(toItem), fromDb: true, isLoading: false };
+  if (!isHosted || !rows.length) {
+    return { items: [], fromDb: false, isLoading: isHosted && query.isLoading };
+  }
+  const items = rows
+    .map(toItem)
+    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+  return { items, fromDb: true, isLoading: false };
 }
 
-export const useProjects = () => useCollection("project", PROJECTS);
-export const useCurtains = () => useCollection("curtain", CURTAINS);
-export const useServices = () => useCollection("service", SERVICES);
-export const useTeam = () => useCollection("team_member", TEAM);
-export const useTimeline = () => useCollection("timeline_step", TIMELINE);
-export const useInstagramPosts = () => useCollection("instagram_post", INSTAGRAM_POSTS);
-export const useFabrics = () => useCollection("fabric", FABRICS);
+export const useProjects = () => useCollection(useEntityList("project", PUBLISHED, { enabled: isHosted }));
+export const useCurtains = () => useCollection(useEntityList("curtain", PUBLISHED, { enabled: isHosted }));
+export const useServices = () => useCollection(useEntityList("service", PUBLISHED, { enabled: isHosted }));
+export const useTeam = () => useCollection(useEntityList("team_member", PUBLISHED, { enabled: isHosted }));
+export const useTimeline = () => useCollection(useEntityList("timeline_step", PUBLISHED, { enabled: isHosted }));
+export const useInstagramPosts = () => useCollection(useEntityList("instagram_post", PUBLISHED, { enabled: isHosted }));
+export const useFabrics = () => useCollection(useEntityList("fabric", PUBLISHED, { enabled: isHosted }));
 
-/** Filters always start with the "all" entry, then DB/sample categories. */
-function useFilters(model, fallback) {
-  const { items, fromDb } = useCollection(model, fallback);
-  if (!fromDb) return fallback;
-  return [fallback[0], ...items.filter((x) => x.label).map((x) => ({ slug: x.id, label: x.label }))];
+/** Filters always start with the "all" entry, followed by DB categories. */
+function useFilters(query) {
+  const { items, fromDb } = useCollection(query);
+  if (!fromDb) return [ALL_FILTER];
+  return [ALL_FILTER, ...items.filter((x) => x.label).map((x) => ({ slug: x.id, label: x.label }))];
 }
-export const useProjectFilters = () => useFilters("project_category", PROJECT_FILTERS);
-export const useCurtainFilters = () => useFilters("curtain_collection", CURTAIN_FILTERS);
+export const useProjectFilters = () => useFilters(useEntityList("project_category", PUBLISHED, { enabled: isHosted }));
+export const useCurtainFilters = () => useFilters(useEntityList("curtain_collection", PUBLISHED, { enabled: isHosted }));
 
-/** Studio contact information: first published studio_settings row over defaults. */
+/** Studio contact channels, mapped from the `contact-info` plugin bundle. */
 export function useStudio() {
-  const query = useEntityList("studio_settings", { filter: { published: true }, limit: 1 }, { enabled: HOSTED });
-  const row = HOSTED && Array.isArray(query.data) ? query.data[0] : null;
-  if (!row) return STUDIO;
-  const merged = { ...STUDIO };
-  for (const [key, value] of Object.entries(row)) {
-    if (value !== null && value !== undefined && value !== "" && key in STUDIO) merged[key] = value;
-  }
-  if (row.phone) merged.phoneIsSample = false;
-  if (row.instagramUrl) {
-    const handle = String(row.instagramUrl).replace(/\/+$/, "").split("/").pop();
-    if (handle) merged.instagramHandle = handle;
-  }
-  return merged;
+  const { data } = useContactBundle();
+  return useMemo(() => studioFromBundle(data), [data]);
 }

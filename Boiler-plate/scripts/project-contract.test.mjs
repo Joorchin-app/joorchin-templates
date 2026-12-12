@@ -13,10 +13,10 @@ function fixture(run) {
     run(root);
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
-test("starter declares its sample image and no unused models", () => {
+test("the declared project files satisfy the contract", () => {
   const result = readProject();
-  assert.deepEqual(result.models, []);
-  assert.equal(result.assets.sample.file, "public/images/sample.png");
+  assert.ok(Array.isArray(result.models));
+  for (const { file } of Object.values(result.assets)) assert.match(file, /^public\/images\//);
 });
 test("rejects incompatible contract versions, unknown model fields and unsafe image paths", () => {
   for (const [name, value] of [

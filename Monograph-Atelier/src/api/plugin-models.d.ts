@@ -500,6 +500,59 @@ export interface CommentsCommentRow {
   targetId: string;
 }
 
+/** راه ارتباطی و شبکه اجتماعی */
+export interface ContactInfoContactchannelRow {
+  _id: string;
+  created_at?: string;
+  updated_at?: string;
+  floating?: boolean;
+  group?:
+    | 'social'
+    | 'messaging'
+    | 'phone'
+    | 'email'
+    | 'location'
+    | 'hours'
+    | 'web'
+    | 'other';
+  inAbout?: boolean;
+  inContact?: boolean;
+  inFooter?: boolean;
+  inHeader?: boolean;
+  kind:
+    | 'instagram'
+    | 'telegram'
+    | 'eitaa'
+    | 'bale'
+    | 'rubika'
+    | 'x'
+    | 'facebook'
+    | 'linkedin'
+    | 'youtube'
+    | 'aparat'
+    | 'whatsapp'
+    | 'sms'
+    | 'phone'
+    | 'fax'
+    | 'email'
+    | 'address'
+    | 'postal_code'
+    | 'map'
+    | 'hours'
+    | 'website'
+    | 'custom';
+  label?: string;
+  labelEn?: string;
+  lat?: number;
+  lng?: number;
+  postalCode?: string;
+  public?: boolean;
+  sort?: number;
+  url?: string;
+  value: string;
+  visible?: boolean;
+}
+
 /** روش ارسال */
 export interface DeliveryDeliverymethodRow {
   _id: string;
@@ -602,6 +655,21 @@ export interface EcommerceCategoryRow {
   name: string;
   order?: number;
   parentId?: string;
+  slug: string;
+}
+
+/** مجموعه */
+export interface EcommerceCollectionRow {
+  _id: string;
+  created_at?: string;
+  updated_at?: string;
+  merchant_id?: string;
+  active?: boolean;
+  description?: string;
+  image?: string;
+  name: string;
+  order?: number;
+  productIds?: string[];
   slug: string;
 }
 
@@ -712,9 +780,11 @@ export interface EcommerceProductRow {
   active?: boolean;
   attributes?: Record<string, unknown>;
   categoryId?: string;
+  categoryIds?: string[];
   compareAtPrice?: number;
   currency?: 'IRR' | 'IRT';
   description?: string;
+  gallery?: Record<string, unknown>[];
   goodsKind?: 'physical' | 'digital';
   images?: string[];
   inventoryRestockKeys?: string[];
@@ -725,6 +795,7 @@ export interface EcommerceProductRow {
   sku?: string;
   slug?: string;
   stock?: number;
+  styleId?: string;
   tags?: string[];
   title: string;
   variants?: Record<string, unknown>[];
@@ -791,6 +862,7 @@ export interface FormsFormRow {
   key: string;
   notifyEmails?: string[];
   redirectUrl?: string;
+  requireLogin?: boolean;
   title: string;
 }
 
@@ -861,9 +933,11 @@ export interface InventoryProductRow {
   active?: boolean;
   attributes?: Record<string, unknown>;
   categoryId?: string;
+  categoryIds?: string[];
   compareAtPrice?: number;
   currency?: 'IRR' | 'IRT';
   description?: string;
+  gallery?: Record<string, unknown>[];
   goodsKind?: 'physical' | 'digital';
   images?: string[];
   inventoryRestockKeys?: string[];
@@ -874,6 +948,7 @@ export interface InventoryProductRow {
   sku?: string;
   slug?: string;
   stock?: number;
+  styleId?: string;
   tags?: string[];
   title: string;
   variants?: Record<string, unknown>[];
@@ -1504,6 +1579,9 @@ export interface PluginRowMap {
   comments: {
     comment: CommentsCommentRow;
   };
+  'contact-info': {
+    contactchannel: ContactInfoContactchannelRow;
+  };
   delivery: {
     deliverymethod: DeliveryDeliverymethodRow;
     pickuplocation: DeliveryPickuplocationRow;
@@ -1515,6 +1593,7 @@ export interface PluginRowMap {
     attribute: EcommerceAttributeRow;
     cart: EcommerceCartRow;
     category: EcommerceCategoryRow;
+    collection: EcommerceCollectionRow;
     coupon: EcommerceCouponRow;
     customer: EcommerceCustomerRow;
     order: EcommerceOrderRow;

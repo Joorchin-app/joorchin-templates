@@ -116,11 +116,13 @@ export function usePluginMutation(pluginId, entity) {
 
 /** Rows of an app entity collection (the site's own data models). Pass a row
  * type for typed fields: `useEntityList<{ title: string }>('todo')`.
+ * Sorting follows `listEntities`. For manual order, use an indexed numeric
+ * `sortOrder` field that is readable by the list's caller.
  * @template {Record<string, unknown>} [T=DataRow]
  * @param {string} entity @param {ListParams} [params] @param {HookOptions} [options]
  * @returns {QueryState<RowsResult<T>>}
  * @example
- * const { data: todos } = useEntityList('todo', { sort: '-created_at', limit: 20 });
+ * const { data: projects } = useEntityList('project', { sort: 'sortOrder', limit: 20 });
  */
 export function useEntityList(entity, params, options = {}) {
   return useQuery({

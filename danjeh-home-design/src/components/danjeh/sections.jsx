@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
 import { img, text } from "@/site/shared";
 import { useTimeline } from "@/site/content";
-import { SampleBadge, SectionHead, useConsult } from "@/components/danjeh/kit";
+import { SectionHead, useConsult } from "@/components/danjeh/kit";
 
 export function useArrows() {
   const { dir } = useLang();
@@ -23,7 +23,7 @@ export function ProjectCard({ project, size = "", eager = false }) {
     <Link to={`/project/${project.id}`} className={`dj-project ${size}`} data-reveal>
       <div className="dj-project-media">
         <img src={img(project.image, { width: 1400 })} alt={text(project.title, locale)} loading={eager ? "eager" : "lazy"} />
-        <SampleBadge show={project.isSample} className="dj-project-badge" />
+
       </div>
       <div className="dj-project-meta">
         <span className="dj-project-cat">{text(project.category, locale)}</span>
@@ -43,7 +43,7 @@ export function CurtainCard({ curtain }) {
     <Link to={`/curtain/${curtain.id}`} className="dj-product" data-reveal>
       <div className="dj-product-media">
         <img src={img(curtain.image, { width: 900 })} alt={text(curtain.name, locale)} loading="lazy" />
-        <SampleBadge show={curtain.isSample} className="dj-project-badge" />
+
       </div>
       <div className="dj-product-body">
         <span className="dj-project-cat">{text(curtain.collection, locale)}</span>

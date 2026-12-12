@@ -58,8 +58,8 @@ export function appointmentPayload(values, now = new Date()) {
 }
 
 // The only write path. No local fallback, booking inventory, or pretend success.
-export async function submitAppointment(values, { appId, create, now }) {
+export async function submitAppointment(values, { appId, createEntity, now }) {
   if (!String(appId || "").trim()) throw new Error("unconfigured");
   const payload = appointmentPayload(values, now);
-  return await create("servicerequest", payload);
+  return await createEntity("servicerequest", payload);
 }

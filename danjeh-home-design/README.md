@@ -53,12 +53,16 @@ Studio administrators manage the content in the Joorchin data panel through the 
 | `team_member` | Team profiles |
 | `timeline_step` | Process steps and their illustrations |
 | `instagram_post` | Instagram showcase tiles and direct post links |
-| `studio_settings` | Phone, WhatsApp, email, Instagram URL, address (and whether it is confirmed), opening hours, map pin |
 | `consult_request` | Incoming consultation, measurement and price-inquiry requests |
+
+Contact channels (phone, WhatsApp, email, Instagram, address, postal code,
+map pin, opening hours) are not models: they come from the declared
+`contact-info` plugin and are entered by the studio in Joorchin
+(see `src/site/contact.js` and `JOORCHIN_INTEGRATION.md`).
 
 Pages read content through the hooks in `src/site/content.js`:
 
-- In a hosted site (`VITE_APP_ID` set), each hook lists the published rows (`published: true`, ordered by `sortOrder`).
+- In a hosted site (`VITE_APP_ID` set), each hook lists the published rows (`published: true`) with a valid `sort` parameter (`sort=-updated_at`) and re-orders them client-side by `sortOrder`, which the API does not accept as a sort field.
 - While a model has no published rows, or outside Joorchin, the hook returns the built-in sample catalog in `src/site/data.js`, so the site is never empty.
 - Bilingual text fields use `{ "en": "…", "fa": "…" }`.
 - Image fields take an asset key from `joorchin/assets.json` or a full image URL.
@@ -75,12 +79,11 @@ Before publishing, the studio should:
 
 - Replace the samples with verified work.
 - Set `isSample: false` only on real records.
-- Fill `studio_settings`: the phone number and WhatsApp number in `data.js` are placeholders.
-- Confirm the address «لاهیجان، کمربندی، نبش گلستان ۱۷، ساختمان خانه دانژه» and the map pin. The contact page shows the address as provisional until `addressConfirmed` is true.
+- Enter the studio's contact channels in Joorchin (`contact-info` plugin): Instagram, WhatsApp, phone, email, address with map pin and postal code, and opening hours. The template hard-codes no contact values, so until these are entered the site simply renders no contact links.
 
 ## Integration and data boundaries
 
-- No plugin and no separate backend are required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+- One platform plugin is declared: `contact-info` (`joorchin/plugins.json`). No separate backend is required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
 - **Visitor requests:**
   - `consult_request` is create-only for visitors: contact details cannot be read, updated or deleted publicly.
   - Forms require consent and record the selected language.
@@ -88,7 +91,7 @@ Before publishing, the studio should:
 - **Local preview without app identity:** requests are kept only in the browser's `localStorage`. The form says this explicitly and never claims the request reached the studio.
 - **Uploads:** image and floor-plan uploads are not stored. The form records only the file names, then offers a WhatsApp link with the tracking code so the visitor can send the files directly.
 - **Curtain quotes:** curtain price inquiries go through WhatsApp with the product, colour and size pre-filled. Measurement requests are saved as `consult_request` rows.
-- **Editorial models:** these are owner-written. Public reads return only published rows and their declared fields. `studio_settings` is publicly readable on purpose: it holds the studio's own public contact channels, not visitor data.
+- **Editorial models:** these are owner-written. Public reads return only published rows and their declared fields. Contact channels are plugin data (`contact-info`), not visitor data.
 - **App IDs:** all are intentionally unmapped. Import into the confirmed destination, verify permissions, authenticate through the platform, and test real persistence there. Local tests and exports do not prove server acceptance.
 - **Images and languages:**
   - Images are declared in `joorchin/assets.json` and accessed through `image()`, never through raw paths.

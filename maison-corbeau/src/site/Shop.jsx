@@ -1,3 +1,4 @@
+import { APP_ID } from "@/api/joorchin";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { listProducts, addToCart } from "@/api/plugins/ecommerce";
@@ -31,7 +32,7 @@ function ShopBody({ lang }) {
   const [status, setStatus] = useState("");
   const [note, setNote] = useState("");
 
-  const configured = Boolean(import.meta.env.VITE_APP_ID?.trim());
+  const configured = Boolean(APP_ID?.trim());
   const categories = useMemo(
     () => [...new Map(config.products.map((p) => [p.categoryId, p.category])).values()],
     [],

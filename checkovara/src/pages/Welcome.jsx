@@ -2,8 +2,10 @@
  * معرفی چکوارا — صفحهٔ برند: قهرمان با ماسکات، چهار ارزش برند، روند کار و دعوت به اقدام.
  */
 
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { createEntity } from "@/api/joorchin";
 import { ArrowLeft, BellRing, CalendarDays, CheckCircle2, MousePointerClick, ReceiptText, Star } from "lucide-react";
 import { ChequePreview } from "@/components/cheques/ChequePreview.jsx";
 import { Reveal, RevealItem } from "@/components/motion/Reveal.jsx";
@@ -70,6 +72,23 @@ function FloatingBadge({ className, icon, title, subtitle, tone = "brand", delay
 }
 
 export default function Welcome() {
+  const [inquiryState, setInquiryState] = useState("");
+  async function sendInquiry(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    setInquiryState("sending");
+    try {
+      await createEntity("inquiry", {
+        name: String(data.name ?? "").trim(),
+        message: String(data.message ?? "").trim(),
+      });
+      setInquiryState("sent");
+      form.reset();
+    } catch {
+      setInquiryState("error");
+    }
+  }
   usePageTitle("معرفی");
   const sampleDue = addDaysToKey(todayKey(), 30);
 
@@ -297,6 +316,38 @@ export default function Welcome() {
             دیدن تقویم
           </Link>
         </div>
+
+        <form onSubmit={sendInquiry} className="relative mx-auto mt-8 grid w-full max-w-md gap-3 rounded-[1.5rem] border border-border/70 bg-background p-6 text-start">
+          <label className="text-sm font-black" htmlFor="inquiry-name">نام شما</label>
+          <input
+            id="inquiry-name"
+            name="name"
+            required
+            minLength={1}
+            maxLength={120}
+            autoComplete="name"
+            className="h-11 rounded-xl border border-border bg-white px-4 text-sm outline-none ring-brand-400/40 focus:ring-2"
+          />
+          <label className="text-sm font-black" htmlFor="inquiry-message">پیام شما</label>
+          <textarea
+            id="inquiry-message"
+            name="message"
+            required
+            minLength={1}
+            maxLength={2000}
+            rows={3}
+            className="rounded-xl border border-border bg-white px-4 py-3 text-sm outline-none ring-brand-400/40 focus:ring-2"
+          />
+          <button type="submit" disabled={inquiryState === "sending"} className={cn(buttonVariants(), "h-11 rounded-full")}>
+            {inquiryState === "sending" ? "در حال ارسال…" : "ارسال پیام"}
+          </button>
+          {inquiryState === "sent" ? (
+            <p className="text-sm font-bold text-brand-700">پیامت رسید؛ به‌زودی پاس می‌دهیم.</p>
+          ) : null}
+          {inquiryState === "error" ? (
+            <p className="text-sm font-bold text-state-error">ارسال ناموفق بود؛ دوباره تلاش کن.</p>
+          ) : null}
+        </form>
       </section>
     </div>
   );

@@ -15,7 +15,7 @@ import {
   CircleDot,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { createEntity } from "@/api/joorchin";
+import { createEntity, APP_ID} from "@/api/joorchin";
 import { image } from "@/lib/images";
 import {
   services,
@@ -317,7 +317,7 @@ export default function Home() {
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState("");
   const submitting = useRef(false);
-  const configured = Boolean(String(import.meta.env.VITE_APP_ID || "").trim());
+  const configured = Boolean(String(APP_ID || "").trim());
   const t = copy[language];
   const number = (value) =>
     new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US").format(value);
@@ -375,7 +375,7 @@ export default function Home() {
     try {
       await submitAppointment(
         { ...values, language },
-        { appId: import.meta.env.VITE_APP_ID, create: createEntity },
+        { appId: APP_ID, createEntity },
       );
       setStatus("success");
       form.reset();

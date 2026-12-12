@@ -1,0 +1,27 @@
+[
+  {
+    "name": "project",
+    "schemaDefinition": {
+      "label": "پروژه‌ها",
+      "description": "نمونه‌کارهایی که مالک سایت در پنل داده ویرایش می‌کند",
+      "permissions": {
+        "read": { "public": true },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": ["slug", "title", "summary", "sortOrder", "published"],
+        "where": { "published": true }
+      },
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "index": true, "label": "نشانی", "description": "بخش یکتای آدرس پروژه" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140, "label": "عنوان", "description": "عنوان پروژه" },
+        "summary": { "type": "string", "maxLength": 600, "label": "خلاصه", "description": "توضیح کوتاه" },
+        "published": { "type": "boolean", "label": "منتشر شده", "description": "فقط پروژه‌های منتشرشده عمومی‌اند" },
+        "sortOrder": { "type": "number", "index": true, "label": "ترتیب", "description": "عدد کمتر زودتر نمایش داده می‌شود" }
+      },
+      "required": ["slug", "title"]
+    }
+  }
+]

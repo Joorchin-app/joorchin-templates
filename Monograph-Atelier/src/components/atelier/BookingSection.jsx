@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { createEntity, track } from "@/api/joorchin";
+import { isJoorchinConfigured, normalizeJoorchinError } from "@/lib/joorchin-sdk";
 import { PROJECT_TYPES } from "@/data/artworks";
 import AtelierDropdown from "./AtelierDropdown";
 import { toFaDigits } from "./artUtils";
+import { ATELIER_EASE, ATELIER_VIEWPORT, sectionHeaderReveal } from "./atelierMotion";
 
 const INITIAL = {
   name: "",
@@ -23,7 +26,7 @@ export default function BookingSection({ standalone = false }) {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [confirmation, setConfirmation] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const configured = Boolean(import.meta.env.VITE_APP_ID);
+  const configured = isJoorchinConfigured();
   const formRef = useRef(null);
 
   // Pre-fill from Prints / Services CTAs.
@@ -49,32 +52,44 @@ export default function BookingSection({ standalone = false }) {
 
   function validate() {
     const next = {};
-    if (!values.name.trim() || values.name.trim().length < 2) next.name = "نام و نام خانوادگی را وارد کنید.";
+    if (!values.name.trim() || values.name.trim().length < 2) {
+      next.name = "نام و نام خانوادگی را وارد کنید.";
+    }
     const phone = values.phone.replace(/[\s()-]/g, "");
-    if (!phone || !/^[+\d۰-۹]{8,15}$/.test(phone)) next.phone = "شماره تماس معتبر وارد کنید.";
-    if (!values.message.trim() || values.message.trim().length < 10) {
-      next.message = "لطفاً توضیح کوتاهی درباره پروژه بنویسید (حداقل ۱۰ نویسه).";
+    if (!phone || !/^[+\d۰-۹]{8,15}$/.test(phone)) {
+      next.phone = "شماره تماس معتبر وارد کنید.";
+    }
+    if (!String(values.type || "").trim()) {
+      next.type = "نوع پروژه را انتخاب کنید.";
+    }
+    if (!values.message.trim() || values.message.trim().length < 3) {
+      next.message = "لطفاً یادداشت یا شرح پروژه را بنویسید.";
     }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    if (Object.keys(next).length > 0) {
+      const firstField = next.name
+        ? "field-name"
+        : next.phone
+          ? "field-phone"
+          : next.type
+            ? "field-type"
+            : "field-message";
+      document.getElementById(firstField)?.focus?.();
+      return false;
+    }
+    return true;
   }
 
   async function submit(event) {
     event.preventDefault();
     if (status === "submitting") return;
-    if (!validate()) return;
+    if (!validate()) {
+      setStatus("idle");
+      return;
+    }
 
     const code = createConfirmationCode();
-    const composedMessage = [
-      `کد پیگیری: ${code}`,
-      `نوع پروژه: ${values.type}`,
-      `شماره تماس: ${values.phone.trim()}`,
-      values.date ? `تاریخ پیشنهادی: ${values.date}` : null,
-      "---",
-      values.message.trim(),
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const cleanNote = values.message.trim();
 
     setStatus("submitting");
     setErrorMessage("");
@@ -84,12 +99,14 @@ export default function BookingSection({ standalone = false }) {
         // Standalone preview: keep the interaction honest and preserve a local draft.
         const drafts = JSON.parse(window.localStorage.getItem("monograph_atelier_inquiries_v1") || "[]");
         drafts.unshift({
+          _id: `local-${Date.now()}`,
           code,
+          trackingCode: code,
           name: values.name.trim(),
           phone: values.phone.trim(),
-          type: values.type,
-          date: values.date,
-          message: values.message.trim(),
+          projectType: values.type,
+          preferredDate: values.date.trim(),
+          message: cleanNote,
           createdAt: new Date().toISOString(),
         });
         window.localStorage.setItem("monograph_atelier_inquiries_v1", JSON.stringify(drafts.slice(0, 50)));
@@ -97,12 +114,16 @@ export default function BookingSection({ standalone = false }) {
         await createEntity("inquiry", {
           name: values.name.trim().slice(0, 120),
           phone: values.phone.trim().slice(0, 24),
-          projectType: values.type.slice(0, 120),
-          ...(values.date ? { preferredDate: values.date.slice(0, 80) } : {}),
+          projectType: String(values.type).trim().slice(0, 120),
+          ...(values.date.trim() ? { preferredDate: values.date.trim().slice(0, 80) } : {}),
           trackingCode: code,
-          message: composedMessage.slice(0, 2000),
+          message: cleanNote.slice(0, 2000),
         });
-        track("inquiry_submitted", { projectType: values.type });
+        try {
+          track("inquiry_submitted", { projectType: values.type });
+        } catch {
+          /* analytics must never block booking confirmation */
+        }
       }
       setConfirmation(code);
       setStatus("success");
@@ -110,7 +131,7 @@ export default function BookingSection({ standalone = false }) {
       formRef.current?.reset();
     } catch (error) {
       setStatus("error");
-      setErrorMessage(error instanceof Error ? error.message : "ثبت درخواست ناموفق بود. لطفاً دوباره تلاش کنید.");
+      setErrorMessage(normalizeJoorchinError(error, "ثبت درخواست ناموفق بود. لطفاً دوباره تلاش کنید."));
     }
   }
 
@@ -122,7 +143,13 @@ export default function BookingSection({ standalone = false }) {
     >
       <div className="atelier-container">
         <div className="booking-grid">
-          <div className="booking-intro">
+          <Motion.div
+            className="booking-intro"
+            variants={sectionHeaderReveal}
+            initial="hidden"
+            whileInView="visible"
+            viewport={ATELIER_VIEWPORT}
+          >
             {!standalone && (
               <>
                 <span className="section-kicker">08 — COMMISSION A PROJECT</span>
@@ -157,13 +184,18 @@ export default function BookingSection({ standalone = false }) {
               <span>EMAIL — STUDIO@MONOGRAPH.ATELIER</span>
               <span>HOURS — SAT–WED · 10:00–18:00</span>
             </div>
-          </div>
+          </Motion.div>
 
-          <div>
+          <Motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={ATELIER_VIEWPORT}
+            transition={{ duration: 0.6, delay: 0.08, ease: ATELIER_EASE }}
+          >
             <form ref={formRef} className="booking-form" onSubmit={submit} noValidate>
               <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="field-name">NAME — نام و نام خانوادگی</label>
+                  <label htmlFor="field-name">NAME — نام و نام خانوادگی *</label>
                   <input
                     id="field-name"
                     name="name"
@@ -179,7 +211,7 @@ export default function BookingSection({ standalone = false }) {
                   {errors.name ? <span className="field-error">{errors.name}</span> : null}
                 </div>
                 <div className="form-field">
-                  <label htmlFor="field-phone">PHONE — شماره تماس</label>
+                  <label htmlFor="field-phone">PHONE — شماره تماس *</label>
                   <input
                     id="field-phone"
                     name="phone"
@@ -200,14 +232,16 @@ export default function BookingSection({ standalone = false }) {
 
               <div className="form-row">
                 <div className="form-field">
-                  <label htmlFor="field-type">PROJECT TYPE — نوع پروژه</label>
+                  <label htmlFor="field-type">PROJECT TYPE — نوع پروژه *</label>
                   <AtelierDropdown
                     id="field-type"
                     name="type"
                     value={values.type}
                     options={PROJECT_TYPES}
+                    invalid={Boolean(errors.type)}
                     onChange={(nextValue) => update("type", nextValue)}
                   />
+                  {errors.type ? <span className="field-error">{errors.type}</span> : null}
                 </div>
                 <div className="form-field">
                   <label htmlFor="field-date">PREFERRED DATE — تاریخ پیشنهادی</label>
@@ -224,7 +258,7 @@ export default function BookingSection({ standalone = false }) {
               </div>
 
               <div className="form-field">
-                <label htmlFor="field-message">PROJECT NOTES — شرح پروژه</label>
+                <label htmlFor="field-message">PROJECT NOTES — شرح پروژه *</label>
                 <textarea
                   id="field-message"
                   name="message"
@@ -272,7 +306,7 @@ export default function BookingSection({ standalone = false }) {
                 </p>
               ) : null}
             </form>
-          </div>
+          </Motion.div>
         </div>
       </div>
     </section>

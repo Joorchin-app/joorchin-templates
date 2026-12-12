@@ -15,6 +15,10 @@ async function helper(appId, mappedAppId, mapped = { hero: "managed-permalink" }
 test("local image resolution respects the preview base", async () => {
   assert.equal((await helper("", null)).image("hero"), "/app/local/images/hero.webp");
 });
+test("the native fallback ID points to the standalone command", async () => {
+  const { image } = await helper("test-id", null);
+  assert.throws(() => image("hero"), /pnpm dev without VITE_APP_ID/);
+});
 test("hosted resolution uses the destination app-scoped asset endpoint", async () => {
   assert.equal((await helper("new-app", "new-app")).image("hero",{width:600}), "/api/v1/apps/new-app/assets/managed-permalink?width=600");
 });

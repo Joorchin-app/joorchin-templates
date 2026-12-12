@@ -2,15 +2,15 @@
  * tazeh market — tracking, contact and privacy dialogs.
  *
  * Tracking: takes an order reference (TZ-\d{5,9}) + phone and calls
- * `trackOrder()`. Contact: posts to the `inquiry` model via `createEntity`.
- * Privacy: static policy copy. All three surface real errors — no fixture or
+ * `trackOrder()`. Contact: submits through the Forms plugin's signed-out
+ * contact inbox. Privacy: static policy copy. Both requests surface real errors — no fixture or
  * localStorage fallback after an API failure.
  */
 
 import { useState } from "react";
 import { useLanguage } from "./LanguageContext";
-import { createEntity } from "@/api/joorchin";
 import { trackOrder } from "@/api/plugins/ecommerce";
+import { submitContactMessage } from "@/api/plugins/forms";
 import { Close, Package, Phone, Check, ArrowRight } from "@/lib/icons";
 import { normalizePhone } from "@/lib/catalog";
 
@@ -154,7 +154,7 @@ export function ContactDialog({ open, onClose }) {
     setStatus("loading");
     setError("");
     try {
-      await createEntity("inquiry", {
+      await submitContactMessage({
         name: name.trim(),
         email: email.trim(),
         message: message.trim(),

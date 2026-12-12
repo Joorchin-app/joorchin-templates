@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const THEMES = [
   { id: "noir", label: "NOIR" },
@@ -6,15 +6,14 @@ const THEMES = [
   { id: "monograph", label: "WARM MONOGRAPH" },
 ];
 
-export default function ThemeDock() {
-  const [theme, setTheme] = useState("noir");
+function getInitialTheme() {
+  if (typeof document === "undefined") return "noir";
+  const current = document.body.getAttribute("data-theme");
+  return current === "swiss" || current === "monograph" || current === "noir" ? current : "noir";
+}
 
-  useEffect(() => {
-    const current = document.body.getAttribute("data-theme");
-    if (current === "swiss" || current === "monograph" || current === "noir") {
-      setTheme(current);
-    }
-  }, []);
+export default function ThemeDock() {
+  const [theme, setTheme] = useState(getInitialTheme);
 
   function apply(next) {
     setTheme(next);

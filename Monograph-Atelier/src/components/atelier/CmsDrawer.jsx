@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { CATEGORIES } from "@/data/artworks";
-import { useArtworks } from "./ArtworksContext";
+import { STUDIO_LOGIN_PATH, useStudioWriter } from "@/components/admin/useStudioWriter";
+import { useArtworks } from "./artworks-context";
 import AtelierDropdown from "./AtelierDropdown";
 import { handleImageError, resolveArtworkImage } from "./artUtils";
 
@@ -14,12 +16,12 @@ const ASPECT_OPTIONS = [
 ];
 
 const PRESETS = [
-  { key: "plate_01", label: "PLATE 01A · CONCRETE" },
-  { key: "hero_02", label: "PLATE 04A · MUSEUM" },
-  { key: "hero_03", label: "PLATE 02A · PORTRAIT" },
-  { key: "plate_03", label: "PLATE 03A · FASHION" },
-  { key: "plate_05", label: "PLATE 05A · CERAMIC" },
-  { key: "hero_04", label: "PLATE 06A · DESERT" },
+  { url: "https://api.jooorchin.ir/assets/b4629b47-d093-4d25-a983-c9983a722f6e", label: "PLATE 01A · CONCRETE" },
+  { url: "https://api.jooorchin.ir/assets/4269c571-391e-47f3-a491-443560f0da7e", label: "PLATE 04A · WINDOWLIGHT" },
+  { url: "https://api.jooorchin.ir/assets/1672c23f-8566-465b-bc06-b19fc134dc49", label: "PLATE 02A · PORTRAIT" },
+  { url: "https://api.jooorchin.ir/assets/c4692853-3fce-4e8e-81c3-67f5d99a2911", label: "PLATE 03A · FASHION" },
+  { url: "https://api.jooorchin.ir/assets/c69c1fe2-afed-4554-83f6-2ccb2e4bd210", label: "PLATE 05A · CERAMIC" },
+  { url: "https://api.jooorchin.ir/assets/ec937b44-fddc-474f-b62f-c16e18c0ff88", label: "PLATE 06A · CHIAROSCURO" },
 ];
 
 const EMPTY_FORM = {
@@ -32,8 +34,8 @@ const EMPTY_FORM = {
   lens: "55MM F/2.5",
   exposure: "1/250S · ISO 64",
   aspect: "aspect-[4/3]",
-  imageKey: "plate_01",
-  imageUrl: "",
+  imageKey: "",
+  imageUrl: PRESETS[0].url,
   note: "",
 };
 
@@ -54,6 +56,7 @@ export default function CmsDrawer() {
     isLoadingArtworks,
     isSavingArtwork,
   } = useArtworks();
+  const writer = useStudioWriter();
   const [form, setForm] = useState(EMPTY_FORM);
   const [useCustomUrl, setUseCustomUrl] = useState(false);
 
@@ -90,8 +93,8 @@ export default function CmsDrawer() {
     const result = await addArtwork({
       ...form,
       frame: form.frame.trim() || nextFrame,
-      imageKey: useCustomUrl ? undefined : form.imageKey,
-      imageUrl: useCustomUrl ? form.imageUrl.trim() : undefined,
+      imageKey: useCustomUrl ? undefined : (form.imageKey || undefined),
+      imageUrl: form.imageUrl.trim() || undefined,
     });
     if (result?.ok) {
       notify(`«${form.title.trim()}» به مجموعه اضافه شد.`);
@@ -111,11 +114,13 @@ export default function CmsDrawer() {
     }
   }
 
-  const statusText = configured
+  const statusText = configured && !writer.canWrite
+    ? "این دستگاه به جورچین متصل است، اما فقط مالک آتلیه می‌تواند اثر جدید ثبت یا حذف کند. برای ذخیره در دیتابیس، وارد پنل مدیریت شوید."
+    : configured
     ? usingFallback
       ? "متصل به جورچین (در حال نمایش نمونه پیش‌فرض — با افزودن اولین اثر، مجموعه اختصاصی شما در دیتابیس ذخیره می‌شود)."
       : "متصل به دیتابیس جورچین؛ تغییرات شما به‌صورت زنده در مجموعه آتلیه ذخیره می‌شود."
-    : "حالت پیش‌نمایش محلی؛ تغییرات در مرورگر ذخیره می‌شود و با اتصال VITE_APP_ID به جورچین منتقل می‌گردد.";
+    : "حالت پیش‌نمایش محلی؛ تغییرات در مرورگر ذخیره می‌شود و با اتصال Joorchin app id به جورچین منتقل می‌گردد.";
 
   return (
     <div id="studio-cms-drawer" className={`cms-drawer ${cmsOpen ? "is-open" : ""}`} aria-hidden={!cmsOpen}>
@@ -140,6 +145,17 @@ export default function CmsDrawer() {
           {toast ? (
             <div className="booking-confirm" style={{ marginTop: 0, marginBottom: "1.4rem" }} role="status">
               <span className="confirm-text">{toast}</span>
+            </div>
+          ) : null}
+
+          {writer.configured && !writer.canWrite ? (
+            <div className="cms-owner-gate" role="note">
+              <span>
+                ثبت و حذف اثر فقط با نشست مالک آتلیه در سرور جورچین مجاز است.
+              </span>
+              <Link to={STUDIO_LOGIN_PATH} className="atelier-link">
+                ورود به پنل مدیریت ←
+              </Link>
             </div>
           ) : null}
 
@@ -264,10 +280,10 @@ export default function CmsDrawer() {
                 <div className="cms-presets">
                   {PRESETS.map((preset) => (
                     <button
-                      key={preset.key}
+                      key={preset.url}
                       type="button"
-                      style={form.imageKey === preset.key ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
-                      onClick={() => update("imageKey", preset.key)}
+                      style={form.imageUrl === preset.url ? { borderColor: "var(--accent)", color: "var(--accent)" } : undefined}
+                      onClick={() => update("imageUrl", preset.url)}
                     >
                       {preset.label}
                     </button>
@@ -307,7 +323,7 @@ export default function CmsDrawer() {
             </div>
 
             <div className="cms-form-actions">
-              <button type="submit" className="btn-solid" disabled={isSavingArtwork}>
+              <button type="submit" className="btn-solid" disabled={isSavingArtwork || !writer.canWrite}>
                 {isSavingArtwork ? "در حال ذخیره..." : "+ افزودن به دیوار آثار"}
               </button>
               <button
@@ -344,7 +360,7 @@ export default function CmsDrawer() {
                 <button
                   type="button"
                   className="item-delete"
-                  disabled={artworks.length <= 1}
+                  disabled={artworks.length <= 1 || !writer.canWrite}
                   onClick={() => remove(artwork)}
                 >
                   DELETE
@@ -354,9 +370,11 @@ export default function CmsDrawer() {
           </div>
 
           <p className="cms-note">
-            {configured
-              ? "مدیریت آثار به مدل artwork در جورچین متصل است (دسترسی افزودن و حذف فقط برای مالک استودیو فعال است)."
-              : "یادداشت: در نبود VITE_APP_ID این بخش به‌صورت محلی در مرورگر ذخیره می‌شود."}
+            {!configured
+              ? "یادداشت: در نبود Joorchin app id این بخش فقط در مرورگر ذخیره می‌شود و به سرور جورچین نمی‌رسد."
+              : writer.canWrite
+                ? "مدیریت آثار به مدل artwork در جورچین متصل است؛ این نشست اجازه ثبت و حذف دارد."
+                : "مدل artwork فقط برای مالک آتلیه قابل نوشتن است. برای ذخیره واقعی، از پنل مدیریت وارد شوید."}
           </p>
         </div>
       </div>

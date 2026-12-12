@@ -81,5 +81,66 @@
         "guests"
       ]
     }
+  },
+  {
+    "name": "subscriber",
+    "schemaDefinition": {
+      "label": "Newsletter subscriber / مشترک خبرنامه",
+      "description": "Newsletter subscriber / مشترک خبرنامه",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "label": "Email / ایمیل",
+          "description": "Email / ایمیل",
+          "maxLength": 320,
+          "minLength": 3
+        },
+        "name": {
+          "type": "string",
+          "label": "Name / نام",
+          "description": "Name / نام",
+          "maxLength": 200,
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "label": "Source / منبع",
+          "description": "Source / منبع",
+          "maxLength": 120,
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "label": "Status / وضعیت",
+          "description": "Status / وضعیت",
+          "maxLength": 40,
+          "minLength": 1
+        },
+        "language": {
+          "type": "string",
+          "label": "Language / زبان",
+          "description": "Language / زبان",
+          "maxLength": 2,
+          "minLength": 2,
+          "enum": [
+            "en",
+            "fa"
+          ]
+        },
+        "consent": {
+          "type": "boolean",
+          "label": "Consent / رضایت",
+          "description": "Consent / رضایت"
+        }
+      }
+    }
   }
 ]

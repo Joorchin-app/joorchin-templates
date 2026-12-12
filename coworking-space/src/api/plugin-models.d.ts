@@ -500,6 +500,59 @@ export interface CommentsCommentRow {
   targetId: string;
 }
 
+/** راه ارتباطی و شبکه اجتماعی */
+export interface ContactInfoContactchannelRow {
+  _id: string;
+  created_at?: string;
+  updated_at?: string;
+  floating?: boolean;
+  group?:
+    | 'social'
+    | 'messaging'
+    | 'phone'
+    | 'email'
+    | 'location'
+    | 'hours'
+    | 'web'
+    | 'other';
+  inAbout?: boolean;
+  inContact?: boolean;
+  inFooter?: boolean;
+  inHeader?: boolean;
+  kind:
+    | 'instagram'
+    | 'telegram'
+    | 'eitaa'
+    | 'bale'
+    | 'rubika'
+    | 'x'
+    | 'facebook'
+    | 'linkedin'
+    | 'youtube'
+    | 'aparat'
+    | 'whatsapp'
+    | 'sms'
+    | 'phone'
+    | 'fax'
+    | 'email'
+    | 'address'
+    | 'postal_code'
+    | 'map'
+    | 'hours'
+    | 'website'
+    | 'custom';
+  label?: string;
+  labelEn?: string;
+  lat?: number;
+  lng?: number;
+  postalCode?: string;
+  public?: boolean;
+  sort?: number;
+  url?: string;
+  value: string;
+  visible?: boolean;
+}
+
 /** روش ارسال */
 export interface DeliveryDeliverymethodRow {
   _id: string;
@@ -809,6 +862,7 @@ export interface FormsFormRow {
   key: string;
   notifyEmails?: string[];
   redirectUrl?: string;
+  requireLogin?: boolean;
   title: string;
 }
 
@@ -1524,6 +1578,9 @@ export interface PluginRowMap {
   };
   comments: {
     comment: CommentsCommentRow;
+  };
+  'contact-info': {
+    contactchannel: ContactInfoContactchannelRow;
   };
   delivery: {
     deliverymethod: DeliveryDeliverymethodRow;

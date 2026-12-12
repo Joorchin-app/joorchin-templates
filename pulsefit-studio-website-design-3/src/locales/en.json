@@ -10,7 +10,11 @@
     "address": "214 Kent Ave, Brooklyn, NY 11249",
     "phone": "(718) 555-0142",
     "email": "hello@pulsefit.studio",
-    "hours": ["Mon–Fri · 5:30 AM – 9:30 PM", "Sat · 7:30 AM – 2:00 PM", "Sun · 8:30 AM – 1:00 PM"]
+    "hours": [
+      "Mon–Fri · 5:30 AM – 9:30 PM",
+      "Sat · 7:30 AM – 2:00 PM",
+      "Sun · 8:30 AM – 1:00 PM"
+    ]
   },
   "common": {
     "am": "AM",
@@ -64,8 +68,26 @@
     "full": "Full · waitlist"
   },
   "marquee": {
-    "top": ["HIIT", "Power yoga", "Strength", "Boxing", "First class free", "All levels", "Small groups", "No egos"],
-    "bottom": ["Sweat", "Lift", "Flow", "Repeat", "Join the pulse", "Brooklyn NY", "Est. 2016", "Feel the burn"]
+    "top": [
+      "HIIT",
+      "Power yoga",
+      "Strength",
+      "Boxing",
+      "First class free",
+      "All levels",
+      "Small groups",
+      "No egos"
+    ],
+    "bottom": [
+      "Sweat",
+      "Lift",
+      "Flow",
+      "Repeat",
+      "Join the pulse",
+      "Brooklyn NY",
+      "Est. 2016",
+      "Feel the burn"
+    ]
   },
   "types": {
     "All": "All",
@@ -266,12 +288,30 @@
         "tagline": "Test the waters. Any class, any time, zero commitment.",
         "cta": "Book a drop-in",
         "features": [
-          { "t": "1 class of your choice", "on": true },
-          { "t": "Towels, lockers & showers", "on": true },
-          { "t": "Book up to 3 days ahead", "on": true },
-          { "t": "Monthly guest passes", "on": false },
-          { "t": "InBody body-composition scans", "on": false },
-          { "t": "Member app & progress tracking", "on": false }
+          {
+            "t": "1 class of your choice",
+            "on": true
+          },
+          {
+            "t": "Towels, lockers & showers",
+            "on": true
+          },
+          {
+            "t": "Book up to 3 days ahead",
+            "on": true
+          },
+          {
+            "t": "Monthly guest passes",
+            "on": false
+          },
+          {
+            "t": "InBody body-composition scans",
+            "on": false
+          },
+          {
+            "t": "Member app & progress tracking",
+            "on": false
+          }
         ]
       },
       "monthly": {
@@ -279,12 +319,30 @@
         "tagline": "12 classes a month — the sweet spot for real, steady progress.",
         "cta": "Start monthly",
         "features": [
-          { "t": "12 classes every month", "on": true },
-          { "t": "All HIIT, yoga & strength formats", "on": true },
-          { "t": "Book up to 7 days ahead", "on": true },
-          { "t": "1 guest pass every month", "on": true },
-          { "t": "Quarterly InBody scan", "on": true },
-          { "t": "Member app & progress tracking", "on": true }
+          {
+            "t": "12 classes every month",
+            "on": true
+          },
+          {
+            "t": "All HIIT, yoga & strength formats",
+            "on": true
+          },
+          {
+            "t": "Book up to 7 days ahead",
+            "on": true
+          },
+          {
+            "t": "1 guest pass every month",
+            "on": true
+          },
+          {
+            "t": "Quarterly InBody scan",
+            "on": true
+          },
+          {
+            "t": "Member app & progress tracking",
+            "on": true
+          }
         ]
       },
       "unlimited": {
@@ -292,20 +350,50 @@
         "tagline": "Train every day. Recover like a pro. The all-access pass.",
         "cta": "Go unlimited",
         "features": [
-          { "t": "Unlimited classes, every day", "on": true },
-          { "t": "Priority booking 14 days ahead", "on": true },
-          { "t": "2 guest passes every month", "on": true },
-          { "t": "Monthly InBody scan + coach review", "on": true },
-          { "t": "1:1 goal-setting session with a coach", "on": true },
-          { "t": "15% off smoothie bar & retail", "on": true }
+          {
+            "t": "Unlimited classes, every day",
+            "on": true
+          },
+          {
+            "t": "Priority booking 14 days ahead",
+            "on": true
+          },
+          {
+            "t": "2 guest passes every month",
+            "on": true
+          },
+          {
+            "t": "Monthly InBody scan + coach review",
+            "on": true
+          },
+          {
+            "t": "1:1 goal-setting session with a coach",
+            "on": true
+          },
+          {
+            "t": "15% off smoothie bar & retail",
+            "on": true
+          }
         ]
       }
     },
     "perks": [
-      { "title": "No joining fee", "text": "Not now, not ever." },
-      { "title": "Freeze anytime", "text": "Travel, injury, life — pause for free." },
-      { "title": "No lock-in", "text": "Cancel with 30 days' notice." },
-      { "title": "Student & corporate rates", "text": "Ask us at the front desk." }
+      {
+        "title": "No joining fee",
+        "text": "Not now, not ever."
+      },
+      {
+        "title": "Freeze anytime",
+        "text": "Travel, injury, life — pause for free."
+      },
+      {
+        "title": "No lock-in",
+        "text": "Cancel with 30 days' notice."
+      },
+      {
+        "title": "Student & corporate rates",
+        "text": "Ask us at the front desk."
+      }
     ]
   },
   "results": {
@@ -333,9 +421,18 @@
         "headline": "Down 18 kg. Up a 140 kg deadlift.",
         "quote": "I walked in unable to finish the warm-up. Six months later I'm pulling 140 kilos off the floor and chasing my kids around the park again. The coaches never once let me quit on myself.",
         "stats": [
-          { "value": "−18kg", "label": "Body weight" },
-          { "value": "−14%", "label": "Body fat" },
-          { "value": "140kg", "label": "Deadlift PR" }
+          {
+            "value": "−18kg",
+            "label": "Body weight"
+          },
+          {
+            "value": "−14%",
+            "label": "Body fat"
+          },
+          {
+            "value": "140kg",
+            "label": "Deadlift PR"
+          }
         ]
       },
       "sasha": {
@@ -345,9 +442,18 @@
         "headline": "From “not a gym person” to five days a week.",
         "quote": "I tried every app and every diet. What finally worked was a room full of people expecting me to show up. Box & Burn is my therapy — Power Flow keeps me sane.",
         "stats": [
-          { "value": "−11kg", "label": "Body weight" },
-          { "value": "+6kg", "label": "Lean muscle" },
-          { "value": "5x", "label": "Classes / week" }
+          {
+            "value": "−11kg",
+            "label": "Body weight"
+          },
+          {
+            "value": "+6kg",
+            "label": "Lean muscle"
+          },
+          {
+            "value": "5x",
+            "label": "Classes / week"
+          }
         ]
       },
       "linda": {
@@ -357,9 +463,18 @@
         "headline": "Her first ever pull-up — at 52.",
         "quote": "At 52 I assumed ‘strong’ just wasn't for me. Marcus taught me to lift from scratch, and I did my first pull-up on my birthday. I've never felt more at home in my body.",
         "stats": [
-          { "value": "−16kg", "label": "Body weight" },
-          { "value": "−12cm", "label": "Waistline" },
-          { "value": "1st", "label": "Pull-up ever" }
+          {
+            "value": "−16kg",
+            "label": "Body weight"
+          },
+          {
+            "value": "−12cm",
+            "label": "Waistline"
+          },
+          {
+            "value": "1st",
+            "label": "Pull-up ever"
+          }
         ]
       }
     }
@@ -371,9 +486,18 @@
     "titleB": "on us",
     "desc": "Pick a class, choose a time, show up. We'll handle the rest — gloves, mats, towels and a coach who learns your name.",
     "steps": [
-      { "title": "Pick your class", "text": "Choose any HIIT, yoga or strength session — every format is open to first-timers." },
-      { "title": "Arrive 15 min early", "text": "Meet your coach for a quick movement screen, a studio tour and a fresh towel." },
-      { "title": "Train. Sweat. Decide.", "text": "Love it? Pick a plan. Not for you? No hard feelings — and absolutely no hard sell." }
+      {
+        "title": "Pick your class",
+        "text": "Choose any HIIT, yoga or strength session — every format is open to first-timers."
+      },
+      {
+        "title": "Arrive 15 min early",
+        "text": "Meet your coach for a quick movement screen, a studio tour and a fresh towel."
+      },
+      {
+        "title": "Train. Sweat. Decide.",
+        "text": "Love it? Pick a plan. Not for you? No hard feelings — and absolutely no hard sell."
+      }
     ],
     "find": "Find us",
     "hours": "Opening hours",
@@ -417,10 +541,22 @@
       "boxing": "Learn to box"
     },
     "interestItems": {
-      "trial": { "label": "Free class", "sub": "Just trying it" },
-      "dropin": { "label": "Drop-in", "sub": "$28 / class" },
-      "monthly": { "label": "Monthly", "sub": "$129 / mo" },
-      "unlimited": { "label": "Unlimited", "sub": "$189 / mo" }
+      "trial": {
+        "label": "Free class",
+        "sub": "Just trying it"
+      },
+      "dropin": {
+        "label": "Drop-in",
+        "sub": "$28 / class"
+      },
+      "monthly": {
+        "label": "Monthly",
+        "sub": "$129 / mo"
+      },
+      "unlimited": {
+        "label": "Unlimited",
+        "sub": "$189 / mo"
+      }
     },
     "errors": {
       "name": "Tell us your name.",
@@ -472,7 +608,11 @@
       "membership": "Membership",
       "results": "Results",
       "book": "Book a class"
-    }
+    },
+    "inquiryName": "Your name",
+    "inquiryMessage": "How can we help?",
+    "inquirySend": "Send message",
+    "inquirySent": "Message sent — we'll be in touch."
   },
   "mobile": {
     "book": "Book now",

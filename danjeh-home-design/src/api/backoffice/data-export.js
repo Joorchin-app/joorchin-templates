@@ -1,7 +1,9 @@
-/** Data exports are staff-only. Files and download signatures stay on authenticated routes. */
+/** Data exports require a signed-in site manager with data:export for this site.
+ * Files and download signatures stay on authenticated routes. */
 import { backofficeRequest, backofficeDownload } from "./client.js";
 const base = "/exports";
 const one = (id) => `${base}/jobs/${encodeURIComponent(id)}`;
+/** List the sources this site manager may read and export. */
 export const listSources = () => backofficeRequest(`${base}/sources`);
 export const previewExport = (definition) =>
   backofficeRequest(`${base}/preview`, { method: "POST", body: definition });

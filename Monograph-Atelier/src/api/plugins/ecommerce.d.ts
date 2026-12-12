@@ -42,7 +42,8 @@ export function attributeLabel(key: string, attributes?: Array<{
  */
 export function listAttributes(params?: Record<string, unknown> | undefined): Promise<Array<Record<string, unknown>>>;
 /**
- * Faceted search: filter by text, category, price range, tags and dynamic
+ * Faceted search: filter by text, category, collection (id or slug; members keep
+ * the collection's manual order unless `q`/`sort` is given), price range, tags and dynamic
  * attributes. `tags` takes one tag or an array of them; `attributes` is a
  * map like { color: 'red', size: ['L','XL'] }.
  * @param {Omit<Partial<import('./ecommerce-contracts.js').ProductSearchQuery>, 'tags'> & {tags?:string|string[],attributes?:Record<string,string|string[]>}} [params]
@@ -83,6 +84,19 @@ export function listCategories(params?: Record<string, unknown> | undefined): Pr
  * @returns {Promise<import('../plugin-models.js').EcommerceCategoryRow>}
  */
 export function getCategory(id: string): Promise<import("../plugin-models.js").EcommerceCategoryRow>;
+/**
+ * Active merchandising collections (capsules / edits), ordered by `order`. Render
+ * a collection's products with `searchProducts({ collectionId: collection.slug })`
+ * — members come back in the merchant's manual order.
+ * @returns {Promise<Array<import('../plugin-models.js').EcommerceCollectionRow>>} an Array — collection rows (`.items` also works).
+ * @param {Record<string,unknown>=} params
+ */
+export function listCollections(params?: Record<string, unknown> | undefined): Promise<Array<import("../plugin-models.js").EcommerceCollectionRow>>;
+/**
+ * @param {string} id
+ * @returns {Promise<import('../plugin-models.js').EcommerceCollectionRow>}
+ */
+export function getCollection(id: string): Promise<import("../plugin-models.js").EcommerceCollectionRow>;
 /** @returns {Promise<import('./ecommerce-contracts.js').CartResponse>} */
 export function getCart(): Promise<import("./ecommerce-contracts.js").CartResponse>;
 /**
@@ -350,10 +364,10 @@ export function useOrderPaymentResult(options?: {
  */
 export function watchOrderPayment(orderId: string, onChange: (order: Record<string, unknown>) => void): () => void;
 /**
- * @param {Record<string,unknown>=} params
+ * @param {import('../ecommerce-order-list.js').OrderListOptions} [params]
  * @returns {Promise<import('./ecommerce-contracts.js').OrdersResponse>}
  */
-export function listOrders(params?: Record<string, unknown> | undefined): Promise<import("./ecommerce-contracts.js").OrdersResponse>;
+export function listOrders(params?: import("../ecommerce-order-list.js").OrderListOptions): Promise<import("./ecommerce-contracts.js").OrdersResponse>;
 /** @typedef {{enabled?: boolean}} ShopHookOptions */
 /** @template T @typedef {{data: T|undefined, error: Error|null, isLoading: boolean, isPending: boolean, isError: boolean, isFetching: boolean, isSuccess: boolean, refetch: Function}} ShopQuery */
 /**
@@ -407,10 +421,10 @@ export function useCategory(id: string | undefined, options?: ShopHookOptions): 
  */
 export function useStorefront(options?: ShopHookOptions): ShopQuery<import("./ecommerce-contracts.js").StorefrontResponse>;
 /** The signed-in customer's orders.
- * @param {Record<string,unknown>} [params] @param {ShopHookOptions} [options]
+ * @param {import('../ecommerce-order-list.js').OrderListOptions} [params] @param {ShopHookOptions} [options]
  * @returns {ShopQuery<import('./ecommerce-contracts.js').OrdersResponse>}
  */
-export function useOrders(params?: Record<string, unknown>, options?: ShopHookOptions): ShopQuery<import("./ecommerce-contracts.js").OrdersResponse>;
+export function useOrders(params?: import("../ecommerce-order-list.js").OrderListOptions, options?: ShopHookOptions): ShopQuery<import("./ecommerce-contracts.js").OrdersResponse>;
 /** One order of the signed-in customer. Disabled until `id` is set.
  * @param {string|undefined} id @param {ShopHookOptions} [options]
  * @returns {ShopQuery<import('./ecommerce-contracts.js').OrderResponse>}

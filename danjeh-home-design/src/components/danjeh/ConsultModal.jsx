@@ -11,7 +11,7 @@ import { useLang } from "@/lib/danjeh-i18n";
 import { createEntity } from "@/api/joorchin";
 import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
 import { PROJECT_TYPES } from "@/site/data";
-import { text, whatsappLink } from "@/site/shared";
+import { text } from "@/site/shared";
 import { useStudio } from "@/site/content";
 
 const submit = createRequestSubmitter(createEntity);
@@ -126,8 +126,10 @@ export default function ConsultModal({ open, onClose, defaults = {} }) {
             </label>
             {status === "error" ? (
               <p className="dj-error" role="alert">
-                {t("contact.error")}{" "}
-                <a href={whatsappLink(studio.whatsapp)} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a>
+                {t("contact.error")}
+                {studio.whatsappHref ? (
+                  <>{" "}<a href={studio.whatsappHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></>
+                ) : null}
               </p>
             ) : null}
             <div className="dj-form-actions">

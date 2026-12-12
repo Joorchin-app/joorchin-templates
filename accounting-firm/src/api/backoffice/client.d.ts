@@ -15,6 +15,10 @@ export function backofficeRequest(path: any, { method, body, query }?: {
 }): Promise<unknown>;
 /** A back-office list call, normalised to the shared row-list shape. */
 export function backofficeList(path: any, query: any): Promise<import("@/api/joorchin").RowList<any>>;
+/** @param {string} path
+ * @param {import('@/api/ecommerce-order-list.js').OrderListOptions} options
+ * @returns {Promise<import('@/api/joorchin.js').RowList<Record<string, unknown>>>} */
+export function backofficeOrderList(path: string, options: import("@/api/ecommerce-order-list.js").OrderListOptions): Promise<import("@/api/joorchin.js").RowList<Record<string, unknown>>>;
 /**
  * A staff request to a platform URL that is not under this app's base
  * (`/api/v1/assets/...`). `body` may be FormData (sent as-is) or JSON.

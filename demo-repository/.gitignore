@@ -27,3 +27,6 @@ dist-ssr
 .env.*
 !.env.example
 *.tar.gz
+
+# Development-only mock data; never commit customer data
+joorchin/seed.mock.json

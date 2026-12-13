@@ -1,6 +1,6 @@
-# Design System — PetCare (پت‌کر)
+# Design System — PetiPaw (پتی‌پا)
 
-This document serves as the comprehensive UI/UX design specification for the **PetCare (پت‌کر)** Iranian online pet food & accessories landing page.
+This document serves as the comprehensive UI/UX design specification for the **PetiPaw (پتی‌پا)** Iranian online pet food & accessories landing page.
 
 ---
 

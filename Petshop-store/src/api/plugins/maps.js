@@ -27,7 +27,7 @@ export async function getLocation(id) {
 }
 
 
-export function mapEmbedUrl(/** @type {{lat?: unknown, lng?: unknown, zoom?: number}} */ { lat, lng, zoom = 14 } = {}) {
+export function mapEmbedUrl(/** @type {{lat?: unknown, lng?: unknown, zoom?: number}} */ { lat, lng } = {}) {
   if (lat == null || lng == null) return null;
   return `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.01}%2C${lat - 0.01}%2C${lng + 0.01}%2C${lat + 0.01}&layer=mapnik&marker=${lat}%2C${lng}`;
 }

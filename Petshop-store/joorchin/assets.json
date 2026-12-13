@@ -1,5 +1,8 @@
 {
   "sample": {
     "file": "public/images/sample.png"
+  },
+  "petipawLogo": {
+    "file": "public/images/petipaw-logo.png"
   }
 }

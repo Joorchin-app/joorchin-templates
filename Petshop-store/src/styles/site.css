@@ -1,16 +1,169 @@
+/*
+ * Shiraz Paws & Co. (شیراز پاوز) theme — Soft Editorial design system.
+ *
+ * `tokens.css` is platform-owned, so the app's brand lives here. This file is
+ * imported last, so the @theme block below overrides the scaffold defaults for
+ * both the Tailwind utilities and the semantic roles shared UI primitives read.
+ */
+
+@theme {
+  /* Shiraz Paws & Co. — named palette (Powder Blue × Blush Pink) */
+  --color-powder-blue: #6d91c7;
+  --color-steel-blue: #456b9f;
+  --color-deep-blue: #345580;
+  --color-blush-pink: #e9afc0;
+  --color-rose-pink: #d77f9d;
+  --color-soft-pink: #f5dce5;
+  --color-success: #287a58;
+  --color-warning: #a66b22;
+  --color-error: #ba3f4a;
+  --color-information: #456b9f;
+
+  /* Light semantic tokens */
+  --color-light-primary: #456b9f;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #dce8f7;
+  --color-light-on-primary-container: #263f60;
+  --color-light-secondary: #a95878;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #f5dce5;
+  --color-light-on-secondary-container: #66344a;
+  --color-light-tertiary: #6d91c7;
+  --color-light-on-tertiary: #292929;
+  --color-light-tertiary-container: #e5edf8;
+  --color-light-on-tertiary-container: #345580;
+  --color-light-error: #ba3f4a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #f9dadd;
+  --color-light-on-error-container: #7d1e2a;
+  --color-light-background: #f7f9fc;
+  --color-light-on-background: #263247;
+  --color-light-surface: #f7f9fc;
+  --color-light-surface-dim: #dce3ed;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f3f6fa;
+  --color-light-surface-container: #edf2f8;
+  --color-light-surface-container-high: #e7edf5;
+  --color-light-surface-container-highest: #dde6f0;
+  --color-light-on-surface: #263247;
+  --color-light-surface-variant: #e7ecf3;
+  --color-light-on-surface-variant: #536278;
+  --color-light-outline: #8290a4;
+  --color-light-outline-variant: #d6dfea;
+  --color-light-inverse-surface: #263247;
+  --color-light-inverse-on-surface: #f7f9fc;
+  --color-light-inverse-primary: #b9d0f0;
+
+  /* Typography families (self-hosted Lora + Work Sans + Vazirmatn fallback) */
+  --font-display: "Lora", "Vazirmatn", Georgia, serif;
+  --font-headline: "Lora", "Vazirmatn", Georgia, serif;
+  --font-title: "Work Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Work Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-label: "Work Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-mono-sku: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-heading: "Lora", "Vazirmatn", Georgia, serif;
+
+  /* Compatibility aliases for inner pages & shared primitives */
+  --color-cream-50: #ffffff;
+  --color-cream-100: #f7f9fc;
+  --color-cream-200: #edf2f8;
+  --color-cream-300: #d6dfea;
+  --color-orange: #456b9f;
+  --color-orange-dark: #345580;
+  --color-orange-light: #dce8f7;
+  --color-orange-ink: #263f60;
+  --color-sage: #456b9f;
+  --color-sage-dark: #345580;
+  --color-forest: #345580;
+  --color-ink: #263247;
+  --color-muted: #536278;
+
+  /* Elevation — subtle tonal layering without heavy drop shadows */
+  --shadow-soft: 0 1px 2px rgba(38, 50, 71, 0.04);
+  --shadow-card: 0 1px 3px rgba(38, 50, 71, 0.05);
+  --shadow-glow: none;
+
+  /* Semantic roles (override scaffold defaults) */
+  --color-surface: #f7f9fc;
+  --color-on-surface: #263247;
+  --color-accent: #456b9f;
+  --color-on-accent: #ffffff;
+  --color-secondary: #a95878;
+  --color-on-secondary: #ffffff;
+
+  /* Brand ramp → Powder / Steel / Deep Blue */
+  --color-brand-50: #f3f6fa;
+  --color-brand-100: #dce8f7;
+  --color-brand-200: #b9d0f0;
+  --color-brand-300: #93b3df;
+  --color-brand-400: #6d91c7;
+  --color-brand-500: #456b9f;
+  --color-brand-600: #456b9f;
+  --color-brand-700: #345580;
+  --color-brand-800: #263f60;
+  --color-brand-900: #1b2d45;
+  --color-brand-950: #101b2b;
+  --color-on-brand: #ffffff;
+  --color-on-brand-500: #ffffff;
+
+  /* Cool neutral ramp */
+  --color-neutral-50: #ffffff;
+  --color-neutral-100: #f7f9fc;
+  --color-neutral-200: #edf2f8;
+  --color-neutral-250: #e7ecf3;
+  --color-neutral-300: #d6dfea;
+  --color-neutral-400: #9ba8ba;
+  --color-neutral-500: #8290a4;
+  --color-neutral-600: #536278;
+  --color-neutral-700: #3d4b61;
+  --color-neutral-800: #2e3b4e;
+  --color-neutral-900: #263247;
+  --color-neutral-950: #171d29;
+
+  /* Crisp Editorial radii */
+  --radius-button: 8px;
+  --radius-lg: 12px;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-light-surface);
+  color: var(--color-light-on-surface);
+}
+
+/* Solid tonal surface for hero (no gradients) */
+.hero-warm-bg {
+  background-color: var(--color-light-surface-container-low);
+}
+
+/* Solid tonal surface for newsletter (no gradients) */
+.newsletter-warm-bg {
+  background-color: var(--color-light-secondary-container);
+}
+
+/* Native select: keep comfortable touch height */
+[data-native-select] {
+  min-height: 2.75rem;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #edf2f8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bdbdbd;
+  background: #b9c5d6;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #9e9e9e;
+  background: #8290a4;
 }

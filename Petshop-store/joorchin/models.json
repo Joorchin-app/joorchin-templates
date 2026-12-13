@@ -33,5 +33,46 @@
       ],
       "description": "پیام‌های ثبت‌شده از فرم تماس سایت"
     }
+  },
+  {
+    "name": "newsletter_subscriber",
+    "schemaDefinition": {
+      "label": "مشترکان خبرنامه",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "contact": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "label": "ایمیل یا شماره موبایل",
+          "description": "ایمیل یا شماره موبایل واردشده در بخش خبرنامه صفحه اصلی"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "email",
+            "phone"
+          ],
+          "enumLabels": {
+            "email": "ایمیل",
+            "phone": "شماره موبایل"
+          },
+          "label": "نوع راه ارتباطی",
+          "description": "مشخص می‌کند مقدار ثبت‌شده ایمیل است یا شماره موبایل"
+        }
+      },
+      "required": [
+        "contact",
+        "channel"
+      ],
+      "description": "ثبت‌نام‌های بخش خبرنامه صفحه اصلی برای دریافت کد تخفیف"
+    }
   }
 ]

@@ -34,10 +34,10 @@ export const IMAGES = {
 };
 
 export const BRAND = {
-  name: "شیراز پاوز",
-  latin: "Shiraz Paws & Co.",
+  name: "پتیپا",
+  latin: "PetiPaw",
   tagline: "بوتیک تخصصی تغذیه و لوازم حیوانات خانگی",
-  title: "Shiraz Paws & Co. | شیراز پاوز — بوتیک تخصصی حیوانات خانگی",
+  title: "PetiPaw | پتیپا — بوتیک تخصصی حیوانات خانگی",
   description:
     "همه چیز برای زندگی سالم و شاد همراهان وفادار شما؛ انتخاب‌شده با دقت، ضمانت اصالت کالا و عشق فراوان.",
 };
@@ -48,7 +48,7 @@ export const FREE_SHIPPING_TOMAN = 1_500_000;
 export const ANNOUNCEMENT = {
   shipping: "ارسال رایگان برای سفارش‌های بالای ۱,۵۰۰,۰۰۰ تومان + هدیه تشویقی روی تمام سفارش‌ها",
   coupon: "۱۵٪ تخفیف اولین خرید با کد",
-  code: "SHIRAZ15",
+  code: "PETIPAW15",
 };
 
 /**
@@ -101,7 +101,7 @@ export const HERO = {
     "همه چیز برای زندگی سالم و شاد همراهان وفادار شما؛ انتخاب‌شده با دقت، ضمانت اصالت کالا و عشق فراوان.",
   primaryCta: "خرید کنید",
   secondaryCta: "مشاوره رایگان تغذیه",
-  imageAlt: "سگ و گربه شاد در بوتیک شیراز پاوز",
+  imageAlt: "سگ و گربه شاد در بوتیک پتیپا",
   stats: [
     { id: "customers", text: "+۱۵,۰۰۰ مشتری راضی", color: "success" },
     { id: "expiry", text: "ضمانت تاریخ انقضای معتبر", color: "powder" },
@@ -137,7 +137,7 @@ export const TRUST_CARDS = [
   {
     id: "support",
     title: "پشتیبانی ۲۴/۷ از طریق چت و تلفن",
-    description: "همراه با مشاوره تخصصی دامپزشک شیراز پاوز",
+    description: "همراه با مشاوره تخصصی دامپزشک پتیپا",
     icon: "headset",
   },
 ];
@@ -1211,7 +1211,7 @@ export const NEWSLETTER = {
     "کد تخفیف ۱۵٪ اولین خرید + راهنمای رایگان مراقبت از پت را همین حالا هدیه بگیرید.",
   placeholder: "ایمیل یا شماره موبایل خود را وارد کنید...",
   cta: "عضویت",
-  code: "SHIRAZ15",
+  code: "PETIPAW15",
   codeLabel: "عضویت شما انجام شد! کد تخفیف ۱۵٪ شما:",
   copy: "کپی",
   copied: "کپی شد",
@@ -1255,5 +1255,5 @@ export const FOOTER = {
     { label: "قوانین و مقررات", href: `${ROUTES.about}#terms` },
     { label: "حریم خصوصی", href: `${ROUTES.about}#privacy` },
   ],
-  copyright: "تمامی حقوق برای بوتیک حیوانات خانگی شیراز پاوز (Shiraz Paws & Co.) محفوظ است.",
+  copyright: "تمامی حقوق برای بوتیک حیوانات خانگی پتیپا (PetiPaw) محفوظ است.",
 };

@@ -110,7 +110,7 @@ export function FoodFinder({ catalog, onAdd, onChange }) {
           <div className="flex max-w-md flex-col items-start gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-light-primary-container px-3 py-1 font-label text-[12px] leading-[16px] font-semibold text-light-on-primary-container">
               <Sparkles aria-hidden className="size-3.5" />
-              <span>دستیار هوشمند تغذیه شیراز پاوز</span>
+              <span>دستیار هوشمند تغذیه پتیپا</span>
             </span>
             <h2 className="font-headline text-[26px] leading-[32px] font-semibold text-light-on-surface">
               {FOOD_FINDER.title}

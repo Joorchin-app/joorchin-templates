@@ -2,7 +2,7 @@ import { PawPrint } from "lucide-react";
 import { BRAND } from "@/content/petcare";
 import { cn } from "@/lib/utils";
 
-/** Shiraz Paws & Co. editorial brand mark + bilingual title + boutique subtitle. */
+/** PetiPaw (پتیپا) editorial brand mark + bilingual title + boutique subtitle. */
 export function BrandLogo({ tone = "ink", className }) {
   const light = tone === "light";
   return (

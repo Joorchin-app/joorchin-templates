@@ -32,7 +32,7 @@ function rotate(list, offset) {
 export function BestSellers({
   id = "best-sellers",
   heading = "پرفروش‌ترین محصولات",
-  subtitle = "محبوب‌ترین انتخاب‌های صاحبان پت در شیراز پاوز",
+  subtitle = "محبوب‌ترین انتخاب‌های صاحبان پت در پتیپا",
   allowedFilters,
   hideTabs = false,
   products,

@@ -23,6 +23,8 @@ export default function DryFood() {
               petTabs={[
                 { id: "dog", label: "غذای خشک سگ" },
                 { id: "cat", label: "غذای خشک گربه" },
+                { id: "bird", label: "دانه و غذای پرندگان" },
+                { id: "small-pet", label: "غذای حیوانات کوچک" },
               ]}
               catalog={catalog}
               wishlist={wishlist}

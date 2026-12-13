@@ -44,16 +44,22 @@ function writeJson(key, value) {
 /* -------------------------------------------------------------------------- */
 
 const GROUP_KEYWORDS = {
-  dry: ["dry", "kibble", "خشک", "کیبل", "غذای خشک"],
+  dry: ["dry", "kibble", "seed", "pellet", "خشک", "کیبل", "غذای خشک", "دانه", "پلت"],
   dog: ["dog", "puppy", "سگ", "توله"],
   cat: ["cat", "kitten", "گربه", "بچه‌گربه"],
+  bird: ["bird", "parrot", "canary", "budgie", "cockatiel", "پرنده", "پرندگان", "طوطی", "قناری", "مرغ عشق", "عروس هلندی", "قفس"],
+  "small-pet": ["rabbit", "hamster", "guinea", "fish", "turtle", "خرگوش", "همستر", "خوکچه", "جوندگان", "ماهی", "لاک‌پشت"],
   accessories: [
     "accessor",
     "toy",
     "collar",
     "leash",
+    "harness",
     "bed",
     "bowl",
+    "cage",
+    "scratcher",
+    "litter",
     "groom",
     "hygiene",
     "shampoo",
@@ -64,6 +70,9 @@ const GROUP_KEYWORDS = {
     "جای خواب",
     "بهداشت",
     "شامپو",
+    "قفس",
+    "اسکرچر",
+    "خاک",
   ],
 };
 

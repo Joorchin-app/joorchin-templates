@@ -23,6 +23,7 @@ export default function Accessories() {
               petTabs={[
                 { id: "dog", label: "سگ" },
                 { id: "cat", label: "گربه" },
+                { id: "bird", label: "پرندگان" },
               ]}
               catalog={catalog}
               wishlist={wishlist}

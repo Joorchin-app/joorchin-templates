@@ -1,0 +1,142 @@
+[
+  {
+    "name": "product",
+    "schemaDefinition": {
+      "label": "محصولات",
+      "description": "کالاهای فروشگاه لوتکا؛ خواندن عمومی، نوشتن فقط مدیر سایت.",
+      "permissions": {
+        "create": {},
+        "read": { "public": true },
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "slug": { "type": "string", "maxLength": 120, "label": "اسلاگ", "description": "نشانی یکتای محصول به حروف کوچک انگلیسی" },
+        "name": { "type": "string", "maxLength": 160, "label": "نام محصول" },
+        "categorySlug": { "type": "string", "maxLength": 120, "label": "دسته", "description": "اسلاگ دسته‌بندی مرتبط" },
+        "description": { "type": "string", "maxLength": 4000, "label": "توضیحات" },
+        "image": { "type": "string", "maxLength": 600, "label": "تصویر", "description": "assetId آپلودشده یا نشانی تصویر" },
+        "priceToman": { "type": "number", "label": "قیمت (تومان)" },
+        "unit": { "type": "string", "maxLength": 40, "label": "واحد فروش" },
+        "variants": { "type": "array", "label": "اندازه‌ها", "description": "آرایه‌ای از {label, mult}" },
+        "stock": { "type": "number", "label": "موجودی" },
+        "origin": { "type": "string", "maxLength": 200, "label": "مبدأ" },
+        "tags": { "type": "array", "label": "برچسب‌ها" },
+        "rating": { "type": "number", "label": "امتیاز (۴۵ تا ۵۰)" },
+        "reviewCount": { "type": "number", "label": "تعداد دیدگاه" },
+        "featured": { "type": "boolean", "label": "ویژه" },
+        "active": { "type": "boolean", "label": "نمایش در سایت" },
+        "sortOrder": { "type": "number", "label": "ترتیب نمایش", "index": true }
+      },
+      "required": ["slug", "name", "priceToman"]
+    }
+  },
+  {
+    "name": "category",
+    "schemaDefinition": {
+      "label": "دسته‌بندی‌ها",
+      "description": "دسته‌های پیشخوان: مرغ، گوشت، ماهی، میگو، ماهی شور.",
+      "permissions": {
+        "create": {},
+        "read": { "public": true },
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "slug": { "type": "string", "maxLength": 120, "label": "اسلاگ" },
+        "name": { "type": "string", "maxLength": 120, "label": "نام دسته" },
+        "tagline": { "type": "string", "maxLength": 300, "label": "توضیح کوتاه" },
+        "image": { "type": "string", "maxLength": 600, "label": "تصویر" },
+        "hue": { "type": "string", "maxLength": 20, "label": "رنگ شناسه" },
+        "sortOrder": { "type": "number", "label": "ترتیب نمایش", "index": true },
+        "active": { "type": "boolean", "label": "نمایش در سایت" }
+      },
+      "required": ["slug", "name"]
+    }
+  },
+  {
+    "name": "content",
+    "schemaDefinition": {
+      "label": "محتوای صفحه‌ها",
+      "description": "بلوک‌های محتوایی صفحهٔ اصلی با کلید پایدار (hero, about, delivery, kitchen, gallery, testimonials, faq).",
+      "permissions": {
+        "create": {},
+        "read": { "public": true },
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "key": { "type": "string", "maxLength": 60, "label": "کلید بخش" },
+        "title": { "type": "string", "maxLength": 300, "label": "عنوان" },
+        "subtitle": { "type": "string", "maxLength": 300, "label": "زیرعنوان" },
+        "body": { "type": "string", "maxLength": 8000, "label": "متن" },
+        "image": { "type": "string", "maxLength": 600, "label": "تصویر" },
+        "link": { "type": "string", "maxLength": 300, "label": "پیوند دکمه" },
+        "meta": { "type": "object", "label": "تنظیمات اضافی", "description": "کلید/مقدارهای متنی و فهرست‌ها" }
+      },
+      "required": ["key"]
+    }
+  },
+  {
+    "name": "setting",
+    "schemaDefinition": {
+      "label": "تنظیمات فروشگاه",
+      "description": "پیکربندی عمومی سایت: تماس، نشانی، ساعت کاری، ارسال و پیام‌های بالای صفحه.",
+      "permissions": {
+        "create": {},
+        "read": { "public": true },
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "key": { "type": "string", "maxLength": 60, "label": "کلید", "description": "general | ui" },
+        "value": { "type": "object", "label": "مقدار" }
+      },
+      "required": ["key", "value"]
+    }
+  },
+  {
+    "name": "order",
+    "schemaDefinition": {
+      "label": "سفارش‌ها",
+      "description": "سفارش‌های ثبت‌شده از سبد خرید؛ عمومی ایجاد می‌شود، فقط مدیر می‌خواند.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "code": { "type": "string", "maxLength": 40, "label": "کد پیگیری" },
+        "customer": { "type": "string", "maxLength": 160, "label": "نام مشتری" },
+        "phone": { "type": "string", "maxLength": 40, "label": "تلفن" },
+        "address": { "type": "string", "maxLength": 400, "label": "نشانی" },
+        "note": { "type": "string", "maxLength": 1000, "label": "یادداشت" },
+        "items": { "type": "array", "label": "اقلام" },
+        "total": { "type": "number", "label": "جمع (تومان)" },
+        "status": { "type": "string", "maxLength": 30, "label": "وضعیت" }
+      },
+      "required": ["code", "customer", "phone", "total"]
+    }
+  },
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "پیام‌های تماس",
+      "description": "اطلاعات ارسالی بازدیدکننده از فرم تماس؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": { "type": "string", "maxLength": 120, "label": "نام" },
+        "email": { "type": "string", "maxLength": 254, "label": "ایمیل" },
+        "phone": { "type": "string", "maxLength": 40, "label": "تلفن" },
+        "message": { "type": "string", "maxLength": 2000, "label": "پیام" }
+      },
+      "required": ["name", "message"]
+    }
+  }
+]

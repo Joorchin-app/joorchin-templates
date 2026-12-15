@@ -1,0 +1,137 @@
+import Link from "next/link";
+import Logo from "./Logo";
+import { AtSign, Clock, MapPin, Phone } from "lucide-react";
+import { faNum, faThousands } from "@/lib/format";
+import type { SiteConfig } from "@/lib/content";
+import type { Category } from "@/db/schema";
+
+const SERVICE_LINKS = [
+  { href: "/services", label: "ارسال و زنجیرهٔ سرد" },
+  { href: "/services#b2b", label: "سفارش رستوران و کافه" },
+  { href: "/services#bulk", label: "تخفیف تعداد و وفاداری" },
+  { href: "/faq", label: "سوالات متداول" },
+  { href: "/gallery", label: "گالری" },
+];
+
+export default function Footer({
+  site,
+  categories,
+}: {
+  site: SiteConfig;
+  categories: Category[];
+}) {
+  return (
+    <footer className="paper-grain relative mt-20 border-t-4 border-persimmon bg-pine text-kraft">
+      <div className="overflow-hidden border-b border-kraft/15">
+        <div className="mx-auto max-w-[1400px] px-4 pt-8">
+          <span
+            aria-hidden
+            className="block select-none whitespace-nowrap text-center font-display text-[clamp(4.5rem,18vw,14rem)] leading-[0.78] text-persimmon/45"
+          >
+            {site.name}
+          </span>
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div className="flex items-center gap-3">
+            <Logo className="h-12 w-12" />
+            <span className="font-display text-3xl text-white">{site.tagline}</span>
+          </div>
+          <p className="mt-4 max-w-sm text-sm leading-7 text-kraft/75">
+            پیشخوان آنلاین گوشت، مرغ و ماهی تازه در {site.city}. هر صبح ساعت ۶ بار
+            تازه می‌رسد، هر سفارش همان روز با پیک اختصاصی تا درِ خانه می‌رسد.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <span className="stamp stamp-dashed !text-sage-light">نماد اعتماد الکترونیکی</span>
+            <span className="stamp stamp-dashed !text-sage-light">
+              شناسهٔ مالیاتی {faNum(site.taxId)}
+            </span>
+          </div>
+        </div>
+
+        <nav>
+          <h3 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
+            پیشخوان
+          </h3>
+          <ul className="grid gap-2.5 text-sm">
+            <li>
+              <Link href="/products" className="text-kraft/75 hover:text-persimmon">
+                همهٔ محصولات
+              </Link>
+            </li>
+            {categories.map((c) => (
+              <li key={c.id}>
+                <Link
+                  href={`/products?cat=${c.id}`}
+                  className="text-kraft/75 hover:text-persimmon"
+                >
+                  {c.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav>
+          <h3 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
+            خدمات
+          </h3>
+          <ul className="grid gap-2.5 text-sm">
+            {SERVICE_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="text-kraft/75 hover:text-persimmon">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h3 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
+            تماس
+          </h3>
+          <ul className="grid gap-3 text-sm text-kraft/80">
+            <li className="flex gap-2.5">
+              <MapPin size={16} className="mt-0.5 shrink-0 text-persimmon" />
+              <span className="leading-6">{site.address}</span>
+            </li>
+            <li className="flex gap-2.5">
+              <Phone size={16} className="mt-0.5 shrink-0 text-persimmon" />
+              <a href={`tel:${site.phoneHref}`} className="hover:text-persimmon" dir="ltr">
+                {site.phone}
+              </a>
+            </li>
+            <li className="flex gap-2.5">
+              <Clock size={16} className="mt-0.5 shrink-0 text-persimmon" />
+              <span className="leading-6">{site.hours}</span>
+            </li>
+            <li className="flex gap-2.5">
+              <AtSign size={16} className="mt-0.5 shrink-0 text-persimmon" />
+              <span dir="ltr">{site.instagram}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-kraft/15">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-kraft/60 sm:flex-row">
+          <p>
+            © {faNum(new Date().getFullYear())} {site.name} — {site.city}. تمام حقوق
+            محفوظ است.
+          </p>
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span>
+              ارسال رایگان از {faThousands(site.freeShippingFrom)} {site.currency}
+            </span>
+            <Link href="/admin/login" className="hover:text-persimmon">
+              ورود مدیران
+            </Link>
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

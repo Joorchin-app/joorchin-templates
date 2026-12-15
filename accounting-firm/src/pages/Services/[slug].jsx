@@ -128,7 +128,7 @@ export default function ServiceDetail() {
       <SeoHead
         title={`${title} | ${t.brand}`}
         description={summary}
-        ogImage={heroImg.src}
+        ogImage={heroImg}
         jsonLd={serviceJsonLd}
       />
 
@@ -159,7 +159,7 @@ export default function ServiceDetail() {
 
               <div className="overflow-hidden rounded-xl border border-border bg-subtle">
                 <img
-                  src={heroImg.src}
+                  src={heroImg}
                   alt={title}
                   fetchPriority="high"
                   className="aspect-[16/9] w-full object-cover"

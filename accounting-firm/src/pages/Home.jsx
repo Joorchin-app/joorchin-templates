@@ -88,7 +88,7 @@ export default function Home() {
       <SeoHead
         title={t.home.seoTitle}
         description={t.home.seoDesc}
-        ogImage={heroImg.src}
+        ogImage={heroImg}
         jsonLd={orgJsonLd}
       />
 
@@ -131,9 +131,9 @@ export default function Home() {
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-xl border border-border bg-subtle">
                 <img
-                  src={heroImg.src}
+                  src={heroImg}
                   alt={t.brandTagline}
-                  width={1408}
+                  width={1376}
                   height={768}
                   fetchPriority="high"
                   className="aspect-[16/10] w-full object-cover"
@@ -316,7 +316,7 @@ export default function Home() {
               </p>
               <div className="overflow-hidden rounded-xl border border-border bg-card">
                 <img
-                  src={studioImg.src}
+                  src={studioImg}
                   alt={t.about.headline}
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover"
@@ -504,7 +504,7 @@ export default function Home() {
                 >
                   <div className="overflow-hidden bg-subtle">
                     <img
-                      src={managedImage(leadArticle.imageKey, "card1", { width: 1100, format: "webp" }).src}
+                      src={managedImage(leadArticle.imageKey, "card1", { width: 1100, format: "webp" })}
                       alt={pick(leadArticle, "title")}
                       loading="lazy"
                       className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

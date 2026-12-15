@@ -116,7 +116,7 @@ export default function InsightDetail() {
       <SeoHead
         title={`${title} | ${t.brand}`}
         description={excerpt}
-        ogImage={coverImg.src}
+        ogImage={coverImg}
         ogType="article"
         jsonLd={articleJsonLd}
       />
@@ -177,7 +177,7 @@ export default function InsightDetail() {
           {/* Cover Photography */}
           <div className="my-10 overflow-hidden rounded-xl border border-border bg-subtle">
             <img
-              src={coverImg.src}
+              src={coverImg}
               alt={title}
               fetchPriority="high"
               className="aspect-[21/9] w-full object-cover"

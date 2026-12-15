@@ -121,7 +121,7 @@ export default function Team() {
                       <div className="sm:col-span-5">
                         <div className="overflow-hidden rounded-lg border border-border bg-subtle">
                           <img
-                            src={portrait.src}
+                            src={portrait}
                             alt={name}
                             loading="lazy"
                             className="aspect-[4/5] w-full object-cover object-top"
@@ -229,7 +229,7 @@ export default function Team() {
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
                 <div className="sm:col-span-4">
                   <img
-                    src={managedImage(activeMember.imageKey, "teamTara", { width: 560, format: "webp" }).src}
+                    src={managedImage(activeMember.imageKey, "teamTara", { width: 560, format: "webp" })}
                     alt={pick(activeMember, "name")}
                     className="aspect-[4/5] w-full rounded-lg border border-border object-cover object-top"
                   />

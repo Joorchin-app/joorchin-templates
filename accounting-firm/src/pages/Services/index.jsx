@@ -134,7 +134,7 @@ export default function ServicesIndex() {
       <SeoHead
         title={t.servicesPage.seoTitle}
         description={t.servicesPage.seoDesc}
-        ogImage={headerImg.src}
+        ogImage={headerImg}
       />
 
       {/* Split Editorial Practice Header */}
@@ -155,7 +155,7 @@ export default function ServicesIndex() {
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-xl border border-border bg-subtle">
                 <img
-                  src={headerImg.src}
+                  src={headerImg}
                   alt={t.servicesPage.headline}
                   fetchPriority="high"
                   className="aspect-[16/9] w-full object-cover"
@@ -291,7 +291,7 @@ export default function ServicesIndex() {
                           className="block overflow-hidden rounded-xl border border-border bg-subtle"
                         >
                           <img
-                            src={img.src}
+                            src={img}
                             alt={pick(service, "title")}
                             loading="lazy"
                             className="aspect-[16/10] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"

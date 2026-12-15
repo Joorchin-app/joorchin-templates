@@ -41,7 +41,7 @@ export default function About() {
 
   return (
     <main>
-      <SeoHead title={t.about.seoTitle} description={t.about.seoDesc} ogImage={studioImg.src} />
+      <SeoHead title={t.about.seoTitle} description={t.about.seoDesc} ogImage={studioImg} />
 
       {/* Editorial Opening + Panoramic Horizon Frame */}
       <section className="border-b border-border py-16 sm:py-24">
@@ -60,7 +60,7 @@ export default function About() {
 
           <div className="mt-12 overflow-hidden rounded-xl border border-border bg-subtle">
             <img
-              src={studioImg.src}
+              src={studioImg}
               alt={t.brand}
               fetchPriority="high"
               className="aspect-[21/9] w-full object-cover"
@@ -214,7 +214,7 @@ export default function About() {
                   <article className="space-y-4">
                     <div className="overflow-hidden rounded-xl border border-border bg-subtle">
                       <img
-                        src={managedImage(member.imageKey, "teamTara", { width: 700, format: "webp" }).src}
+                        src={managedImage(member.imageKey, "teamTara", { width: 700, format: "webp" })}
                         alt={pick(member, "name")}
                         loading="lazy"
                         className="aspect-[4/5] w-full object-cover object-top"

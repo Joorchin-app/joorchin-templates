@@ -203,7 +203,7 @@ export default function InsightsIndex() {
                   >
                     <div className="overflow-hidden bg-subtle lg:col-span-7">
                       <img
-                        src={managedImage(leadArticle.imageKey, "card1", { width: 1200, format: "webp" }).src}
+                        src={managedImage(leadArticle.imageKey, "card1", { width: 1200, format: "webp" })}
                         alt={pick(leadArticle, "title")}
                         fetchPriority="high"
                         className="aspect-[16/10] h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
@@ -252,7 +252,7 @@ export default function InsightsIndex() {
                       >
                         <div className="overflow-hidden bg-subtle">
                           <img
-                            src={managedImage(article.imageKey, "card2", { width: 900, format: "webp" }).src}
+                            src={managedImage(article.imageKey, "card2", { width: 900, format: "webp" })}
                             alt={pick(article, "title")}
                             loading="lazy"
                             className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"

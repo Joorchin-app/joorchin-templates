@@ -4,11 +4,14 @@ import declaredAssets from "../../joorchin/assets.json";
 const VALID_KEYS = new Set(Object.keys(declaredAssets));
 
 /**
- * Safely resolve a declared managed image key through `@/lib/images`.
+ * Safely resolve a declared managed image key to a URL string via `@/lib/images`.
  * Falls back to a valid declared key if a dynamic record holds an unknown key.
+ * During local dev with `scripts/dev-mock.mjs` (which sets a synthetic app id
+ * before Joorchin asset import), falls back to the declared `public/` asset URL.
  * @param {string | undefined | null} key
  * @param {string} [fallback="hero"]
  * @param {{width?: number, format?: "webp" | "avif" | "jpeg" | "png"}} [options]
+ * @returns {string}
  */
 export function managedImage(key, fallback = "hero", options = { width: 1200, format: "webp" }) {
   const safeKey =
@@ -17,7 +20,17 @@ export function managedImage(key, fallback = "hero", options = { width: 1200, fo
       : VALID_KEYS.has(fallback)
         ? fallback
         : "hero";
-  return image(safeKey, options);
+  try {
+    return image(safeKey, options);
+  } catch (err) {
+    if (import.meta.env?.DEV) {
+      const file = declaredAssets[safeKey]?.file;
+      if (typeof file === "string" && file.startsWith("public/")) {
+        return `${import.meta.env.BASE_URL}${file.slice("public/".length)}`;
+      }
+    }
+    throw err;
+  }
 }
 
 /**

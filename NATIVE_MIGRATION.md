@@ -1,5 +1,7 @@
 # Upgrading registered native websites
 
+See the [per-template verification report](NATIVE_VERIFICATION.md) for the 1.0.119 migration.
+
 Use this procedure after a [starter refresh](Boiler-plate/docs/PLATFORM_CHANGES.md). A scaffold revision identifies protected file hashes and required package scripts. Matching the revision alone cannot prove that the copied files are intact.
 
 ## Audit first

@@ -4,9 +4,9 @@
 > covered yet, and the standing rule that every template must be based on
 > [Boiler-plate](./Boiler-plate/).
 
-Each project lives in its own directory at the repository root. All 70 entries in `templates.json` now use the native React/Vite scaffold in `Boiler-plate`.
+For new native websites, follow [START_HERE.md](Boiler-plate/START_HERE.md) and [the agent rules](Boiler-plate/AGENTS.md). Use `templates.json` to locate existing applications. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for historical delivery results.
 
-The remaining 24-template backlog is implemented: 13 sites, five ecommerce storefronts and six owner-private apps. Professional-services coverage now also includes [accounting-firm](./accounting-firm/) and [insurance-agency](./insurance-agency/) (2026-12-03), and every template is refreshed to the current `Boiler-plate` scaffold revision. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for features, validation, export links and production setup boundaries. Ten further ecommerce verticals (outdoor gear, sneakers, cosmetics, plants, kitchenware, art supplies, instruments, supplements, coffee roastery, eyewear) were added the same day on the same `ecommerce`-plugin shop pattern.
+A boilerplate refresh affects future copies. Existing templates can use older revisions and require their own migration. Check the selected application's revision against the destination before importing. The [starter workflow](.github/workflows/native-starter.yml) validates only the boilerplate.
 
 ## UI/UX agent skills
 
@@ -29,6 +29,8 @@ Design skills live in [`.agents/skills/`](.agents/skills/) (also exposed at `.cl
 
 ```sh
 cd <template>
+# For templates generated from the refreshed starter
+node scripts/preflight.mjs
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev --host 0.0.0.0
 pnpm test
@@ -43,7 +45,7 @@ For Arena browser previews, allow the proxy host without editing protected Vite 
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.e2b.app pnpm dev --host 0.0.0.0
 ```
 
-Repository-wide contract checks (after installing `Boiler-plate` dependencies):
+For a full catalog audit after installing `Boiler-plate` dependencies, use the commands below. These read all registered applications and can report drift until individual migrations are complete.
 
 ```sh
 node scripts/check-templates.mjs

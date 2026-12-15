@@ -1,6 +1,9 @@
 # Working in this repository
 
-1. Start each Arena task by reading [templates.json](templates.json).
-2. Match the requested template to an entry and work from its repo-relative `path`. Read that directory's instructions and package scripts before making changes or running commands. If the task does not identify a template, ask which one to use.
-3. Treat `joorchinAppId: null` as an unmapped app. Use an app ID only with the confirmed target environment. The Checkovara entry references a staging export.
-4. All apps must follow the instructions from **Boiler-plate** ([Boiler-plate/AGENTS.md](Boiler-plate/AGENTS.md) and its `START_HERE.md` / docs) — treat that directory as the canonical source of conventions, contracts, and workflows for every template in this repository.
+Use [Boiler-plate/START_HERE.md](Boiler-plate/START_HERE.md) for native website generation and [Boiler-plate/AGENTS.md](Boiler-plate/AGENTS.md) for the application rules.
+
+- **New template** — Start from a clean copy of `Boiler-plate/` in the requested new folder. Exclude `node_modules`, build output, exports and `starters/`. Register the new path in `templates.json`. Keep the canonical starter free of site-specific content.
+- **Existing template** — Match the requested path in `templates.json`, then read its own instructions and package scripts. Work only in that folder. Ask which template to edit if the target is ambiguous. A null app ID is unmapped. Verify the destination environment before using any ID, including Checkovara's staging ID.
+- **Starter maintenance** — Work in `Boiler-plate/` and the shared checks and guidance. Follow [the release procedure](Boiler-plate/docs/PLATFORM_CHANGES.md). A starter refresh leaves existing copies on their prior revisions. Migrate those separately.
+
+Run application commands from the selected folder. Check the target revision before editing. Report the local checks, target compatibility and hosted verification separately. Never copy customer data, credentials or runtime configuration into a template.

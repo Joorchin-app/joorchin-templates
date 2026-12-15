@@ -22,7 +22,7 @@ const CONTACT = [
 ];
 const ENTITY_CALL = /\b(?:useEntityList|useEntity|useEntityMutation|listEntities|getEntity|createEntity|updateEntity|deleteEntity|bulkCreateEntities)\s*(?:<[^>(]*>)?\(\s*["'`]([A-Za-z][A-Za-z0-9_]*)["'`]/g;
 
-export function lintSite(root = process.cwd()) {
+export function lintSite(root = process.cwd(), { delivery = false } = {}) {
   const errors = [];
   const files = walk(root);
   const manifest = existsSync(join(root, "joorchin/contracts/native-scaffold.json")) ? JSON.parse(readFileSync(join(root, "joorchin/contracts/native-scaffold.json"), "utf8")) : {};
@@ -58,8 +58,21 @@ export function lintSite(root = process.cwd()) {
   const plugins = existsSync(join(root, "joorchin/plugins.json")) ? JSON.parse(read("joorchin/plugins.json")).plugins ?? [] : [];
   const pages = files.filter((f) => /^src\/pages\/.+\.jsx$/.test(f) && !scaffold.has(f));
   const untouchedStarter = models.length === 0 && plugins.length === 0 && pages.every((f) => f === "src/pages/Home.jsx");
-  for (const doc of ["JOORCHIN_INTEGRATION.md", "DESIGN.md"])
-    if (!untouchedStarter && existsSync(join(root, doc)) && /TODO\(agent\)/.test(read(doc)))
-      errors.push(`${doc} still contains TODO(agent) placeholders; fill it in and remove every marker`);
+  if (delivery || !untouchedStarter) {
+    for (const doc of ["JOORCHIN_INTEGRATION.md", "DESIGN.md"]) {
+      if (!existsSync(join(root, doc)) || !read(doc).trim()) {
+        if (delivery) errors.push(`${doc} is required for delivery`);
+      } else if (/TODO\(agent\)/.test(read(doc))) {
+        errors.push(`${doc} still contains TODO(agent) placeholders; fill it in and remove every marker`);
+      }
+    }
+    if (delivery && existsSync(join(root, "JOORCHIN_INTEGRATION.md"))) {
+      const report = read("JOORCHIN_INTEGRATION.md");
+      for (const heading of ["Models and initial records", "Plugins", "Permissions", "Managed images", "Dashboard", "Verification evidence", "Not verified"]) {
+        const section = report.split(/^## /m).find((s) => s.startsWith(heading + "\n") || s.startsWith(heading + "\r\n"));
+        if (!section?.slice(heading.length).trim()) errors.push(`JOORCHIN_INTEGRATION.md needs a completed "${heading}" section`);
+      }
+    }
+  }
   return errors;
 }

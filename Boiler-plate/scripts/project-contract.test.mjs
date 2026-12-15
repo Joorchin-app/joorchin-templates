@@ -18,6 +18,23 @@ test("the declared project files satisfy the contract", () => {
   assert.ok(Array.isArray(result.models));
   for (const { file } of Object.values(result.assets)) assert.match(file, /^public\/images\//);
 });
+test("rejects malformed, unknown, duplicate and unsupported plugin declarations", () => {
+  fixture((root) => {
+    const file = join(root, "joorchin/plugins.json");
+    for (const [value, error] of [
+      [{ plugins: ["Bad ID"] }, /plugins.json/],
+      [{ plugins: ["not-in-this-catalog"] }, /Unknown plugin id/],
+      [{ plugins: ["forms", "forms"] }, /Duplicate plugin id/],
+      [{ plugins: ["forms"], config: {} }, /additional properties/],
+      [{ plugins: Array(31).fill("forms") }, /30/],
+    ]) {
+      writeFileSync(file, JSON.stringify(value));
+      assert.throws(() => readProject(root), error);
+    }
+    writeFileSync(file, JSON.stringify({ plugins: ["ecommerce"] }));
+    assert.deepEqual(readProject(root).plugins.plugins, ["ecommerce"]);
+  });
+});
 test("rejects incompatible contract versions, unknown model fields and unsafe image paths", () => {
   for (const [name, value] of [
     ["project", { contractVersion: 2 }],

@@ -1,6 +1,6 @@
 # App integration report
 
-TODO(agent): fill in every section below, then delete each TODO(agent) marker. `pnpm build` fails while one remains.
+TODO(agent): fill in every section below, then delete each TODO(agent) marker. `pnpm check:delivery` requires these headings and fails on remaining markers.
 
 Default: native website app; author pages in `src/pages/**/*.jsx` and use the delivered SDK (`docs/SDK_GUIDE.md`).
 
@@ -18,6 +18,17 @@ TODO(agent): declared keys, and which ones the owner can replace in the Asset Li
 
 ## Dashboard
 TODO(agent): which screens exist (or "none: plugin-installed admin only"), who signs in and how.
+
+## Verification evidence
+TODO(agent): replace each pending entry with a result or the reason it is pending. Include the environment and date. Never paste secrets or customer data.
+
+| Check | Result and evidence |
+| --- | --- |
+| Local declarations, tests and build | Pending |
+| Scaffold revision and independent target or repository baseline | Pending |
+| Source and full bundle exports, root and preview paths | Pending |
+| Hosted import, model and plugin provisioning | Pending |
+| Rendered routes, permission checks and persistence after reload | Pending |
 
 ## Not verified
 TODO(agent): everything you could not check (hosted preview, persistence, plugin setup). Say so plainly.

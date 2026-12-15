@@ -9,7 +9,7 @@ import { validateRepositoryCompatibility } from '../joorchin/contracts/compatibi
 function fixture(run) {
   const root = mkdtempSync(join(tmpdir(), 'native-contract-'));
   try {
-    cpSync(process.cwd(), root, { recursive: true, filter: (path) => !path.split('/').some((part) => ['node_modules', '.git', 'dist', 'starters'].includes(part)) && !path.endsWith('.tar.gz') });
+    cpSync(process.cwd(), root, { recursive: true, filter: (path) => !path.split(/[\\/]/).some((part) => ['node_modules', '.git', 'dist', 'starters'].includes(part)) && !path.endsWith('.tar.gz') });
     run(root);
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
@@ -47,6 +47,18 @@ test('the exporter fails before producing an artifact when protected code is mis
   rmSync(join(root,'src/main.jsx'));
   assert.throws(() => execFileSync(process.execPath,[join(process.cwd(),'scripts/export-source.mjs'),join(root,'rejected.tar.gz')],{cwd:root,stdio:'pipe'}));
   assert.ok(!existsSync(join(root,'rejected.tar.gz')));
+}));
+test('bundled clients and literal plugin hooks must be declared by authored pages', () => fixture((root) => {
+  pristine(root);
+  writeFileSync(join(root, 'src/pages/Home.jsx'), [
+    'import { listProducts } from "@/api/plugins/ecommerce.js";',
+    'import { usePluginList } from "@/api/hooks";',
+    'export default () => { usePluginList("reviews", "review"); return null; };',
+  ].join('\n'));
+  const errors = validateRepositoryCompatibility(root);
+  for (const id of ['ecommerce', 'reviews']) assert.ok(errors.some((e) => e.includes('"' + id + '" without declaring')));
+  writeJson(root, 'joorchin/plugins.json', { plugins: ['reviews', 'ecommerce'] });
+  assert.deepEqual(validateRepositoryCompatibility(root), []);
 }));
 // Start from the untouched starter so these tests hold for any finished site.
 function pristine(root) {

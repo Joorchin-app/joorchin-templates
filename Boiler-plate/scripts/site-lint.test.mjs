@@ -6,11 +6,11 @@ import { dirname, join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { lintSite } from "./site-lint.mjs";
 
-function lint(files) {
+function lint(files, options) {
   const root = mkdtempSync(join(tmpdir(), "site-lint-"));
   try {
     for (const [path, text] of Object.entries(files)) { mkdirSync(dirname(join(root, path)), { recursive: true }); writeFileSync(join(root, path), text); }
-    return lintSite(root).join("\n");
+    return lintSite(root, options).join("\n");
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
 const model = (name, extra = {}) => JSON.stringify([{ name, schemaDefinition: { properties: { title: { type: "string" }, ...extra } } }]);
@@ -40,6 +40,14 @@ test("sortOrder must be indexed and the integration report must be filled in", (
   const out = lint(files);
   assert.match(out, /sortOrder must set "index": true/);
   assert.match(out, /JOORCHIN_INTEGRATION.md still contains TODO\(agent\)/);
+});
+test("delivery checks also require documentation for a single static page", () => {
+  const files = { ...base, "src/pages/Home.jsx": "export default () => null;" };
+  const missing = lint(files, { delivery: true });
+  assert.match(missing, /DESIGN.md is required/);
+  assert.match(missing, /JOORCHIN_INTEGRATION.md is required/);
+  const partial = lint({ ...files, "DESIGN.md": "Complete", "JOORCHIN_INTEGRATION.md": "## Plugins\nNone" }, { delivery: true });
+  assert.match(partial, /Verification evidence/);
 });
 test("every authored page renders its first frame", () => {
   const out = execFileSync(process.execPath, ["scripts/check-routes.mjs"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });

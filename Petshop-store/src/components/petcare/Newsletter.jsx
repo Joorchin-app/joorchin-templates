@@ -1,12 +1,12 @@
 import { useId, useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { createEntity } from "@/api/joorchin";
+import { APP_ID, createEntity } from "@/api/joorchin";
 import { normalizeIranianMobile } from "@/api/auth";
 import { IMAGES, NEWSLETTER } from "@/content/petcare";
 import { PetImage } from "./PetImage";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const SITE_CONNECTED = Boolean(import.meta.env.VITE_APP_ID);
+const SITE_CONNECTED = Boolean(APP_ID);
 
 /** Accepts an email address or an Iranian mobile number. */
 function parseContact(raw) {

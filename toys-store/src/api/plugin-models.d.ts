@@ -994,7 +994,7 @@ export interface LicensesLicensePlanRow {
   code?: string;
   description?: string;
   entitlements?: string[];
-  interval: 'month' | 'quarter' | 'year' | 'lifetime';
+  interval: 'month' | 'quarter' | '6m' | 'year' | 'lifetime';
   maxDevicesPerSeat?: number;
   name: string;
   price: number;

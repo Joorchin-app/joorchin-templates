@@ -100,6 +100,7 @@ async function handlePush(event) {
         url: payload.url,
         tag: payload.tag,
         topic: payload.topic,
+        deliveryId: payload.deliveryId,
       },
     });
     return;
@@ -132,7 +133,13 @@ async function handleClick(event) {
   );
   if (existing) {
     const config = await readConfig();
-    if (config && config.navigateOnClick) await existing.navigate(url);
+    if (config && config.navigateOnClick) {
+      try {
+        await existing.navigate(url);
+      } catch {
+        /* Uncontrolled BYF clients reject navigate(); fall through to focus + postMessage. */
+      }
+    }
     await existing.focus();
     existing.postMessage({ type: 'joorchin-push-click', url });
   } else {
@@ -164,6 +171,7 @@ async function handleSubscriptionChange(event) {
     applicationServerKey: key,
   });
   const json = subscription.toJSON();
+  if (!json.keys || !json.keys.p256dh || !json.keys.auth) return;
   await fetch(`${config.apiBase}/subscriptions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

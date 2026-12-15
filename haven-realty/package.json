@@ -13,7 +13,8 @@
     "check:joorchin": "node scripts/check-compat.mjs",
     "test": "node --test scripts/*.test.mjs",
     "export:joorchin": "node scripts/export-source.mjs",
-    "export:bundle": "node scripts/export-bundle.mjs"
+    "export:bundle": "node scripts/export-bundle.mjs",
+    "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
     "@joorchin/site-ui": "file:vendor/site-ui",

@@ -13,5 +13,17 @@
   },
   "card2": {
     "file": "public/images/card2.png"
+  },
+  "ara-hero": {
+    "file": "public/images/ara-hero.jpg"
+  },
+  "ara-rings": {
+    "file": "public/images/ara-rings.jpg"
+  },
+  "ara-necklaces": {
+    "file": "public/images/ara-necklaces.jpg"
+  },
+  "ara-earrings": {
+    "file": "public/images/ara-earrings.jpg"
   }
 }

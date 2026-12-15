@@ -1,1 +1,1 @@
-{"plugins":[]}
+{"plugins":["auth","delivery","ecommerce","forms","newsletter"]}

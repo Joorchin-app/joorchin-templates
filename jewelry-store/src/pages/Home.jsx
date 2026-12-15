@@ -1,1 +1,1 @@
-export {default} from "@/site/Shop";
+export { default } from "@/site/Shop";

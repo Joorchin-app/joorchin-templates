@@ -8,7 +8,11 @@ A site is **connected** when every piece of data it shows or saves goes through 
 SDK files in `src/api/`. There is no backend for you to write and no API URL for you to know.
 Joorchin provisions the backend from the files you declare, and hosts the build.
 
-## Order of work (do not reorder)
+## Before editing
+
+Follow [START_HERE.md](START_HERE.md) for release preflight, installation and delivery. Keep the native runtime. A repository baseline check only proves compatibility with that baseline. Stop on revision drift and report the expected and actual revisions.
+
+## Order of work
 
 0. **Pick the brief type** in `docs/BRIEF_TYPES.md` and fill in `DESIGN.md` (direction, color, type) before writing pages.
 1. **Read the brief and decide the data first.** For each thing the owner must edit or the site must
@@ -22,10 +26,8 @@ Joorchin provisions the backend from the files you declare, and hosts the build.
    For your own models, build `src/pages/Dashboard/**` from `examples/dashboard/` (staff sign-in is the plugin's `/admin/login`).
 5. **Try it with data**: `node scripts/dev-mock.mjs` serves an in-memory mock of models and forms (staff code 123456; optional
    `joorchin/seed.mock.json`). Click through every list, detail, form and the dashboard. Walk `docs/QUALITY.md` (RTL, SEO, a11y).
-6. **Run** `pnpm test` (includes a first-frame render of every page), `pnpm build`, `pnpm export:joorchin`, `pnpm export:bundle`.
-   Fix failures; never weaken a check. The build also fails on hard-coded contact data, undefined CSS variables,
-   unknown or unused models, back-office imports outside the dashboard, and unfilled `TODO(agent)` markers.
-7. **Fill in `JOORCHIN_INTEGRATION.md`** (models, initial records, plugins, permissions, dashboard, what you could not verify).
+6. **Fill in** `JOORCHIN_INTEGRATION.md` before building. Use pending for outstanding tests. Record which models, permissions, plugins, owner actions and dashboard routes need verification.
+7. **Verify** using START_HERE.md. Record the results, run `pnpm check:delivery` and export again if the report changed. Passing the first-frame render test confirms a page loads in the test harness. Check layout and writes in a hosted preview separately.
 
 ## The only ways to reach the backend
 
@@ -47,13 +49,15 @@ Every plugin client for the whole catalog is already in `src/api/plugins/` with 
 declare in `joorchin/plugins.json` fails validation. Never invent an id: ids are in
 `joorchin/contracts/plugin-catalog.json`.
 
-## Forbidden (each of these is rejected by `pnpm check:joorchin` and by Joorchin's importer)
+## Authoring restrictions
+
+Local checks cover common mistakes. Verify behavior, role boundaries and persistence separately. The importer enforces its own release contract.
 
 - `fetch`/`axios` to `/api/...`, building backend URLs, reading `VITE_APP_ID` yourself.
 - New files under `src/api/` (hand-written clients such as `src/api/admin.js`). Use the SDK files.
-- `@joorchin/client-sdk` (that package is for customer-hosted apps, not this scaffold).
+- `@joorchin/client-sdk` (use the delivered visitor SDK here).
 - Editing platform files (`src/App.jsx`, `src/main.jsx`, `src/api/*`, `src/platform/**`, `vendor/**`,
-  `vite*.config.js`, `scripts/**`, `vite-plugin/**`) or `joorchin/contracts/native-scaffold.json`. Hashes are enforced.
+  `vite*.config.js`, `scripts/**`, `vite-plugin/**`) or `joorchin/contracts/native-scaffold.json`. Joorchin hashes the protected subset listed in the manifest.
 - Declaring models/plugins and then not using them, or saving data to `localStorage` / in-memory arrays
   instead of the SDK. `localStorage` is for UI preferences only (theme, dismissed banners).
 - Showing success after a failed call, or falling back to fixtures when a call fails. Show the error.
@@ -82,4 +86,4 @@ declare in `joorchin/plugins.json` fails validation. Never invent an id: ids are
 - `docs/PORTING.md`: moving an existing repository onto this scaffold (skill: `.claude/skills/port-to-joorchin`).
 - `docs/ARENA_PROMPT.md`: the task text to start an external builder with.
 - `.joorchin/AUTH.md`: sign-in audiences and helpers.
-- `starters/byf/`: a separate customer-hosted starter. Not for this project; never mix its files in.
+- `starters/byf/`: a separate starter for Bring Your Frontend apps. Keep it separate from native websites.

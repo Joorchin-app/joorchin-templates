@@ -1,0 +1,72 @@
+name: Native starter
+on:
+  pull_request:
+    paths: &starter
+      - 'Boiler-plate/**'
+      - '.github/workflows/native-starter.yml'
+      - '.gitattributes'
+      - 'scripts/native-release.json'
+      - 'scripts/check-templates.mjs'
+      - 'AGENTS.md'
+      - 'README.md'
+  push:
+    branches: [main]
+    paths: *starter
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Target release scaffold SHA-256
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Boiler-plate
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Boiler-plate/
+            /scripts/native-release.json
+            /scripts/check-templates.mjs
+            /.gitattributes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check ../scripts/check-templates.mjs
+      - name: Check committed release baseline before installing packages
+        run: node scripts/preflight.mjs
+      - name: Compare with the independently configured target
+        env:
+          JOORCHIN_NATIVE_REVISION: ${{ inputs.revision || vars.JOORCHIN_NATIVE_REVISION }}
+        run: |
+          if [ -n "$JOORCHIN_NATIVE_REVISION" ]; then
+            node scripts/preflight.mjs
+          else
+            echo "::warning::No JOORCHIN_NATIVE_REVISION configured. Only the repository baseline was checked."
+            echo "Target release unverified. Set the JOORCHIN_NATIVE_REVISION repository variable." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: Boiler-plate/package.json
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm check:joorchin
+      - run: pnpm test
+      - name: Build and verify root and preview paths in both exports
+        run: |
+          pnpm export:joorchin
+          pnpm export:bundle
+          tar -tzf joorchin-source.tar.gz | grep -Fx './joorchin/project.json'
+          tar -tzf joorchin-app.tar.gz | grep -E '(^|/)manifest.json$'
+          echo "Local tests and exports passed. Hosted import, preview and persistence remain unverified." >> "$GITHUB_STEP_SUMMARY"

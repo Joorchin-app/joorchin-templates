@@ -1,7 +1,7 @@
 {
   "name": "generated-site",
   "private": true,
-  "version": "1.0.118",
+  "version": "1.0.119",
   "type": "module",
   "packageManager": "pnpm@12.3.4",
   "scripts": {
@@ -10,6 +10,8 @@
     "lint": "eslint src",
     "preview": "vite preview",
     "typecheck": "tsrs --noEmit -p jsconfig.json",
+    "check:delivery": "node scripts/check-compat.mjs --delivery",
+    "preflight": "node scripts/preflight.mjs",
     "check:joorchin": "node scripts/check-compat.mjs",
     "test": "node --test scripts/*.test.mjs",
     "export:joorchin": "node scripts/export-source.mjs",

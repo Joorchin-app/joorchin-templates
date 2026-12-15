@@ -1,5 +1,7 @@
 # Porting an existing repository onto this scaffold
 
+Run [the release preflight](../START_HERE.md) before porting and again before handoff. Record the target and any missing hosted evidence in JOORCHIN_INTEGRATION.md.
+
 For any agent given a source repository (Next.js, Nuxt, CRA, Vite, Astro, Remix, plain HTML, anything with a server or database) and told to deliver it as a Joorchin site. You are not importing the repository. You are rebuilding its UI, content, routes and data model on this scaffold, then discarding its runtime.
 
 Work in this checkout. Treat the source repository as read-only reference material, in a separate directory. Never copy its `package.json`, config files, lockfile, server code or framework entries into this project.

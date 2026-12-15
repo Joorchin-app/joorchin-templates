@@ -10,18 +10,27 @@ about it, and which files here are affected. Newest first.
 
 ## How to stay current
 
-1. Compare `joorchin/contracts/native-scaffold.json` (`sourceCommit`,
-   `generatedSiteVersion`) with the platform you deploy to. A mismatch means the
-   scaffold is behind.
-2. Read the entries below dated after your scaffold's refresh.
-3. Maintainers refresh the scaffold with
-   `bun scripts/export-native-starter.ts /path/to/Boiler-plate` from the Joorchin monorepo,
-   regenerate the public schemas, then install, test, build and export. The
-   plugin snapshot in `joorchin/contracts/plugin-catalog.json` is updated in the
-   same pass; the server stays authoritative.
-4. When a Joorchin change affects generated sites (new or changed plugin, SDK
-   surface, route, contract or required step), add an entry here in the same
-   change, so this repository does not drift.
+Run [preflight](../START_HERE.md) before generation and handoff. Compare the full scaffold revision. Package versions and source commits alone cannot establish compatibility.
+
+The repository workflow checks the committed baseline on pull requests, pushes to main and a weekly schedule. Set the GitHub Actions repository variable `JOORCHIN_NATIVE_REVISION` from the target platform's trusted manifest to detect release drift. A manual run can supply a specific revision. Without a target, CI reports the baseline result and warns that deployment compatibility is unknown.
+
+## Maintainer refresh
+
+1. Confirm the destination release. Use its clean LF checkout and a fresh output directory outside this repository. From the platform monorepo run:
+
+   ```sh
+   bun scripts/export-native-starter.ts --check /tmp/native-release
+   bun scripts/export-repository-contract.ts /tmp/native-release/joorchin/contracts
+   ```
+
+2. Compare the export with the starter. Synchronize protected bytes, vendor files, runtime identity, SDKs, package requirements, workspace overrides, project declaration and public schemas. Verify plugin IDs and metadata against the release catalog. Preserve the external builder's checks, scripts, docs, examples and delivered plugin clients. Review changes in the platform validator and retain the extra local wiring checks.
+3. Use the exported native manifest unchanged for its release fields, protected files and scripts. Keep the starter-only `scaffoldFiles` inventory current for authored-source checks. Never compute replacement hashes from an application. Copy the official revision and release commit into the repository's `scripts/native-release.json`. The manifest's `sourceCommit` can precede the release commit.
+4. Update the lockfile with pnpm if dependencies changed. Verify a frozen install, run preflight against the independent export, then run all checks in START_HERE.md. Review the diff for unexpected application changes. Existing template copies require a separate migration.
+5. Record release changes below and update the target variable when the environment changes.
+
+## 2026-12-15 — Native baseline 1.0.119
+
+The reviewed reference is platform commit `6958642ce`, revision `fc9394d9…`. It includes the license interval changes, updated push client and service worker, and a refreshed runtime identity. The starter now validates plugin IDs and requires declarations for direct plugin use. The deployed release must be confirmed separately.
 
 ## 2026-12: Local tooling and stricter site checks
 
@@ -38,7 +47,7 @@ data kept in `localStorage`, and plugin imports that could not resolve before im
 
 - **Every catalog plugin client** (`src/api/plugins/*.js` + `.d.ts`) is now shipped and typechecked
   here. Declare only what the brief needs in `joorchin/plugins.json`; importing an undeclared plugin fails.
-- **Validator (local and server):** rejects new files under `src/api/`, `/api/v1` literals and
+- **Local validator** checks for unexpected files under `src/api/`, `/api/v1` literals and
   `VITE_APP_ID` reads in authored code, `@joorchin/client-sdk` in native sites, and declared
   models/plugins that no authored page imports through `@/api/*`.
 - **Docs:** `AGENTS.md` is the single contract; `docs/SDK_GUIDE.md` has the patterns; `examples/` is typechecked by `pnpm test`.

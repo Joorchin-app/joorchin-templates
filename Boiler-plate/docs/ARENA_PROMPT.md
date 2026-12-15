@@ -1,13 +1,9 @@
 # Prompt for an external builder
 
-Connect this repository before generation and use this task:
+Select the new native application folder first. Give the builder this task.
 
-> Build [BRIEF] in the existing Joorchin native scaffold at the repository root.
-> First read AGENTS.md, docs/BRIEF_TYPES.md and docs/SDK_GUIDE.md, and fill in DESIGN.md. Decide the data first: write
-> joorchin/models.json for owner-editable content and list needed plugin ids in
-> joorchin/plugins.json. Build pages in src/pages/*.jsx using only the delivered
-> SDK (@/api/hooks, @/api/joorchin, @/api/plugins/*). Do not use fetch, localStorage
-> as a database, fixtures, your own API client, or your own template. Do not edit
-> platform files. Include an owner dashboard for any model the owner edits (examples/dashboard). Run pnpm test, pnpm build, pnpm export:joorchin and
-> pnpm export:bundle, fill in JOORCHIN_INTEGRATION.md, and return the real results.
-> Do not claim completion if any check fails.
+> Build [BRIEF] in this native Joorchin website. Follow START_HERE.md and AGENTS.md from this folder. Run release preflight before editing. Report the expected and actual revisions and stop on a mismatch. If the deployment target is unavailable, state which checks remain unverified.
+>
+> Plan owner-editable data, permissions, plugins and managed images before building the pages. Complete DESIGN.md. Use the delivered SDK and existing platform entry points. Provide an owner dashboard for custom editable models. Follow docs/QUALITY.md and exercise the primary journeys.
+>
+> Complete JOORCHIN_INTEGRATION.md with actual results and outstanding setup. Run the verification and export steps in START_HERE.md. Report local checks, target compatibility and hosted verification separately. Include failures, pending checks and the paths of successful exports.

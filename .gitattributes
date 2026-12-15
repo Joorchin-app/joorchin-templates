@@ -1,0 +1,10 @@
+# Scope normalization to the starter. Existing application worktrees keep their own policy.
+/Boiler-plate/** text=auto eol=lf
+/Boiler-plate/**/*.woff2 -text
+/Boiler-plate/**/*.mp4 -text
+/Boiler-plate/**/*.png -text
+/Boiler-plate/**/*.webp -text
+/Boiler-plate/**/*.jpg -text
+/Boiler-plate/**/*.jpeg -text
+/Boiler-plate/**/*.avif -text
+/Boiler-plate/**/*.gif -text

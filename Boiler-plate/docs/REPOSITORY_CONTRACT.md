@@ -21,7 +21,7 @@ available ids, names and descriptions are in `joorchin/contracts/plugin-catalog.
 `joorchin/plugins.json`. On import Joorchin rejects unknown or duplicate ids before
 writing source, then installs each declared plugin on the app: it writes the client
 under `src/api/plugins/`, records the install and updates `src/config/plugins.js`.
-Dependencies install automatically. A failed install is reported as a warning on the
+Local checks require the plugins file, even for an empty list. They validate its schema, catalog IDs, duplicates, direct plugin imports and literal plugin hook IDs. Declare each directly used plugin even when the SDK client ships with the starter. Check dynamic selections manually. Dependencies install automatically. A failed install is reported as a warning on the
 import result and does not undo the import. Removing an id never uninstalls a plugin.
 Credentials and owner setup (bot tokens, tax ids) happen in Joorchin after import;
 record them in `JOORCHIN_INTEGRATION.md`.

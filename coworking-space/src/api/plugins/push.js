@@ -250,6 +250,10 @@ async function getRegistration() {
 async function currentSubscription() {
   if (!isSupported()) return null;
   try {
+    if (typeof navigator.serviceWorker.getRegistration === 'function') {
+      const existingReg = await navigator.serviceWorker.getRegistration();
+      if (!existingReg) return null;
+    }
     const registration = await getRegistration();
     return await registration.pushManager.getSubscription();
   } catch {
@@ -328,12 +332,22 @@ export async function subscribe({ topics } = {}) {
   if (permission !== 'granted') throw new Error(`push-permission-${permission}`);
 
   const registration = await getRegistration();
-  const existing = await registration.pushManager.getSubscription();
+  const applicationServerKey = urlBase64ToUint8Array(config.publicKey);
+  let existing = await registration.pushManager.getSubscription();
+  if (
+    existing &&
+    existing.options?.applicationServerKey &&
+    Array.from(new Uint8Array(existing.options.applicationServerKey)).join() !==
+      Array.from(applicationServerKey).join()
+  ) {
+    await existing.unsubscribe().catch(() => {});
+    existing = null;
+  }
   const subscription =
     existing ??
     (await registration.pushManager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(config.publicKey),
+      applicationServerKey,
     }));
   const json = subscription.toJSON();
   const saved = await parse(
@@ -373,11 +387,16 @@ export async function unsubscribe() {
   }
   if (id) {
     await parse(
-      await fetch(`${BASE}/subscriptions/${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: getAuthHeaders(),
-      }),
-    ).catch(() => {});
+      await fetch(
+        `${BASE}/subscriptions/${encodeURIComponent(id)}?deviceId=${encodeURIComponent(getDeviceId())}`,
+        {
+          method: 'DELETE',
+          headers: getAuthHeaders(),
+        },
+      ),
+    ).catch((err) => {
+      console.warn('Failed to remove push subscription on server', err);
+    });
   }
   if (subscription) await subscription.unsubscribe().catch(() => {});
   try {

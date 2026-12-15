@@ -15,7 +15,8 @@
     "test": "node --test scripts/*.test.mjs",
     "smoke:browser": "node scripts/browser-smoke.mjs",
     "export:joorchin": "node scripts/export-source.mjs",
-    "export:bundle": "node scripts/export-bundle.mjs"
+    "export:bundle": "node scripts/export-bundle.mjs",
+    "preflight": "node scripts/preflight.mjs"
   },
   "dependencies": {
     "@babel/generator": "^7.28.5",

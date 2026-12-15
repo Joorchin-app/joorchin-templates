@@ -62,7 +62,7 @@ export function checkSdkWiring(root, files, pkg, errors, protectedFiles = truste
   const scaffold = new Set(scaffoldFiles);
   const dependencies = { ...pkg.dependencies, ...pkg.devDependencies };
   if (dependencies['@joorchin/client-sdk'])
-    errors.push('@joorchin/client-sdk is for customer-hosted (BYF) apps; native sites use the delivered @/api/* files');
+    errors.push('@joorchin/client-sdk is for BYF apps; native sites use the delivered @/api/* files');
   for (const path of files)
     if (path.startsWith('src/api/') && !protectedFiles[path] && !scaffold.has(path) && !DELIVERED_PLUGIN_FILE.test(path))
       errors.push(`Hand-written API client is not permitted: ${path}. Use @/api/hooks, @/api/joorchin and @/api/plugins/*`);
@@ -73,14 +73,16 @@ export function checkSdkWiring(root, files, pkg, errors, protectedFiles = truste
   for (const path of files) {
     if (!authoredSource.test(path) || path.startsWith('src/api/') || protectedFiles[path] || scaffold.has(path)) continue;
     const text = readFileSync(join(root, path), 'utf8');
-    if (/(?:from\s+|import\s*\(\s*)["']@\/api\/(?:hooks|joorchin|plugins\/)/.test(text)) usesSdk = true;
+    if (/(?:from\s*|import\s*(?:\(\s*)?)["'](?:@\/|(?:\.\.\/|\.\/)+)api\/(?:hooks|joorchin|plugins\/)/.test(text)) usesSdk = true;
     if (/@joorchin\/client-sdk/.test(text)) errors.push(`Native sites must not import @joorchin/client-sdk: ${path}`);
     if (/\/api\/v1\b/.test(text)) errors.push(`Do not build backend URLs or call fetch on /api/v1; use the SDK: ${path}`);
     if (/VITE_(?:JOORCHIN_)?APP_ID/.test(text)) errors.push(`Do not read the app id directly; the SDK supplies it: ${path}`);
-    for (const match of text.matchAll(/["']@\/api\/plugins\/([a-z0-9-]+)["']/g)) {
-      const id = match[1];
-      if (!declared.has(id) && !protectedFiles[`src/api/plugins/${id}.js`])
-        errors.push(`Imports plugin "${id}" without declaring it in joorchin/plugins.json: ${path}`);
+    const pluginImports = /(?:from\s*|import\s*(?:\(\s*)?)["'](?:@\/|(?:\.\.\/|\.\/)+)api\/plugins\/([a-z0-9-]+)(?:\.js)?["']/g;
+    const pluginCalls = /\b(?:usePluginList|usePluginRecord|usePluginMutation)\s*\(\s*["']([a-z0-9:_-]+)["']/g;
+    for (const pattern of [pluginImports, pluginCalls]) {
+      for (const [, id] of text.matchAll(pattern)) {
+        if (!declared.has(id)) errors.push('Imports plugin "' + id + '" without declaring it in joorchin/plugins.json: ' + path);
+      }
     }
   }
   if (!usesSdk && (models.length > 0 || declared.size > 0))
@@ -88,7 +90,7 @@ export function checkSdkWiring(root, files, pkg, errors, protectedFiles = truste
 }
 
 function checkNative(root, files, pkg, declaration, errors) {
-  if (declaration.scaffoldRevision !== trusted.revision) errors.push('Unknown native scaffold revision; refresh the starter');
+  if (declaration.scaffoldRevision !== trusted.revision) errors.push('Native scaffold revision mismatch. Expected ' + trusted.revision + ', received ' + declaration.scaffoldRevision + '. Refresh the entire starter from the target release.');
   for (const [path, expected] of Object.entries(trusted.files)) {
     if (!files.includes(path) || hash(readFileSync(join(root, path))) !== expected)
       errors.push(`Protected scaffold file changed or missing: ${path}`);

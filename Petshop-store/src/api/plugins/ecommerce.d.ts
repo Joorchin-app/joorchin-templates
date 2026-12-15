@@ -42,7 +42,8 @@ export function attributeLabel(key: string, attributes?: Array<{
  */
 export function listAttributes(params?: Record<string, unknown> | undefined): Promise<Array<Record<string, unknown>>>;
 /**
- * Faceted search: filter by text, category, price range, tags and dynamic
+ * Faceted search: filter by text, category, collection (id or slug; members keep
+ * the collection's manual order unless `q`/`sort` is given), price range, tags and dynamic
  * attributes. `tags` takes one tag or an array of them; `attributes` is a
  * map like { color: 'red', size: ['L','XL'] }.
  * @param {Omit<Partial<import('./ecommerce-contracts.js').ProductSearchQuery>, 'tags'> & {tags?:string|string[],attributes?:Record<string,string|string[]>}} [params]
@@ -83,6 +84,19 @@ export function listCategories(params?: Record<string, unknown> | undefined): Pr
  * @returns {Promise<import('../plugin-models.js').EcommerceCategoryRow>}
  */
 export function getCategory(id: string): Promise<import("../plugin-models.js").EcommerceCategoryRow>;
+/**
+ * Active merchandising collections (capsules / edits), ordered by `order`. Render
+ * a collection's products with `searchProducts({ collectionId: collection.slug })`
+ * — members come back in the merchant's manual order.
+ * @returns {Promise<Array<import('../plugin-models.js').EcommerceCollectionRow>>} an Array — collection rows (`.items` also works).
+ * @param {Record<string,unknown>=} params
+ */
+export function listCollections(params?: Record<string, unknown> | undefined): Promise<Array<import("../plugin-models.js").EcommerceCollectionRow>>;
+/**
+ * @param {string} id
+ * @returns {Promise<import('../plugin-models.js').EcommerceCollectionRow>}
+ */
+export function getCollection(id: string): Promise<import("../plugin-models.js").EcommerceCollectionRow>;
 /** @returns {Promise<import('./ecommerce-contracts.js').CartResponse>} */
 export function getCart(): Promise<import("./ecommerce-contracts.js").CartResponse>;
 /**

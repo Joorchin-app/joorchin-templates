@@ -5,17 +5,24 @@ import { fileURLToPath } from "node:url";
 
 const schemasDir = fileURLToPath(new URL("../joorchin/contracts/", import.meta.url));
 const ajv = new Ajv({ allErrors: true, strict: false });
-const validators = Object.fromEntries(["project", "models", "assets"].map((name) => [name,
+const catalog = new Set(JSON.parse(readFileSync(join(schemasDir, "plugin-catalog.json"), "utf8")).map(({ id }) => id));
+const validators = Object.fromEntries(["project", "models", "assets", "plugins"].map((name) => [name,
   ajv.compile(JSON.parse(readFileSync(join(schemasDir, `${name}.schema.json`), "utf8")))
 ]));
 
 export function readProject(root = process.cwd()) {
   const values = {};
-  for (const name of ["project", "models", "assets"]) {
+  for (const name of Object.keys(validators)) {
     const file = join(root, "joorchin", `${name}.json`);
     const value = JSON.parse(readFileSync(file, "utf8"));
     if (!validators[name](value)) throw new Error(`${file}: ${ajv.errorsText(validators[name].errors)}`);
     values[name] = value;
+  }
+  const plugins = new Set();
+  for (const id of values.plugins.plugins) {
+    if (!catalog.has(id)) throw new Error("Unknown plugin id in joorchin/plugins.json: " + id);
+    if (plugins.has(id)) throw new Error("Duplicate plugin id in joorchin/plugins.json: " + id);
+    plugins.add(id);
   }
   const names = new Set();
   for (const model of values.models) {

@@ -942,3 +942,19 @@
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
+
+.ara-suggestions ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 1px solid var(--rule);
+}
+.ara-suggestions a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 9px;
+}
+.ara-suggestions a:hover {
+  background: var(--panel);
+}

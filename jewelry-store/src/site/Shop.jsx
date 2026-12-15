@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Gem, PackageOpen, MessageCircle } from "lucide-react";
-import { useProducts } from "@/api/plugins/ecommerce";
+import { useProducts, useProductSearch } from "@/api/plugins/ecommerce";
 import { image } from "@/lib/images";
 import Chrome, { online, outward, Status } from "./Chrome";
 import { ProductGrid } from "./Store";
@@ -14,6 +14,10 @@ const edits = [
 export default function Shop() {
   const latest = useProducts(
     { limit: 4, sort: "-created_at" },
+    { enabled: online },
+  );
+  const featured = useProductSearch(
+    { tags: "featured", limit: 4 },
     { enabled: online },
   );
   return (
@@ -124,6 +128,19 @@ export default function Shop() {
           <Status query={latest}>
             {latest.data?.length ? <ProductGrid rows={latest.data} /> : null}
           </Status>
+        </section>
+      )}
+      {online && featured.data?.length > 0 && (
+        <section className="ara-shell ara-section">
+          <div className="ara-section-heading">
+            <div>
+              <p className="ara-kicker" lang="en">
+                THE SIGNATURE EDIT
+              </p>
+              <h2>منتخب آرا</h2>
+            </div>
+          </div>
+          <ProductGrid rows={featured.data} />
         </section>
       )}
       <section className="ara-shell ara-services" aria-label="راهنمای مشتریان">

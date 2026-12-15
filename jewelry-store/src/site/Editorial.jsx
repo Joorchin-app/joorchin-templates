@@ -1,11 +1,35 @@
-import { useQueries } from "@tanstack/react-query";
+import { useContext, useRef, useState } from "react";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { getProduct } from "@/api/plugins/ecommerce";
+import { getPage } from "@/api/plugins/cms";
+import { listFaqs } from "@/api/plugins/faq-kb";
+import { CartContext } from "@/lib/cart-context";
 import { image } from "@/lib/images";
-import Chrome, { Breadcrumb, online, outward } from "./Chrome";
-import { ProductGrid, Save, useSaved } from "./Store";
+import Chrome, { Breadcrumb, online, outward, Status } from "./Chrome";
+import { ProductCard, productPath, Save, useSaved } from "./Store";
+
+function useEditorialPage(slug) {
+  return useQuery({
+    queryKey: ["ara", "editorial", slug],
+    queryFn: async () => {
+      const page = await getPage(slug);
+      return page &&
+        !Array.isArray(page) &&
+        page.published !== false &&
+        typeof page.title === "string" &&
+        typeof page.body === "string"
+        ? { title: page.title, body: page.body }
+        : null;
+    },
+    enabled: online && Boolean(slug),
+    staleTime: 60_000,
+    retry: false,
+  });
+}
 
 export function About() {
+  const page = useEditorialPage("ara-story");
   return (
     <Chrome title="داستان آرا">
       <div className="ara-shell ara-section">
@@ -19,15 +43,22 @@ export function About() {
             <p className="ara-kicker" lang="en">
               THE HOUSE OF ĀRĀ
             </p>
-            <h1>زیور، به زبان شما</h1>
-            <p>
-              بعضی زیورها برای یک شب انتخاب می‌شوند و سال‌ها می‌مانند. بعضی دیگر
-              از همان روز اول بخشی از عادت هر روزهٔ ما می‌شوند.
-            </p>
-            <p>
-              آرا فضایی برای دیدن و انتخاب کردن است: از فرم‌های ساده‌ای که کنار
-              همه‌چیز می‌نشینند تا قطعه‌ای که تنها نقطهٔ درخشان یک ترکیب است.
-            </p>
+            <h1>{page.data?.title || "زیور، به زبان شما"}</h1>
+            {page.data ? (
+              <p className="ara-description">{page.data.body}</p>
+            ) : (
+              <>
+                <p>
+                  بعضی زیورها برای یک شب انتخاب می‌شوند و سال‌ها می‌مانند. بعضی
+                  دیگر از همان روز اول بخشی از عادت هر روزهٔ ما می‌شوند.
+                </p>
+                <p>
+                  آرا فضایی برای دیدن و انتخاب کردن است: از فرم‌های ساده‌ای که
+                  کنار همه‌چیز می‌نشینند تا قطعه‌ای که تنها نقطهٔ درخشان یک
+                  ترکیب است.
+                </p>
+              </>
+            )}
             <Link className="ara-text-link" to="/collections">
               کشف مجموعه‌ها {outward}
             </Link>
@@ -111,27 +142,113 @@ const guides = {
 export function Guide() {
   const { topic } = useParams();
   const entry = Object.hasOwn(guides, topic || "") ? guides[topic] : null;
+  const policy = useEditorialPage(
+    entry && topic !== "faq" ? `ara-${topic}` : null,
+  );
+  const faqs = useQuery({
+    queryKey: ["ara", "faq"],
+    queryFn: () =>
+      listFaqs({ filter: { active: true }, sort: "sortOrder", limit: 100 }),
+    enabled: online && topic === "faq",
+    staleTime: 60_000,
+    retry: false,
+  });
+  const title = policy.data?.title || entry?.[0];
+  const faqRows =
+    faqs.data?.filter(
+      (row) => row.active !== false && row.question && row.answer,
+    ) || [];
   return (
-    <Chrome title={`${entry?.[0] || "صفحه پیدا نشد"} | آرا`}>
+    <Chrome title={`${title || "صفحه پیدا نشد"} | آرا`}>
       <div className="ara-shell ara-section">
         <Breadcrumb title={entry?.[0] || "راهنما"} />
         <div className="ara-reading">
           <p className="ara-kicker" lang="en">
             CLIENT CARE
           </p>
-          <h1>{entry?.[0] || "این راهنما پیدا نشد"}</h1>
-          {entry?.[1].map(([label, body]) => (
-            <details key={label} open={topic !== "faq"}>
-              <summary>{label}</summary>
-              <p>{body}</p>
-            </details>
-          ))}
+          <h1>{title || "این راهنما پیدا نشد"}</h1>
+          {online && topic === "faq" ? (
+            <Status query={faqs} empty="هنوز پرسشی منتشر نشده است.">
+              {faqRows.length ? (
+                <>
+                  {faqRows.map((row) => (
+                    <details key={row._id}>
+                      <summary>{row.question}</summary>
+                      <p className="ara-description">{row.answer}</p>
+                    </details>
+                  ))}
+                </>
+              ) : null}
+            </Status>
+          ) : policy.data ? (
+            <p className="ara-description">{policy.data.body}</p>
+          ) : (
+            entry?.[1].map(([label, body]) => (
+              <details key={label} open={topic !== "faq"}>
+                <summary>{label}</summary>
+                <p>{body}</p>
+              </details>
+            ))
+          )}
+          {online && entry && topic !== "faq" && !policy.data && (
+            <p role="status">
+              {policy.isPending
+                ? "در حال دریافت راهنمای فروشنده…"
+                : "راهنمای رسمی فروشنده در دسترس نیست؛ برای اطلاع از شرایط با آرا تماس بگیرید."}
+            </p>
+          )}
           <Link className="ara-text-link" to="/contact">
             ارتباط با آرا {outward}
           </Link>
         </div>
       </div>
     </Chrome>
+  );
+}
+function SavedProduct({ product }) {
+  const cart = useContext(CartContext);
+  const lock = useRef(false);
+  const [pending, setPending] = useState(false);
+  const [status, setStatus] = useState("");
+  const needsOption = Boolean(product.variants?.length);
+  const soldOut = typeof product.stock === "number" && product.stock <= 0;
+  async function add() {
+    if (lock.current || !cart || cart.unavailable || needsOption || soldOut)
+      return;
+    lock.current = true;
+    setPending(true);
+    setStatus("");
+    try {
+      await cart.add(product._id, 1);
+      setStatus("به سبد اضافه شد.");
+    } catch {
+      setStatus("افزودن ممکن نشد؛ موجودی را بررسی کنید.");
+    } finally {
+      lock.current = false;
+      setPending(false);
+    }
+  }
+  return (
+    <div>
+      <ProductCard product={product} />
+      {needsOption ? (
+        <Link className="ara-text-link" to={productPath(product._id)}>
+          انتخاب مدل {outward}
+        </Link>
+      ) : (
+        <button
+          className="ara-plain"
+          type="button"
+          onClick={add}
+          disabled={
+            soldOut || pending || !cart || cart.unavailable || cart.mutating
+          }
+        >
+          {soldOut ? "ناموجود" : pending ? "در حال افزودن…" : "افزودن به سبد"}
+        </button>
+      )}
+      <p role="status">{status}</p>
+    </div>
   );
 }
 export function Wishlist() {
@@ -159,7 +276,13 @@ export function Wishlist() {
           <h1>زیورهای برگزیدهٔ شما</h1>
           <p>این فهرست در همین مرورگر نگه‌داری می‌شود.</p>
         </div>
-        {rows.length > 0 && <ProductGrid rows={rows} />}{" "}
+        {rows.length > 0 && (
+          <div className="ara-products">
+            {rows.map((product) => (
+              <SavedProduct key={product._id} product={product} />
+            ))}
+          </div>
+        )}{" "}
         {ids.length === 0 && (
           <div className="ara-status">
             با انتخاب نشان قلب، قطعه‌ای را برای بعد نگه دارید.{" "}

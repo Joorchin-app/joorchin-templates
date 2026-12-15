@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
@@ -8,7 +9,7 @@ import {
 import { Search, SlidersHorizontal } from "lucide-react";
 import { image } from "@/lib/images";
 import Chrome, { Breadcrumb, Status, num, online, outward } from "./Chrome";
-import { ProductGrid } from "./Store";
+import { ProductGrid, productPath } from "./Store";
 
 const pageSize = 12;
 const campaign = {
@@ -104,9 +105,76 @@ export function Collections() {
   );
 }
 
+function SearchField({ initial, suggestions }) {
+  const [value, setValue] = useState(initial);
+  const [settled, setSettled] = useState(initial);
+  const [open, setOpen] = useState(false);
+  const phrase = value.trim();
+  useEffect(() => {
+    const handle = setTimeout(() => setSettled(phrase), 280);
+    return () => clearTimeout(handle);
+  }, [phrase]);
+  const matches = useProductSearch(
+    { q: settled, limit: 4 },
+    {
+      enabled:
+        online &&
+        suggestions &&
+        open &&
+        settled.length >= 2 &&
+        settled !== initial,
+    },
+  );
+  const rows =
+    open &&
+    phrase === settled &&
+    settled !== initial &&
+    !matches.isFetching &&
+    !matches.isError
+      ? matches.data || []
+      : [];
+  return (
+    <div
+      className="ara-suggestions"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpen(false);
+      }}
+    >
+      <label>
+        جست‌وجو
+        <input
+          name="q"
+          type="search"
+          maxLength={120}
+          value={value}
+          onFocus={() => setOpen(true)}
+          onChange={(event) => {
+            setValue(event.target.value);
+            setOpen(true);
+          }}
+          placeholder="نام یا کد کالا"
+        />
+      </label>
+      {rows.length > 0 && (
+        <ul aria-label="پیشنهادهای جست‌وجو">
+          {rows.map((row) => (
+            <li key={row._id}>
+              <Link to={productPath(row._id)}>{row.title}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export default function Catalog({ mode = "catalog" }) {
   const { slug } = useParams();
   const [params, setParams] = useSearchParams();
+  const [resetCount, setResetCount] = useState(0);
   const categories = useCategories({}, { enabled: online });
   const collections = useCollections();
   const category =
@@ -238,22 +306,14 @@ export default function Catalog({ mode = "catalog" }) {
         <div className="ara-catalog">
           <form
             className="ara-filters"
-            key={params.toString()}
+            key={`${params}:${resetCount}`}
             onSubmit={submit}
           >
             <h2>
               <SlidersHorizontal size={18} aria-hidden="true" /> پالایش
             </h2>
-            <label>
-              جست‌وجو
-              <input
-                name="q"
-                type="search"
-                maxLength={120}
-                defaultValue={q}
-                placeholder="نام یا کد کالا"
-              />
-            </label>
+            <SearchField initial={q} suggestions={mode === "search"} />
+
             {mode !== "category" && (
               <label>
                 دسته‌بندی
@@ -351,6 +411,7 @@ export default function Catalog({ mode = "catalog" }) {
               type="button"
               onClick={(event) => {
                 event.currentTarget.form?.reset();
+                setResetCount((count) => count + 1);
                 setParams({});
               }}
             >

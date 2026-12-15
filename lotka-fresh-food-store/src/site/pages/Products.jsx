@@ -1,28 +1,20 @@
-import { useSearchParams } from "@/site/lib/router";
-import { getCategories, getProducts } from "@/site/lib/data";
+import { useLocation } from "react-router-dom";
+import { SeoHead } from "@/seo/SeoHead";
+import PageHeader from "@/site/components/PageHeader";
 import ProductsBrowser from "@/site/components/ProductsBrowser";
-import PageHero from "@/site/components/PageHero";
-function ProductsPage() {
-  const sp = useSearchParams();
-  const products = getProducts();
-  const categories = getCategories();
-  return <div className="mx-auto max-w-[1400px] px-4 py-10">
-      <PageHero
-    eyebrow={<>توزین روزانه · {(/* @__PURE__ */ new Date()).toLocaleDateString("fa-IR")}</>}
-    title={<>
-            پیشخوان <span className="outline-fire">محصولات</span>
-          </>}
-    lead="همهٔ اقلام همان روز تازه می‌شوند. وزن و بسته‌بندی را خودتان انتخاب کنید؛ قیمت نمایش‌داده‌شده برای همان بسته است و تخفیف پلکانی خودکار در فاکتور اعمال می‌شود."
-  />
+import { useSiteLanguage } from "@/site/lib/i18n";
 
-      <ProductsBrowser
-    products={products}
-    categories={categories}
-    initialCat={sp.get("cat") ?? "all"}
-    initialQuery={sp.get("q") ?? ""}
-  />
-    </div>;
+export default function ProductsPage() {
+  const location = useLocation();
+  const { locale, t } = useSiteLanguage();
+  const params = new URLSearchParams(location.search);
+  return (
+    <main>
+      <SeoHead title={locale === "fa" ? "پیشخوان محصولات لوتکا" : "Shop the Lotka counter"} description={locale === "fa" ? "محصولات منتشرشدهٔ فروشگاه لوتکا، با قیمت و موجودی ثبت‌شده در کاتالوگ جورچین." : "Browse products published in Lotka’s Joorchin Ecommerce catalog."} />
+      <PageHeader eyebrow={t("products.eyebrow")} title={t("products.title")} body={t("products.lead")} />
+      <div className="site-shell page-content catalog-page-content">
+        <ProductsBrowser key={JSON.stringify([params.get("cat") || "", params.get("q") || ""])} initialCategory={params.get("cat") || ""} initialQuery={params.get("q") || ""} />
+      </div>
+    </main>
+  );
 }
-export {
-  ProductsPage as default
-};

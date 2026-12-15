@@ -15,7 +15,7 @@
     "file": "public/images/source-image-unavailable.png"
   },
   "images_hero_catch_jpg": {
-    "file": "public/images/source-image-unavailable.png"
+    "file": "public/images/lotka-hero-catch.jpg"
   },
   "images_gallery_shop_jpg": {
     "file": "public/images/source-image-unavailable.png"
@@ -25,6 +25,9 @@
   },
   "images_gallery_kitchen_jpg": {
     "file": "public/images/source-image-unavailable.png"
+  },
+  "hero_fresh_market": {
+    "file": "public/images/lotka-hero-catch.jpg"
   },
   "sample": {
     "file": "public/images/sample.png"

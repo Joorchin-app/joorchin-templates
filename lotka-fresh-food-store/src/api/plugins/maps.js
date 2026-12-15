@@ -28,6 +28,10 @@ export async function getLocation(id) {
 
 
 export function mapEmbedUrl(/** @type {{lat?: unknown, lng?: unknown, zoom?: number}} */ { lat, lng, zoom = 14 } = {}) {
-  if (lat == null || lng == null) return null;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${lng - 0.01}%2C${lat - 0.01}%2C${lng + 0.01}%2C${lat + 0.01}&layer=mapnik&marker=${lat}%2C${lng}`;
+  const latitude = Number(lat);
+  const longitude = Number(lng);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  const zoomLevel = Math.min(18, Math.max(1, Number(zoom) || 14));
+  const span = 0.01 * 2 ** (14 - zoomLevel);
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${longitude - span}%2C${latitude - span}%2C${longitude + span}%2C${latitude + span}&layer=mapnik&marker=${latitude}%2C${longitude}`;
 }

@@ -3,7 +3,7 @@ import { Download } from "lucide-react";
 import { asset } from "@/site/lib/joorchin";
 function PwaRegister() {
   const [deferred, setDeferred] = useState(null);
-  const [installed, setInstalled] = useState(false);
+  const [installed, setInstalled] = useState(() => typeof window !== "undefined" && window.matchMedia?.("(display-mode: standalone)").matches === true);
   useEffect(() => {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register(asset("sw.js")).catch(() => void 0);
@@ -18,7 +18,6 @@ function PwaRegister() {
     };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
-    if (window.matchMedia("(display-mode: standalone)").matches) setInstalled(true);
     return () => {
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);

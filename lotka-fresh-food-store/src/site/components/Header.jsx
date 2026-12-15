@@ -1,144 +1,69 @@
-import { Link, usePathname } from "@/site/lib/router";
 import { useEffect, useState } from "react";
-import { motion, useScroll } from "framer-motion";
-import { Menu, ShoppingBasket, User, X, Snowflake, Phone } from "lucide-react";
-import Logo from "./Logo";
-import { useCart } from "./CartProvider";
-import { faNum } from "@/site/lib/format";
-import { authMe } from "@/site/lib/api";
-const NAV = [
-  { href: "/", label: "\u062E\u0627\u0646\u0647" },
-  { href: "/products", label: "\u0645\u062D\u0635\u0648\u0644\u0627\u062A" },
-  { href: "/services", label: "\u062E\u062F\u0645\u0627\u062A" },
-  { href: "/gallery", label: "\u06AF\u0627\u0644\u0631\u06CC" },
-  { href: "/faq", label: "\u0633\u0648\u0627\u0644\u0627\u062A" },
-  { href: "/contact", label: "\u062A\u0645\u0627\u0633" }
+import { Link, useLocation } from "react-router-dom";
+import { ArrowUpLeft, Menu, ShoppingBag, UserRound, X } from "lucide-react";
+import { useCart } from "@/lib/cart-context";
+import { useSiteLanguage } from "@/site/lib/i18n";
+import Logo from "@/site/components/Logo";
+
+const NAV_ITEMS = [
+  ["/", "nav.home"],
+  ["/products", "nav.products"],
+  ["/services", "nav.services"],
+  ["/gallery", "nav.gallery"],
+  ["/faq", "nav.faq"],
+  ["/contact", "nav.contact"],
 ];
-function Header() {
-  const pathname = usePathname();
-  const { count, setOpen } = useCart();
-  const [menu, setMenu] = useState(false);
-  const [user, setUser] = useState(null);
-  const { scrollYProgress } = useScroll();
+
+export default function Header() {
+  const { pathname } = useLocation();
+  const { locale, setLocale, t } = useSiteLanguage();
+  const cart = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
-    setMenu(false);
-  }, [pathname]);
-  useEffect(() => {
-    authMe().then((d) => setUser(d.user ? { phone: d.user.phone, fullName: d.user.fullName } : null)).catch(() => void 0);
-  }, [pathname]);
-  return <header className="sticky top-0 z-40">
-      {
-    /* نوار اطلاعیه */
-  }
-      <div className="bg-persimmon text-white">
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-1.5 text-[0.74rem] font-semibold sm:text-[0.78rem]">
-          <p className="flex items-center gap-1.5 truncate">
-            <Snowflake size={13} className="shrink-0" />
-            زنجیرهٔ سرد تا درِ خانه · ارسال رایگان بالای {faNum(2e6)} تومان
-          </p>
-          <a
-    href="tel:+981342220000"
-    className="hidden items-center gap-1.5 hover:underline sm:flex"
-  >
-            <Phone size={13} />
-            ۰۱۳ ۴۲۲۲ ۰۰۰۰
-          </a>
+    const closeOnHistoryNavigation = () => setMenuOpen(false);
+    window.addEventListener("popstate", closeOnHistoryNavigation);
+    return () => window.removeEventListener("popstate", closeOnHistoryNavigation);
+  }, []);
+
+  return (
+    <header className="site-header" dir={locale === "fa" ? "rtl" : "ltr"}>
+      <div className="topline">
+        <div className="site-shell topline-inner">
+          <p><span className="topline-dot" />{locale === "fa" ? "پیشخوان تازهٔ کرانهٔ خزر" : "A considered fresh-food counter from the Caspian coast"}</p>
+          <Link to="/services">{t("nav.services")} <ArrowUpLeft size={14} /></Link>
         </div>
       </div>
-
-      {
-    /* نوار اصلی */
-  }
-      <div className="paper-grain border-b-4 border-pine bg-kraft/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-4 py-2.5">
-          <Link href="/" className="group flex items-center gap-2.5">
-            <Logo className="h-12 w-12 transition-transform duration-300 group-hover:-rotate-6" />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[2.1rem] leading-none text-pine">
-                لوتکا
-              </span>
-              <span className="mt-1 text-[0.6rem] tracking-[0.3em] text-persimmon-600">
-                پیشخوان تازه
-              </span>
-            </span>
-          </Link>
-
-          <nav className="mr-auto hidden items-center gap-1 lg:flex">
-            {NAV.map((n) => {
-    const active = pathname === n.href;
-    return <Link
-      key={n.href}
-      href={n.href}
-      className={`relative px-3.5 py-2 text-[0.95rem] font-bold transition-colors ${active ? "text-pine" : "text-ink/70 hover:text-persimmon-600"}`}
-    >
-                  {n.label}
-                  {active && <span className="absolute inset-x-2 -bottom-1 h-[4px] bg-persimmon" />}
-                </Link>;
-  })}
-          </nav>
-
-          <div className="mr-auto flex items-center gap-2 lg:mr-0">
-            <Link
-    href="/auth"
-    className="hidden items-center gap-1.5 border-2 border-pine px-3 py-2 text-sm font-bold text-pine transition-colors hover:bg-pine hover:text-kraft sm:flex"
-  >
-              <User size={15} />
-              {user ? user.fullName || "\u062D\u0633\u0627\u0628 \u0645\u0646" : "\u0648\u0631\u0648\u062F / \u062B\u0628\u062A\u200C\u0646\u0627\u0645"}
-            </Link>
-
-            <button
-    onClick={() => setOpen(true)}
-    className="relative flex items-center gap-2 border-2 border-pine bg-persimmon px-3.5 py-2 text-sm font-black text-white shadow-[4px_4px_0_var(--color-pine)] transition-transform hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--color-pine)]"
-  >
-              <ShoppingBasket size={17} />
-              <span className="hidden sm:inline">سبد خرید</span>
-              <span className="grid h-5 min-w-5 place-items-center rounded-full bg-kraft px-1 text-[0.7rem] font-black text-pine tabular-nums">
-                {faNum(count)}
-              </span>
-            </button>
-
-            <button
-    onClick={() => setMenu((v) => !v)}
-    aria-label="منو"
-    className="border-2 border-pine p-2 text-pine lg:hidden"
-  >
-              {menu ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
+      <div className="nav-shell site-shell">
+        <Link to="/" className="brand-lockup" aria-label={`${t("brand.name")} home`}>
+          <Logo className="brand-logo" />
+          <span className="brand-wordmark"><strong>{t("brand.name")}</strong><small>{t("brand.tagline")}</small></span>
+        </Link>
+        <nav className="desktop-nav" aria-label={t("nav.menu")}>
+          {NAV_ITEMS.map(([path, key]) => (
+            <Link className={pathname === path ? "nav-link is-active" : "nav-link"} key={path} to={path} aria-current={pathname === path ? "page" : undefined}>{t(key)}</Link>
+          ))}
+        </nav>
+        <div className="nav-actions">
+          <button className="language-switch" type="button" onClick={() => setLocale(locale === "fa" ? "en" : "fa")} aria-label={t("nav.language")}>
+            <span>{locale === "fa" ? "EN" : "فا"}</span><span className="language-switch-label">{t("nav.language")}</span>
+          </button>
+          <Link className="account-link" to="/auth" aria-label={t("nav.account")}><UserRound size={17} /><span>{t("nav.account")}</span></Link>
+          <button className="cart-trigger" type="button" onClick={() => cart.setOpen(true)} aria-label={`${t("nav.cart")}, ${cart.count}`}>
+            <ShoppingBag size={18} /><span className="cart-trigger-label">{t("nav.cart")}</span><span className="cart-count">{cart.count}</span>
+          </button>
+          <button className="mobile-menu-trigger" type="button" onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-label={menuOpen ? t("common.close") : t("nav.menu")}>
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-
-        {
-    /* نوار پیشرفت خواندن */
-  }
-        <motion.div
-    style={{ scaleX: scrollYProgress }}
-    className="absolute inset-x-0 -bottom-1 z-10 h-1 origin-right bg-persimmon"
-    aria-hidden
-  />
-
-        {menu && <nav className="border-t-2 border-pine bg-kraft px-4 py-2 lg:hidden">
-            <ul className="grid grid-cols-2 gap-1.5">
-              {NAV.map((n) => <li key={n.href}>
-                  <Link
-    href={n.href}
-    className={`block px-3 py-3 text-center text-sm font-bold ${pathname === n.href ? "bg-pine text-kraft" : "border border-pine/25 text-ink/80 hover:border-pine"}`}
-  >
-                    {n.label}
-                  </Link>
-                </li>)}
-              <li className="col-span-2">
-                <Link
-    href="/auth"
-    className="block bg-persimmon px-3 py-3 text-center text-sm font-black text-white"
-  >
-                  ورود / ثبت‌نام
-                </Link>
-              </li>
-            </ul>
-          </nav>}
       </div>
-    </header>;
+      {menuOpen ? (
+        <nav className="mobile-nav site-shell" aria-label={t("nav.menu")}>
+          {NAV_ITEMS.map(([path, key]) => <Link className={pathname === path ? "mobile-nav-link is-active" : "mobile-nav-link"} key={path} to={path} onClick={() => setMenuOpen(false)}>{t(key)}</Link>)}
+          <Link className="mobile-nav-link" to="/auth" onClick={() => setMenuOpen(false)}>{t("nav.account")}</Link>
+          <Link className="mobile-nav-link" to="/dashboard" onClick={() => setMenuOpen(false)}>{t("nav.dashboard")}</Link>
+        </nav>
+      ) : null}
+    </header>
+  );
 }
-export {
-  Header as default
-};

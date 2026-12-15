@@ -44,7 +44,8 @@ export function BookingFlow({
 }) {
   const [step, setStep] = useState(0);
   const [slots, setSlots] = useState([]);
-  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [loadedSlotsWith, setLoadedSlotsWith] = useState(null);
+  const loadingSlots = Boolean(listSlots) && loadedSlotsWith !== listSlots;
   const [slot, setSlot] = useState(null);
   const [formData, setFormData] = useState({
     customerName: '',
@@ -58,7 +59,6 @@ export function BookingFlow({
   useEffect(() => {
     if (!listSlots) return undefined;
     let cancelled = false;
-    setLoadingSlots(true);
     Promise.resolve(listSlots({ filter: { available: true }, sort: 'startsAt' }))
       .then((rows) => {
         if (!cancelled) setSlots(Array.isArray(rows) ? rows : (rows?.items ?? []));
@@ -67,7 +67,7 @@ export function BookingFlow({
         if (!cancelled) setSlots([]);
       })
       .finally(() => {
-        if (!cancelled) setLoadingSlots(false);
+        if (!cancelled) setLoadedSlotsWith(() => listSlots);
       });
     return () => {
       cancelled = true;

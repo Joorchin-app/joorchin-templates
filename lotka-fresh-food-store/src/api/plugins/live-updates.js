@@ -190,7 +190,11 @@ export function createLiveChannel({
         document.removeEventListener('visibilitychange', onVisibilityChange);
       }
       if (ws) {
-        try { ws.close(); } catch {}
+        try {
+          ws.close();
+        } catch {
+          // Socket teardown can throw when the browser already closed it.
+        }
         ws = null;
       }
       socketOpen = false;
@@ -218,7 +222,9 @@ export function useLiveQuery({ queryKey, queryFn, events = [], room, enabled = t
   const client = useQueryClient();
   const query = useQuery({ queryKey, queryFn, enabled, staleTime });
   const latest = useRef({ queryKey, queryFn });
-  latest.current = { queryKey, queryFn };
+  useEffect(() => {
+    latest.current = { queryKey, queryFn };
+  }, [queryKey, queryFn]);
   const eventsKey = events.join('|');
   useEffect(() => {
     if (!enabled || typeof window === 'undefined') return undefined;

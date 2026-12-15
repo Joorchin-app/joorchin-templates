@@ -1,1 +1,12 @@
-{"plugins":[]}
+{
+  "plugins": [
+    "auth",
+    "contact-info",
+    "delivery",
+    "ecommerce",
+    "forms",
+    "i18n",
+    "media",
+    "newsletter"
+  ]
+}

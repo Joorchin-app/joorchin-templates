@@ -1,3 +1,5 @@
 import Page from "@/site/pages/Faq";
-import { useParams, useLocation } from "react-router-dom";
-export default function RoutePage() { const params = useParams(); const query = new URLSearchParams(useLocation().search); return <Page  />; }
+
+export default function RoutePage() {
+  return <Page />;
+}

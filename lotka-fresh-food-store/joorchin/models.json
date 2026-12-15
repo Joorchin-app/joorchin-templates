@@ -1,85 +1,210 @@
 [
   {
-    "name": "inquiry",
+    "name": "site_content",
     "schemaDefinition": {
-      "label": "درخواست‌ها",
-      "description": "اطلاعات ارسالی بازدیدکننده؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "label": "Site content / محتوای سایت",
+      "description": "Published bilingual storefront sections, FAQs and gallery entries / بخش‌ها، پرسش‌ها و تصاویر دوزبانهٔ منتشرشده در فروشگاه",
       "permissions": {
-        "create": {
-          "public": true
-        },
-        "read": {},
+        "read": { "public": true },
+        "create": {},
         "update": {},
         "delete": {}
       },
+      "publicRead": {
+        "fields": [
+          "key",
+          "kind",
+          "sortOrder",
+          "published",
+          "eyebrowEn",
+          "eyebrowFa",
+          "titleEn",
+          "titleFa",
+          "bodyEn",
+          "bodyFa",
+          "image",
+          "imageAltEn",
+          "imageAltFa",
+          "actionLabelEn",
+          "actionLabelFa",
+          "actionHref"
+        ],
+        "where": { "published": true }
+      },
       "properties": {
-        "name": {
+        "key": {
           "type": "string",
+          "required": true,
+          "unique": true,
+          "index": true,
           "maxLength": 120,
-          "label": "نام",
-          "description": "مقدار name ارسالی از فرم وب‌سایت"
+          "label": "Content key / شناسهٔ محتوا",
+          "description": "Stable key such as home-hero or faq-delivery / شناسهٔ پایدار مانند home-hero یا faq-delivery"
         },
-        "email": {
+        "kind": {
           "type": "string",
-          "maxLength": 254,
-          "label": "ایمیل",
-          "description": "مقدار email ارسالی از فرم وب‌سایت"
+          "required": true,
+          "enum": ["hero", "section", "faq", "gallery"],
+          "enumLabels": {
+            "hero": "Hero / بنر اصلی",
+            "section": "Section / بخش",
+            "faq": "FAQ / پرسش متداول",
+            "gallery": "Gallery / گالری"
+          },
+          "label": "Content type / نوع محتوا",
+          "description": "Controls where this published item appears / محل نمایش این محتوای منتشرشده را مشخص می‌کند"
         },
-        "phone": {
-          "type": "string",
-          "maxLength": 40,
-          "label": "تلفن",
-          "description": "مقدار phone ارسالی از فرم وب‌سایت"
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب نمایش",
+          "description": "Lower numbers appear first / عدد کمتر زودتر نمایش داده می‌شود"
         },
-        "message": {
-          "type": "string",
-          "maxLength": 2000,
-          "label": "پیام",
-          "description": "مقدار message ارسالی از فرم وب‌سایت"
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشرشده",
+          "description": "Only published items appear publicly / فقط موارد منتشرشده برای بازدیدکنندگان نمایش داده می‌شوند"
         },
-        "details": {
+        "eyebrowEn": {
           "type": "string",
-          "maxLength": 6000,
-          "label": "جزئیات",
-          "description": "مقدار details ارسالی از فرم وب‌سایت"
+          "maxLength": 180,
+          "label": "English eyebrow / برچسب انگلیسی",
+          "description": "Short English kicker above the title / عبارت کوتاه انگلیسی بالای عنوان"
+        },
+        "eyebrowFa": {
+          "type": "string",
+          "maxLength": 180,
+          "label": "Persian eyebrow / برچسب فارسی",
+          "description": "Short Persian kicker above the title / عبارت کوتاه فارسی بالای عنوان"
+        },
+        "titleEn": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "English title / عنوان انگلیسی",
+          "description": "English heading for this item / عنوان انگلیسی این محتوا"
+        },
+        "titleFa": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "Persian title / عنوان فارسی",
+          "description": "Persian heading for this item / عنوان فارسی این محتوا"
+        },
+        "bodyEn": {
+          "type": "string",
+          "maxLength": 5000,
+          "label": "English body / متن انگلیسی",
+          "description": "English plain-text copy / متن سادهٔ انگلیسی"
+        },
+        "bodyFa": {
+          "type": "string",
+          "maxLength": 5000,
+          "label": "Persian body / متن فارسی",
+          "description": "Persian plain-text copy / متن سادهٔ فارسی"
+        },
+        "image": {
+          "type": "string",
+          "format": "image",
+          "maxLength": 1000,
+          "label": "Managed image / تصویر مدیریت‌شده",
+          "description": "Use a Joorchin-managed asset permalink or URL / شناسه یا نشانی تصویر مدیریت‌شدهٔ جورچین را وارد کنید"
+        },
+        "imageAltEn": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "English image alt / متن جایگزین انگلیسی",
+          "description": "Accessible English image description / توضیح دسترس‌پذیر تصویر به انگلیسی"
+        },
+        "imageAltFa": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "Persian image alt / متن جایگزین فارسی",
+          "description": "Accessible Persian image description / توضیح دسترس‌پذیر تصویر به فارسی"
+        },
+        "actionLabelEn": {
+          "type": "string",
+          "maxLength": 100,
+          "label": "English action label / متن دکمهٔ انگلیسی",
+          "description": "Optional call-to-action label / متن اختیاری دکمه"
+        },
+        "actionLabelFa": {
+          "type": "string",
+          "maxLength": 100,
+          "label": "Persian action label / متن دکمهٔ فارسی",
+          "description": "متن اختیاری دکمهٔ فارسی"
+        },
+        "actionHref": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "Internal destination / مسیر داخلی",
+          "description": "Use a same-site path such as /products / از مسیر داخلی مانند /products استفاده کنید"
         }
       },
-      "required": [
-        "name",
-        "message"
-      ]
+      "required": ["key", "kind", "published"]
     }
   },
   {
-    "name": "subscriber",
+    "name": "product_copy",
     "schemaDefinition": {
-      "label": "خبرنامه",
-      "description": "اطلاعات ارسالی بازدیدکننده؛ فقط مدیر سایت می‌تواند آن را بخواند.",
+      "label": "Product translations / ترجمهٔ محصولات",
+      "description": "Bilingual public display copy linked to real ecommerce product IDs / متن دوزبانهٔ محصولات واقعی فروشگاه بر اساس شناسهٔ محصول",
       "permissions": {
-        "create": {
-          "public": true
-        },
-        "read": {},
+        "read": { "public": true },
+        "create": {},
         "update": {},
         "delete": {}
       },
+      "publicRead": {
+        "fields": [
+          "productId",
+          "titleEn",
+          "titleFa",
+          "descriptionEn",
+          "descriptionFa",
+          "published"
+        ],
+        "where": { "published": true }
+      },
       "properties": {
-        "email": {
+        "productId": {
           "type": "string",
-          "maxLength": 254,
-          "label": "ایمیل",
-          "description": "مقدار email ارسالی از فرم وب‌سایت"
+          "required": true,
+          "unique": true,
+          "index": true,
+          "maxLength": 64,
+          "label": "Ecommerce product ID / شناسهٔ محصول فروشگاه",
+          "description": "Copy the real _id from the Joorchin Ecommerce product editor / شناسهٔ واقعی _id را از ویرایشگر محصولات فروشگاه کپی کنید"
         },
-        "source": {
+        "titleEn": {
           "type": "string",
-          "maxLength": 120,
-          "label": "منبع",
-          "description": "مقدار source ارسالی از فرم وب‌سایت"
+          "maxLength": 300,
+          "label": "English product title / عنوان انگلیسی محصول",
+          "description": "Public product name in English / نام محصول به انگلیسی"
+        },
+        "titleFa": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "Persian product title / عنوان فارسی محصول",
+          "description": "Public product name in Persian / نام محصول به فارسی"
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 5000,
+          "label": "English description / توضیحات انگلیسی",
+          "description": "Public product description in English / توضیحات محصول به انگلیسی"
+        },
+        "descriptionFa": {
+          "type": "string",
+          "maxLength": 5000,
+          "label": "Persian description / توضیحات فارسی",
+          "description": "Public product description in Persian / توضیحات محصول به فارسی"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشرشده",
+          "description": "Only published translations are public / فقط ترجمه‌های منتشرشده عمومی هستند"
         }
       },
-      "required": [
-        "email"
-      ]
+      "required": ["productId", "published"]
     }
   }
 ]

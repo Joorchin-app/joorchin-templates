@@ -1,34 +1,16 @@
-import { useEffect, useState } from "react";
-import { TriangleAlert, X } from "lucide-react";
-import { joorchinStatusGet } from "@/site/lib/api";
-function SetupNotice() {
-  const [msg, setMsg] = useState(null);
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    joorchinStatusGet().then((d) => {
-      if (d.configured === false && d.setup) setMsg(String(d.setup));
-    }).catch(() => void 0);
-  }, []);
-  if (!msg || hidden) return null;
-  return <div
-    role="status"
-    className="border-b-2 border-persimmon bg-persimmon/12 print:hidden"
-  >
-      <div className="mx-auto flex max-w-[1400px] items-start gap-2.5 px-4 py-2.5">
-        <TriangleAlert size={16} className="mt-0.5 shrink-0 text-persimmon-600" />
-        <p className="flex-1 text-[0.76rem] leading-6 text-persimmon-600 sm:text-[0.8rem]">
-          <b className="font-black">حالت بدون پیکربندی:</b> {msg}
-        </p>
-        <button
-    onClick={() => setHidden(true)}
-    aria-label="بستن پیام"
-    className="shrink-0 p-1 text-persimmon-600 hover:text-pine"
-  >
-          <X size={15} />
-        </button>
+import { APP_ID } from "@/api/joorchin";
+import { useSiteLanguage } from "@/site/lib/i18n";
+
+export default function SetupNotice() {
+  const { t, locale } = useSiteLanguage();
+  if (APP_ID) return null;
+  return (
+    <div className="setup-strip" role="status" dir={locale === "fa" ? "rtl" : "ltr"}>
+      <div className="site-shell setup-strip-inner">
+        <span className="setup-strip-label">{t("setup.title")}</span>
+        <p>{t("setup.standalone")}</p>
+        <a href="/admin/login">{t("setup.ownerLogin")}</a>
       </div>
-    </div>;
+    </div>
+  );
 }
-export {
-  SetupNotice as default
-};

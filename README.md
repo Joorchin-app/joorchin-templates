@@ -6,7 +6,7 @@
 
 For new native websites, follow [START_HERE.md](Boiler-plate/START_HERE.md) and [the agent rules](Boiler-plate/AGENTS.md). Use `templates.json` to locate existing applications. See [TEMPLATE_DELIVERY.md](TEMPLATE_DELIVERY.md) for historical delivery results.
 
-A boilerplate refresh affects future copies. Existing templates can use older revisions and require their own migration. Check the selected application's revision against the destination before importing. The [starter workflow](.github/workflows/native-starter.yml) validates only the boilerplate.
+Check the selected application's revision against the destination before importing into a Website app. A starter refresh leaves existing copies on their prior revisions. Use the [migration guide](NATIVE_MIGRATION.md) to review drift, update eligible copies and check the per-template results. The [starter workflow](.github/workflows/native-starter.yml) validates only the boilerplate.
 
 ## UI/UX agent skills
 
@@ -29,7 +29,6 @@ Design skills live in [`.agents/skills/`](.agents/skills/) (also exposed at `.cl
 
 ```sh
 cd <template>
-# For templates generated from the refreshed starter
 node scripts/preflight.mjs
 pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev --host 0.0.0.0
@@ -45,9 +44,10 @@ For Arena browser previews, allow the proxy host without editing protected Vite 
 __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.e2b.app pnpm dev --host 0.0.0.0
 ```
 
-For a full catalog audit after installing `Boiler-plate` dependencies, use the commands below. These read all registered applications and can report drift until individual migrations are complete.
+For a full catalog audit after installing `Boiler-plate` dependencies, use the commands below. The migration command defaults to a dry run. Supply the trusted release revision via `JOORCHIN_NATIVE_REVISION` to check a specific destination.
 
 ```sh
+node scripts/migrate-templates.mjs --json
 node scripts/check-templates.mjs
 node --test tests/*.test.mjs
 ```

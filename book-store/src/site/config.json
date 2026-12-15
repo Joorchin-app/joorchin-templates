@@ -5,17 +5,22 @@
     "fa": "کتاب حاشیه"
   },
   "title": {
-    "en": "Find your next good page.",
-    "fa": "صفحه خوب بعدی را پیدا کنید."
+    "en": "Discover your next great read.",
+    "fa": "جدیدترین کتاب‌ها را کشف کنید."
+  },
+  "subtitle": {
+    "en": "An online library for curious readers.",
+    "fa": "کتابخانه在线 برای خوانندگان کنجکاو."
   },
   "intro": {
-    "en": "A neighborhood bookshop for curious readers. Fictional staff picks and a sample reading event, ready for your real catalog.",
-    "fa": "کتاب‌فروشی محله برای خوانندگان کنجکاو. پیشنهادهای ساختگی کتاب‌فروش و رویداد مطالعه نمونه؛ آماده برای کاتالوگ واقعی شما."
+    "en": "A carefully curated collection of books across genres, with staff picks, new arrivals, and hidden gems waiting to be discovered.",
+    "fa": "ریویی موTelevision از کتاب‌ها در ژانرهای مختلف، با انتخاب‌های کارشناسی، 투자차액의 جدید و عناوینی پنهان برای کشف."
   },
-  "accent": "#8e493b",
+  "accent": "#166534",
+  "secondaryAccent": "#7c2d12",
   "note": {
-    "en": "Sample event: Sunday reading circle · ask the shop for dates and availability.",
-    "fa": "رویداد نمونه: حلقه مطالعه یکشنبه؛ تاریخ و ظرفیت را از فروشگاه بپرسید."
+    "en": "Free shipping on orders over $35 · 30-day return policy · Staff picks updated weekly.",
+    "fa": "ارسال رایگان برای سفارشات بالای ۳۵ دلار · سیاست بازگشت ۳۰ روزه · انتخاب‌های کارشناسی هر هفته به‌روزرسانی می‌شود."
   },
   "cards": [
     {
@@ -24,15 +29,22 @@
         "en": "An Atlas of Small Things",
         "fa": "اطلس چیزهای کوچک"
       },
+      "author": {
+        "en": "Mina Kader",
+        "fa": "مینا کاظر"
+      },
       "body": {
-        "en": "Staff pick by Mina: essays that invite a second look at ordinary life. Fictional demo title.",
-        "fa": "پیشنهاد مینا: جستارهایی برای نگاهی دوباره به زندگی روزمره؛ عنوان نمایشی و ساختگی."
+        "en": "Essays that invite a second look at ordinary life. A staff pick that reminds us beauty lives in the details.",
+        "fa": "جستارهایی برای نگاهی دوباره به زندگی روزمره. انتخاب کارشناسی که زیبایی را در جزئیات می‌یابد."
       },
       "category": {
         "en": "Essays",
         "fa": "جستار"
       },
-      "price": 18
+      "genre": "nonfiction",
+      "price": 18,
+      "coverColor": "#d4a574",
+      "rating": 4.5
     },
     {
       "id": "garden",
@@ -40,32 +52,245 @@
         "en": "The Night Garden",
         "fa": "باغ شب"
       },
+      "author": {
+        "en": "Arman Shirazi",
+        "fa": "آرمان شیرازی"
+      },
       "body": {
-        "en": "Staff pick by Arman: a quiet novel about memory and belonging. Fictional demo title.",
-        "fa": "پیشنهاد آرمان: رمانی آرام درباره خاطره و تعلق؛ عنوان نمایشی و ساختگی."
+        "en": "A quiet novel about memory, belonging, and the gardens we carry inside us. Perfect for evening reading.",
+        "fa": "رمانی آرام درباره خاطره، تعلق و باغ‌هایی که درون ما حمل می‌شود. مناسبت برای خواندن شبانه."
       },
       "category": {
         "en": "Fiction",
         "fa": "داستان"
       },
-      "price": 22
+      "genre": "fiction",
+      "price": 22,
+      "coverColor": "#2d5016",
+      "rating": 4.8
     },
     {
       "id": "journal",
       "title": {
-        "en": "Everyday notebook",
+        "en": "Everyday Notebook",
         "fa": "دفتر روزانه"
       },
+      "author": {
+        "en": "Margin Books Studio",
+        "fa": "استودیوی کتاب حاشیه"
+      },
       "body": {
-        "en": "Plain pages for notes, sketches and new beginnings.",
-        "fa": "برگ‌های ساده برای یادداشت، طرح و شروع‌های تازه."
+        "en": "Plain pages for notes, sketches, and new beginnings. A companion for your daily reflections.",
+        "fa": "برگ‌های ساده برای یادداشت، طرح و شروع‌های تازه. همراهی برای تفکرات روزانه شما."
       },
       "category": {
         "en": "Stationery",
         "fa": "نوشت‌افزار"
       },
-      "price": 12
+      "genre": "stationery",
+      "price": 12,
+      "coverColor": "#7c2d12",
+      "rating": 4.2
+    },
+    {
+      "id": "horizons",
+      "title": {
+        "en": "Beyond the Horizon",
+        "fa": "از فراتر از افق"
+      },
+      "author": {
+        "en": "Leila Farokh",
+        "fa": "لي拉 فاروق"
+      },
+      "body": {
+        "en": "A sweeping journey across cultures and continents. Travel literature at its most profound.",
+        "fa": "سفر گسترده‌ای سراسر فرهنگ‌ها و قاره‌ها. ادبیات سفر در عمیق‌ترین شکلش."
+      },
+      "category": {
+        "en": "Travel",
+        "fa": "سفر"
+      },
+      "genre": "travel",
+      "price": 24,
+      "coverColor": "#1e3a5f",
+      "rating": 4.6
+    },
+    {
+      "id": "poetry",
+      "title": {
+        "en": "Whispers of the Heart",
+        "fa": "پَنۀ دل"
+      },
+      "author": {
+        "en": "Ramin Vossoughi",
+        "fa": "رامینUSHOUGhi"
+      },
+      "body": {
+        "en": "A collection of poems that speak to the quieter moments of human experience. For those who listen closely.",
+        "fa": "مجموعه‌ای از شعرهایی که به لحظات آرام آنترانس انسان می‌گویند. برای کسانی که با دقت گوش می‌دهند."
+      },
+      "category": {
+        "en": "Poetry",
+        "fa": "شعر"
+      },
+      "genre": "poetry",
+      "price": 16,
+      "coverColor": "#6b21a8",
+      "rating": 4.7
+    },
+    {
+      "id": "science",
+      "title": {
+        "en": "The Quantum Garden",
+        "fa": "باغ کوانتومی"
+      },
+      "author": {
+        "en": "Dr. Sarah Chen",
+        "fa": "دکتر سارگن چین"
+      },
+      "body": {
+        "en": "Where physics meets wonder. A accessible exploration of quantum mechanics through metaphor and story.",
+        "fa": "جایی که فیزیک با شگفتی gặp می‌شود. کاوشی قابل‌โรคùng از مکانیک کوانتوم از طریق استعاره و داستان."
+      },
+      "category": {
+        "en": "Science",
+        "fa": "علوم"
+      },
+      "genre": "science",
+      "price": 28,
+      "coverColor": "#1e40af",
+      "rating": 4.4
     }
   ],
-  "type": "shop"
+  "authors": [
+    {
+      "id": "mina-kader",
+      "name": {
+        "en": "Mina Kader",
+        "fa": "مینا کاظر"
+      },
+      "bio": {
+        "en": "Essayist and cultural critic. Her work explores the intersection of everyday life and larger social currents.",
+        "fa": "نویسنده جستار و منتقد فرهنگی. آثارش تقاطع زندگی روزمره و جریان‌های اجتماعی بزرگ را کاوش می‌کند."
+      },
+      "books": ["atlas"]
+    },
+    {
+      "id": "arman-shirazi",
+      "name": {
+        "en": "Arman Shirazi",
+        "fa": "آرمان شیرازی"
+      },
+      "bio": {
+        "en": "Novelist and short story writer. His fiction has appeared in literary magazines across three continents.",
+        "fa": "رمان‌نویس و داستان‌نویس کوتاه. داستان‌های او در مجلات ادبی سراسر سه قاره به چاپ رسیده است."
+      },
+      "books": ["garden"]
+    },
+    {
+      "id": "leila-farokh",
+      "name": {
+        "en": "Leila Farokh",
+        "fa": "لي拉 فاروق"
+      },
+      "bio": {
+        "en": "Travel writer and photographer. She documents the hidden stories of places most travelers never notice.",
+        "fa": "نویسنده سفر و عکاس. او داستان‌های پنهان مکان‌هایی را ثبت می‌کند که اکثر مسافران هرگز متوجه آن‌ها نمی‌شوند."
+      },
+      "books": ["horizons"]
+    }
+  ],
+  "genres": [
+    {
+      "id": "fiction",
+      "name": {
+        "en": "Fiction",
+        "fa": "داستان"
+      },
+      "description": {
+        "en": "Novel, short stories, and literary fiction that transports you to other worlds.",
+        "fa": "رمان، داستان کوتاه و داستان ادبی که شما را به جهان‌های دیگر pelleUSC."
+      },
+      "count": 12
+    },
+    {
+      "id": "nonfiction",
+      "name": {
+        "en": "Non-Fiction",
+        "fa": "غیر داستانی"
+      },
+      "description": {
+        "en": "Essays, memoirs, and works of substance that expand your understanding of the world.",
+        "fa": "جستار، خاطرات و آثاری با محتوایی که درک شما از جهان را گسترش می‌دهد."
+      },
+      "count": 8
+    },
+    {
+      "id": "poetry",
+      "name": {
+        "en": "Poetry",
+        "fa": "شعر"
+      },
+      "description": {
+        "en": " verse that speaks to the heart and lingers in the mind.",
+        "fa": "شعری که به قلب می‌گوید و در ذهن باقی می‌ماند."
+      },
+      "count": 6
+    },
+    {
+      "id": "science",
+      "name": {
+        "en": "Science",
+        "fa": "علوم"
+      },
+      "description": {
+        "en": "Accessible explorations of the natural world and human knowledge.",
+        "fa": "کاوش‌های قابل‌فهم از جهان طبیعی و دانش انسان."
+      },
+      "count": 5
+    },
+    {
+      "id": "travel",
+      "name": {
+        "en": "Travel",
+        "fa": "سفر"
+      },
+      "description": {
+        "en": "Stories of journeys near and far, cultures encountered and lessons learned.",
+        "fa": "داستان‌های سفرهای نزدیک و دور، فرهنگ‌های Brushed و درس‌های آموخته شده."
+      },
+      "count": 4
+    },
+    {
+      "id": "stationery",
+      "name": {
+        "en": "Stationery",
+        "fa": "نوشت‌افزار"
+      },
+      "description": {
+        "en": "Beautiful notebooks, journals, and writing tools for the lovers of the written word.",
+        "fa": "دفترچه‌های زیبا، روزنامه‌ها و ابزارهای نوشتن برای عاشقان کلمات نوشته شده."
+      },
+      "count": 3
+    }
+  ],
+  "stats": {
+    "books": {
+      "en": "2,500+",
+      "fa": "۲۵۰۰+"
+    },
+    "authors": {
+      "en": "180+",
+      "fa": "۱۸۰+"
+    },
+    "genres": {
+      "en": "40+",
+      "fa": "۴۰+"
+    },
+    "years": {
+      "en": "15",
+      "fa": "۱۵"
+    }
+  },
+  "type": "library"
 }

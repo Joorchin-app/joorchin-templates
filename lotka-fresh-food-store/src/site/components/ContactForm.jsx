@@ -1,113 +1,66 @@
 import { useState } from "react";
-import { Check, Loader2, Send } from "lucide-react";
-import { contactPost } from "@/site/lib/api";
-function ContactForm() {
-  const [state, setState] = useState("idle");
-  const [error, setError] = useState(null);
-  const [form, setForm] = useState({ name: "", phone: "", subject: "", body: "" });
-  async function submit(e) {
-    e.preventDefault();
-    setState("sending");
-    setError(null);
+import { ArrowLeft, CheckCircle2, Send } from "lucide-react";
+import { submitContactMessage } from "@/api/plugins/forms";
+import { useSiteLanguage } from "@/site/lib/i18n";
+
+const EMPTY = { name: "", email: "", phone: "", subject: "", message: "" };
+
+export default function ContactForm() {
+  const { t, dir } = useSiteLanguage();
+  const [draft, setDraft] = useState(EMPTY);
+  const [status, setStatus] = useState("idle");
+  const [error, setError] = useState("");
+
+  function update(field, value) {
+    setDraft((current) => ({ ...current, [field]: value }));
+  }
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    setStatus("sending");
+    setError("");
     try {
-      const data = await contactPost(form);
-      if (!data.ok) throw new Error(data.error ?? "\u062E\u0637\u0627");
-      setState("done");
-    } catch (err) {
-      setError(err.message);
-      setState("error");
+      await submitContactMessage({
+        name: draft.name.trim(),
+        email: draft.email.trim(),
+        phone: draft.phone.trim(),
+        subject: draft.subject.trim(),
+        message: draft.message.trim(),
+        source: "lotka-contact-page",
+      });
+      setStatus("sent");
+      setDraft(EMPTY);
+    } catch (reason) {
+      setStatus("error");
+      setError(reason instanceof Error ? reason.message : t("common.unknownError"));
     }
   }
-  if (state === "done") {
-    return <div className="card-counter p-8 text-center">
-        <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-pine text-kraft">
-          <Check size={26} />
-        </span>
-        <h3 className="mt-4 text-3xl text-pine">پیامتان ثبت شد</h3>
-        <p className="mt-2 text-sm leading-7 text-ink/70">
-          در کمتر از یک ساعت کاری با شما تماس می‌گیریم. اگر فوری است، همین حالا
-          زنگ بزنید: ۰۱۳ ۴۲۲۲ ۰۰۰۰
-        </p>
-        <button
-      className="btn btn-ghost mt-5"
-      onClick={() => {
-        setForm({ name: "", phone: "", subject: "", body: "" });
-        setState("idle");
-      }}
-    >
-          پیام دیگری بفرستم
-        </button>
-      </div>;
+
+  if (status === "sent") {
+    return (
+      <div className="contact-success" role="status" dir={dir}>
+        <span className="success-mark"><CheckCircle2 size={23} /></span>
+        <h2>{t("contact.sentTitle")}</h2>
+        <p>{t("contact.sentBody")}</p>
+        <button className="button button-outline" type="button" onClick={() => setStatus("idle")}>{t("contact.sendAnother")} <ArrowLeft size={16} /></button>
+      </div>
+    );
   }
-  return <form onSubmit={submit} className="card-counter p-5 sm:p-7">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field
-    label="نام و نام خانوادگی"
-    value={form.name}
-    onChange={(v) => setForm({ ...form, name: v })}
-    placeholder="مثلاً سمیرا رستگار"
-  />
-        <Field
-    label="شمارهٔ موبایل"
-    value={form.phone}
-    onChange={(v) => setForm({ ...form, phone: v })}
-    placeholder="۰۹۱۲۱۲۳۴۵۶۷"
-    inputMode="numeric"
-  />
-      </div>
-      <div className="mt-4">
-        <Field
-    label="موضوع"
-    value={form.subject}
-    onChange={(v) => setForm({ ...form, subject: v })}
-    placeholder="سفارش عمده، شکایت، پیشنهاد…"
-  />
-      </div>
-      <label className="mt-4 block">
-        <span className="mb-1.5 block text-[0.78rem] font-bold text-ink/70">متن پیام</span>
-        <textarea
-    required
-    minLength={10}
-    rows={5}
-    value={form.body}
-    onChange={(e) => setForm({ ...form, body: e.target.value })}
-    placeholder="بنویسید چه می‌خواهید؛ دربارهٔ وزن، زمان تحویل یا فاکتور رسمی…"
-    className="w-full border border-pine/40 bg-[#fbf7ee] px-3 py-2.5 text-sm leading-7 outline-none focus:border-pine"
-  />
-      </label>
 
-      {error && <p className="mt-3 border-r-2 border-persimmon bg-persimmon/10 px-3 py-2 text-[0.8rem] text-persimmon-600">
-          {error}
-        </p>}
-
-      <button type="submit" disabled={state === "sending"} className="btn btn-fire mt-5 w-full sm:w-auto">
-        {state === "sending" ? <>
-            <Loader2 size={16} className="animate-spin" /> در حال ارسال…
-          </> : <>
-            <Send size={16} /> ارسال پیام
-          </>}
-      </button>
-    </form>;
+  return (
+    <form className="contact-form" onSubmit={onSubmit} dir={dir}>
+      <div className="form-grid-two">
+        <label className="field"><span>{t("contact.name")} <b aria-hidden="true">*</b></span><input name="name" autoComplete="name" required maxLength={120} value={draft.name} onChange={(event) => update("name", event.target.value)} /></label>
+        <label className="field"><span>{t("contact.email")}</span><input name="email" type="email" autoComplete="email" maxLength={254} value={draft.email} onChange={(event) => update("email", event.target.value)} /></label>
+        <label className="field"><span>{t("contact.phone")}</span><input name="phone" type="tel" autoComplete="tel" dir="ltr" maxLength={40} value={draft.phone} onChange={(event) => update("phone", event.target.value)} /></label>
+        <label className="field"><span>{t("contact.subject")}</span><input name="subject" maxLength={180} value={draft.subject} onChange={(event) => update("subject", event.target.value)} /></label>
+      </div>
+      <label className="field"><span>{t("contact.message")} <b aria-hidden="true">*</b></span><textarea name="message" rows={6} required maxLength={4000} placeholder={t("contact.messagePlaceholder")} value={draft.message} onChange={(event) => update("message", event.target.value)} /></label>
+      {error ? <p className="form-message form-message-error" role="alert">{error}</p> : null}
+      <div className="contact-form-foot">
+        <p className="privacy-note">{t("contact.privacy")}</p>
+        <button className="button button-fire" type="submit" disabled={status === "sending"}>{status === "sending" ? t("contact.sending") : t("contact.send")} <Send size={16} /></button>
+      </div>
+    </form>
+  );
 }
-function Field({
-  label,
-  value,
-  onChange,
-  placeholder,
-  inputMode
-}) {
-  return <label className="block">
-      <span className="mb-1.5 block text-[0.78rem] font-bold text-ink/70">{label}</span>
-      <input
-    required
-    value={value}
-    inputMode={inputMode}
-    onChange={(e) => onChange(e.target.value)}
-    placeholder={placeholder}
-    className="w-full border border-pine/40 bg-[#fbf7ee] px-3 py-2.5 text-sm outline-none focus:border-pine"
-  />
-    </label>;
-}
-export {
-  ContactForm as default
-};

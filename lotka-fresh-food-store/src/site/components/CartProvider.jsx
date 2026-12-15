@@ -1,230 +1,244 @@
+import { useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBasket, Trash2, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useState
-} from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Minus, Plus, ShoppingBasket, Trash2, X } from "lucide-react";
-import { faNum, img, toman } from "@/site/lib/format";
-import { Link } from "@/site/lib/router";
-const Ctx = createContext(null);
-const STORAGE = "lotka_cart_v2";
-function CartProvider({ children }) {
-  const [lines, setLines] = useState([]);
+  addToCart as apiAdd,
+  clearCart as apiClear,
+  getCart,
+  removeFromCart as apiRemove,
+  setShipping as apiSetShipping,
+  updateCartItem as apiUpdate,
+} from "@/api/plugins/ecommerce";
+import { CartContext, normalizeCartView, cartItemCount, useCart } from "@/lib/cart-context";
+import { APP_ID } from "@/api/joorchin";
+import { DEFAULT_CURRENCY, formatMoney } from "@/lib/money";
+import { imageSource } from "@/site/lib/commerce";
+import { SiteLanguageProvider, useSiteLanguage } from "@/site/lib/i18n";
+import SiteMetadata from "@/site/components/SiteMetadata";
+
+const EMPTY = {
+  items: [],
+  subtotal: 0,
+  discount: 0,
+  tax: 0,
+  shippingCost: 0,
+  total: 0,
+  currency: DEFAULT_CURRENCY,
+};
+
+function StoreRuntime({ children }) {
+  const parentCart = useContext(CartContext);
+  const hasParentCart = Boolean(parentCart);
+  const [cart, setCart] = useState(EMPTY);
+  const [loading, setLoading] = useState(true);
+  const [mutating, setMutating] = useState(false);
+  const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
-  const [lastAdded, setLastAdded] = useState(null);
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE);
-      if (raw) setLines(JSON.parse(raw));
-    } catch {
-    }
-    setHydrated(true);
+  const queue = useRef(Promise.resolve());
+
+  const run = useCallback((operation) => {
+    setMutating(true);
+    let task;
+    task = queue.current
+      .catch(() => undefined)
+      .then(operation)
+      .then((next) => {
+        const normalized = normalizeCartView(next || EMPTY, DEFAULT_CURRENCY);
+        setCart(normalized);
+        setError("");
+        return normalized;
+      })
+      .catch((reason) => {
+        setError(reason instanceof Error ? reason.message : "Cart error");
+        throw reason;
+      })
+      .finally(() => {
+        if (queue.current === task) setMutating(false);
+      });
+    queue.current = task;
+    return task;
   }, []);
+
   useEffect(() => {
-    if (!hydrated) return;
-    try {
-      localStorage.setItem(STORAGE, JSON.stringify(lines));
-    } catch {
-    }
-  }, [lines, hydrated]);
-  const add = useCallback((line) => {
-    const qty = line.qty ?? 1;
-    setLines((prev) => {
-      const idx = prev.findIndex((l) => l.key === line.key);
-      if (idx >= 0) {
-        const next = [...prev];
-        next[idx] = { ...next[idx], qty: Math.min(99, next[idx].qty + qty) };
-        return next;
-      }
-      return [...prev, { ...line, qty }];
+    if (hasParentCart || !APP_ID) return undefined;
+    let alive = true;
+    getCart()
+      .then((next) => {
+        if (alive) {
+          setCart(normalizeCartView(next || EMPTY, DEFAULT_CURRENCY));
+          setError("");
+        }
+      })
+      .catch((reason) => {
+        if (alive) setError(reason instanceof Error ? reason.message : "Cart error");
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => { alive = false; };
+  }, [hasParentCart]);
+
+  const add = useCallback((productId, qty = 1, variantId) => {
+    const action = parentCart?.add
+      ? () => parentCart.add(productId, qty, variantId)
+      : () => run(() => apiAdd(productId, qty, variantId));
+    return Promise.resolve().then(action).then((next) => {
+      setOpen(true);
+      return next;
     });
-    setLastAdded(line.key);
-    setOpen(true);
-    window.setTimeout(() => setLastAdded(null), 1400);
-  }, []);
-  const setQty = useCallback((key, qty) => {
-    setLines(
-      (prev) => prev.map((l) => l.key === key ? { ...l, qty: Math.min(99, Math.max(0, qty)) } : l).filter((l) => l.qty > 0)
-    );
-  }, []);
-  const remove = useCallback((key) => {
-    setLines((prev) => prev.filter((l) => l.key !== key));
-  }, []);
-  const clear = useCallback(() => setLines([]), []);
-  const value = useMemo(() => {
-    const count = lines.reduce((s, l) => s + l.qty, 0);
-    const subtotal = lines.reduce((s, l) => s + l.qty * l.unitPrice, 0);
-    return {
-      lines,
-      add,
-      setQty,
-      remove,
-      clear,
-      count,
-      subtotal,
-      open,
-      setOpen,
-      lastAdded
-    };
-  }, [lines, add, setQty, remove, clear, open, lastAdded]);
-  return <Ctx.Provider value={value}>
+  }, [parentCart, run]);
+
+  const update = useCallback((lineId, qty) => {
+    if (Number(qty) <= 0) return parentCart?.remove ? parentCart.remove(lineId) : run(() => apiRemove(lineId));
+    return parentCart?.update
+      ? parentCart.update(lineId, qty)
+      : run(() => apiUpdate(lineId, qty));
+  }, [parentCart, run]);
+
+  const remove = useCallback((lineId) => parentCart?.remove
+    ? parentCart.remove(lineId)
+    : run(() => apiRemove(lineId)), [parentCart, run]);
+
+  const clear = useCallback(() => parentCart?.clear
+    ? parentCart.clear()
+    : run(() => apiClear()), [parentCart, run]);
+
+  const setShipping = useCallback((methodId, address, options) => parentCart?.setShipping
+    ? parentCart.setShipping(methodId, address, options)
+    : run(() => apiSetShipping(methodId, address, options)), [parentCart, run]);
+
+  const refresh = useCallback(() => {
+    if (parentCart?.refetch) return parentCart.refetch();
+    setLoading(true);
+    return getCart()
+      .then((next) => {
+        setCart(normalizeCartView(next || EMPTY, DEFAULT_CURRENCY));
+        setError("");
+        return next;
+      })
+      .catch((reason) => {
+        setError(reason instanceof Error ? reason.message : "Cart error");
+        throw reason;
+      })
+      .finally(() => setLoading(false));
+  }, [parentCart]);
+
+  const source = parentCart || normalizeCartView(cart, DEFAULT_CURRENCY);
+  const items = useMemo(() => source.items || [], [source.items]);
+  const isLoading = parentCart ? Boolean(parentCart.loading) : APP_ID ? loading : false;
+  const value = useMemo(() => ({
+    ...source,
+    items,
+    lines: items,
+    count: Number.isFinite(Number(source.count)) ? Number(source.count) : cartItemCount({ items }),
+    subtotal: Number(source.subtotal) || 0,
+    discount: Number(source.discount) || 0,
+    tax: Number(source.tax) || 0,
+    shippingCost: Number(source.shippingCost) || 0,
+    total: Number(source.total) || 0,
+    currency: source.currency || DEFAULT_CURRENCY,
+    loading: isLoading,
+    mutating: parentCart ? Boolean(parentCart.mutating) : mutating,
+    error: parentCart?.error || error,
+    unavailable: Boolean(parentCart?.unavailable || !APP_ID),
+    add,
+    update,
+    remove,
+    clear,
+    setShipping,
+    refresh,
+    open,
+    setOpen,
+  }), [source, items, parentCart, isLoading, mutating, error, add, update, remove, clear, setShipping, refresh, open]);
+
+  return (
+    <CartContext.Provider value={value}>
       {children}
       <CartDrawer />
-    </Ctx.Provider>;
+    </CartContext.Provider>
+  );
 }
-function useCart() {
-  const ctx = useContext(Ctx);
-  if (!ctx) throw new Error("useCart must be used inside CartProvider");
-  return ctx;
+
+export function CartProvider({ children }) {
+  return (
+    <SiteLanguageProvider>
+      <SiteMetadata />
+      <StoreRuntime>{children}</StoreRuntime>
+    </SiteLanguageProvider>
+  );
 }
+
 function CartDrawer() {
-  const { lines, open, setOpen, setQty, remove, count, subtotal } = useCart();
-  const shipping = subtotal >= 2e6 || subtotal === 0 ? 0 : 89e3;
-  return <AnimatePresence>
-      {open && <>
-          <motion.div
-    className="fixed inset-0 z-50 bg-pine-900/45 backdrop-blur-[2px]"
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    onClick={() => setOpen(false)}
-  />
-          <motion.aside
-    className="paper-grain fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col border-r-2 border-pine bg-kraft"
-    initial={{ x: "100%" }}
-    animate={{ x: 0 }}
-    exit={{ x: "100%" }}
-    transition={{ type: "spring", stiffness: 320, damping: 34 }}
-    role="dialog"
-    aria-label="سبد خرید"
-  >
-            <header className="flex items-center justify-between border-b-2 border-pine bg-pine px-5 py-4 text-kraft">
-              <h2 className="flex items-center gap-2 text-xl">
-                <ShoppingBasket size={19} />
-                سبد خرید
-                <span className="stamp stamp-dashed !text-kraft/85">
-                  {faNum(count)} قلم
-                </span>
-              </h2>
-              <button
-    onClick={() => setOpen(false)}
-    aria-label="بستن سبد"
-    className="rounded-sm p-1 hover:bg-white/10"
-  >
-                <X size={20} />
-              </button>
-            </header>
+  const cart = useCart();
+  const { locale, t } = useSiteLanguage();
+  const lines = cart.items || [];
+  const isOpen = cart.open;
+  const setCartOpen = cart.setOpen;
+  const Arrow = locale === "fa" ? ArrowLeft : ArrowRight;
 
-            <div className="flex-1 overflow-y-auto px-4 py-4">
-              {lines.length === 0 ? <div className="flex h-full flex-col items-center justify-center gap-3 text-center">
-                  <div className="stamp stamp-dashed text-sage">سبد خالی است</div>
-                  <p className="max-w-[16rem] text-sm text-ink/70">
-                    هنوز چیزی از پیشخوان برنداشته‌اید. ماهی صید امروز منتظر شماست.
-                  </p>
-                  <Link href="/products" className="btn btn-fire" onClick={() => setOpen(false)}>
-                    رفتن به پیشخوان
-                  </Link>
-                </div> : <ul className="space-y-3">
-                  {lines.map((l) => <motion.li
-    key={l.key}
-    layout
-    initial={{ opacity: 0, y: 8 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, x: 20 }}
-    className="card-counter flex gap-3 p-3"
-  >
-                      <div className="h-20 w-20 shrink-0 overflow-hidden border border-pine/30 bg-kraft-2">
-                        {l.image && // eslint-disable-next-line @next/next/no-img-element
-  <img
-    src={img(l.image)}
-    alt={l.nameFa}
-    className="h-full w-full object-cover"
-  />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate font-bold">{l.nameFa}</p>
-                        <p className="mt-0.5 text-xs text-ink/60">
-                          {l.variant} · {toman(l.unitPrice)}
-                        </p>
-                        <div className="mt-2 flex items-center justify-between">
-                          <div className="flex items-center gap-1 border border-pine/40 bg-kraft">
-                            <button
-    aria-label="کم کردن"
-    onClick={() => setQty(l.key, l.qty - 1)}
-    className="px-2 py-1 hover:bg-pine hover:text-kraft"
-  >
-                              <Minus size={13} />
-                            </button>
-                            <span className="w-7 text-center text-sm font-bold">
-                              {faNum(l.qty)}
-                            </span>
-                            <button
-    aria-label="زیاد کردن"
-    onClick={() => setQty(l.key, l.qty + 1)}
-    className="px-2 py-1 hover:bg-pine hover:text-kraft"
-  >
-                              <Plus size={13} />
-                            </button>
-                          </div>
-                          <span className="text-sm font-bold text-persimmon-600">
-                            {faNum(l.qty * l.unitPrice)}
-                          </span>
-                        </div>
-                      </div>
-                      <button
-    aria-label="حذف"
-    onClick={() => remove(l.key)}
-    className="self-start text-ink/40 hover:text-persimmon"
-  >
-                        <Trash2 size={15} />
-                      </button>
-                    </motion.li>)}
-                </ul>}
-            </div>
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event) => { if (event.key === "Escape") setCartOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isOpen, setCartOpen]);
 
-            {lines.length > 0 && <footer className="border-t-2 border-pine bg-kraft-2 px-5 py-4">
-                <dl className="space-y-1.5 text-sm">
-                  <div className="flex justify-between">
-                    <dt>جمع کالاها</dt>
-                    <dd className="font-bold">{toman(subtotal)}</dd>
-                  </div>
-                  <div className="flex justify-between">
-                    <dt>هزینهٔ ارسال</dt>
-                    <dd className="font-bold">
-                      {shipping === 0 ? "\u0631\u0627\u06CC\u06AF\u0627\u0646" : toman(shipping)}
-                    </dd>
-                  </div>
-                  <div className="hairline my-2" />
-                  <div className="flex items-baseline justify-between text-base">
-                    <dt className="font-bold">مبلغ قابل پرداخت</dt>
-                    <dd className="font-black text-persimmon-600">
-                      {toman(subtotal + shipping)}
-                    </dd>
-                  </div>
-                </dl>
-                <div className="mt-3 flex gap-2">
-                  <Link
-    href="/checkout"
-    onClick={() => setOpen(false)}
-    className="btn btn-fire flex-1"
-  >
-                    تسویهٔ سفارش
-                  </Link>
-                  <button className="btn btn-ghost" onClick={() => setOpen(false)}>
-                    ادامهٔ خرید
-                  </button>
+  return isOpen ? (
+    <div className="cart-overlay" dir={locale === "fa" ? "rtl" : "ltr"}>
+      <button className="cart-scrim" aria-label={t("common.close")} onClick={() => cart.setOpen(false)} />
+      <aside className="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+        <div className="cart-drawer-head">
+          <div>
+            <p className="eyebrow-light">LOTKA · THE FRESH COUNTER</p>
+            <h2 id="cart-drawer-title">{t("cart.title")}</h2>
+          </div>
+          <button className="icon-button icon-button-light" aria-label={t("common.close")} onClick={() => cart.setOpen(false)}><X size={19} /></button>
+        </div>
+        <p className="cart-drawer-count">{cart.count} {t("cart.items")}</p>
+        {cart.error ? <p className="inline-alert" role="alert">{t("cart.error")} {cart.error}</p> : null}
+        <div className="cart-drawer-lines">
+          {cart.loading ? <div className="state-card">{t("cart.loading")}</div> : lines.length ? lines.map((line) => (
+            <div className="cart-drawer-line" key={line.lineId || line.productId}>
+              <div className="cart-thumb">
+                {imageSource(line.image) ? <img src={imageSource(line.image)} alt="" width="96" height="96" /> : <ShoppingBasket size={20} aria-hidden="true" />}
+              </div>
+              <div className="cart-line-copy">
+                <strong>{line.title}</strong>
+                {line.sku ? <span className="cart-line-meta">{line.sku}</span> : null}
+                <span className="cart-line-price">{formatMoney(line.unitPrice, line.currency || cart.currency)}</span>
+                <div className="quantity-control" aria-label={t("cart.items")}>
+                  <button aria-label={t("cart.decrease")} disabled={cart.mutating || Number(line.qty) <= 1} onClick={() => cart.update(line.lineId, Number(line.qty) - 1)}><Minus size={14} /></button>
+                  <span aria-live="polite">{line.qty}</span>
+                  <button aria-label={t("cart.increase")} disabled={cart.mutating || (line.maxQty && Number(line.qty) >= Number(line.maxQty))} onClick={() => cart.update(line.lineId, Number(line.qty) + 1)}><Plus size={14} /></button>
                 </div>
-              </footer>}
-          </motion.aside>
-        </>}
-    </AnimatePresence>;
+              </div>
+              <button className="icon-button remove-line" aria-label={t("cart.remove")} disabled={cart.mutating} onClick={() => cart.remove(line.lineId)}><Trash2 size={16} /></button>
+            </div>
+          )) : (
+            <div className="cart-drawer-empty">
+              <span className="cart-empty-icon"><ShoppingBasket size={25} /></span>
+              <h3>{t("cart.emptyTitle")}</h3>
+              <p>{t("cart.emptyBody")}</p>
+              <Link to="/products" className="text-link" onClick={() => cart.setOpen(false)}>{t("cart.shop")} <Arrow size={15} /></Link>
+            </div>
+          )}
+        </div>
+        <div className="cart-drawer-foot">
+          {lines.length ? <>
+            <div className="total-row"><span>{t("cart.subtotal")}</span><strong>{formatMoney(cart.subtotal, cart.currency)}</strong></div>
+            <p className="muted-note">{t("cart.totalNote")}</p>
+            <Link className="button button-fire button-block" to="/checkout" onClick={() => cart.setOpen(false)}>{t("cart.checkout")} <Arrow size={17} /></Link>
+            <Link className="button button-outline button-block" to="/cart" onClick={() => cart.setOpen(false)}>{t("cart.viewCart")}</Link>
+          </> : <button className="button button-quiet button-block" onClick={() => cart.setOpen(false)}>{t("cart.continue")}</button>}
+        </div>
+      </aside>
+    </div>
+  ) : null;
 }
-export {
-  CartProvider,
-  useCart
-};
+
+export default CartProvider;

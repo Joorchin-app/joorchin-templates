@@ -1,148 +1,104 @@
 import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, PackageCheck } from "lucide-react";
-import { faNum } from "@/site/lib/format";
-import ProductCard from "./ProductCard";
-import Reveal from "./Reveal";
-const SORTS = [
-  { id: "newest", label: "\u062A\u0627\u0632\u0647\u200C\u062A\u0631\u06CC\u0646" },
-  { id: "cheap", label: "\u0627\u0631\u0632\u0627\u0646\u200C\u062A\u0631\u06CC\u0646" },
-  { id: "expensive", label: "\u06AF\u0631\u0627\u0646\u200C\u062A\u0631\u06CC\u0646" },
-  { id: "rating", label: "\u0645\u062D\u0628\u0648\u0628\u200C\u062A\u0631\u06CC\u0646" }
-];
-function ProductsBrowser({
-  products,
-  categories,
-  initialCat,
-  initialQuery
-}) {
-  const [cat, setCat] = useState(initialCat || "all");
-  const [q, setQ] = useState(initialQuery || "");
-  const [sort, setSort] = useState("newest");
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { useProductSearch, useCategories } from "@/api/plugins/ecommerce";
+import { useEntityList } from "@/api/hooks";
+import { useSiteLanguage } from "@/site/lib/i18n";
+import { asRows } from "@/site/lib/commerce";
+import ProductCard from "@/site/components/ProductCard";
+
+function routeFilters(initialCategory, initialQuery) {
+  return { category: initialCategory, query: initialQuery };
+}
+
+export default function ProductsBrowser({ initialCategory = "", initialQuery = "" }) {
+  const { locale, t, dir } = useSiteLanguage();
+  const route = routeFilters(initialCategory, initialQuery);
+  const [search, setSearch] = useState(() => route.query);
+  const [submittedSearch, setSubmittedSearch] = useState(() => route.query);
+  const [category, setCategory] = useState(() => route.category);
   const [inStock, setInStock] = useState(false);
-  const counts = useMemo(() => {
-    const map = /* @__PURE__ */ new Map();
-    for (const p of products) map.set(p.categorySlug, (map.get(p.categorySlug) ?? 0) + 1);
-    return map;
-  }, [products]);
-  const list = useMemo(() => {
-    const needle = q.trim();
-    let out = products.filter((p) => {
-      if (cat !== "all" && p.categorySlug !== cat) return false;
-      if (inStock && p.stockKg <= 0) return false;
-      if (!needle) return true;
-      return p.nameFa.includes(needle) || (p.description ?? "").includes(needle) || p.tags.some((t) => t.includes(needle)) || (p.origin ?? "").includes(needle);
-    });
-    out = [...out].sort((a, b) => {
-      if (sort === "cheap") return a.priceToman - b.priceToman;
-      if (sort === "expensive") return b.priceToman - a.priceToman;
-      if (sort === "rating") return b.rating - a.rating || b.reviewCount - a.reviewCount;
-      return Number(b.featured) - Number(a.featured) || b.reviewCount - a.reviewCount;
-    });
-    return out;
-  }, [products, cat, q, sort, inStock]);
-  return <>
-      {
-    /* نوار ابزار */
+  const [sort, setSort] = useState("newest");
+  const categoriesQuery = useCategories({}, { enabled: true });
+  const categoryRows = asRows(categoriesQuery.data);
+  const selectedCategory = categoryRows.find((row) => String(row._id) === category || String(row.slug) === category);
+  const productsQuery = useProductSearch({
+    ...(submittedSearch.trim() ? { q: submittedSearch.trim() } : {}),
+    ...(selectedCategory?._id ? { categoryId: selectedCategory._id } : {}),
+    ...(inStock ? { inStock: "true" } : {}),
+    limit: 48,
+    skip: 0,
+  });
+  const translationsQuery = useEntityList("product_copy", { limit: 100, sort: "created_at" });
+  const translations = asRows(translationsQuery.data);
+  const products = asRows(productsQuery.data);
+
+
+  const sortedProducts = useMemo(() => {
+    const rows = [...products];
+    if (sort === "price-up") rows.sort((a, b) => Number(a.price) - Number(b.price));
+    if (sort === "price-down") rows.sort((a, b) => Number(b.price) - Number(a.price));
+    if (sort === "title") rows.sort((a, b) => String(a.title || "").localeCompare(String(b.title || ""), locale));
+    return rows;
+  }, [products, sort, locale]);
+
+  function submitSearch(event) {
+    event.preventDefault();
+    setSubmittedSearch(search.trim());
   }
-      <div className="sticky top-[96px] z-30 -mx-4 mb-8 border-b-2 border-pine bg-kraft/95 px-4 py-3 backdrop-blur">
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex min-w-[220px] flex-1 items-center gap-2 border border-pine/40 bg-[#fbf7ee] px-3 py-2 focus-within:border-pine">
-            <Search size={16} className="text-sage" />
-            <input
-    value={q}
-    onChange={(e) => setQ(e.target.value)}
-    placeholder="جست‌وجو: سینه، سفید، میگو…"
-    className="w-full bg-transparent text-sm outline-none placeholder:text-sage"
-  />
-          </label>
 
-          <div className="flex items-center gap-2 border border-pine/40 bg-[#fbf7ee] px-3 py-2">
-            <SlidersHorizontal size={15} className="text-sage" />
-            <select
-    value={sort}
-    onChange={(e) => setSort(e.target.value)}
-    className="bg-transparent text-sm font-semibold outline-none"
-  >
-              {SORTS.map((s) => <option key={s.id} value={s.id}>
-                  {s.label}
-                </option>)}
-            </select>
-          </div>
+  const hasFilters = Boolean(search || category || inStock);
+  function clearFilters() {
+    setSearch("");
+    setSubmittedSearch("");
+    setCategory("");
+    setInStock(false);
+  }
 
-          <button
-    onClick={() => setInStock((v) => !v)}
-    className={`flex items-center gap-1.5 border px-3 py-2 text-[0.8rem] font-bold ${inStock ? "border-pine bg-pine text-kraft" : "border-pine/40 bg-[#fbf7ee] text-ink/70"}`}
-  >
-            <PackageCheck size={15} />
-            فقط موجود
-          </button>
-        </div>
-
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
-          <FilterChip active={cat === "all"} onClick={() => setCat("all")} label="همه" count={products.length} />
-          {categories.map((c) => <FilterChip
-    key={c.slug}
-    active={cat === c.slug}
-    onClick={() => setCat(c.slug)}
-    label={c.nameFa}
-    count={counts.get(c.slug) ?? 0}
-  />)}
-        </div>
+  return (
+    <section className="catalog-section" dir={dir}>
+      <div className="catalog-toolbar">
+        <form className="catalog-search" onSubmit={submitSearch} role="search">
+          <Search size={18} aria-hidden="true" />
+          <label className="sr-only" htmlFor="catalog-search-input">{t("products.search")}</label>
+          <input id="catalog-search-input" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={t("products.searchPlaceholder")} />
+          <button className="search-submit" type="submit">{t("products.searchAction")}</button>
+        </form>
+        <label className="catalog-sort">
+          <SlidersHorizontal size={16} aria-hidden="true" />
+          <span>{t("products.sort")}</span>
+          <select value={sort} onChange={(event) => setSort(event.target.value)}>
+            <option value="newest">{t("products.sortNewest")}</option>
+            <option value="price-up">{t("products.sortPriceLow")}</option>
+            <option value="price-down">{t("products.sortPriceHigh")}</option>
+            <option value="title">{locale === "fa" ? "نام" : "Name"}</option>
+          </select>
+        </label>
+        <label className="stock-filter">
+          <input type="checkbox" checked={inStock} onChange={(event) => setInStock(event.target.checked)} />
+          <span>{t("products.inStock")}</span>
+        </label>
       </div>
 
-      {
-    /* نوار تخفیف تعداد */
-  }
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-persimmon/60 bg-persimmon/8 px-4 py-3 text-[0.82rem]">
-        <p className="font-bold text-persimmon-600">
-          تخفیف پلکانی: سفارش بالای {faNum(25e5)} تومان {faNum(7)}٪ و بالای{" "}
-          {faNum(5e6)} تومان {faNum(12)}٪ — خودکار در فاکتور اعمال می‌شود.
-        </p>
-        <p className="text-ink/60">مشتریان ثابت: امتیاز ماهانهٔ وفاداری</p>
+      <div className="category-rail" aria-label={t("products.all")}>
+        <button className={!category ? "category-pill is-active" : "category-pill"} type="button" onClick={() => setCategory("")}>{t("products.all")}</button>
+        {categoryRows.map((row) => <button className={category === row._id || category === row.slug ? "category-pill is-active" : "category-pill"} key={row._id} type="button" onClick={() => setCategory(row._id)}>{locale === "en" ? row.nameEn || row.name : row.nameFa || row.name}</button>)}
+        {hasFilters ? <button className="clear-filters" type="button" onClick={clearFilters}><X size={14} />{t("products.clearFilters")}</button> : null}
       </div>
 
-      {list.length === 0 ? <div className="border-2 border-dashed border-pine/40 bg-[#fbf7ee] px-6 py-20 text-center">
-          <p className="font-display text-3xl text-pine">چیزی پیدا نشد</p>
-          <p className="mt-2 text-sm text-ink/60">
-            با عبارت دیگری جست‌وجو کنید یا دسته را عوض کنید.
-          </p>
-          <button
-    onClick={() => {
-      setQ("");
-      setCat("all");
-      setInStock(false);
-    }}
-    className="btn btn-ghost mt-5"
-  >
-            پاک کردن فیلترها
-          </button>
-        </div> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {list.map((p, i) => <Reveal key={p.slug} delay={i % 4 * 0.05} className="h-full">
-              <ProductCard product={p} index={i} />
-            </Reveal>)}
-        </div>}
-
-      <p className="mt-8 text-center text-[0.78rem] text-ink/50">
-        نمایش {faNum(list.length)} کالا از {faNum(products.length)} کالای فروشگاه
-      </p>
-    </>;
+      {categoriesQuery.error ? <p className="inline-alert" role="alert">{categoriesQuery.error.message}</p> : null}
+      {productsQuery.isLoading ? <div className="catalog-state"><span className="loader-dot" /><p>{t("products.loading")}</p></div> : null}
+      {productsQuery.error ? (
+        <div className="catalog-state catalog-state-error" role="alert"><h2>{t("products.errorTitle")}</h2><p>{productsQuery.error.message}</p><button className="button button-outline" type="button" onClick={() => productsQuery.refetch()}>{t("common.retry")}</button></div>
+      ) : null}
+      {!productsQuery.isLoading && !productsQuery.error && sortedProducts.length === 0 ? (
+        <div className="catalog-state"><span className="catalog-empty-mark" aria-hidden="true">—</span><h2>{t("products.emptyTitle")}</h2><p>{t("products.emptyBody")}</p>{hasFilters ? <button className="button button-outline" type="button" onClick={clearFilters}>{t("products.clearFilters")}</button> : <p className="muted-note">{t("setup.shopEmpty")}</p>}</div>
+      ) : null}
+      {!productsQuery.error && sortedProducts.length > 0 ? (
+        <div className="product-grid">
+          {sortedProducts.map((product, index) => <ProductCard key={product._id} product={product} translations={translations} index={index} />)}
+        </div>
+      ) : null}
+      {translationsQuery.error ? <p className="inline-alert" role="status">{t("products.translationFallback")}</p> : null}
+    </section>
+  );
 }
-function FilterChip({
-  active,
-  onClick,
-  label,
-  count
-}) {
-  return <button
-    onClick={onClick}
-    className={`flex shrink-0 items-center gap-1.5 border px-3.5 py-1.5 text-[0.82rem] font-bold transition-colors ${active ? "border-pine bg-pine text-kraft" : "border-pine/35 bg-[#fbf7ee] text-ink/70 hover:border-pine"}`}
-  >
-      {label}
-      <span className={`text-[0.7rem] ${active ? "text-sage-2" : "text-sage"}`}>
-        {faNum(count)}
-      </span>
-    </button>;
-}
-export {
-  ProductsBrowser as default
-};

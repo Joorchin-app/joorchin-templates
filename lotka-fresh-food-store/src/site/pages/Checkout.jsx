@@ -1,348 +1,226 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useRouter } from "@/site/lib/router";
-import {
-  ArrowLeft,
-  Banknote,
-  CreditCard,
-  Loader2,
-  MapPin,
-  ShoppingBasket,
-  Truck
-} from "lucide-react";
-import { useCart } from "@/site/components/CartProvider";
-import PageHero from "@/site/components/PageHero";
-import { faNum, img, toman } from "@/site/lib/format";
-import { authMe, joorchinStatusGet, ordersCreate } from "@/site/lib/api";
-const SHIPPING_FEE = 89e3;
-const FREE_SHIPPING_FROM = 2e6;
-function CheckoutPage() {
-  const { lines, subtotal, setQty, remove, clear } = useCart();
-  const router = useRouter();
-  const [gateway, setGateway] = useState("local");
-  const [delivery, setDelivery] = useState("courier");
-  const [payment, setPayment] = useState("online");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState(null);
-  const [form, setForm] = useState({
-    fullName: "",
-    phone: "",
-    address: "",
-    city: "\u0644\u0627\u0647\u06CC\u062C\u0627\u0646",
-    note: ""
-  });
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, Check, CreditCard, MapPin, ShieldCheck, Truck } from "lucide-react";
+import { useCart } from "@/lib/cart-context";
+import { appUrl } from "@/api/joorchin";
+import { getCheckoutPaymentMethods, getShippingLocations, getStorefront, checkout, redirectToPayment, normalizePhone, isValidPhone, isValidPostalCode, isCityOfProvince } from "@/api/plugins/ecommerce";
+import { SeoHead } from "@/seo/SeoHead";
+import PageHeader from "@/site/components/PageHeader";
+import { useSiteLanguage } from "@/site/lib/i18n";
+import { asRows, displayMoney, isPickupMethod } from "@/site/lib/commerce";
+
+const INITIAL = { name: "", phone: "", email: "", province: "", city: "", address: "", postalCode: "", pickupLocationId: "" };
+
+export default function CheckoutPage() {
+  const cart = useCart();
+  const navigate = useNavigate();
+  const { locale, t, dir } = useSiteLanguage();
+  const [fields, setFields] = useState(INITIAL);
+  const [shippingMethods, setShippingMethods] = useState([]);
+  const [pickupLocations, setPickupLocations] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [paymentMethods, setPaymentMethods] = useState({ online: false, cod: false, cardtocard: false });
+  const [methodId, setMethodId] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("");
+  const [loadingOptions, setLoadingOptions] = useState(true);
+  const [optionsError, setOptionsError] = useState("");
+  const [quoted, setQuoted] = useState(false);
+  const [quoting, setQuoting] = useState(false);
+  const [placing, setPlacing] = useState(false);
+  const [error, setError] = useState("");
+  const [hint, setHint] = useState("");
+
   useEffect(() => {
-    joorchinStatusGet().then((d) => setGateway(d.mode === "live" ? "live" : "local")).catch(() => void 0);
-    authMe().then((d) => {
-      if (d.user)
-        setForm((f) => ({
-          ...f,
-          fullName: f.fullName || d.user.fullName || "",
-          phone: f.phone || d.user.phone || ""
-        }));
-    }).catch(() => void 0);
-  }, []);
-  const discount = useMemo(() => {
-    if (subtotal >= 5e6) return Math.round(subtotal * 0.12);
-    if (subtotal >= 25e5) return Math.round(subtotal * 0.07);
-    return 0;
-  }, [subtotal]);
-  const shipping = delivery === "pickup" || subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_FEE;
-  const total = Math.max(0, subtotal - discount + shipping);
-  async function submit(e) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
+    let alive = true;
+    Promise.all([getStorefront(), getShippingLocations(), getCheckoutPaymentMethods()])
+      .then(([storefront, shippingLocations, paymentModes]) => {
+        if (!alive) return;
+        const methods = asRows(storefront?.shippingMethods).filter((row) => row.active !== false);
+        const pickup = asRows(storefront?.pickupLocations).filter((row) => row.active !== false);
+        const availablePayments = {
+          online: Boolean(paymentModes?.online),
+          cod: Boolean(paymentModes?.cod),
+          cardtocard: Boolean(paymentModes?.cardtocard),
+        };
+        setShippingMethods(methods);
+        setPickupLocations(pickup);
+        setLocations(Array.isArray(shippingLocations?.provinces) ? shippingLocations.provinces : []);
+        setPaymentMethods(availablePayments);
+        setMethodId((current) => current || (methods[0]?._id || methods[0]?.id || ""));
+        setPaymentMethod((current) => current && availablePayments[current] ? current : ["online", "cod", "cardtocard"].find((key) => availablePayments[key]) || "");
+      })
+      .catch((reason) => { if (alive) setOptionsError(reason instanceof Error ? reason.message : t("checkout.readError")); })
+      .finally(() => { if (alive) setLoadingOptions(false); });
+    return () => { alive = false; };
+  }, [t]);
+
+  const method = useMemo(() => shippingMethods.find((row) => String(row._id || row.id) === methodId), [shippingMethods, methodId]);
+  const pickup = isPickupMethod(method);
+  const province = locations.find((row) => row.fa === fields.province);
+  const cities = province?.cities || [];
+  const hasPayment = paymentMethods.online || paymentMethods.cod || paymentMethods.cardtocard;
+  const address = useMemo(() => pickup ? {} : ({
+    name: fields.name.trim(),
+    phone: normalizePhone(fields.phone),
+    province: fields.province,
+    city: fields.city,
+    line1: fields.address.trim(),
+    postalCode: fields.postalCode,
+  }), [pickup, fields]);
+
+  function updateField(name, value) {
+    setFields((current) => ({ ...current, [name]: value }));
+    setQuoted(false);
+    setError("");
+    setHint("");
+  }
+
+  function validateBeforeQuote() {
+    if (!methodId || !method) return t("checkout.noShipping");
+    if (!paymentMethod || !paymentMethods[paymentMethod]) return t("checkout.noPayment");
+    if (!fields.name.trim()) return `${t("checkout.name")}: ${t("common.required")}`;
+    if (!isValidPhone(fields.phone)) return t("checkout.invalidPhone");
+    if (pickup) {
+      const pickupId = fields.pickupLocationId || method.pickupLocationId || "";
+      if (pickupLocations.length && !pickupId) return t("checkout.selectPickup");
+      return "";
+    }
+    if (!fields.province || !fields.city || !isCityOfProvince(locations, fields.province, fields.city)) return t("checkout.invalidCity");
+    if (!fields.address.trim()) return `${t("checkout.address")}: ${t("common.required")}`;
+    if (!isValidPostalCode(fields.postalCode)) return t("checkout.invalidPostalCode");
+    return "";
+  }
+
+  async function calculateDelivery() {
+    setError("");
+    setHint("");
+    const validation = validateBeforeQuote();
+    if (validation) { setError(validation); return; }
+    setQuoting(true);
     try {
-      const data = await ordersCreate({
-        lines: lines.map((l) => ({
-          slug: l.slug,
-          variant: l.variant,
-          qty: l.qty,
-          unitPrice: l.unitPrice
-        })),
-        customer: form,
-        deliveryMethod: delivery,
-        paymentMethod: payment
-      });
-      if (!data.ok) throw new Error(data.error ?? "\u062B\u0628\u062A \u0633\u0641\u0627\u0631\u0634 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062F");
-      clear();
-      router.navigate(String(data.paymentUrl || "/checkout/success"));
-    } catch (err) {
-      setError(err.message);
-      setBusy(false);
+      const pickupLocationId = pickup ? (fields.pickupLocationId || method.pickupLocationId || undefined) : undefined;
+      await cart.setShipping(methodId, address, { ...(pickupLocationId ? { pickupLocationId } : {}) });
+      setQuoted(true);
+      setHint(t("checkout.quoteReady"));
+    } catch (reason) {
+      setQuoted(false);
+      setError(reason instanceof Error ? reason.message : t("checkout.configurationError"));
+    } finally {
+      setQuoting(false);
     }
   }
-  if (lines.length === 0) {
-    return <div className="mx-auto max-w-[1400px] px-4 py-20 text-center">
-        <ShoppingBasket size={44} className="mx-auto text-sage" />
-        <h1 className="mt-4 text-4xl text-pine">سبد خرید خالی است</h1>
-        <p className="mt-3 text-sm text-ink/65">
-          اول چیزی از پیشخوان بردارید، بعد اینجا تسویه کنید.
-        </p>
-        <Link href="/products" className="btn btn-fire mt-6">
-          رفتن به پیشخوان
-          <ArrowLeft size={16} />
-        </Link>
-      </div>;
+
+  async function onSubmit(event) {
+    event.preventDefault();
+    setError("");
+    if (!quoted) { setError(t("checkout.quoteNeeded")); return; }
+    const validation = validateBeforeQuote();
+    if (validation) { setError(validation); return; }
+    if (!cart.items?.length) { setError(t("checkout.empty")); return; }
+    setPlacing(true);
+    try {
+      const pickupLocationId = pickup ? (fields.pickupLocationId || method.pickupLocationId || undefined) : undefined;
+      const response = await checkout({
+        customer: {
+          name: fields.name.trim(),
+          phone: normalizePhone(fields.phone),
+          ...(fields.email.trim() ? { email: fields.email.trim() } : {}),
+        },
+        address,
+        shippingMethodId: methodId,
+        ...(pickupLocationId ? { pickupLocationId } : {}),
+        paymentMethod,
+        callbackUrl: appUrl("/checkout/success"),
+      });
+      if (paymentMethod === "online" && redirectToPayment(response)) return;
+      const orderId = response?.orderId;
+      if (!orderId) throw new Error(t("checkout.configurationError"));
+      const query = new URLSearchParams({ order: String(orderId) });
+      if (paymentMethod === "online") query.set("payment", "handoff-missing");
+      navigate(`/checkout/success?${query.toString()}`, { replace: true });
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : t("checkout.configurationError"));
+    } finally {
+      setPlacing(false);
+    }
   }
-  return <div className="mx-auto max-w-[1400px] px-4 py-10">
-      <PageHero
-    tone="pine"
-    eyebrow="گام آخر"
-    title={<>
-            تسویهٔ <span className="outline-fire">سفارش</span>
-          </>}
-    lead={`\u062C\u0645\u0639 \u06A9\u0627\u0644\u0627\u0647\u0627 ${new Intl.NumberFormat("fa-IR").format(subtotal)} \u062A\u0648\u0645\u0627\u0646 \u2014 \u0627\u0631\u0633\u0627\u0644 \u062F\u0631 \u0644\u0627\u0647\u06CC\u062C\u0627\u0646 \u062A\u0627 \u06F4 \u0633\u0627\u0639\u062A\u060C \u067E\u0631\u062F\u0627\u062E\u062A \u0622\u0646\u0644\u0627\u06CC\u0646 \u06CC\u0627 \u062F\u0631 \u0645\u062D\u0644.`}
-  />
 
-      <div className="h-8" />
-
-      <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <div className="space-y-6">
-          {
-    /* اطلاعات */
-  }
-          <section className="card-counter p-5">
-            <h2 className="mb-4 flex items-center gap-2 text-2xl text-pine">
-              <MapPin size={18} /> گیرنده و نشانی
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <Input
-    label="نام و نام خانوادگی"
-    value={form.fullName}
-    onChange={(v) => setForm({ ...form, fullName: v })}
-  />
-              <Input
-    label="شمارهٔ موبایل"
-    value={form.phone}
-    onChange={(v) => setForm({ ...form, phone: v.replace(/[^\d]/g, "") })}
-    inputMode="numeric"
-  />
-            </div>
-
-            <div className="mt-4">
-              <Choice
-    name="delivery"
-    value={delivery}
-    onChange={(v) => setDelivery(v)}
-    options={[
-      {
-        v: "courier",
-        icon: Truck,
-        t: "\u067E\u06CC\u06A9 \u0627\u062E\u062A\u0635\u0627\u0635\u06CC \u0644\u0648\u062A\u06A9\u0627",
-        d: "\u0627\u0631\u0633\u0627\u0644 \u062F\u0631 \u0644\u0627\u0647\u06CC\u062C\u0627\u0646 \u062A\u0627 \u06F4 \u0633\u0627\u0639\u062A"
-      },
-      {
-        v: "pickup",
-        icon: ShoppingBasket,
-        t: "\u062A\u062D\u0648\u06CC\u0644 \u062D\u0636\u0648\u0631\u06CC \u062F\u0631 \u0641\u0631\u0648\u0634\u06AF\u0627\u0647",
-        d: "\u0637\u0627\u0647\u0631\u062E\u0627\u0646\u06CC\u060C \u067E\u0644\u0627\u06A9 \u06F1\u06F4 \u2014 \u0631\u0627\u06CC\u06AF\u0627\u0646"
-      }
-    ]}
-  />
-            </div>
-
-            {delivery === "courier" && <label className="mt-4 block">
-                <span className="mb-1.5 block text-[0.78rem] font-bold text-ink/70">
-                  نشانی کامل
-                </span>
-                <textarea
-    required
-    rows={3}
-    value={form.address}
-    onChange={(e) => setForm({ ...form, address: e.target.value })}
-    placeholder="خیابان، کوچه، پلاک، واحد، نزدیک‌ترین نقطهٔ شاخص"
-    className="w-full border border-pine/40 bg-[#fbf7ee] px-3 py-2.5 text-sm leading-7 outline-none focus:border-pine"
-  />
-              </label>}
-
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <Input
-    label="شهر / بخش"
-    value={form.city}
-    onChange={(v) => setForm({ ...form, city: v })}
-  />
-              <Input
-    label="یادداشت سفارش (اختیاری)"
-    value={form.note}
-    onChange={(v) => setForm({ ...form, note: v })}
-    placeholder="مثلاً بدون سر برای مرغ"
-  />
-            </div>
-          </section>
-
-          {
-    /* پرداخت */
-  }
-          <section className="card-counter p-5">
-            <h2 className="mb-4 flex items-center gap-2 text-2xl text-pine">
-              <CreditCard size={18} /> روش پرداخت
-            </h2>
-            <Choice
-    name="payment"
-    value={payment}
-    onChange={(v) => setPayment(v)}
-    options={[
-      {
-        v: "online",
-        icon: CreditCard,
-        t: gateway === "live" ? "\u067E\u0631\u062F\u0627\u062E\u062A \u0622\u0646\u0644\u0627\u06CC\u0646 \u2014 \u062F\u0631\u06AF\u0627\u0647 \u062C\u0648\u0631\u0686\u06CC\u0646" : "\u067E\u0631\u062F\u0627\u062E\u062A \u0622\u0646\u0644\u0627\u06CC\u0646 \u2014 \u062F\u0631\u06AF\u0627\u0647 \u0646\u0645\u0627\u06CC\u0634\u06CC",
-        d: gateway === "live" ? "\u0628\u0627\u0632\u06AF\u0634\u062A \u062E\u0648\u062F\u06A9\u0627\u0631 \u0628\u0647 \u0635\u0641\u062D\u0647\u0654 \u0633\u0641\u0627\u0631\u0634 \u067E\u0633 \u0627\u0632 \u067E\u0631\u062F\u0627\u062E\u062A" : "\u062F\u0631 \u062D\u0627\u0644\u062A \u0646\u0645\u0627\u06CC\u0634\u060C \u067E\u0631\u062F\u0627\u062E\u062A \u0628\u0647\u200C\u0635\u0648\u0631\u062A \u0634\u0628\u06CC\u0647\u200C\u0633\u0627\u0632\u06CC\u200C\u0634\u062F\u0647 \u0627\u0646\u062C\u0627\u0645 \u0645\u06CC\u200C\u0634\u0648\u062F"
-      },
-      {
-        v: "cod",
-        icon: Banknote,
-        t: "\u067E\u0631\u062F\u0627\u062E\u062A \u062F\u0631 \u0645\u062D\u0644",
-        d: "\u0646\u0642\u062F \u06CC\u0627 \u06A9\u0627\u0631\u062A\u062E\u0648\u0627\u0646 \u0647\u0646\u06AF\u0627\u0645 \u062A\u062D\u0648\u06CC\u0644"
-      }
-    ]}
-  />
-            <p className="mt-4 border-r-2 border-sea bg-sea/10 px-3 py-2 text-[0.78rem] leading-6 text-sea">
-              پرداخت امن با زیرساخت جورچین؛ اطلاعات کارت شما در اختیار لوتکا قرار
-              نمی‌گیرد.
-            </p>
-          </section>
-        </div>
-
-        {
-    /* خلاصه */
-  }
-        <aside className="lg:sticky lg:top-32 lg:h-fit">
-          <div className="paper-grain border-2 border-pine bg-kraft-2 p-5">
-            <h2 className="text-2xl text-pine">خلاصهٔ سفارش</h2>
-            <ul className="mt-4 space-y-3">
-              {lines.map((l) => <li key={l.key} className="flex gap-3 border-b border-dashed border-pine/25 pb-3">
-                  <img
-    src={img(l.image)}
-    alt={l.nameFa}
-    className="h-14 w-14 shrink-0 border border-pine/30 object-cover"
-  />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[0.86rem] font-bold text-pine">{l.nameFa}</p>
-                    <p className="text-[0.74rem] text-ink/60">
-                      {l.variant} × {faNum(l.qty)}
-                    </p>
-                    <div className="mt-1 flex gap-1.5">
-                      <button
-    type="button"
-    onClick={() => setQty(l.key, l.qty - 1)}
-    className="border border-pine/40 px-2 text-xs hover:bg-pine hover:text-kraft"
-  >
-                        −
-                      </button>
-                      <button
-    type="button"
-    onClick={() => setQty(l.key, l.qty + 1)}
-    className="border border-pine/40 px-2 text-xs hover:bg-pine hover:text-kraft"
-  >
-                        +
-                      </button>
-                      <button
-    type="button"
-    onClick={() => remove(l.key)}
-    className="border border-pine/40 px-2 text-xs text-persimmon-600 hover:bg-persimmon hover:text-white"
-  >
-                        حذف
-                      </button>
+  return (
+    <main dir={dir}>
+      <SeoHead title={locale === "fa" ? "تسویه سفارش — لوتکا" : "Checkout — Lotka"} description={locale === "fa" ? "انتخاب روش ارسال و پرداخت؛ سرویس جورچین موجودی و مبلغ نهایی را پیش از ثبت سفارش دوباره بررسی می‌کند." : "Choose a configured delivery and payment method. Joorchin revalidates stock and the final total before accepting an order."} />
+      <PageHeader eyebrow={t("checkout.eyebrow")} title={t("checkout.title")} body={t("checkout.lead")} />
+      <section className="site-shell page-content checkout-page-content">
+        {cart.loading ? <div className="catalog-state"><span className="loader-dot" /><p>{t("cart.loading")}</p></div> : null}
+        {!cart.loading && (!cart.items || cart.items.length === 0) ? <div className="cart-empty-page"><h2>{t("checkout.empty")}</h2><Link className="button button-outline" to="/cart">{t("checkout.backToCart")}<ArrowLeft size={16} /></Link></div> : null}
+        {!cart.loading && cart.items?.length ? (
+          <form className="checkout-layout" onSubmit={onSubmit}>
+            <div className="checkout-form-column">
+              {optionsError ? <div className="inline-alert" role="alert"><p>{t("checkout.readError")}</p><p>{optionsError}</p><button className="button button-outline" type="button" onClick={() => window.location.reload()}>{t("common.retry")}</button></div> : null}
+              {loadingOptions ? <p className="muted-note">{t("common.loading")}</p> : null}
+              {!loadingOptions && !optionsError ? (
+                <>
+                  <section className="checkout-card">
+                    <div className="checkout-card-heading"><span className="checkout-step">01</span><div><p className="section-kicker">LOTKA · CHECKOUT</p><h2>{t("checkout.customer")}</h2></div></div>
+                    <div className="form-grid-two">
+                      <label className="field"><span>{t("checkout.name")} <b>*</b></span><input autoComplete="name" required maxLength={120} value={fields.name} onChange={(event) => updateField("name", event.target.value)} /></label>
+                      <label className="field"><span>{t("checkout.phone")} <b>*</b></span><input type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required value={fields.phone} onChange={(event) => updateField("phone", event.target.value)} /></label>
+                      <label className="field form-grid-wide"><span>{t("checkout.email")}</span><input type="email" autoComplete="email" value={fields.email} onChange={(event) => updateField("email", event.target.value)} /></label>
                     </div>
-                  </div>
-                  <span className="text-[0.84rem] font-bold tabular-nums">
-                    {faNum(l.unitPrice * l.qty)}
-                  </span>
-                </li>)}
-            </ul>
-
-            <dl className="mt-4 space-y-2 text-sm">
-              <Row k="جمع کالاها" v={toman(subtotal)} />
-              {discount > 0 && <Row k="تخفیف پلکانی" v={`\u2212 ${toman(discount)}`} accent />}
-              <Row k="ارسال" v={shipping === 0 ? "\u0631\u0627\u06CC\u06AF\u0627\u0646" : toman(shipping)} />
-              <div className="hairline my-2" />
-              <div className="flex items-baseline justify-between">
-                <dt className="font-black">مبلغ قابل پرداخت</dt>
-                <dd className="font-display text-2xl text-persimmon-600 tabular-nums">
-                  {faNum(total)}
-                  <span className="text-[0.7rem]"> تومان</span>
-                </dd>
-              </div>
-            </dl>
-
-            {error && <p className="mt-3 border-r-2 border-persimmon bg-persimmon/10 px-3 py-2 text-[0.8rem] text-persimmon-600">
-                {error}
-              </p>}
-
-            <button type="submit" disabled={busy} className="btn btn-fire mt-4 w-full">
-              {busy ? <>
-                  <Loader2 size={16} className="animate-spin" /> در حال ثبت…
-                </> : payment === "online" ? <>
-                  پرداخت {faNum(total)} تومان
-                  <ArrowLeft size={16} />
-                </> : <>
-                  ثبت سفارش
-                  <ArrowLeft size={16} />
-                </>}
-            </button>
-
-            <p className="mt-3 text-center text-[0.72rem] leading-6 text-ink/55">
-              با ثبت سفارش، قوانین بازگشت کالا و زنجیرهٔ سرد را می‌پذیرید.
-            </p>
-          </div>
-        </aside>
-      </form>
-    </div>;
+                  </section>
+                  <section className="checkout-card">
+                    <div className="checkout-card-heading"><span className="checkout-step">02</span><div><p className="section-kicker">{locale === "fa" ? "تحویل سفارش" : "ORDER HAND-OFF"}</p><h2>{t("checkout.deliveryMethod")}</h2></div></div>
+                    {!shippingMethods.length ? <div className="inline-alert" role="status">{t("checkout.noShipping")}</div> : <div className="delivery-choice-list">{shippingMethods.map((row) => {
+                      const id = String(row._id || row.id || "");
+                      const name = locale === "en" ? row.nameEn || row.name : row.nameFa || row.name;
+                      return <label className={methodId === id ? "choice-card is-selected" : "choice-card"} key={id}>
+                        <input type="radio" name="shipping-method" value={id} checked={methodId === id} onChange={() => { setMethodId(id); setQuoted(false); setError(""); }} />
+                        <span className="choice-icon"><Truck size={18} /></span><span className="choice-copy"><strong>{name}</strong><small>{row.kind === "pickup" ? t("checkout.pickupLocation") : (row.carrier || row.service || row.kind || t("checkout.deliveryMethod"))}</small></span><span className="choice-check"><Check size={15} /></span>
+                      </label>;
+                    })}</div>}
+                    {pickup ? (
+                      <label className="field checkout-subfield"><span>{t("checkout.pickupLocation")}</span><select value={fields.pickupLocationId || method?.pickupLocationId || ""} onChange={(event) => updateField("pickupLocationId", event.target.value)} required={pickupLocations.length > 0}>
+                        <option value="">{t("checkout.selectPickup")}</option>
+                        {pickupLocations.map((point) => <option key={point._id || point.id} value={point._id || point.id}>{locale === "en" ? point.nameEn || point.name : point.nameFa || point.name}</option>)}
+                      </select></label>
+                    ) : shippingMethods.length ? (
+                      <div className="checkout-address-grid">
+                        <label className="field"><span>{t("checkout.province")}</span><select required value={fields.province} onChange={(event) => { setFields((current) => ({ ...current, province: event.target.value, city: "" })); setQuoted(false); setError(""); }}><option value="">{t("checkout.selectProvince")}</option>{locations.map((item) => <option key={item.fa} value={item.fa}>{item.fa}</option>)}</select></label>
+                        <label className="field"><span>{t("checkout.city")}</span><select required value={fields.city} disabled={!fields.province} onChange={(event) => updateField("city", event.target.value)}><option value="">{t("checkout.selectCity")}</option>{cities.map((city) => <option key={city} value={city}>{city}</option>)}</select></label>
+                        <label className="field form-grid-wide"><span>{t("checkout.address")}</span><textarea rows={3} required maxLength={600} value={fields.address} onChange={(event) => updateField("address", event.target.value)} /></label>
+                        <label className="field"><span>{t("checkout.postalCode")}</span><input inputMode="numeric" autoComplete="postal-code" dir="ltr" required maxLength={10} value={fields.postalCode} onChange={(event) => updateField("postalCode", event.target.value)} /></label>
+                      </div>
+                    ) : null}
+                  </section>
+                  <section className="checkout-card">
+                    <div className="checkout-card-heading"><span className="checkout-step">03</span><div><p className="section-kicker">{locale === "fa" ? "پرداخت امن" : "SECURE PAYMENT"}</p><h2>{t("checkout.paymentMethod")}</h2></div><CreditCard size={19} /></div>
+                    {!hasPayment ? <div className="inline-alert" role="status">{t("checkout.noPayment")}</div> : <div className="payment-choice-list">
+                      {paymentMethods.online ? <label className={paymentMethod === "online" ? "payment-choice is-selected" : "payment-choice"}><input type="radio" name="payment" value="online" checked={paymentMethod === "online"} onChange={() => setPaymentMethod("online")} /><span><strong>{t("checkout.online")}</strong><small>{locale === "fa" ? "انتقال به درگاه پیکربندی‌شده" : "Continue to the configured payment gateway"}</small></span></label> : null}
+                      {paymentMethods.cod ? <label className={paymentMethod === "cod" ? "payment-choice is-selected" : "payment-choice"}><input type="radio" name="payment" value="cod" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} /><span><strong>{t("checkout.cod")}</strong><small>{locale === "fa" ? "در صورت فعال‌بودن برای این روش ارسال" : "Only where the store has enabled it for this delivery method"}</small></span></label> : null}
+                      {paymentMethods.cardtocard ? <label className={paymentMethod === "cardtocard" ? "payment-choice is-selected" : "payment-choice"}><input type="radio" name="payment" value="cardtocard" checked={paymentMethod === "cardtocard"} onChange={() => setPaymentMethod("cardtocard")} /><span><strong>{locale === "fa" ? "واریز کارت‌به‌کارت" : "Card-to-card transfer"}</strong><small>{locale === "fa" ? "پس از ثبت سفارش، اطلاعات مقصد و ارسال رسید نمایش داده می‌شود." : "Transfer details and a receipt form appear after the shop accepts your order."}</small></span></label> : null}
+                    </div>}
+                  </section>
+                </>
+              ) : null}
+            </div>
+            <aside className="checkout-summary">
+              <div className="checkout-summary-head"><p className="section-kicker">{t("checkout.summary")}</p><h2>{cart.count} {t("cart.items")}</h2></div>
+              <div className="checkout-summary-lines">{cart.items.map((line) => <div className="checkout-summary-line" key={line.lineId || line.productId}><span>{line.qty} × {line.title}</span><strong>{displayMoney(line.lineTotal, line.currency || cart.currency, locale)}</strong></div>)}</div>
+              <div className="summary-row"><span>{t("cart.subtotal")}</span><strong>{displayMoney(cart.subtotal, cart.currency, locale)}</strong></div>
+              {cart.discount > 0 ? <div className="summary-row"><span>{t("cart.discount")}</span><strong>−{displayMoney(cart.discount, cart.currency, locale)}</strong></div> : null}
+              <div className="summary-row"><span>{t("cart.tax")}</span><strong>{displayMoney(cart.tax, cart.currency, locale)}</strong></div>
+              <div className="summary-row"><span>{t("cart.shipping")}</span><strong>{cart.shipping ? displayMoney(cart.shippingCost, cart.currency, locale) : t("cart.shippingPending")}</strong></div>
+              <div className="summary-total"><span>{t("cart.total")}</span><strong>{displayMoney(cart.total, cart.currency, locale)}</strong></div>
+              {hint ? <p className="form-message form-message-success">{hint}</p> : null}
+              {error ? <p className="form-message form-message-error" role="alert">{error}</p> : null}
+              <button className="button button-outline button-block" type="button" disabled={loadingOptions || quoting || placing || !shippingMethods.length || !hasPayment} onClick={calculateDelivery}>{quoting ? t("checkout.quoting") : t("checkout.quote")}<MapPin size={16} /></button>
+              <p className="checkout-quote-hint">{quoted ? t("checkout.quoteReady") : t("checkout.quoteNeeded")}</p>
+              <button className="button button-fire button-block" type="submit" disabled={loadingOptions || placing || quoting || !quoted || !hasPayment}>{placing ? t("checkout.placingOrder") : t("checkout.placeOrder")}<ArrowLeft size={17} /></button>
+              <p className="checkout-secure-note"><ShieldCheck size={15} />{t("checkout.lead")}</p>
+              <Link to="/cart" className="text-link">{t("checkout.backToCart")}<ArrowLeft size={15} /></Link>
+            </aside>
+          </form>
+        ) : null}
+      </section>
+    </main>
+  );
 }
-function Row({ k, v, accent }) {
-  return <div className="flex justify-between">
-      <dt className="text-ink/70">{k}</dt>
-      <dd className={`font-bold tabular-nums ${accent ? "text-pine" : ""}`}>{v}</dd>
-    </div>;
-}
-function Input({
-  label,
-  value,
-  onChange,
-  placeholder,
-  inputMode
-}) {
-  return <label className="block">
-      <span className="mb-1.5 block text-[0.78rem] font-bold text-ink/70">{label}</span>
-      <input
-    required
-    value={value}
-    inputMode={inputMode}
-    placeholder={placeholder}
-    onChange={(e) => onChange(e.target.value)}
-    className="w-full border border-pine/40 bg-[#fbf7ee] px-3 py-2.5 text-sm outline-none focus:border-pine"
-  />
-    </label>;
-}
-function Choice({
-  name,
-  value,
-  onChange,
-  options
-}) {
-  return <div className="grid gap-2.5 sm:grid-cols-2">
-      {options.map((o) => <label
-    key={o.v}
-    className={`flex cursor-pointer gap-3 border p-3 transition-colors ${value === o.v ? "border-pine bg-pine/5 shadow-[3px_3px_0_rgba(15,59,51,.15)]" : "border-pine/30 bg-[#fbf7ee] hover:border-pine/60"}`}
-  >
-          <input
-    type="radio"
-    name={name}
-    checked={value === o.v}
-    onChange={() => onChange(o.v)}
-    className="mt-1 accent-[#0f3b33]"
-  />
-          <span>
-            <span className="flex items-center gap-1.5 text-[0.86rem] font-bold text-pine">
-              <o.icon size={15} />
-              {o.t}
-            </span>
-            <span className="mt-0.5 block text-[0.74rem] text-ink/60">{o.d}</span>
-          </span>
-        </label>)}
-    </div>;
-}
-export {
-  CheckoutPage as default
-};

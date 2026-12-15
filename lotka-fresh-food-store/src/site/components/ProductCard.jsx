@@ -1,116 +1,75 @@
 import { useState } from "react";
-import { Check, Plus } from "lucide-react";
-import { faNum, img, toman } from "@/site/lib/format";
-import { useCart } from "./CartProvider";
-import Stars from "./Stars";
-const HUE = {
-  poultry: "#17564a",
-  meat: "#7a2e24",
-  fish: "#1e5f7a",
-  shrimp: "#d9622b",
-  salted: "#4b5d67"
-};
-function ProductCard({
-  product,
-  index = 0
-}) {
-  const { add, lastAdded } = useCart();
-  const [vi, setVi] = useState(Math.min(1, Math.max(0, product.variants.length - 1)));
-  const variant = product.variants[vi] ?? { label: product.unit, mult: 1 };
-  const unitPrice = Math.round(product.priceToman * variant.mult / 500) * 500;
-  const out = product.stockKg <= 0;
-  const low = product.stockKg > 0 && product.stockKg <= 6;
-  const justAdded = lastAdded === `${product.slug}|${variant.label}`;
-  const hue = HUE[product.categorySlug] ?? "#0f3b33";
-  return <article className="card-counter card-fire group relative flex h-full flex-col overflow-hidden">
-      <span className="absolute inset-x-0 top-0 z-20 h-2" style={{ background: hue }} />
+import { ArrowUpLeft, Check, Plus, ShoppingBasket } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useCart } from "@/lib/cart-context";
+import { useSiteLanguage } from "@/site/lib/i18n";
+import { displayMoney, productAvailable, productImage, productPrice, productVariants, translatedProduct, variantAvailable, variantLabel, variantSku } from "@/site/lib/commerce";
 
-      <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-pine bg-kraft-2">
-        {
-    /* eslint-disable-next-line @next/next/no-img-element */
+export default function ProductCard({ product, translations = [], index = 0 }) {
+  const { locale, t } = useSiteLanguage();
+  const cart = useCart();
+  const variants = productVariants(product);
+  const [variantIndex, setVariantIndex] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [added, setAdded] = useState(false);
+  const [error, setError] = useState("");
+  const copy = translatedProduct(product, translations, locale);
+  const variant = variants[variantIndex];
+  const hasVariants = variants.length > 0;
+  const validSku = !hasVariants || Boolean(variantSku(variant));
+  const available = productAvailable(product, variant) && validSku && (!hasVariants || variantAvailable(variant));
+  const price = productPrice(product, variant);
+  const source = productImage(product);
+
+  async function addToCart() {
+    if (!available || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      await cart.add(product._id, 1, hasVariants ? variantSku(variant) : undefined);
+      setAdded(true);
+      window.setTimeout(() => setAdded(false), 1400);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : t("cart.error"));
+    } finally {
+      setBusy(false);
+    }
   }
-        <img
-    src={img(product.image)}
-    alt={product.nameFa}
-    loading={index < 4 ? "eager" : "lazy"}
-    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.08]"
-  />
-        <div className="absolute inset-0 bg-gradient-to-t from-pine-900/55 via-transparent to-transparent" />
 
-        <div className="absolute right-2 top-4 flex flex-col items-end gap-1.5">
-          {product.tags.slice(0, 2).map((t) => <span key={t} className="stamp rotate-[-2deg] bg-kraft/95 !text-[0.66rem] text-pine">
-              {t}
-            </span>)}
+  return (
+    <article className="product-card" style={{ "--card-order": index }}>
+      <Link className="product-card-image" to={`/products/${encodeURIComponent(product._id)}`} aria-label={`${t("products.details")}: ${copy.title}`}>
+        {source ? <img src={source} alt={copy.title} width="640" height="480" loading={index < 4 ? "eager" : "lazy"} /> : <span className="product-no-image"><ShoppingBasket size={24} /><span>{t("products.noImage")}</span></span>}
+        {product.categoryName ? <span className="product-category-tag">{product.categoryName}</span> : null}
+        <span className="product-image-link" aria-hidden="true"><ArrowUpLeft size={16} /></span>
+      </Link>
+      <div className="product-card-content">
+        <div className="product-card-heading">
+          <h3><Link to={`/products/${encodeURIComponent(product._id)}`}>{copy.title || product.title || product.name}</Link></h3>
+          <span className="stock-dot" title={product.stock === 0 ? t("products.outOfStock") : t("products.availabilityAtCheckout")} />
         </div>
-
-        <span
-    className="stamp stamp-dashed absolute bottom-2 left-2 !text-[0.64rem] text-kraft"
-    style={{ background: hue }}
-  >
-          {product.origin ?? "\u0644\u0627\u0647\u06CC\u062C\u0627\u0646"}
-        </span>
-      </div>
-
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="text-[1.45rem] leading-[1.15] text-pine">{product.nameFa}</h3>
-          <span className="shrink-0 pt-1">
-            <Stars rating={product.rating} count={product.reviewCount} size={12} />
-          </span>
-        </div>
-
-        <p className="mt-2 line-clamp-2 text-[0.79rem] leading-6 text-ink/65">
-          {product.description}
-        </p>
-
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {product.variants.map((v, i) => <button
-    key={v.label}
-    onClick={() => setVi(i)}
-    className={`border px-2 py-1 text-[0.72rem] font-semibold transition-colors ${i === vi ? "border-transparent text-white" : "border-pine/35 text-ink/70 hover:border-pine"}`}
-    style={i === vi ? { background: hue } : void 0}
-  >
-              {v.label}
-            </button>)}
-        </div>
-
-        <div className="mt-auto flex items-end justify-between gap-2 border-t-2 border-dashed border-pine/30 pt-3">
-          <div>
-            <p className="text-[0.68rem] font-bold uppercase tracking-wider" style={{ color: hue }}>
-              {out ? "\u0646\u0627\u0645\u0648\u062C\u0648\u062F" : low ? `\u0641\u0642\u0637 ${faNum(product.stockKg)} \u06A9\u06CC\u0644\u0648 \u0645\u0627\u0646\u062F\u0647` : `\u0645\u0648\u062C\u0648\u062F\u06CC ${faNum(product.stockKg)} \u06A9\u06CC\u0644\u0648`}
-            </p>
-            <p className="flex items-baseline gap-1">
-              <span className="big-num text-[2.6rem] text-persimmon tabular-nums">
-                {faNum(unitPrice)}
-              </span>
-              <span className="text-[0.7rem] font-black text-ink/60">تومان</span>
-            </p>
+        <p className="product-card-description">{copy.description || t("products.availabilityAtCheckout")}</p>
+        {hasVariants ? (
+          <label className="variant-select-label">
+            <span>{t("products.selectVariant")}</span>
+            <select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))}>
+              {variants.map((item, itemIndex) => <option key={variantSku(item) || itemIndex} value={itemIndex} disabled={!variantAvailable(item)}>{variantLabel(item, locale)}{variantSku(item) ? ` · ${variantSku(item)}` : ""}</option>)}
+            </select>
+          </label>
+        ) : null}
+        {!validSku ? <p className="product-inline-error" role="note">{t("products.variantUnavailable")}</p> : null}
+        {error ? <p className="product-inline-error" role="alert">{error}</p> : null}
+        <div className="product-card-bottom">
+          <div className="product-price-block">
+            <span>{price === null ? t("products.price") : displayMoney(price, variant?.currency || product.currency, locale)}</span>
+            <small>{available ? t("products.availabilityAtCheckout") : t("products.outOfStock")}</small>
           </div>
-
-          <button
-    disabled={out}
-    onClick={() => add({
-      key: `${product.slug}|${variant.label}`,
-      slug: product.slug,
-      nameFa: product.nameFa,
-      variant: variant.label,
-      unitPrice,
-      image: product.image,
-      unit: product.unit
-    })}
-    className={`btn shrink-0 px-3.5 py-2.5 text-[0.8rem] ${justAdded ? "bg-pine text-kraft shadow-none" : out ? "cursor-not-allowed border-2 border-ink/20 bg-kraft-2 text-ink/40 shadow-none" : "btn-fire"}`}
-  >
-            {justAdded ? <>
-                <Check size={15} /> شد
-              </> : out ? "\u0646\u0627\u0645\u0648\u062C\u0648\u062F" : <>
-                <Plus size={15} /> افزودن
-              </>}
+          <button className={added ? "add-to-cart is-added" : "add-to-cart"} type="button" onClick={addToCart} disabled={!available || busy || cart.unavailable}>
+            {added ? <Check size={17} /> : <Plus size={17} />}
+            <span>{busy ? t("products.adding") : added ? t("products.added") : t("products.add")}</span>
           </button>
         </div>
-        <p className="sr-only">{toman(unitPrice)}</p>
       </div>
-    </article>;
+    </article>
+  );
 }
-export {
-  ProductCard as default
-};

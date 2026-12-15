@@ -1,20 +1,7 @@
-import AuthForm from "@/site/components/AuthForm";
-import PageHero from "@/site/components/PageHero";
-function AuthPage() {
-  return <div className="mx-auto max-w-[1400px] px-4 py-12">
-      <PageHero
-    tone="sea"
-    eyebrow="حساب کاربری"
-    title={<>
-            ورود و <span className="outline-kraft">ثبت‌نام</span>
-          </>}
-    lead="بدون رمز عبور، فقط با کد یک‌بارمصرف — سریع، امن و بدون فراموشی."
-  />
+import { Navigate } from "react-router-dom";
+import { AUTH_LOGIN_PATH } from "@/api/plugins/auth";
 
-      <div className="h-6" />
-      <AuthForm />
-    </div>;
+/** Keep the legacy /auth entry pointed at the plugin-owned customer login. */
+export default function AuthPage() {
+  return <Navigate to={AUTH_LOGIN_PATH} replace />;
 }
-export {
-  AuthPage as default
-};

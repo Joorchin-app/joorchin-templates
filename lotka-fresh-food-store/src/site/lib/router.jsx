@@ -1,4 +1,5 @@
-import { Link as NativeLink, useLocation, useParams as nativeParams } from "react-router-dom";
+/* eslint-disable react-refresh/only-export-components -- this module intentionally exports shared values and React components. */
+import { Link as NativeLink, useLocation } from "react-router-dom";
 export { useParams } from "react-router-dom";
 export const ParamsProvider = ({children}) => children;
 export const RouterProvider = ({children}) => children;

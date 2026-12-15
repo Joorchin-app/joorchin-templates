@@ -1,1 +1,7 @@
-{"plugins":[]}
+{
+  "plugins": [
+    "forms",
+    "contact-info",
+    "auth"
+  ]
+}

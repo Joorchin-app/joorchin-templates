@@ -1,23 +1,27 @@
 import { siteConfig } from '../config/site';
 import { pwaConfig } from '../config/pwa';
+import { JsonLd } from './EntitySeo';
 
-/** Default SEO + OG tags for generated apps. Agent should customize title/description. */
+/**
+ * Per-route SEO, OpenGraph, Twitter Card, and JSON-LD structured data head.
+ */
 export function SeoHead({
-  title = 'My Site',
-  description = 'Built with Joorchin',
+  title = 'Tara Ledger Advisors | Accounting, Tax & Financial Advisory',
+  description = 'Certified accounting, proactive tax planning, audit readiness, and financial advisory for businesses and private households.',
   ogImage,
+  ogType = 'website',
   canonical,
+  jsonLd,
 }) {
   const siteTitle = title;
   const siteDesc = description;
-  // og:image + favicon default to the active logo (single source: siteConfig).
   const logoUrl = siteConfig?.logoUrl || '';
   const ogImageUrl = ogImage || logoUrl || '/og-image.png';
   const canonicalUrl =
     canonical ||
     (typeof window !== 'undefined' ? window.location.href : '');
   const pwaOn = Boolean(pwaConfig?.enabled) && import.meta.env.PROD;
-  const themeColor = pwaConfig?.themeColor || '#99002e';
+  const themeColor = pwaConfig?.themeColor || '#1e4d4f';
   const icon192 = '/icons/icon-192.png';
 
   return (
@@ -26,10 +30,14 @@ export function SeoHead({
       <meta name="description" content={siteDesc} />
       <meta property="og:title" content={siteTitle} />
       <meta property="og:description" content={siteDesc} />
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:image" content={ogImageUrl} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={siteTitle} />
+      <meta name="twitter:description" content={siteDesc} />
       {logoUrl ? <link rel="icon" href={logoUrl} /> : null}
       {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
+      {jsonLd ? <JsonLd data={jsonLd} /> : null}
       {pwaOn ? (
         <>
           <link rel="manifest" href="/manifest.webmanifest" />
@@ -44,6 +52,4 @@ export function SeoHead({
   );
 }
 
-// Default export so agents can use either default or named import of SeoHead.
-// (Do not put example import statements in comments — validators may misread them.)
 export default SeoHead;

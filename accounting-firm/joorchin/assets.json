@@ -3,15 +3,33 @@
     "file": "public/images/sample.png"
   },
   "hero": {
-    "file": "public/images/hero.png"
+    "file": "public/images/hero.webp"
+  },
+  "aboutStudio": {
+    "file": "public/images/about-studio.webp"
   },
   "card0": {
-    "file": "public/images/card0.png"
+    "file": "public/images/card0.webp"
   },
   "card1": {
-    "file": "public/images/card1.png"
+    "file": "public/images/card1.webp"
   },
   "card2": {
-    "file": "public/images/card2.png"
+    "file": "public/images/card2.webp"
+  },
+  "serviceAudit": {
+    "file": "public/images/service-audit.webp"
+  },
+  "teamTara": {
+    "file": "public/images/team-tara.webp"
+  },
+  "teamDaniel": {
+    "file": "public/images/team-daniel.webp"
+  },
+  "teamLeila": {
+    "file": "public/images/team-leila.webp"
+  },
+  "teamArman": {
+    "file": "public/images/team-arman.webp"
   }
 }

@@ -3,7 +3,7 @@
     "name": "engagementrequest",
     "schemaDefinition": {
       "label": "Introductory call requests / درخواست‌های تماس آشنایی",
-      "description": "Requests for an introductory call; not a booked meeting or an engagement. Contact details are private. / درخواست تماس آشنایی؛ وقت قطعی یا قرارداد همکاری محسوب نمی‌شود. اطلاعات تماس خصوصی است.",
+      "description": "Private consultation and introductory call requests; not a confirmed engagement or tax advice. Contact details are staff-only.",
       "permissions": {
         "create": {
           "public": true
@@ -16,14 +16,14 @@
         "email": {
           "type": "string",
           "label": "Email / ایمیل",
-          "description": "Email / ایمیل",
+          "description": "Contact email address",
           "maxLength": 254,
           "minLength": 3
         },
         "language": {
           "type": "string",
           "label": "Language / زبان",
-          "description": "Language / زبان",
+          "description": "Preferred communication language",
           "maxLength": 2,
           "minLength": 2,
           "enum": [
@@ -34,42 +34,60 @@
         "consent": {
           "type": "boolean",
           "label": "Consent to contact / رضایت تماس",
-          "description": "Consent to contact / رضایت تماس"
+          "description": "Explicit visitor consent to be contacted"
         },
         "name": {
           "type": "string",
           "label": "Name / نام",
-          "description": "Name / نام",
+          "description": "Full name of the requester",
           "maxLength": 120,
           "minLength": 1
         },
         "subject": {
           "type": "string",
           "label": "Selected service / خدمت انتخابی",
-          "description": "Selected service / خدمت انتخابی",
+          "description": "Primary accounting or advisory topic",
           "maxLength": 80,
           "minLength": 1
         },
         "message": {
           "type": "string",
           "label": "Message / پیام",
-          "description": "Message / پیام",
+          "description": "Summary of accounting needs and timeline",
           "maxLength": 2000,
           "minLength": 1
         },
         "clientType": {
           "type": "string",
           "label": "Business or household type / نوع کسب‌وکار یا خانوار",
-          "description": "Business or household type / نوع کسب‌وکار یا خانوار",
+          "description": "Entity or household structure",
           "maxLength": 160,
           "minLength": 1
         },
         "preferredDate": {
           "type": "string",
           "label": "Preferred call date / تاریخ دلخواه تماس",
-          "description": "Preferred call date / تاریخ دلخواه تماس",
+          "description": "Requested date for an introductory call",
           "maxLength": 160,
           "minLength": 1
+        },
+        "company": {
+          "type": "string",
+          "label": "Company / شرکت",
+          "description": "Optional organization name",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "label": "Status / وضعیت",
+          "description": "Internal intake workflow status",
+          "enum": [
+            "new",
+            "reviewing",
+            "scheduled",
+            "closed"
+          ],
+          "default": "new"
         }
       },
       "required": [
@@ -81,6 +99,989 @@
         "message",
         "clientType",
         "preferredDate"
+      ]
+    }
+  },
+  {
+    "name": "service",
+    "schemaDefinition": {
+      "label": "Services / خدمات",
+      "description": "Accounting, tax, audit, payroll, and financial advisory practices managed by the firm.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "slug",
+          "category",
+          "titleEn",
+          "titleFa",
+          "summaryEn",
+          "summaryFa",
+          "descriptionEn",
+          "descriptionFa",
+          "deliverablesEn",
+          "deliverablesFa",
+          "benefitsEn",
+          "benefitsFa",
+          "idealForEn",
+          "idealForFa",
+          "cadenceEn",
+          "cadenceFa",
+          "startingFee",
+          "feePeriodEn",
+          "feePeriodFa",
+          "imageKey",
+          "featured",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "index": true,
+          "label": "URL Slug / نشانی",
+          "description": "Unique URL segment for the service detail page"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "bookkeeping",
+            "tax",
+            "advisory",
+            "audit",
+            "payroll"
+          ],
+          "enumLabels": {
+            "bookkeeping": "Bookkeeping & Close / دفترداری",
+            "tax": "Tax Strategy / مالیات",
+            "advisory": "CFO Advisory / مشاوره مالی",
+            "audit": "Audit & Assurance / حسابرسی",
+            "payroll": "Payroll & Compliance / حقوق و دستمزد"
+          },
+          "label": "Category / دسته‌بندی",
+          "description": "Practice area classification"
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "label": "Title (EN)",
+          "description": "English service heading"
+        },
+        "titleFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "label": "عنوان (فارسی)",
+          "description": "Persian service heading"
+        },
+        "summaryEn": {
+          "type": "string",
+          "maxLength": 400,
+          "label": "Summary (EN)",
+          "description": "Concise English overview for listings"
+        },
+        "summaryFa": {
+          "type": "string",
+          "maxLength": 400,
+          "label": "خلاصه (فارسی)",
+          "description": "Concise Persian overview for listings"
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 4000,
+          "label": "Full description (EN)",
+          "description": "Detailed English scope narrative"
+        },
+        "descriptionFa": {
+          "type": "string",
+          "maxLength": 4000,
+          "label": "شرح کامل (فارسی)",
+          "description": "Detailed Persian scope narrative"
+        },
+        "deliverablesEn": {
+          "type": "array",
+          "itemType": "string",
+          "label": "Deliverables (EN)",
+          "description": "List of tangible English deliverables"
+        },
+        "deliverablesFa": {
+          "type": "array",
+          "itemType": "string",
+          "label": "خروجی‌ها (فارسی)",
+          "description": "List of tangible Persian deliverables"
+        },
+        "benefitsEn": {
+          "type": "array",
+          "itemType": "string",
+          "label": "Key outcomes (EN)",
+          "description": "English client benefits"
+        },
+        "benefitsFa": {
+          "type": "array",
+          "itemType": "string",
+          "label": "مزایا (فارسی)",
+          "description": "Persian client benefits"
+        },
+        "idealForEn": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "Ideal for (EN)",
+          "description": "Client profile suited to this service"
+        },
+        "idealForFa": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "مناسب برای (فارسی)",
+          "description": "Persian client profile suited to this service"
+        },
+        "cadenceEn": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "Reporting cadence (EN)",
+          "description": "Delivery schedule in English"
+        },
+        "cadenceFa": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "بازه گزارش‌دهی (فارسی)",
+          "description": "Delivery schedule in Persian"
+        },
+        "startingFee": {
+          "type": "number",
+          "min": 0,
+          "label": "Indicative starting fee (USD)",
+          "description": "Illustrative starting monthly or engagement fee"
+        },
+        "feePeriodEn": {
+          "type": "string",
+          "maxLength": 60,
+          "label": "Fee period (EN)",
+          "description": "Billing cadence label in English"
+        },
+        "feePeriodFa": {
+          "type": "string",
+          "maxLength": 60,
+          "label": "دوره تعرفه (فارسی)",
+          "description": "Billing cadence label in Persian"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 64,
+          "label": "Image key / کلید تصویر",
+          "description": "Declared asset key in joorchin/assets.json"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "Featured / ویژه",
+          "description": "Highlight on the homepage practice index"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Only published services appear publicly"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "slug",
+        "category",
+        "titleEn",
+        "titleFa"
+      ]
+    }
+  },
+  {
+    "name": "team_member",
+    "schemaDefinition": {
+      "label": "Team Members / اعضای تیم",
+      "description": "Partners, CPAs, and financial advisory specialists.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "slug",
+          "nameEn",
+          "nameFa",
+          "roleEn",
+          "roleFa",
+          "credentials",
+          "specialty",
+          "bioEn",
+          "bioFa",
+          "experienceYears",
+          "languagesEn",
+          "languagesFa",
+          "educationEn",
+          "educationFa",
+          "imageKey",
+          "featured",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "index": true,
+          "label": "Profile slug / نشانی",
+          "description": "Unique identifier for direct advisor consultation links"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "Full name (EN)",
+          "description": "Advisor name in English"
+        },
+        "nameFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی (فارسی)",
+          "description": "Advisor name in Persian"
+        },
+        "roleEn": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "Role (EN)",
+          "description": "Practice title in English"
+        },
+        "roleFa": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "سمت (فارسی)",
+          "description": "Practice title in Persian"
+        },
+        "credentials": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "Credentials / مدارک حرفه‌ای",
+          "description": "Professional designations such as CPA, MST, CFA"
+        },
+        "specialty": {
+          "type": "string",
+          "enum": [
+            "leadership",
+            "tax",
+            "bookkeeping",
+            "advisory",
+            "audit"
+          ],
+          "label": "Specialty / تخصص",
+          "description": "Primary practice focus"
+        },
+        "bioEn": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "Biography (EN)",
+          "description": "Professional biography in English"
+        },
+        "bioFa": {
+          "type": "string",
+          "maxLength": 2000,
+          "label": "معرفی (فارسی)",
+          "description": "Professional biography in Persian"
+        },
+        "experienceYears": {
+          "type": "number",
+          "min": 0,
+          "max": 60,
+          "label": "Years of experience / سابقه",
+          "description": "Years practicing accounting or advisory"
+        },
+        "languagesEn": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "Languages (EN)",
+          "description": "Spoken languages in English"
+        },
+        "languagesFa": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "زبان‌ها (فارسی)",
+          "description": "Spoken languages in Persian"
+        },
+        "educationEn": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "Education (EN)",
+          "description": "Academic background in English"
+        },
+        "educationFa": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "تحصیلات (فارسی)",
+          "description": "Academic background in Persian"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 64,
+          "label": "Portrait key / کلید تصویر",
+          "description": "Declared asset key in joorchin/assets.json"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "Featured / ویژه",
+          "description": "Show on homepage and about overview"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Only published profiles appear publicly"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "slug",
+        "nameEn",
+        "nameFa"
+      ]
+    }
+  },
+  {
+    "name": "testimonial",
+    "schemaDefinition": {
+      "label": "Client Stories / نظرات و پرونده‌ها",
+      "description": "Client testimonials and structured case study outcomes.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "clientNameEn",
+          "clientNameFa",
+          "roleEn",
+          "roleFa",
+          "companyEn",
+          "companyFa",
+          "industry",
+          "quoteEn",
+          "quoteFa",
+          "outcomeMetricEn",
+          "outcomeMetricFa",
+          "caseChallengeEn",
+          "caseChallengeFa",
+          "caseResultEn",
+          "caseResultFa",
+          "serviceSlug",
+          "featured",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "clientNameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "Client name (EN)",
+          "description": "Attributed client name in English"
+        },
+        "clientNameFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام موکل (فارسی)",
+          "description": "Attributed client name in Persian"
+        },
+        "roleEn": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "Role (EN)",
+          "description": "Client role in English"
+        },
+        "roleFa": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "سمت (فارسی)",
+          "description": "Client role in Persian"
+        },
+        "companyEn": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "Company (EN)",
+          "description": "Client organization in English"
+        },
+        "companyFa": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "شرکت (فارسی)",
+          "description": "Client organization in Persian"
+        },
+        "industry": {
+          "type": "string",
+          "enum": [
+            "technology",
+            "manufacturing",
+            "healthcare",
+            "hospitality",
+            "professional",
+            "family_office"
+          ],
+          "label": "Industry / صنعت",
+          "description": "Client industry sector"
+        },
+        "quoteEn": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "Quote (EN)",
+          "description": "Concise English client quote"
+        },
+        "quoteFa": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "نقل‌قول (فارسی)",
+          "description": "Concise Persian client quote"
+        },
+        "outcomeMetricEn": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "Outcome metric (EN)",
+          "description": "Measured financial or operational result in English"
+        },
+        "outcomeMetricFa": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نتیجه عددی (فارسی)",
+          "description": "Measured result in Persian"
+        },
+        "caseChallengeEn": {
+          "type": "string",
+          "maxLength": 800,
+          "label": "Case challenge (EN)",
+          "description": "Initial problem summary in English"
+        },
+        "caseChallengeFa": {
+          "type": "string",
+          "maxLength": 800,
+          "label": "چالش پرونده (فارسی)",
+          "description": "Initial problem summary in Persian"
+        },
+        "caseResultEn": {
+          "type": "string",
+          "maxLength": 800,
+          "label": "Case resolution (EN)",
+          "description": "Delivered outcome summary in English"
+        },
+        "caseResultFa": {
+          "type": "string",
+          "maxLength": 800,
+          "label": "نتیجه همکاری (فارسی)",
+          "description": "Delivered outcome summary in Persian"
+        },
+        "serviceSlug": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "Related service slug / خدمت مرتبط",
+          "description": "Slug of the related service record"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "Featured / ویژه",
+          "description": "Display on homepage client voices band"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Only published stories appear publicly"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "clientNameEn",
+        "clientNameFa",
+        "quoteEn",
+        "quoteFa"
+      ]
+    }
+  },
+  {
+    "name": "article_category",
+    "schemaDefinition": {
+      "label": "Insight Categories / دسته‌های مقالات",
+      "description": "Editorial categories used to organize tax and financial briefings.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "slug",
+          "nameEn",
+          "nameFa",
+          "descriptionEn",
+          "descriptionFa",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "index": true,
+          "label": "Category slug / نشانی",
+          "description": "Unique category filter key"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "label": "Name (EN)",
+          "description": "English category label"
+        },
+        "nameFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "label": "نام دسته (فارسی)",
+          "description": "Persian category label"
+        },
+        "descriptionEn": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "Description (EN)",
+          "description": "Short English description"
+        },
+        "descriptionFa": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "توضیح (فارسی)",
+          "description": "Short Persian description"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Visible in public insights filters"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "slug",
+        "nameEn",
+        "nameFa"
+      ]
+    }
+  },
+  {
+    "name": "article",
+    "schemaDefinition": {
+      "label": "Insights & Articles / مقالات و تحلیل‌ها",
+      "description": "Financial briefings, tax updates, and practical accounting essays.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "slug",
+          "titleEn",
+          "titleFa",
+          "excerptEn",
+          "excerptFa",
+          "bodyEn",
+          "bodyFa",
+          "categorySlug",
+          "authorNameEn",
+          "authorNameFa",
+          "authorRoleEn",
+          "authorRoleFa",
+          "authorSlug",
+          "publishedDate",
+          "readingMinutes",
+          "imageKey",
+          "featured",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "index": true,
+          "label": "Article slug / نشانی",
+          "description": "Unique URL segment for the article detail page"
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "label": "Title (EN)",
+          "description": "English article headline"
+        },
+        "titleFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "label": "عنوان (فارسی)",
+          "description": "Persian article headline"
+        },
+        "excerptEn": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "Excerpt (EN)",
+          "description": "Concise English lead summary"
+        },
+        "excerptFa": {
+          "type": "string",
+          "maxLength": 500,
+          "label": "چکیده (فارسی)",
+          "description": "Concise Persian lead summary"
+        },
+        "bodyEn": {
+          "type": "string",
+          "maxLength": 15000,
+          "label": "Body (EN)",
+          "description": "Full English article text; use ## for section headings"
+        },
+        "bodyFa": {
+          "type": "string",
+          "maxLength": 15000,
+          "label": "متن کامل (فارسی)",
+          "description": "Full Persian article text; use ## for section headings"
+        },
+        "categorySlug": {
+          "type": "string",
+          "maxLength": 64,
+          "index": true,
+          "label": "Category slug / دسته",
+          "description": "Matches article_category.slug"
+        },
+        "authorNameEn": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "Author name (EN)",
+          "description": "Author display name in English"
+        },
+        "authorNameFa": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام نویسنده (فارسی)",
+          "description": "Author display name in Persian"
+        },
+        "authorRoleEn": {
+          "type": "string",
+          "maxLength": 140,
+          "label": "Author role (EN)",
+          "description": "Author title in English"
+        },
+        "authorRoleFa": {
+          "type": "string",
+          "maxLength": 140,
+          "label": "سمت نویسنده (فارسی)",
+          "description": "Author title in Persian"
+        },
+        "authorSlug": {
+          "type": "string",
+          "maxLength": 80,
+          "label": "Author team slug / شناسه نویسنده",
+          "description": "Optional team_member slug"
+        },
+        "publishedDate": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "Publication date / تاریخ انتشار",
+          "description": "ISO date YYYY-MM-DD"
+        },
+        "readingMinutes": {
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "label": "Reading time (min) / زمان مطالعه",
+          "description": "Estimated reading time in minutes"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 64,
+          "label": "Cover image key / کلید تصویر",
+          "description": "Declared asset key in joorchin/assets.json"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "Featured / ویژه",
+          "description": "Highlight as lead article or homepage insight"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Only published articles appear publicly"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "slug",
+        "titleEn",
+        "titleFa"
+      ]
+    }
+  },
+  {
+    "name": "faq_item",
+    "schemaDefinition": {
+      "label": "FAQ Items / پرسش‌های متداول",
+      "description": "Categorized frequently asked questions about engagements, fees, and compliance.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "questionEn",
+          "questionFa",
+          "answerEn",
+          "answerFa",
+          "category",
+          "featured",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "questionEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260,
+          "label": "Question (EN)",
+          "description": "Question text in English"
+        },
+        "questionFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 260,
+          "label": "پرسش (فارسی)",
+          "description": "Question text in Persian"
+        },
+        "answerEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800,
+          "label": "Answer (EN)",
+          "description": "Clear English answer"
+        },
+        "answerFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1800,
+          "label": "پاسخ (فارسی)",
+          "description": "Clear Persian answer"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "general",
+            "bookkeeping",
+            "tax",
+            "advisory",
+            "onboarding",
+            "fees"
+          ],
+          "label": "Category / دسته‌بندی",
+          "description": "Service or topic group"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "Featured / ویژه",
+          "description": "Show in condensed FAQ blocks"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Only published FAQ items appear publicly"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "questionEn",
+        "questionFa",
+        "answerEn",
+        "answerFa",
+        "category"
+      ]
+    }
+  },
+  {
+    "name": "firm_metric",
+    "schemaDefinition": {
+      "label": "Firm Metrics & Credentials / آمار و افتخارات",
+      "description": "Key practice figures and professional credentials shown on Home and About.",
+      "permissions": {
+        "read": {
+          "public": true
+        },
+        "create": {},
+        "update": {},
+        "delete": {}
+      },
+      "publicRead": {
+        "fields": [
+          "labelEn",
+          "labelFa",
+          "valueEn",
+          "valueFa",
+          "contextEn",
+          "contextFa",
+          "category",
+          "published",
+          "sortOrder"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "labelEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "Label (EN)",
+          "description": "Metric or credential title in English"
+        },
+        "labelFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "عنوان (فارسی)",
+          "description": "Metric or credential title in Persian"
+        },
+        "valueEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "label": "Figure (EN)",
+          "description": "Display figure in English"
+        },
+        "valueFa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "label": "مقدار (فارسی)",
+          "description": "Display figure in Persian"
+        },
+        "contextEn": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "Context (EN)",
+          "description": "Supporting caption in English"
+        },
+        "contextFa": {
+          "type": "string",
+          "maxLength": 240,
+          "label": "توضیح (فارسی)",
+          "description": "Supporting caption in Persian"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "stat",
+            "credential"
+          ],
+          "label": "Type / نوع",
+          "description": "Homepage statistic or professional credential"
+        },
+        "published": {
+          "type": "boolean",
+          "label": "Published / منتشر شده",
+          "description": "Only published rows appear publicly"
+        },
+        "sortOrder": {
+          "type": "number",
+          "index": true,
+          "label": "Display order / ترتیب",
+          "description": "Lower numbers appear first"
+        }
+      },
+      "required": [
+        "labelEn",
+        "labelFa",
+        "valueEn",
+        "valueFa",
+        "category"
       ]
     }
   }

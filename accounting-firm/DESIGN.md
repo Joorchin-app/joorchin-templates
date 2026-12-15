@@ -1,48 +1,33 @@
-# Design brief — Tara Ledger Advisors / مشاوران مالی تارا
-
-Filled from the shipped source (tokens, fonts, pages and declared assets), so the brief
-describes the template as it actually renders. Update it whenever the visual direction changes.
+# Design brief: Tara Ledger Advisors / مشاوران مالی تارا
 
 ## Brand and audience
-Native bilingual EN/FA `accounting-firm` template (professional services — accounting & bookkeeping), based on `Boiler-plate`.
-Tone: considered, warm, direct. The site must be remembered for one clear promise on the
-first screen and an honest, unhurried path to the contact or purchase action.
+Native bilingual EN/FA accounting and financial advisory website and CMS application built on the Joorchin native scaffold. Designed for small-to-midsize business founders, finance leaders, independent professionals, and private households seeking calm precision, transparent fees, and proactive tax and bookkeeping counsel.
 
-## Direction
-An editorial single-column rhythm with generous whitespace and one strong accent: large
-heading blocks, card grids that break the column for catalogs, and imagery that carries the
-hero instead of decoration. Sections differ by density (hero → grid → detail → trust → CTA),
-never by random color swaps. No stock-dashboard layouts.
+## Visual direction
+Swiss-editorial precision blended with contemporary corporate minimalism:
+- Crisp architectural grids, generous whitespace (`py-20` to `py-32`), strong typographic hierarchy, and restrained hairline dividers (`1px solid var(--border)`).
+- Distinct compositional architecture per page: asymmetric split hero on Home, manifesto and credential ledger on About, category-varied practice views on Services, sticky deliverable rail on Service Detail, staggered portrait gallery with detail dialogs on Team, dossier-style case studies on Testimonials, editorial journal on Insights, long-form reading layout with table of contents on Article Detail, tabbed intake and live channels on Contact, sidebar-indexed accordion on FAQ, unified multi-model search on Search, and a clean owner CRUD console on Dashboard.
+- Zero AI-slop clichés: no purple neon glows, no beige-and-brass defaults, no repeating 3-card templates, no section-number eyebrows, no em-dashes, and no div-based fake UI screenshots.
 
-## Color
-Live theme values extracted from `src/styles`:
-- background: `#e2fcfb` (`--background`)
-- surface: `#e2fcfb` (`--color-surface`)
-- text / ink: `#002627` (`--foreground`)
-- accent: `#4c7a7a` (`--primary`)
-They are set as theme tokens in `src/styles/tokens.css` / `site.css`; pages use the Tailwind
-token classes (`bg-background`, `text-foreground`, `bg-primary`, `text-accent`) and never
-reference a CSS variable that is not defined.
+## Color system (Light & Dark parity)
+Single brand accent: Deep Architectural Spruce (`#1E4D4F` light, `#4F989A` dark), anchored by mineral alabaster (`#F7F8F7`) and deep pine-charcoal ink (`#111A1B`) in light mode, and obsidian slate (`#0C1213`) with mineral off-white ink (`#EFF3F2`) in dark mode.
+All foreground/background pairs exceed WCAG AA contrast (4.5:1+ for body text, 3:1+ for large display text). Semantic ink tokens cover success, warning, and error states cleanly in both themes.
 
-## Type
-- heading: Estedad (`--font-heading`)
-- body: Sahel (`--font-body`)
-- app-specific faces: Alexandria, Almarai, Amiri, Aref Ruqaa (self-hosted from `public/fonts`) 
-- shipped families stay self-hosted (Vazirmatn / Estedad / Sahel subsets in `public/fonts`);
-  no external font CDN. Scale: body `1rem/1.65`, h1 `clamp(2rem, 5vw, 3.25rem)` semibold,
-  h2 `clamp(1.5rem, 3vw, 2rem)` semibold, small `0.875rem`. Persian copy renders in the
-  Arabic subset with `dir="rtl"`.
+## Typography
+100% self-hosted from `public/fonts` (no external CDN):
+- English headings: `Plus Jakarta Sans` (variable, tight optical tracking `-0.025em`, balanced lines).
+- English body: `Manrope` (variable, comfortable `1.68` line height, `65ch-72ch` prose measure).
+- Persian headings: `Estedad` with `Vazirmatn` fallback (`dir="rtl"`).
+- Persian body: `Vazirmatn` (variable).
+- Tabular figures and financial codes: `JetBrains Mono` / `font-variant-numeric: tabular-nums`.
 
-## Layout and motion
-Shared header/footer chrome around stacked responsive sections; pages: `Home`.
-Grids collapse to one column under `640px`, content capped near `1200px`. Motion is
-restrained CSS only: hover lift/opacity `150–200ms ease`, one entrance fade per section at
-most, and `prefers-reduced-motion: reduce` disables transforms. No animation library is
-required for the base template.
+## Motion and interaction
+Restrained, motivated motion adhering to Emil Kowalski and Apple fluid interaction standards:
+- Custom `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)` and sub-300ms UI transitions.
+- Immediate tactile `:active` scale (`0.98`) on pressable buttons.
+- Once-only scroll reveals using `IntersectionObserver` (never `window.addEventListener('scroll')`).
+- Hover transitions gated behind `@media (hover: hover) and (pointer: fine)`.
+- Full `prefers-reduced-motion: reduce` degradation.
 
 ## Imagery
-Declared keys in `joorchin/assets.json` (4): `hero`, `card0`, `card1`, `card2`.
-Bytes in `public/images/` (4): `card0.png`, `card1.png`, `card2.png`, `hero.png`.
-Each key renders through `image(key, { width, format })`; hero images crop full-bleed
-`16:9` (mobile `4:5`), cards `3:2`, detail galleries `1:1`. No hotlinked URLs and no
-invented asset ids — a missing key renders its neutral placeholder.
+11 declared keys in `joorchin/assets.json` backed by optimized WebP photography in `public/images/`, rendered exclusively via `image(key)` from `@/lib/images`: `hero`, `aboutStudio`, `card0`, `card1`, `card2`, `serviceAudit`, `teamTara`, `teamDaniel`, `teamLeila`, `teamArman`, and `sample`.

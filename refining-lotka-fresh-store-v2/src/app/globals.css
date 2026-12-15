@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   لوتکا — پیشخوان تازه
+   Material: unbleached kraft paper + pine-painted shopfront + persimmon stamp.
+   Type: Estedad (display), Vazirmatn (body) — self-hosted, Arabic + latin split.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0898-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF, U+1EE00-1EEFF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/estedad-arabic-400.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF, U+1EE00-1EEFF;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/estedad-arabic-500.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF, U+1EE00-1EEFF;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/estedad-arabic-700.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF, U+1EE00-1EEFF;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/estedad-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Estedad";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/estedad-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Sahel";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/sahel-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sahel";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/sahel-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/fraunces-variable.woff2") format("woff2");
+}
+
+@theme {
+  /* paper */
+  --color-paper: #fbf7ef;
+  --color-kraft: #f4eee2;
+  --color-kraft-deep: #e8dcc6;
+  --color-kraft-line: #d8c9ac;
+
+  /* shopfront */
+  --color-pine: #0f3b33;
+  --color-pine-soft: #17564a;
+  --color-sage: #8c9a8e;
+  --color-sage-light: #cbd4c8;
+
+  /* stamp */
+  --color-persimmon: #d9622b;
+  --color-persimmon-deep: #b04a1c;
+
+  /* ink */
+  --color-ink: #14201c;
+  --color-ink-soft: #4d5b56;
+  --color-ink-faint: #7c8983;
+
+  --color-teal: #4c7a7a;
+  --color-teal-deep: #336161;
+
+  --color-danger: #a6321f;
+
+  --font-display: "Estedad", "Vazirmatn", system-ui, sans-serif;
+  --font-body: "Vazirmatn", system-ui, sans-serif;
+  --font-latin: "Fraunces", Georgia, serif;
+
+  --shadow-lift: 0 18px 40px -24px rgba(15, 59, 51, 0.55);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-kraft-line);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-persimmon);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-persimmon);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-kraft);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-sage);
+    border: 3px solid var(--color-kraft);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-pine-soft);
+  }
+}
+
+/* --- material ------------------------------------------------------------ */
+
+.paper-grain {
+  position: relative;
+}
+.paper-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+.rule-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 43px,
+    rgba(15, 59, 51, 0.07) 43px,
+    rgba(15, 59, 51, 0.07) 44px
+  );
+}
+
+/* --- typography ---------------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.num {
+  font-family: var(--font-latin);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* --- components ---------------------------------------------------------- */
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid currentColor;
+  border-radius: 3px;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transform: rotate(-2deg);
+}
+.stamp-dashed {
+  border-style: dashed;
+}
+
+/* die-cut hanging price tag */
+.price-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-pine);
+  border-radius: 3px 10px 10px 3px;
+  padding: 0.3rem 0.7rem 0.3rem 0.55rem;
+  box-shadow: 3px 3px 0 rgba(15, 59, 51, 0.16);
+  transform-origin: 12% 50%;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+}
+.price-tag::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--color-kraft-deep);
+  border: 1.5px solid var(--color-pine);
+}
+.group:hover .price-tag,
+a:hover .price-tag {
+  transform: rotate(-4deg) translateY(-2px);
+  box-shadow: 5px 6px 0 rgba(15, 59, 51, 0.2);
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-persimmon);
+  color: #fff;
+  font-weight: 700;
+  border: 2px solid var(--color-pine);
+  box-shadow: 4px 4px 0 var(--color-pine);
+  padding: 0.7rem 1.3rem;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.btn-solid:hover {
+  background: var(--color-persimmon-deep);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-pine);
+}
+.btn-solid:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--color-pine);
+}
+.btn-solid:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 4px 4px 0 var(--color-pine);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-pine);
+  font-weight: 700;
+  border: 2px solid var(--color-pine);
+  padding: 0.65rem 1.2rem;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.btn-outline:hover {
+  background: var(--color-pine);
+  color: var(--color-kraft);
+}
+
+.field {
+  width: 100%;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-kraft-line);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.field:focus {
+  outline: none;
+  border-color: var(--color-pine);
+  background: #fff;
+}
+.field::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.hairline {
+  border-top: 1.5px solid var(--color-kraft-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,386 +1,99 @@
-import { APP_ID } from "@/api/joorchin";
-import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { image } from "@/lib/images";
-import { Button } from "@/components/ui/button";
-import { listProducts, addToCart } from "@/api/plugins/ecommerce";
-import Chrome, { useLanguage } from "./Chrome";
-import { text, words, filterCards, money, number } from "./shared";
-import config from "./config.json";
-export default function Shop({ detail = false }) {
-  const params = useParams();
-  const [lang, setLang] = useLanguage(),
-    t = words[lang];
-  const [query, setQuery] = useState(""),
-    [category, setCategory] = useState("all"),
-    [options, setOptions] = useState({}),
-    [compared, setCompared] = useState([]);
-  const [bag, setBag] = useState(() => {
-    try {
-      const b = JSON.parse(localStorage.getItem(`${config.slug}:bag`) || "[]");
-      return Array.isArray(b)
-        ? b.filter(
-            (r) =>
-              config.cards.some((c) => c.id === r.id) &&
-              Number.isInteger(r.qty) &&
-              r.qty > 0 &&
-              r.qty <= 99 &&
-              Number.isInteger(r.option) &&
-              r.option >= 0 &&
-              r.option <
-                (config.cards.find((c) => c.id === r.id)?.variants?.length ||
-                  1),
-          )
-        : [];
-    } catch {
-      return [];
-    }
-  });
-  const [live, setLive] = useState(false),
-    [products, setProducts] = useState([]),
-    [pending, setPending] = useState(false),
-    [status, setStatus] = useState("");
-  const configured = Boolean(APP_ID?.trim());
-  function saveBag(next) {
-    setBag(next);
-    try {
-      localStorage.setItem(`${config.slug}:bag`, JSON.stringify(next));
-    } catch {
-      /* optional browser-only bag */
-    }
-  }
-  function add(card) {
-    const option = options[card.id] || 0;
-    const existing = bag.find((r) => r.id === card.id && r.option === option);
-    saveBag(
-      existing
-        ? bag.map((r) =>
-            r === existing ? { ...r, qty: Math.min(99, r.qty + 1) } : r,
-          )
-        : [...bag, { id: card.id, option, qty: 1 }],
-    );
-  }
-  async function load() {
-    if (!configured || pending) return;
-    setPending(true);
-    setStatus("");
-    setLive(true);
-    setProducts([]);
-    try {
-      setProducts(Array.from(await listProducts({ limit: 100 })));
-    } catch {
-      setStatus("error");
-    } finally {
-      setPending(false);
-    }
-  }
-  async function addLive(row) {
-    if (!configured || pending) return;
-    setPending(true);
-    setStatus("");
-    try {
-      await addToCart(
-        row._id || row.id,
-        1,
-        row.variants?.[options[row._id || row.id] || 0]?.id ||
-          row.variants?.[options[row._id || row.id] || 0]?._id,
-      );
-      setStatus("pluginAdded");
-    } catch {
-      setStatus("error");
-    } finally {
-      setPending(false);
-    }
-  }
-  const cards = filterCards(config.cards, query, category, lang).filter(
-      (c) => !detail || c.id === params.slug,
-    ),
-    categories = [
-      ...new Map(config.cards.map((c) => [c.category.en, c.category])).values(),
-    ];
-  const compareRows = config.cards.filter((c) => compared.includes(c.id));
+// @ts-check
+import { Link } from 'react-router-dom';
+import { APP_ID } from '@/api/joorchin';
+import { useCategories, useProducts } from '@/api/plugins/ecommerce';
+import { SeoHead } from '@/seo/SeoHead';
+import { Chrome, EmptyState, ErrorState, NewsletterSignup, ProductCard, ProductGridSkeleton } from './Storefront';
+import { image } from '@/lib/images';
+import './storefront.css';
+
+export default function Shop() {
+  const productQuery = useProducts({ sort: '-created_at', limit: 8 }, { enabled: Boolean(APP_ID) });
+  const categoryQuery = useCategories({}, { enabled: Boolean(APP_ID) });
+  const products = productQuery.data || [];
+  const categories = categoryQuery.data || [];
+  const discounted = products.filter((product) => Number(product.compareAtPrice) > Number(product.price));
+
   return (
-    <Chrome lang={lang} setLang={setLang}>
-      <main id="main">
-        <section className="hero">
-          <div>
-            <span className="eyebrow">{t.preview}</span>
-            <h1>{text(config.title, lang)}</h1>
-            <p className="lead">{text(config.intro, lang)}</p>
-            <a className="cta" href="#collection">
-              {t.products} ↗
-            </a>
+    <Chrome>
+      <SeoHead
+        title="فرم و خانه | مبلمان و دکور خانه"
+        description="مجموعهٔ مبلمان و دکور خانه را از فروشگاه واقعی فرم و خانه ببینید. موجودی و قیمت در سرویس فروشگاه بررسی می‌شود."
+        canonical={undefined}
+        ogImage={undefined}
+      />
+      <section className="store-container store-hero">
+        <div className="hero-copy">
+          <span className="hero-kicker">خانه، با نگاه تازه</span>
+          <h1 className="hero-title">خانه را با <em>جزئیات</em> خودتان بسازید.</h1>
+          <p>مبلمان و وسایل خانه را از مجموعهٔ ثبت‌شدهٔ فروشگاه ببینید و برای فضای خود انتخاب کنید.</p>
+          <div className="hero-actions">
+            <Link className="button button-primary" to="/products">دیدن محصولات</Link>
+            <Link className="button button-outline" to="/categories">کاوش دسته‌بندی‌ها</Link>
           </div>
-          <figure>
-            <img src={image("hero")} alt={t.illustration} />
-            <figcaption>{t.illustration}</figcaption>
-          </figure>
-        </section>
-        <section id="collection" className="collection">
+        </div>
+        <figure className="hero-media">
+          <img src={image('homeInterior', { width: 1280, format: 'webp' })} alt="فضای نشیمن روشن با مبلمان چوبی و پارچه‌ای" fetchPriority="high" />
+          <figcaption>الهام برای خانهٔ امروز</figcaption>
+        </figure>
+      </section>
+
+      <section className="store-section store-section-alt">
+        <div className="store-container">
+          <div className="section-heading section-heading-stack">
+            <h2>از کجا شروع کنیم؟</h2>
+            <p>دسته‌بندی‌های فعال فروشگاه را ببینید.</p>
+          </div>
+          {!APP_ID ? <EmptyState title="فروشگاه هنوز به مقصد Joorchin متصل نشده است" body="پس از اتصال اپ به فروشگاه، دسته‌بندی‌ها و محصولات واقعی در اینجا نمایش داده می‌شوند." /> : null}
+          {APP_ID && categoryQuery.isLoading ? <div className="category-grid" aria-label="در حال بارگذاری دسته‌بندی‌ها">{[1, 2, 3].map((n) => <div className="skeleton-block category-card" key={n} />)}</div> : null}
+          {APP_ID && categoryQuery.isError ? <ErrorState title="دریافت دسته‌بندی‌ها ناموفق بود" onRetry={() => void categoryQuery.refetch()} /> : null}
+          {APP_ID && categoryQuery.isSuccess && categories.length === 0 ? <EmptyState title="هنوز دسته‌بندی‌ای ثبت نشده است" body="دسته‌بندی‌های فروشگاه پس از ثبت توسط مدیر در این بخش دیده می‌شوند." /> : null}
+          {APP_ID && categories.length > 0 ? (
+            <div className="category-grid">
+              {categories.slice(0, 6).map((category) => (
+                <Link className="category-card" key={category._id} to={`/categories/${encodeURIComponent(category.slug)}`}>
+                  {category.image ? <img src={category.image} alt="" loading="lazy" /> : <span className="category-no-image" aria-hidden="true" />}
+                  <span>{category.name}</span>
+                </Link>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="store-section">
+        <div className="store-container">
           <div className="section-heading">
-            <h2>{t.products}</h2>
-            {detail && <Link to="/">← {t.back}</Link>}
-            <div className="card-actions">
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setLive(false);
-                  setStatus("");
-                }}
-              >
-                {t.demo}
-              </Button>
-              <Button disabled={!configured || pending} onClick={load}>
-                {t.liveProducts}
-              </Button>
+            <div><h2>تازه‌های فروشگاه</h2><p>آخرین محصولاتی که در فروشگاه ثبت شده‌اند.</p></div>
+            <Link className="text-link" to="/products">همهٔ محصولات</Link>
+          </div>
+          {!APP_ID ? <EmptyState title="نمایش محصولات نیازمند اتصال فروشگاه است" body="این قالب از محصول یا قیمت نمونه استفاده نمی‌کند. اطلاعات پس از اتصال مقصد واقعی بارگذاری می‌شود." /> : null}
+          {APP_ID && productQuery.isLoading ? <ProductGridSkeleton /> : null}
+          {APP_ID && productQuery.isError ? <ErrorState title="دریافت محصولات ناموفق بود" onRetry={() => void productQuery.refetch()} /> : null}
+          {APP_ID && productQuery.isSuccess && products.length === 0 ? <EmptyState title="محصولی برای نمایش وجود ندارد" body="با ثبت محصولات فعال در پنل فروشگاه، این بخش به‌روز می‌شود." /> : null}
+          {APP_ID && products.length > 0 ? <div className="product-grid">{products.slice(0, 4).map((product) => <ProductCard key={product._id} product={product} />)}</div> : null}
+        </div>
+      </section>
+
+      {discounted.length > 0 ? (
+        <section className="store-section store-section-featured">
+          <div className="store-container">
+            <div className="section-heading">
+              <div><h2>قیمت‌های ویژهٔ ثبت‌شده</h2><p>فقط محصولاتی که قیمت مرجع و قیمت فعلی آن‌ها از فروشگاه دریافت شده است.</p></div>
+              <Link className="text-link" to="/products?discount=true">مشاهدهٔ همه</Link>
             </div>
-          </div>
-          <p className="notice">{live ? t.liveHint : t.demoHint}</p>
-          {!live && (
-            <div className="toolbar">
-              <label>
-                {t.search}
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-              </label>
-              <label>
-                {t.filter}
-                <select
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                >
-                  <option value="all">{t.all}</option>
-                  {categories.map((c) => (
-                    <option key={c.en} value={c.en}>
-                      {text(c, lang)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-          )}
-          <p role="status">{pending ? t.loading : t[status] || status}</p>
-          <div className="card-grid">
-            {!live
-              ? cards.map((card) => (
-                  <article key={card.id} className="story-card">
-                    <img
-                      src={image(`card${config.cards.indexOf(card)}`)}
-                      alt={`${t.illustration}: ${text(card.title, lang)}`}
-                      loading="lazy"
-                    />
-                    <div className="card-content">
-                      <span className="eyebrow">
-                        {text(card.category, lang)}
-                      </span>
-                      <h3>
-                        {detail ? (
-                          text(card.title, lang)
-                        ) : (
-                          <Link to={`/products/${card.id}`}>
-                            {text(card.title, lang)} ↗
-                          </Link>
-                        )}
-                      </h3>
-                      <p>{text(card.body, lang)}</p>
-                      <strong>{money(card.price, lang)}</strong>
-                      {card.variants && (
-                        <label>
-                          {t.variant}
-                          <select
-                            value={options[card.id] || 0}
-                            onChange={(e) =>
-                              setOptions({
-                                ...options,
-                                [card.id]: Number(e.target.value),
-                              })
-                            }
-                          >
-                            {card.variants.map((v, i) => (
-                              <option key={i} value={i}>
-                                {text(v, lang)}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                      )}
-                      {card.specs && (
-                        <dl>
-                          {Object.entries(card.specs).map(([k, v]) => (
-                            <div key={k}>
-                              <dt>{k.split(" / ")[lang === "fa" ? 1 : 0]}</dt>
-                              <dd>{v}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      )}
-                      <Button onClick={() => add(card)}>{t.addBag}</Button>
-                      {config.compare && (
-                        <label className="consent">
-                          <input
-                            type="checkbox"
-                            checked={compared.includes(card.id)}
-                            onChange={(e) =>
-                              setCompared(
-                                e.target.checked
-                                  ? [...compared, card.id]
-                                  : compared.filter((id) => id !== card.id),
-                              )
-                            }
-                          />
-                          {t.compare}
-                        </label>
-                      )}
-                    </div>
-                  </article>
-                ))
-              : products.map((row) => {
-                  const id = row._id || row.id;
-                  return (
-                    <article className="story-card" key={id}>
-                      <div className="card-content">
-                        <span className="eyebrow">{t.live}</span>
-                        <h3>
-                          {typeof row.name === "string" ? row.name : row.title}
-                        </h3>
-                        <p>{row.description}</p>
-                        <p>
-                          {lang === "fa"
-                            ? "قیمت و موجودی در سرور بررسی می‌شود."
-                            : "Price and availability are verified by the server."}
-                        </p>
-                        {row.variants?.length > 0 && (
-                          <label>
-                            {t.variant}
-                            <select
-                              value={options[id] || 0}
-                              onChange={(e) =>
-                                setOptions({
-                                  ...options,
-                                  [id]: Number(e.target.value),
-                                })
-                              }
-                            >
-                              {row.variants.map((v, i) => (
-                                <option key={v._id || i} value={i}>
-                                  {v.name || v.title || number(i + 1, lang)}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        )}
-                        <Button disabled={pending} onClick={() => addLive(row)}>
-                          {t.pluginCart}
-                        </Button>
-                      </div>
-                    </article>
-                  );
-                })}
-          </div>
-          {!pending && !(live ? products : cards).length && <p>{t.empty}</p>}
-          {config.note && <p className="notice">{text(config.note, lang)}</p>}
-          {compareRows.length > 0 && (
-            <section>
-              <h2>{t.compare}</h2>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>{t.products}</th>
-                      {compareRows.map((c) => (
-                        <th key={c.id}>{text(c.title, lang)}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {[
-                      ...new Set(
-                        compareRows.flatMap((c) => Object.keys(c.specs)),
-                      ),
-                    ].map((k) => (
-                      <tr key={k}>
-                        <th>{k.split(" / ")[lang === "fa" ? 1 : 0]}</th>
-                        {compareRows.map((c) => (
-                          <td key={c.id}>{c.specs[k] || "—"}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-        </section>
-        <section className="contact" id="contact">
-          <div>
-            <h2>{t.cart}</h2>
-            <p>{t.unavailable}</p>
-          </div>
-          <div>
-            {!bag.length && <p>{t.emptyBag}</p>}
-            {bag.map((r, i) => {
-              const card = config.cards.find((c) => c.id === r.id);
-              return (
-                <div className="bag-row" key={`${r.id}-${r.option}`}>
-                  <div>
-                    <strong>{text(card.title, lang)}</strong>
-                    {card.variants && (
-                      <p>{text(card.variants[r.option], lang)}</p>
-                    )}
-                    <p>{money(card.price * r.qty, lang)}</p>
-                  </div>
-                  <label>
-                    {t.quantity}
-                    <input
-                      type="number"
-                      min="1"
-                      max="99"
-                      value={r.qty}
-                      onChange={(e) => {
-                        const qty = Number(e.target.value);
-                        if (Number.isInteger(qty) && qty >= 1 && qty <= 99)
-                          saveBag(
-                            bag.map((v, j) => (i === j ? { ...v, qty } : v)),
-                          );
-                      }}
-                    />
-                  </label>
-                  <Button
-                    variant="outline"
-                    onClick={() => saveBag(bag.filter((_, j) => i !== j))}
-                  >
-                    {t.remove}
-                  </Button>
-                </div>
-              );
-            })}
-            {bag.length > 0 && (
-              <>
-                <p>
-                  <strong>
-                    {t.total}:{" "}
-                    {money(
-                      bag.reduce(
-                        (n, r) =>
-                          n +
-                          config.cards.find((c) => c.id === r.id).price * r.qty,
-                        0,
-                      ),
-                      lang,
-                    )}
-                  </strong>
-                </p>
-                <Button variant="outline" onClick={() => saveBag([])}>
-                  {t.clear}
-                </Button>
-              </>
-            )}
+            <div className="product-grid">{discounted.slice(0, 4).map((product) => <ProductCard key={product._id} product={product} compact />)}</div>
           </div>
         </section>
-      </main>
+      ) : null}
+
+      <section className="store-section store-section-alt">
+        <div className="store-container room-feature">
+          <div><h2>برای هر گوشهٔ خانه</h2><p>دسته‌ها را بر اساس چیزی که دنبالش هستید مرور کنید.</p><Link className="button button-primary" to="/categories">رفتن به دسته‌بندی‌ها</Link></div>
+          <div className="room-note" aria-hidden="true"><span /><span /><span /></div>
+        </div>
+      </section>
+      <NewsletterSignup />
     </Chrome>
   );
 }

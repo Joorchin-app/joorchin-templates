@@ -1,34 +1,36 @@
-# Form & Home / فرم و خانه
+# فرم و خانه | Furniture & Home Decor
 
-Native bilingual EN/FA `furniture-decor-store` template, based on `Boiler-plate`.
+فروشگاه فارسی‌زبان مبلمان و دکور خانه، بر پایهٔ Joorchin Boiler-plate. رابط کاربری راست‌به‌چپ است، قیمت‌ها به تومان نمایش داده می‌شوند و محتوای محصولات، دسته‌ها و عملیات فروش از سرویس Joorchin خوانده می‌شود.
 
-## Run and validate
+## اجرا و بررسی
 
 ```sh
-pnpm install --frozen-lockfile --ignore-scripts
-pnpm dev --host 0.0.0.0
-pnpm test
-pnpm build
-pnpm export:joorchin
-pnpm export:bundle
+corepack pnpm install --frozen-lockfile --ignore-scripts
+cp .env.example .env.local
+corepack pnpm dev --host 0.0.0.0
+corepack pnpm check:joorchin
+corepack pnpm typecheck
+corepack pnpm lint
+corepack pnpm test
+corepack pnpm build
 ```
 
-## Integration and data boundaries
+برای پیش‌نمایش standalone، `VITE_APP_ID` باید شناسهٔ مقصد Joorchin باشد. شناسهٔ عمومی ارائه‌شده برای اتصال این قالب در `.env.example` آمده است؛ در استقرار، شناسه را از تنظیمات مقصد تأیید کنید. SDK تحویلی درخواست‌های `/api` را same-origin می‌فرستد تا پلتفرم هویت و نشست را مدیریت کند؛ مسیر transport پلتفرم را حفظ کنید و endpoint یا `fetch` اختصاصی نسازید. مبدأ سرویس مرجع `https://api.joorchin.ai` است و مقدار آن برای محیط مقصد در `.env.example` ثبت شده؛ نگاشت same-origin در زیرساخت Joorchin انجام می‌شود.
 
-Requires the Joorchin `ecommerce` plugin for live products and server-cart actions. No generic commerce models are declared. Checkout/payment is deliberately unavailable. Product records, variants and authentication require destination configuration.
+## امکانات
 
-The demo bag is local to this browser and separate from the server cart. Sample prices use USD. Live product data never falls back to demo products on failure. The server owns commerce prices and totals; the client never submits them.
+- صفحهٔ خانه با تصویر اصلی و محتوا/محصولات زنده.
+- فهرست و جست‌وجوی کالاها، فیلتر قیمت و موجودی، مرتب‌سازی، دسته‌بندی و صفحهٔ جزئیات محصول.
+- سبد و جریان‌های checkout/account/orders از مسیرها و SDK رسمی commerce؛ قیمت و موجودی نهایی سمت سرور معتبر است.
+- دیدگاه‌های تأییدشده و ارسال دیدگاهِ نیازمند ورود (در صف تأیید)، مجله و صفحات محتوایی منتشرشده، پرسش‌های متداول، اطلاعات تماس، فرم پیام و عضویت خبرنامه از pluginهای Joorchin؛ تاریخ‌های محتوایی به تقویم جلالی نمایش داده می‌شوند.
+- وضعیت‌های بارگذاری، خالی و خطای قابل‌تلاش مجدد در صفحات داده‌محور؛ هیچ محصول یا محتوای ساختگی به‌عنوان دادهٔ زنده نمایش داده نمی‌شود.
 
-All editorial cards, staff profiles, prices, dates and business details are clearly labeled demo content. Replace them with verified information in `src/site/config.json` before publishing. Illustrations are original procedural geometric artwork, not photos. Images are declared in `joorchin/assets.json` and accessed through `image()`.
+اگر اپ به مقصد متصل نباشد، بخش‌های داده‌محور وضعیت اتصال/خالی را نمایش می‌دهند. خطا یا نبود داده با فهرست نمونه جایگزین نمی‌شود. جزئیات هزینهٔ ارسال، روش پرداخت، آدرس و هویت کاربر را پیکربندی backend تعیین می‌کند.
 
-EN/FA dictionaries are site-owned, language selection persists per template, and document language/direction plus scoped RTL styles switch together. Demo amounts, counts and dates are localized. Visitor-authored live records are not machine-translated.
+## طراحی و محتوا
 
-## Acceptance checks
+جهت بصری Saffron & Turquoise، کنتراست دسترس‌پذیر، چیدمان واکنش‌گرا و حرکت محدود با رعایت `prefers-reduced-motion` در `DESIGN.md` توضیح داده شده است. تصاویر محلی باید در `joorchin/assets.json` ثبت شوند. مسیرهای صفحه در `src/pages/` و اجزای فروشگاه در `src/site/` قرار دارند.
 
-- Toggle English/فارسی in both header and footer; reload, and inspect RTL at mobile widths.
-- Search and filter content; open available detail/profile routes directly and from cards.
-- Verify that no app identity means no API writes. Use a configured destination to exercise authorized persistence, denied permissions, expired sessions and network failures.
-- Verify real records in Joorchin after writes. Never infer successful server integration from a standalone preview.
-- Configure an authorized owner session through the destination platform before using private live data; this template does not provide an authentication screen.
+## اتصال و پذیرش
 
-See the canonical `START_HERE.md`, `docs/REPOSITORY_CONTRACT.md` and this directory's `JOORCHIN_INTEGRATION.md`. Protected platform bytes and delivered SDKs are unchanged.
+راهنمای جزئی‌تر اتصال، pluginها، احراز هویت و محدودیت‌های API در `JOORCHIN_INTEGRATION.md` است. برای تحویل نهایی، build را با مقصد پیکربندی‌شده اجرا و مسیرهای محصول، سبد، checkout و احراز هویت را در preview پلتفرم به‌صورت تعاملی بررسی کنید؛ اجرای standalone به‌تنهایی پذیرش سمت سرور را اثبات نمی‌کند.

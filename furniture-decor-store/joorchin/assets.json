@@ -1,17 +1,8 @@
 {
-  "sample": {
-    "file": "public/images/sample.png"
-  },
-  "hero": {
-    "file": "public/images/hero.png"
-  },
-  "card0": {
-    "file": "public/images/card0.png"
-  },
-  "card1": {
-    "file": "public/images/card1.png"
-  },
-  "card2": {
-    "file": "public/images/card2.png"
-  }
+  "sample": { "file": "public/images/sample.png" },
+  "hero": { "file": "public/images/hero.png" },
+  "card0": { "file": "public/images/card0.png" },
+  "card1": { "file": "public/images/card1.png" },
+  "card2": { "file": "public/images/card2.png" },
+  "homeInterior": { "file": "public/images/home-interior.png" }
 }

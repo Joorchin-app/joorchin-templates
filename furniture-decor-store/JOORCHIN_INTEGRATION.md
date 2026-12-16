@@ -1,9 +1,23 @@
-# Destination setup
+# یکپارچه‌سازی Joorchin
 
-Requires the Joorchin `ecommerce` plugin for live products and server-cart actions. No generic commerce models are declared. Checkout/payment is deliberately unavailable. Product records, variants and authentication require destination configuration.
+## پیکربندی و transport
 
-The demo bag is local to this browser and separate from the server cart. Sample prices use USD. Live product data never falls back to demo products on failure. The server owns commerce prices and totals; the client never submits them.
+- شناسهٔ اپ از `VITE_APP_ID` و از `@/api/joorchin` دریافت می‌شود؛ مقدار در کامپوننت‌ها hard-code نشده است. برای توسعهٔ محلی از `.env.example` استفاده کنید؛ در hosted preview مقدار توسط پلتفرم تزریق می‌شود.
+- مبدأ سرویس Joorchin: `https://api.joorchin.ai` در `.env.example` برای پیکربندی مقصد ثبت شده است. SDK تحویلی از URLهای same-origin `/api/...` استفاده می‌کند و headerهای نشست را از auth helper می‌گیرد؛ نگاشت transport در زیرساخت Joorchin انجام می‌شود. این لایه عمداً با API خام یا endpoint حدس‌زده جایگزین نشده است.
+- همهٔ دسترسی‌های commerce، CMS، FAQ، فرم، اطلاعات تماس، خبرنامه و review از SDK/plugin declarations تحویلی هستند. pluginهای مصرف‌شده در `joorchin/plugins.json` ثبت شده‌اند.
 
-Model names: (plugin-managed only).
+## مدل داده و امنیت
 
-All app IDs are intentionally unmapped. Import into the confirmed destination, verify permissions, authenticate through the platform, and test real persistence there. Local tests and exports do not prove server acceptance.
+محصول و دسته‌بندی تحت مدیریت ecommerce plugin هستند؛ مدل عمومی موازی تعریف نشده. قیمت، تخفیف، موجودی، سبد و جمع سفارش باید از پاسخ معتبر backend گرفته شوند. UI مبلغ را ارسال/محاسبهٔ مرجع نمی‌کند. تغییر سبد و ارسال پیام/عضویت باید از transport رسمی عبور کند. کنترل دسترسی، حساب و نشست توسط Joorchin انجام می‌شود؛ این قالب صفحهٔ ورود جدید یا جعل هویت ایجاد نمی‌کند.
+
+## جریان‌های رابط
+
+- فهرست، پیشنهادهای جست‌وجو، دسته‌بندی، جزئیات، ویژگی‌های محصول و دیدگاه‌های تأییدشده با queryهای SDK خوانده می‌شوند؛ خریدار می‌تواند دیدگاه بفرستد که backend آن را برای ورود/مجوز بررسی کرده و به وضعیت pending می‌فرستد.
+- افزودن کالا از SDK انجام می‌شود؛ اگر کالا variant داشته باشد باید گزینهٔ قابل سفارش انتخاب شود.
+- سبد، checkout، روش پرداخت، آدرس‌ها، پیگیری و حساب از مسیرهای رسمی `SHOP_ROUTES` و صفحه‌های platform پشتیبانی می‌شوند.
+- CMS/FAQ/contact/newsletter صرفاً محتوای منتشرشده یا پاسخ موفق transport را نمایش می‌دهند؛ در نبود endpoint، دادهٔ آزمایشی جایگزین نمی‌شود.
+- هر صفحهٔ داده‌محور وضعیت loading/empty/error و امکان retry دارد (فرم‌های write خطای mutation و امکان تلاش مجدد دارند).
+
+## محدودیت و آزمون مقصد
+
+این workspace دسترسی به دادهٔ tenant یا تعریف کامل endpointهای فعال مقصد ندارد؛ بنابراین صحت مجوزها، پرداخت، shipping و رکوردهای زنده باید پس از import در مقصد بررسی شود. هیچ endpoint سفارشی فرض نشده است. در preview پلتفرم، بدون اپ متصل APIهای داده‌محور غیرفعال/خالی می‌مانند؛ این وضعیت fallback ساختگی نیست. برای پذیرش، آزمون‌های compatibility/type/test/build را اجرا و با نشست مجاز مقصد، خواندن محصول، افزودن/حذف سبد، checkout، خطای دسترسی/نشست منقضی، فرم تماس و موبایل/صفحه‌خوان را بررسی کنید.

@@ -1,48 +1,27 @@
-# Design brief — Form & Home / فرم و خانه
+# طراحی — فرم و خانه
 
-Filled from the shipped source (tokens, fonts, pages and declared assets), so the brief
-describes the template as it actually renders. Update it whenever the visual direction changes.
+## هویت و جهت بصری
 
-## Brand and audience
-Native bilingual EN/FA `furniture-decor-store` template, based on `Boiler-plate`.
-Tone: considered, warm, direct. The site must be remembered for one clear promise on the
-first screen and an honest, unhurried path to the contact or purchase action.
+فروشگاه دکور خانه با رویکردی editorial و آرام: تصویر واقعی و بزرگ در قهرمان صفحه، بلوک‌های فضای سفید، شبکهٔ محصول با تراکم کنترل‌شده و پس‌زمینه‌های گرم. پالت Saffron & Turquoise با رنگ‌های مکمل چوبی/خاکی در عناصر ثانویه استفاده می‌شود؛ رنگ accent برای اقدام‌های اصلی و نشان‌های منتخب محفوظ است.
 
-## Direction
-An editorial single-column rhythm with generous whitespace and one strong accent: large
-heading blocks, card grids that break the column for catalogs, and imagery that carries the
-hero instead of decoration. Sections differ by density (hero → grid → detail → trust → CTA),
-never by random color swaps. No stock-dashboard layouts.
+## راست‌به‌چپ و تایپوگرافی
 
-## Color
-Live theme values extracted from `src/styles`:
-- background: `#e2fcfb` (`--background`)
-- surface: `#e2fcfb` (`--color-surface`)
-- text / ink: `#002627` (`--foreground`)
-- accent: `#4c7a7a` (`--primary`)
-They are set as theme tokens in `src/styles/tokens.css` / `site.css`; pages use the Tailwind
-token classes (`bg-background`, `text-foreground`, `bg-primary`, `text-accent`) and never
-reference a CSS variable that is not defined.
+تمام رابط فارسی است و ریشهٔ رابط `dir="rtl" lang="fa"` دارد. جهت‌گیری CSS از ویژگی‌های منطقی (`margin-inline`, `padding-block`, `inset-inline`) پیروی می‌کند. فونت‌های محلی تحویلی حفظ می‌شوند؛ تیترها از Estedad و متن از فونت فارسی پروژه استفاده می‌کند. اعداد نمایشی با `fa-IR` و قیمت‌ها با جداکنندهٔ هزارگان و برچسب «تومان» هستند. مقدارهای IRR طبق قرارداد نمایش به تومان تبدیل می‌شوند.
 
-## Type
-- heading: Estedad (`--font-heading`)
-- body: Sahel (`--font-body`)
-- app-specific faces: Alexandria, Almarai, Amiri, Aref Ruqaa (self-hosted from `public/fonts`) 
-- shipped families stay self-hosted (Vazirmatn / Estedad / Sahel subsets in `public/fonts`);
-  no external font CDN. Scale: body `1rem/1.65`, h1 `clamp(2rem, 5vw, 3.25rem)` semibold,
-  h2 `clamp(1.5rem, 3vw, 2rem)` semibold, small `0.875rem`. Persian copy renders in the
-  Arabic subset with `dir="rtl"`.
+## چیدمان و پاسخ‌گویی
 
-## Layout and motion
-Shared header/footer chrome around stacked responsive sections; pages: `Home`, `Products/[slug]`.
-Grids collapse to one column under `640px`, content capped near `1200px`. Motion is
-restrained CSS only: hover lift/opacity `150–200ms ease`, one entrance fade per section at
-most, and `prefers-reduced-motion: reduce` disables transforms. No animation library is
-required for the base template.
+- کانتینر مرکزی با عرض محدود، هدر/فوتر مشترک و بخش‌بندی واضح.
+- شبکهٔ کارت‌ها در نمایشگر بزرگ چندستونه و در موبایل تک‌ستونه؛ فیلترها و فرم‌ها در عرض محدود به یک ستون تبدیل می‌شوند.
+- کنترل‌های تعاملی قابل استفاده با صفحه‌کلید، labelهای متصل، focus قابل‌مشاهده، پیام‌های وضعیت با `role=status/alert` و متن جایگزین مناسب تصاویر.
+- کنتراست رنگ متن و کنترل‌ها برای دسترسی AA انتخاب شده؛ حرکت کوتاه صرفاً برای hover/ورود هدفمند است و در `prefers-reduced-motion: reduce` کاهش می‌یابد.
 
-## Imagery
-Declared keys in `joorchin/assets.json` (4): `hero`, `card0`, `card1`, `card2`.
-Bytes in `public/images/` (4): `card0.png`, `card1.png`, `card2.png`, `hero.png`.
-Each key renders through `image(key, { width, format })`; hero images crop full-bleed
-`16:9` (mobile `4:5`), cards `3:2`, detail galleries `1:1`. No hotlinked URLs and no
-invented asset ids — a missing key renders its neutral placeholder.
+## مسیرهای کلیدی
+
+- `/`: معرفی فروشگاه، دسته‌بندی‌ها و کالاهای زنده.
+- `/products`, `/categories`, `/categories/:slug`, `/search`: مرور و کشف کالا.
+- `/products/:slug`: مشخصات، گزینه‌های محصول، افزودن به سبد، دیدگاه و کالاهای هم‌دسته.
+- مسیرهای commerce رسمی SDK برای سبد، پرداخت، حساب و سفارش‌ها؛ صفحات محتوا، مجله، FAQ و تماس از pluginهای CMS و سایر pluginهای پیکربندی‌شده.
+
+## دارایی‌ها
+
+قهرمان از `public/images/home-interior.png` و کلید `homeInterior` در `joorchin/assets.json` استفاده می‌کند. فایل‌های اسکفولد نیز ثبت‌شده نگه داشته شده‌اند. تصویر محلی است و از URL خارجی استفاده نمی‌کند.

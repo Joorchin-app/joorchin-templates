@@ -1,8 +1,7 @@
-"use client";
-
+import { listContent, saveContent } from "@/lib/content";
 import { useEffect, useState } from "react";
 import { Loader2, Save } from "lucide-react";
-import { AdminHeader, api, Field, Notice } from "./ui";
+import { AdminHeader, attempt, Field, Notice } from "./ui";
 import type { SiteConfig } from "@/lib/content";
 
 export default function SettingsForm() {
@@ -12,7 +11,7 @@ export default function SettingsForm() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    api<Record<string, unknown>>("/api/admin/content").then((res) => {
+    attempt(listContent()).then((res) => {
       if (!res.ok) setError(res.error);
       else setForm((res.data["site"] as SiteConfig | undefined) ?? null);
     });
@@ -26,11 +25,7 @@ export default function SettingsForm() {
     if (!form) return;
     setSaving(true);
     setError("");
-    const res = await api("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: "site", value: form }),
-    });
+    const res = await attempt(saveContent("site", form));
     setSaving(false);
     if (!res.ok) return setError(res.error);
     setNotice("تنظیمات ذخیره شد");

@@ -1,8 +1,10 @@
-"use client";
+import { saveCatalog, removeCatalog, listCategories } from "@/lib/content";
+import { uploadPhoto } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
 import { useCallback, useEffect, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
-import { AdminHeader, api, EmptyState, Field, Notice, post, put, Toggle } from "./ui";
+import { AdminHeader, attempt, EmptyState, Field, Notice, Toggle } from "./ui";
 import type { CategoryRow } from "@/lib/content";
 
 const BLANK: CategoryRow = {
@@ -14,7 +16,7 @@ const BLANK: CategoryRow = {
   hue: "#17564A",
   sortOrder: 0,
   visible: true,
-  updatedAt: new Date(),
+  recordId: "",
 } as CategoryRow;
 
 export default function CategoriesAdmin() {
@@ -25,7 +27,7 @@ export default function CategoriesAdmin() {
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
-    const res = await api<CategoryRow[]>("/api/admin/categories");
+    const res = await attempt(listCategories());
     if (!res.ok) {
       setError(res.error);
       setRows([]);
@@ -42,10 +44,7 @@ export default function CategoriesAdmin() {
   };
 
   const toggle = async (row: CategoryRow) => {
-    const res = await api(
-      `/api/admin/categories/${row.id}`,
-      put({ ...row, visible: !row.visible }),
-    );
+    const res = await attempt(saveCatalog("category", { ...row, visible: !row.visible }));
     if (!res.ok) setError(res.error);
     else {
       setRows((p) => p?.map((r) => (r.id === row.id ? { ...r, visible: !r.visible } : r)) ?? p);
@@ -55,7 +54,7 @@ export default function CategoriesAdmin() {
 
   const remove = async (row: CategoryRow) => {
     if (!window.confirm(`دستهٔ «${row.name}» حذف شود؟ محصولات آن بی‌دسته می‌شوند.`)) return;
-    const res = await api(`/api/admin/categories/${row.id}`, { method: "DELETE" });
+    const res = await attempt(removeCatalog("category", row.recordId));
     if (!res.ok) setError(res.error);
     else {
       setRows((p) => p?.filter((r) => r.id !== row.id) ?? p);
@@ -66,11 +65,8 @@ export default function CategoriesAdmin() {
   const save = async (draft: CategoryRow) => {
     setSaving(true);
     setError("");
-    const isNew = !rows?.some((r) => r.id === draft.id);
-    const res = await api(
-      isNew ? "/api/admin/categories" : `/api/admin/categories/${draft.id}`,
-      isNew ? post(draft) : put(draft),
-    );
+    const isNew = !draft.recordId;
+    const res = await attempt(saveCatalog("category", draft));
     setSaving(false);
     if (!res.ok) {
       setError(res.error);
@@ -127,9 +123,8 @@ export default function CategoriesAdmin() {
           {rows.map((c) => (
             <article key={c.id} className="flex flex-col border border-kraft-line bg-paper">
               <div className="relative aspect-[3/2] overflow-hidden bg-kraft-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={c.image || "/images/source-image-unavailable.png"}
+                  src={photo(c.image || "lotka:counter")}
                   alt=""
                   className={`h-full w-full object-cover ${c.visible ? "" : "opacity-50 grayscale"}`}
                 />
@@ -219,12 +214,8 @@ function CategoryDialog({
     setUploading(true);
     setErr("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const json = (await res.json()) as { ok: boolean; url?: string; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "آپلود ناموفق بود");
-      set("image", json.url!);
+      const url = await uploadPhoto(file);
+      set("image", url);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "آپلود ناموفق بود");
     } finally {
@@ -261,6 +252,7 @@ function CategoryDialog({
         <form onSubmit={submit} className="grid max-h-[75vh] gap-4 overflow-y-auto p-5 sm:grid-cols-2">
           <Field label="شناسه (slug) *" hint="حروف انگلیسی، بدون فاصله">
             <input
+              readOnly={Boolean(form.recordId)}
               value={form.id}
               onChange={(e) => set("id", e.target.value)}
               dir="ltr"
@@ -310,9 +302,8 @@ function CategoryDialog({
           <Field label="تصویر" span>
             <div className="flex flex-wrap items-center gap-3">
               <div className="h-20 w-28 shrink-0 border border-kraft-line bg-kraft-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={form.image || "/images/source-image-unavailable.png"}
+                  src={photo(form.image || "lotka:counter")}
                   alt=""
                   className="h-full w-full object-cover"
                 />

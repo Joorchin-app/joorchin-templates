@@ -113,35 +113,10 @@ export function EmptyState({
   );
 }
 
-/** Reads the JSON envelope every admin endpoint returns. */
-export async function api<T>(
-  url: string,
-  init?: RequestInit,
-): Promise<{ ok: true; data: T } | { ok: false; error: string }> {
+export async function attempt<T>(operation: Promise<T>) {
   try {
-    const res = await fetch(url, init);
-    const body = (await res.json().catch(() => ({}))) as {
-      ok?: boolean;
-      error?: string;
-      data?: T;
-    };
-    if (!res.ok || body.ok === false) {
-      return { ok: false, error: body.error ?? `خطا (${res.status})` };
-    }
-    return { ok: true, data: body.data as T };
+    return { ok: true as const, data: await operation };
   } catch (e) {
-    return { ok: false, error: e instanceof Error ? e.message : "خطای ارتباط با سرور" };
+    return { ok: false as const, error: e instanceof Error ? e.message : "خطای ارتباط با سرور" };
   }
 }
-
-export const post = (body: unknown): RequestInit => ({
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(body),
-});
-
-export const put = (body: unknown): RequestInit => ({
-  method: "PUT",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(body),
-});

@@ -1,16 +1,11 @@
-"use client";
+import { initializeOnLogin } from "@/lib/staff";
+import { getClient, asset } from "@/lib/joorchin";
+import { useState } from "react";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { api } from "@/lib/client";
-import { Field, Notice, TextInput, inputClass } from "@/components/admin/ui";
+import { Field, Notice, TextInput } from "@/components/admin/ui";
 
-type Mode = "local" | "joorchin";
-
-export function LoginForm({ hint }: { hint: { phone: string; password: string } }) {
-  const router = useRouter();
-  const [mode, setMode] = useState<Mode>("local");
-  const [phone, setPhone] = useState(hint.phone);
+export function LoginForm() {
+  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [useCode, setUseCode] = useState(false);
@@ -18,24 +13,11 @@ export function LoginForm({ hint }: { hint: { phone: string; password: string } 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    let alive = true;
-    api<{ mode: Mode }>("/api/auth/session")
-      .then((res) => alive && setMode(res.mode))
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
   const requestCode = async () => {
     setError("");
     setBusy(true);
     try {
-      await api("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ phone, action: "request-code" }),
-      });
+      await getClient().auth.requestStaffOtp(phone);
       setSent(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "ارسال کد ناموفق بود.");
@@ -49,12 +31,15 @@ export function LoginForm({ hint }: { hint: { phone: string; password: string } 
     setError("");
     setBusy(true);
     try {
-      await api("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify(useCode ? { phone, code } : { phone, password }),
-      });
-      router.push("/admin");
-      router.refresh();
+      const { auth } = getClient();
+      if (useCode) await auth.loginStaffViaPhoneOtp(phone, code);
+      else await auth.loginStaffWithPassword(phone, password);
+      try {
+        await initializeOnLogin();
+        window.location.replace(asset("admin"));
+      } catch {
+        window.location.replace(asset("admin?setup=incomplete"));
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "ورود ناموفق بود.");
     } finally {
@@ -78,7 +63,6 @@ export function LoginForm({ hint }: { hint: { phone: string; password: string } 
         />
       </Field>
 
-      {mode === "joorchin" ? (
         <div>
           <div className="mb-2 flex gap-4 text-[0.8rem]">
             <button
@@ -131,18 +115,6 @@ export function LoginForm({ hint }: { hint: { phone: string; password: string } 
             </Field>
           )}
         </div>
-      ) : (
-        <Field label="گذرواژه" required hint="حساب مدیر محلیِ این فروشگاه">
-          <TextInput
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            autoComplete="current-password"
-            required
-          />
-        </Field>
-      )}
-
       <button
         type="submit"
         disabled={busy || (useCode && !code) || (!useCode && !password)}
@@ -151,16 +123,6 @@ export function LoginForm({ hint }: { hint: { phone: string; password: string } 
         {busy ? "در حال ورود…" : "ورود به داشبورد"}
       </button>
 
-      {mode === "local" ? (
-        <div className="rounded-lg border border-dashed border-line bg-ice/60 p-3 text-[0.75rem] leading-relaxed text-ink-soft">
-          <strong className="font-heading text-ink">حالت محلی</strong> — شناسهٔ جورچین
-          (NEXT_PUBLIC_JOORCHIN_APP_ID) تنظیم نشده، بنابراین ورود با حساب مدیرِ همین
-          پایگاه‌داده انجام می‌شود.
-          <span className="num mt-1 block" dir="ltr">
-            {hint.phone} / {hint.password}
-          </span>
-        </div>
-      ) : null}
     </form>
   );
 }

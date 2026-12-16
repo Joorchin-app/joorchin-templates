@@ -1,0 +1,318 @@
+[
+  {
+    "name": "category",
+    "schemaDefinition": {
+      "label": "دسته‌بندی‌ها",
+      "description": "دسته‌های پیشخوان: مرغ، گوشت، ماهی، میگو، ماهی شور.",
+      "permissions": {
+        "create": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        },
+        "delete": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        }
+      },
+      "publicRead": {
+        "fields": [
+          "name",
+          "tagline",
+          "description",
+          "image",
+          "hue",
+          "sortOrder",
+          "slug",
+          "published"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "نام دسته",
+          "description": "نام نمایشی در فروشگاه"
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 300,
+          "label": "توضیح کوتاه",
+          "description": "معرفی کوتاه دسته"
+        },
+        "description": {
+          "label": "توضیحات",
+          "type": "string",
+          "description": "توضیحات تکمیلی در صفحهٔ فروشگاه"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 600,
+          "label": "تصویر",
+          "description": "کلید تصویر لوتکا، شناسهٔ رسانه یا نشانی تصویر"
+        },
+        "hue": {
+          "type": "string",
+          "maxLength": 20,
+          "label": "رنگ شناسه",
+          "description": "کد رنگ دسته‌بندی"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "index": true,
+          "description": "عدد کوچک‌تر زودتر نمایش داده می‌شود"
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "اسلاگ",
+          "index": true,
+          "unique": true,
+          "description": "شناسهٔ یکتا در نشانی صفحه"
+        },
+        "published": {
+          "label": "نمایش در سایت",
+          "type": "boolean",
+          "index": true,
+          "default": false,
+          "description": "نمایش رکورد به بازدیدکنندگان فروشگاه"
+        }
+      },
+      "required": [
+        "slug",
+        "name"
+      ]
+    }
+  },
+  {
+    "name": "product",
+    "schemaDefinition": {
+      "label": "محصولات",
+      "description": "کالاهای فروشگاه لوتکا؛ خواندن عمومی، نوشتن فقط مدیر سایت.",
+      "permissions": {
+        "create": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        },
+        "delete": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        }
+      },
+      "publicRead": {
+        "fields": [
+          "name",
+          "description",
+          "categoryId",
+          "price",
+          "unit",
+          "stock",
+          "origin",
+          "tags",
+          "image",
+          "gallery",
+          "featured",
+          "rating",
+          "reviewCount",
+          "sortOrder",
+          "slug",
+          "published"
+        ],
+        "where": {
+          "published": true
+        }
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "نام محصول",
+          "description": "نام نمایشی در فروشگاه"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000,
+          "label": "توضیحات",
+          "description": "توضیحات تکمیلی در صفحهٔ فروشگاه"
+        },
+        "categoryId": {
+          "label": "شناسه دسته",
+          "type": "string",
+          "description": "اسلاگ دستهٔ محصول"
+        },
+        "price": {
+          "label": "قیمت (تومان)",
+          "type": "number",
+          "description": "قیمت هر واحد به تومان"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "واحد فروش",
+          "description": "واحد محاسبهٔ قیمت"
+        },
+        "stock": {
+          "type": "number",
+          "label": "موجودی",
+          "description": "تعداد واحدهای موجود برای فروش"
+        },
+        "origin": {
+          "type": "string",
+          "maxLength": 200,
+          "label": "مبدأ",
+          "description": "محل تولید یا صید محصول"
+        },
+        "tags": {
+          "type": "array",
+          "label": "برچسب‌ها",
+          "description": "فهرست ویژگی‌های کوتاه محصول"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 600,
+          "label": "تصویر",
+          "description": "کلید تصویر لوتکا، شناسهٔ رسانه یا نشانی تصویر"
+        },
+        "gallery": {
+          "label": "نگارخانه",
+          "type": "array",
+          "description": "فهرست تصاویر تکمیلی محصول"
+        },
+        "featured": {
+          "type": "boolean",
+          "label": "ویژه",
+          "description": "نمایش در فهرست محصولات ویژه"
+        },
+        "rating": {
+          "type": "number",
+          "label": "امتیاز (۴۵ تا ۵۰)",
+          "description": "امتیاز محصول از پنجاه"
+        },
+        "reviewCount": {
+          "type": "number",
+          "label": "تعداد دیدگاه",
+          "description": "تعداد نظرهای ثبت‌شده"
+        },
+        "sortOrder": {
+          "type": "number",
+          "label": "ترتیب نمایش",
+          "index": true,
+          "description": "عدد کوچک‌تر زودتر نمایش داده می‌شود"
+        },
+        "slug": {
+          "type": "string",
+          "maxLength": 120,
+          "label": "اسلاگ",
+          "description": "شناسهٔ یکتا در نشانی صفحه",
+          "index": true,
+          "unique": true
+        },
+        "published": {
+          "label": "نمایش در سایت",
+          "type": "boolean",
+          "index": true,
+          "default": false,
+          "description": "نمایش رکورد به بازدیدکنندگان فروشگاه"
+        }
+      },
+      "required": [
+        "slug",
+        "name",
+        "price",
+        "categoryId"
+      ]
+    }
+  },
+  {
+    "name": "site_content",
+    "schemaDefinition": {
+      "label": "محتوا و تنظیمات سایت",
+      "description": "تنظیمات فروشگاه، متن‌ها و نگارخانهٔ لوتکا",
+      "permissions": {
+        "create": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        },
+        "read": {
+          "public": true
+        },
+        "update": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        },
+        "delete": {
+          "roles": [
+            "preset:site_admin",
+            "preset:site_admin_team_manager",
+            "preset:shop_manager"
+          ]
+        }
+      },
+      "publicRead": {
+        "fields": [
+          "key",
+          "value"
+        ]
+      },
+      "properties": {
+        "key": {
+          "label": "کلید بخش",
+          "type": "string",
+          "index": true,
+          "unique": true,
+          "description": "شناسهٔ یکتای بخش سایت"
+        },
+        "value": {
+          "label": "محتوای بخش",
+          "type": "object",
+          "description": "اطلاعات قابل ویرایش این بخش"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ]
+    }
+  }
+]

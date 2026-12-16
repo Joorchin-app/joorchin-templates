@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Badge, EmptyRow, Panel, RowSkeleton } from "@/components/admin/ui";
 import { faDate, faInt, faNum } from "@/lib/format";
 
@@ -12,16 +10,6 @@ interface Overview {
   orders: number;
   pendingOrders: number;
   inquiries: number;
-  mode: "joorchin" | "local";
-}
-
-interface OrderRow {
-  id?: number;
-  code: string;
-  customer: string;
-  total: number;
-  status: string;
-  createdAt?: string;
 }
 
 export function OverviewView({
@@ -82,7 +70,7 @@ export function OverviewView({
           ].map((item) => (
             <li key={item.href}>
               <Link
-                href={item.href}
+                to={item.href}
                 className="block rounded-xl border border-line p-4 transition hover:border-deep hover:bg-ice/60"
               >
                 <p className="font-heading text-sm font-bold">{item.label}</p>
@@ -101,16 +89,13 @@ export function OverviewView({
               : "سفارش جدیدی در انتظار نیست"}
           </Badge>
           <Badge tone="neutral">
-            {overview.mode === "joorchin" ? "متصل به Joorchin" : "پایگاه‌دادهٔ محلی"}
-          </Badge>
+            متصل به جورچین</Badge>
           <Badge tone="neutral">
             {faNum(overview.products)} محصول در فهرست
           </Badge>
         </div>
         <p className="mt-4 text-[0.82rem] leading-relaxed text-ink-soft">
-          {overview.mode === "joorchin"
-            ? "همهٔ خواندن‌ها و نوشتن‌ها از طریق @joorchin/client-sdk انجام می‌شود و تغییرات بلافاصله در سایت بازتاب می‌یابد."
-            : "شناسهٔ جورچین تنظیم نشده است؛ داده‌ها در PostgreSQL همین پروژه ذخیره می‌شوند و پس از افزودن NEXT_PUBLIC_JOORCHIN_APP_ID به همان شکل از طریق SDK خوانده می‌شوند."}
+          تغییرات ذخیره‌شده پس از بارگذاری دوبارهٔ فروشگاه نمایش داده می‌شوند.
         </p>
       </Panel>
     </div>

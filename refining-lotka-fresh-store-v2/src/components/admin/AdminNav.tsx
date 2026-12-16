@@ -1,7 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { getClient, asset } from "@/lib/joorchin";
 import { useState } from "react";
 import {
   FileText,
@@ -27,18 +26,13 @@ type Props = {
 };
 
 export default function AdminNav({ user, backend }: Props) {
-  const pathname = usePathname();
-  const router = useRouter();
+  const pathname = useLocation().pathname;
+
   const [busy, setBusy] = useState(false);
 
   const logout = async () => {
     setBusy(true);
-    try {
-      await fetch("/api/auth/logout", { method: "POST" });
-    } finally {
-      router.replace("/admin/login");
-      router.refresh();
-    }
+    await getClient().auth.logout(asset("admin/login"));
   };
 
   return (
@@ -62,7 +56,7 @@ export default function AdminNav({ user, backend }: Props) {
             return (
               <li key={l.href}>
                 <Link
-                  href={l.href}
+                  to={l.href}
                   className={`flex items-center gap-3 border-r-4 px-3 py-2.5 text-[0.92rem] font-bold transition-colors ${
                     active
                       ? "border-persimmon bg-kraft/15 text-white"
@@ -86,7 +80,7 @@ export default function AdminNav({ user, backend }: Props) {
             }`}
           />
           <span className="text-kraft/70">
-            {backend.connected ? "متصل به Joorchin" : "ذخیره‌سازی محلی"}
+            {backend.connected ? "متصل به Joorchin" : "قطع ارتباط"}
           </span>
         </div>
         <p className="mt-3 font-display text-[0.98rem] text-white">{user.name}</p>
@@ -95,7 +89,7 @@ export default function AdminNav({ user, backend }: Props) {
         </p>
         <div className="mt-3 flex items-center gap-2">
           <Link
-            href="/"
+            to="/"
             className="flex-1 border border-kraft/30 px-2 py-1.5 text-center text-[0.75rem] text-kraft/80 transition-colors hover:bg-kraft/15"
           >
             مشاهدهٔ سایت

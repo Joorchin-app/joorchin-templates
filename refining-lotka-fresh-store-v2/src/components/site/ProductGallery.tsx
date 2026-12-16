@@ -1,4 +1,4 @@
-"use client";
+import { photo } from "@/lib/images";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -10,7 +10,7 @@ export default function ProductGallery({
   images: string[];
   name: string;
 }) {
-  const list = images.length ? images : ["/images/source-image-unavailable.png"];
+  const list = images.length ? images : ["lotka:counter"];
   const [active, setActive] = useState(0);
   const current = list[Math.min(active, list.length - 1)];
 
@@ -20,7 +20,7 @@ export default function ProductGallery({
         <AnimatePresence mode="wait">
           <motion.img
             key={current}
-            src={current}
+            src={photo(current)}
             alt={name}
             initial={{ opacity: 0, scale: 1.03 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -45,9 +45,8 @@ export default function ProductGallery({
                   i === active ? "border-persimmon" : "border-kraft-line hover:border-pine"
                 }`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={src}
+                  src={photo(src)}
                   alt=""
                   loading="lazy"
                   decoding="async"

@@ -1,35 +1,39 @@
 {
-  "name": "nextjs-postgresql-template",
+  "name": "refining-lotka-fresh-store-v2",
   "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "check:joorchin": "node scripts/check-compat.mjs",
+    "export:joorchin": "node scripts/export-source.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "export:bundle": "node scripts/export-bundle.mjs"
   },
   "dependencies": {
-    "@joorchin/client-sdk": "^0.4.2",
-    "dotenv": "17.3.1",
-    "drizzle-orm": "0.45.2",
-    "framer-motion": "^15.0.2",
-    "lucide-react": "^1.92.0",
-    "next": "16.4.6",
-    "pg": "8.20.0",
+    "@joorchin/client-sdk": "0.4.2",
+    "js-tiktoken": "1.0.21",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "react-router-dom": "7.18.5",
+    "framer-motion": "15.0.2",
+    "lucide-react": "1.92.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "4.1.17",
-    "@types/node": "22.19.15",
-    "@types/pg": "8.18.0",
-    "@types/react": "19.2.14",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "drizzle-kit": "0.31.10",
-    "eslint": "9.39.4",
-    "eslint-config-next": "16.4.6",
-    "postcss": "8.5.23",
+    "@vitejs/plugin-react": "5.1.1",
+    "ajv": "^8.20.0",
+    "tar": "^7.5.24",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
     "tailwindcss": "4.1.17",
-    "typescript": "5.9.3"
+    "@tailwindcss/postcss": "4.1.17",
+    "postcss": "8.5.23"
   }
 }

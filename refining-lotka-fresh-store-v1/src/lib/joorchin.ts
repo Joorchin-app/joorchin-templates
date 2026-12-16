@@ -1,59 +1,42 @@
-import { createClient, type JoorchinClient } from "@joorchin/client-sdk";
+import { createClient } from "@joorchin/client-sdk";
 
 /**
- * Thin, typed wrapper around the public `@joorchin/client-sdk`.
+ * The ONLY place that configures the Joorchin client.
  *
- * The integration is activated by supplying a Joorchin app id:
- *   NEXT_PUBLIC_JOORCHIN_APP_ID=<appId>
- *   JOORCHIN_SERVER_URL=https://api.joorchin.ai   (optional, this is the default)
+ * Joorchin injects VITE_APP_ID (and VITE_BASE) at preview/publish build time.
+ * All VITE_* values are browser-visible: never put a secret here.
  *
- * Without an app id the site runs against the local content store in
- * PostgreSQL so the template stays fully operable offline. Nothing else in the
- * app branches on the mode — `@/lib/store` is the single seam.
+ * Hosted mode (appId present): real backend, errors stay errors.
+ * No appId: `configured` is false. Callers must disable writes and show a
+ * setup message. Do NOT fabricate success or substitute fixtures after an API
+ * failure. Demo fixtures are allowed only behind an explicit opt-in flag and a
+ * persistent visible label.
  */
+type Env = {
+  VITE_APP_ID?: string;
+  VITE_JOORCHIN_APP_ID?: string; // legacy alias; prefer VITE_APP_ID
+  VITE_JOORCHIN_SERVER_URL?: string; // optional API origin override
+};
 
-const appId = process.env.NEXT_PUBLIC_JOORCHIN_APP_ID?.trim();
-const serverUrl =
-  process.env.JOORCHIN_SERVER_URL?.trim() ||
-  process.env.NEXT_PUBLIC_JOORCHIN_SERVER_URL?.trim() ||
-  undefined;
+const env = import.meta.env as unknown as Env;
 
-/** True when a Joorchin app id is configured for this deployment. */
-export const joorchinEnabled = Boolean(appId);
+export const appId: string = env.VITE_APP_ID || env.VITE_JOORCHIN_APP_ID || "";
+export const serverUrl: string | undefined = env.VITE_JOORCHIN_SERVER_URL || undefined;
+export const configured = appId.length > 0;
 
-export interface JoorchinMode {
-  enabled: boolean;
-  appId: string;
-  serverUrl: string;
-}
+let client: ReturnType<typeof createClient> | null = null;
 
-export function joorchinMode(): JoorchinMode {
-  return {
-    enabled: joorchinEnabled,
-    appId: appId ?? "",
-    serverUrl: serverUrl ?? "https://api.joorchin.ai",
-  };
-}
-
-/**
- * Builds a client for one request. Pass the staff/end-user token returned by
- * `client.auth` to scope the request to that identity (the SSR pattern from
- * the SDK README). Returns `null` when no app id is configured.
- */
-export function createJoorchinClient(token?: string): JoorchinClient | null {
-  if (!appId) return null;
-  return createClient({
+export function getClient() {
+  if (!configured) {
+    throw new Error("Joorchin is not configured: VITE_APP_ID is missing.");
+  }
+  client ??= createClient({
     appId,
     serverUrl,
-    token,
     tokenStorageKey: `joorchin_token_${appId}`,
-    clientVersion: { name: "lotka-fresh-food-store", version: "1.0.0" },
   });
+  return client;
 }
 
-/** Absolute URL of an uploaded Joorchin asset, without issuing a request. */
-export function joorchinAssetUrl(assetId: string): string {
-  if (!appId) return "";
-  const base = (serverUrl ?? "https://api.joorchin.ai").replace(/\/$/, "");
-  return `${base}/api/v1/apps/${appId}/assets/${assetId}`;
-}
+/** Use for every public asset path so the /app/<id>/ preview prefix works. */
+export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, "")}`;

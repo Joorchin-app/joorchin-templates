@@ -1,121 +1,33 @@
-# Joorchin integration — Lotka Fresh Food Store
+# Lotka Fresh Store v1
 
-This document records how the site talks to Joorchin, what is verified, and what
-could not be verified in this environment.
+This is a static React and Vite BYF application. The site uses the Joorchin client SDK for entities, authentication, media and guest forms. The host supplies `VITE_APP_ID` and the preview prefix `VITE_BASE`. The optional `VITE_JOORCHIN_SERVER_URL` overrides the public API origin. Keep secrets out of all Vite variables.
 
-## Package and surface used
+## Import and first sign-in
 
-- **Package:** `@joorchin/client-sdk` **0.4.2** (latest on the public registry at
-  the time of writing; `axios ^1.20`, `zod 4.6.6`).
-- **Entry:** `createClient({ appId, serverUrl, token, tokenStorageKey, clientVersion })`.
-- Only the public, documented surface is used — no invented methods:
+1. Import this directory as the source root of a new BYF app. The importer provisions the declarations in `joorchin/` and generates `src/joorchin-assets.generated.json`. Keep the checked-in map empty. Verify the Forms plugin installed and allows guest messages.
+2. Open `/admin/login` in the preview and sign in with a Joorchin site administrator who has app-wide read, write and bulk data access. There is no local administrator or default password.
+3. On explicit sign-in, the app checks all seed collections. When all are empty it adds 5 categories, 29 products, 7 content blocks and 2 settings records from `joorchin/seed.json`. A failed read stops initialization. The importer itself does not restore rows. Public pages and builds never write sample data.
+4. To resume an interrupted import, open **اطلاعات نمونهٔ لوتکا** on the dashboard and choose **افزودن اطلاعات نمونه**. This inserts missing slugs and keys, including deliberately deleted samples. It preserves rows with matching identities. If you empty every seed collection, another eligible sign-in will initialize them again.
+5. Check prices, availability, delivery terms, sample reviews, contact details and generated photos before publishing. Replace examples with the store's own information.
 
-| Concern | SDK call |
-| --- | --- |
-| Read own models | `client.entities.<model>.list(sort, limit, skip)` / `.filter(query, sort, limit, skip)` |
-| Create / update / delete | `client.entities.<model>.create(data)` / `.update(id, data)` / `.delete(id)` |
-| Staff sign-in | `client.auth.loginStaffWithPassword(phone, password)` |
-| Staff OTP sign-in | `client.auth.requestStaffOtp(phone)` → `client.auth.loginStaffViaPhoneOtp(phone, code)` |
-| Media upload | `client.backoffice.media.uploadAsset(file, alt)` → `{ permalink, hostedName, url }` |
-| Asset URL | `client.assets(assetId, query)` (no request) |
-| Server rendering | one client per request, hydrated with the staff `token` from the signed session cookie |
+## Data and access
 
-Customer helpers (`requestOtp`, `loginWithPassword`) are deliberately **not** used:
-this dashboard is a staff surface, and a customer token must never grant staff
-capabilities.
+The site uses `category`, `product`, `content` and `setting`. Guest orders are requests in the Forms message inbox. An `LK-` reference distinguishes them from contact messages. Staff maintain the fulfillment state in the private `order_status` model keyed by the Forms message ID. Verify totals and stock before confirmation.
 
-## Configuration
+Public reads use explicit field lists and restrict catalog rows to `published` records. The model rules name the site administrator, site administrator with team management, and shop manager presets. Platform capabilities and data policies still apply. The dashboard checks site staff membership. Media uploads use the staff SDK. Only the unfinished cart is kept in app-scoped browser storage. There is no payment processing or stock reservation.
 
-| Variable | Where | Meaning |
-| --- | --- | --- |
-| `NEXT_PUBLIC_JOORCHIN_APP_ID` | public | Joorchin app id. **When absent the site runs on the local content store.** |
-| `JOORCHIN_SERVER_URL` | server | API origin; defaults to `https://api.joorchin.ai` |
-| `ADMIN_PHONE` / `ADMIN_PASSWORD` | server | seeded local administrator (local mode only) |
-| `SESSION_SECRET` | server | HMAC key for the signed session cookie |
+## Verification
 
-Everything is routed through one seam, `src/lib/store.ts`. Pages, API routes and
-the dashboard never branch on the mode themselves.
+Run the following commands from this directory.
 
-## Models
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm typecheck
+pnpm check:joorchin
+pnpm build
+pnpm export:joorchin
+pnpm export:bundle
+```
 
-Declared in [`joorchin/models.json`](joorchin/models.json) with the field names
-the UI already uses, so both drivers return one identical shape:
-
-`product`, `category`, `content`, `setting`, `order`, `inquiry`.
-
-- Public reads (`product`, `category`, `content`, `setting`) are `public.read`.
-- `order` and `inquiry` are `create: public`, read/update/delete staff-only —
-  the visitor can place an order or send a message, only staff can see them.
-
-## Content → dashboard → website sync
-
-Every manageable value on the public site comes from `src/lib/store.ts`:
-
-- Products, categories → home, catalog, product detail, related products.
-- `content` blocks (`hero`, `about`, `delivery`, `kitchen`, `gallery`,
-  `testimonials`, `faq`) → hero copy, banners, gallery captions, testimonial and
-  FAQ lists.
-- `setting.general` → header/footer contact details, hours, delivery thresholds.
-  `setting.ui` → announcement bar and ticker text.
-
-Writes go through `/api/admin/*`, which is guarded by `requireAdmin()`. Because
-the pages are `force-dynamic`, an edit made in the dashboard is visible on the
-next page view with no rebuild.
-
-## Images
-
-- Seed photography ships in `public/images/` (hero, five category plates, shop,
-  courier, kitchen) and is referenced by relative path.
-- Admin uploads go to `POST /api/admin/upload`:
-  - **Joorchin mode** → `client.backoffice.media.uploadAsset`, stored as the
-    hosted permalink/asset id; the site renders it through the Joorchin asset
-    route (resize/format query supported).
-  - **Local mode** → bytes in PostgreSQL, served from `/api/media/:id` with
-    immutable cache headers.
-- Product/category/content forms accept either an uploaded asset or a pasted
-  URL, and always show a live preview.
-
-## Authentication and session
-
-- Login: `POST /api/auth/login` → staff password, or OTP when in Joorchin mode.
-- The session is an **HMAC-signed, httpOnly, SameSite=Lax cookie** (8 h) holding
-  `sub`, `name`, `role`, `exp` and — in Joorchin mode — the staff `access_token`.
-  Admin API routes rebuild a scoped SDK client from that token per request.
-- `GET /api/auth/session` reports `authenticated` + `mode`; expired or invalid
-  signatures are rejected, `logout` clears the cookie.
-- Route protection is two-layer: the `/admin` layout refuses to render the
-  dashboard without a verified session, and every `/api/admin/*` handler calls
-  `requireAdmin()` (401 otherwise). Verified: an unauthenticated call to
-  `/api/admin/overview` returns **401**.
-
-## States
-
-Loading (skeletons), error (message + retry) and empty states are implemented for
-the catalog, product detail, contact, FAQ and every dashboard view. A failed read
-never falls back to fixtures.
-
-## Verified in this environment
-
-- Public pages render with real data: `/`, `/products`, `/products/[slug]`,
-  `/contact`, `/faq`, branded 404.
-- `GET /api/products`, `/api/categories`, `/api/settings`, `/api/content`.
-- Admin CRUD round-trip: create → visible in the public catalog → update →
-  public detail reflects it → delete → public detail returns 404.
-- Contact form → inquiry appears in the dashboard inbox; order placement respects
-  `settings.general.minOrder`.
-- Unauthenticated `/api/admin/*` → 401; unauthenticated `/admin` → sign-in card.
-- All nine images and the self-hosted Estedad/Sahel fonts return 200.
-
-## Limitations / not verified
-
-1. **No Joorchin app id was available in this sandbox**, and
-   `https://api.joorchin.ai` is not reachable from it, so the live Joorchin
-   round-trip (staff OTP, `media.uploadAsset`, entity writes) could not be
-   exercised. The SDK calls above are taken verbatim from the published 0.4.2
-   declarations and README; they are the only calls used.
-2. In local mode the staff account lives in PostgreSQL (`admin_users`, scrypt
-   hash). Set `ADMIN_PHONE` / `ADMIN_PASSWORD` before first run to avoid the
-   seeded default shown on the sign-in card.
-3. Checkout is order-placement only — no payment gateway, shipment tracking or
-   stock reservation is implemented, matching the upstream template's stated
-   boundary for simulated checkout.
+Local checks cover the model and image contracts, seed integrity, retry behavior, TypeScript, and static builds at root and preview paths. Browser checks used the actual client SDK with simulated API responses. No hosted app was mapped at delivery. Verify live sign-in, permissions, asset uploads and the guest Forms inbox after import.

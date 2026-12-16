@@ -1,5 +1,4 @@
-"use client";
-
+import { appId } from "@/lib/joorchin";
 import {
   createContext,
   useCallback,
@@ -31,7 +30,7 @@ type CartState = {
   clear: () => void;
 };
 
-const STORAGE_KEY = "lotka_cart_v1";
+const STORAGE_KEY = "lotka_cart_v2_" + appId;
 const CartContext = createContext<CartState | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {

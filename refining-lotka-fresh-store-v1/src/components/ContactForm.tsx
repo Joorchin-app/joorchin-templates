@@ -1,7 +1,6 @@
-"use client";
+import { sendMessage } from "@/lib/entities";
 
 import { useState } from "react";
-import { api } from "@/lib/client";
 
 type State = "idle" | "sending" | "sent" | "error";
 
@@ -15,7 +14,7 @@ export function ContactForm() {
     setError("");
     setState("sending");
     try {
-      await api("/api/contact", { method: "POST", body: JSON.stringify(form) });
+      await sendMessage(form);
       setState("sent");
       setForm({ name: "", email: "", phone: "", message: "" });
     } catch (err) {

@@ -1,5 +1,4 @@
-"use client";
-
+import { appId } from "@/lib/joorchin";
 import {
   createContext,
   useCallback,
@@ -33,7 +32,7 @@ interface CartValue {
   clear: () => void;
 }
 
-const STORAGE_KEY = "lotka_cart_v1";
+const STORAGE_KEY = "lotka_cart_v1_" + appId;
 const CartContext = createContext<CartValue | null>(null);
 
 function read(): CartLine[] {

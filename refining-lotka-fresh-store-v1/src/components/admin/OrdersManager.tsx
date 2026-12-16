@@ -1,17 +1,16 @@
-"use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { EmptyRow, Notice, Panel, RowSkeleton, inputClass } from "@/components/admin/ui";
 import { OrderStatusBadge } from "@/components/admin/OverviewView";
-import { api } from "@/lib/client";
-import { faDate, faInt, faNum } from "@/lib/format";
+import { getInbox, updateStatus } from "@/lib/store";
+import { inbox } from "@/lib/entities";
+import { faDate, faNum } from "@/lib/format";
 import type { Inquiry, Order } from "@/lib/types";
 
 const STATUSES: Order["status"][] = ["pending", "confirmed", "delivered", "cancelled"];
 
 export function OrdersManager() {
   const [orders, setOrders] = useState<Order[] | null>(null);
-  const [inquiries, setInquiries] = useState<(Inquiry & { id: number })[]>([]);
+  const [inquiries, setInquiries] = useState<(Inquiry & { id: string })[]>([]);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -20,9 +19,7 @@ export function OrdersManager() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const res = await api<{ orders: Order[]; inquiries: (Inquiry & { id: number })[] }>(
-        "/api/admin/orders",
-      );
+      const res = await getInbox();
       setOrders(res.orders);
       setInquiries(res.inquiries);
     } catch (err) {
@@ -39,10 +36,7 @@ export function OrdersManager() {
     setBusy(true);
     setError("");
     try {
-      await api(`/api/admin/orders/${order.id}`, {
-        method: "PATCH",
-        body: JSON.stringify({ status }),
-      });
+      await updateStatus(order.id, status);
       setNotice(`سفارش ${order.code} به‌روزرسانی شد.`);
       setAttempt((n) => n + 1);
     } catch (err) {
@@ -52,11 +46,11 @@ export function OrdersManager() {
     }
   };
 
-  const removeInquiry = async (id: number) => {
+  const removeInquiry = async (id: string) => {
     if (!window.confirm("این پیام حذف شود؟")) return;
     setBusy(true);
     try {
-      await api(`/api/admin/inquiries/${id}`, { method: "DELETE" });
+      await inbox().remove(id);
       setNotice("پیام حذف شد.");
       setAttempt((n) => n + 1);
     } catch (err) {
@@ -113,28 +107,7 @@ export function OrdersManager() {
                   </div>
                 </div>
 
-                <ul className="mt-3 divide-y divide-line/70 border-t border-line/70 pt-3 text-sm">
-                  {order.items.map((item, i) => (
-                    <li key={`${item.slug}-${i}`} className="flex justify-between py-1.5">
-                      <span className="text-ink-soft">
-                        {item.name}
-                        {item.variant ? ` · ${item.variant}` : ""} ×{" "}
-                        <span className="num">{faNum(item.qty)}</span>
-                      </span>
-                      <span className="num">{faInt(item.price * item.qty)}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-                  <p className="text-[0.8rem] text-ink-soft">
-                    {order.address ? `نشانی: ${order.address}` : "نشانی ثبت نشده"}
-                    {order.note ? ` · یادداشت: ${order.note}` : ""}
-                  </p>
-                  <p className="font-heading text-sm font-bold">
-                    جمع: <span className="num text-deep">{faInt(order.total)}</span> تومان
-                  </p>
-                </div>
+                <p className="mt-3 whitespace-pre-wrap border-t border-line pt-3 text-sm">{order.summary}</p>
               </li>
             ))}
           </ul>

@@ -1,11 +1,7 @@
 import { LoginForm } from "@/components/admin/LoginForm";
 import { Logo } from "@/components/Logo";
 
-/**
- * Server-rendered sign-in card. The credential hint is injected from the
- * server so no local-mode secret ever reaches the browser bundle.
- */
-export function AdminLoginCard({ hint }: { hint: { phone: string; password: string } }) {
+export function AdminLoginCard() {
   return (
     <div className="grain flex min-h-screen items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
@@ -20,12 +16,12 @@ export function AdminLoginCard({ hint }: { hint: { phone: string; password: stri
             سرور بررسی می‌شود.
           </p>
           <div className="mt-6">
-            <LoginForm hint={hint} />
+            <LoginForm />
           </div>
         </div>
 
         <p className="mt-5 text-center text-[0.78rem] text-ink-soft">
-          <a href="/" className="transition hover:text-deep">
+          <a href={import.meta.env.BASE_URL} className="transition hover:text-deep">
             بازگشت به سایت
           </a>
         </p>

@@ -1,4 +1,6 @@
-"use client";
+import { saveCatalog, removeCatalog, listCategories, listProducts } from "@/lib/content";
+import { uploadPhoto } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -12,7 +14,7 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { AdminHeader, api, EmptyState, Field, Notice, post, put, Toggle } from "./ui";
+import { AdminHeader, attempt, EmptyState, Field, Notice, Toggle } from "./ui";
 import type { CategoryRow, ProductRow } from "@/lib/content";
 import { faThousands } from "@/lib/format";
 
@@ -33,7 +35,7 @@ const BLANK: ProductRow = {
   rating: 48,
   reviewCount: 0,
   sortOrder: 0,
-  updatedAt: new Date(),
+  recordId: "",
 } as ProductRow;
 
 export default function ProductsAdmin() {
@@ -47,8 +49,8 @@ export default function ProductsAdmin() {
 
   const load = useCallback(async () => {
     const [p, c] = await Promise.all([
-      api<ProductRow[]>("/api/admin/products"),
-      api<CategoryRow[]>("/api/admin/categories"),
+      attempt(listProducts()),
+      attempt(listCategories()),
     ]);
     if (!p.ok) {
       setError(p.error);
@@ -67,7 +69,7 @@ export default function ProductsAdmin() {
   };
 
   const toggle = async (row: ProductRow, patch: Partial<ProductRow>) => {
-    const res = await api(`/api/admin/products/${row.id}`, put({ ...row, ...patch }));
+    const res = await attempt(saveCatalog("product", { ...row, ...patch }));
     if (!res.ok) setError(res.error);
     else {
       setRows((prev) => prev?.map((r) => (r.id === row.id ? { ...r, ...patch } : r)) ?? prev);
@@ -77,7 +79,7 @@ export default function ProductsAdmin() {
 
   const remove = async (row: ProductRow) => {
     if (!window.confirm(`محصول «${row.name}» حذف شود؟`)) return;
-    const res = await api(`/api/admin/products/${row.id}`, { method: "DELETE" });
+    const res = await attempt(removeCatalog("product", row.recordId));
     if (!res.ok) setError(res.error);
     else {
       setRows((prev) => prev?.filter((r) => r.id !== row.id) ?? prev);
@@ -88,11 +90,8 @@ export default function ProductsAdmin() {
   const save = async (draft: ProductRow) => {
     setSaving(true);
     setError("");
-    const isNew = !rows?.some((r) => r.id === draft.id);
-    const res = await api(
-      isNew ? "/api/admin/products" : `/api/admin/products/${draft.id}`,
-      isNew ? post(draft) : put(draft),
-    );
+    const isNew = !draft.recordId;
+    const res = await attempt(saveCatalog("product", draft));
     setSaving(false);
     if (!res.ok) {
       setError(res.error);
@@ -206,9 +205,8 @@ export default function ProductsAdmin() {
                 <tr key={r.id} className="border-b border-kraft-line last:border-0 hover:bg-kraft/40">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={r.image || "/images/source-image-unavailable.png"}
+                        src={photo(r.image || "lotka:counter")}
                         alt=""
                         className="h-11 w-11 shrink-0 border border-kraft-line object-cover"
                       />
@@ -317,13 +315,9 @@ function ProductDialog({
     setUploading(true);
     setErr("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const json = (await res.json()) as { ok: boolean; url?: string; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "آپلود ناموفق بود");
-      if (target === "image") set("image", json.url!);
-      else set("gallery", [...form.gallery, json.url!]);
+      const url = await uploadPhoto(file);
+      if (target === "image") set("image", url);
+      else set("gallery", [...form.gallery, url]);
     } catch (e) {
       setErr(e instanceof Error ? e.message : "آپلود ناموفق بود");
     } finally {
@@ -361,6 +355,7 @@ function ProductDialog({
         <form onSubmit={submit} className="grid max-h-[75vh] gap-4 overflow-y-auto p-5 sm:grid-cols-2">
           <Field label="شناسه (slug) *" hint="حروف انگلیسی، بدون فاصله">
             <input
+              readOnly={Boolean(form.recordId)}
               value={form.id}
               onChange={(e) => set("id", e.target.value)}
               dir="ltr"
@@ -450,9 +445,8 @@ function ProductDialog({
           <Field label="تصویر اصلی" span>
             <div className="flex flex-wrap items-center gap-3">
               <div className="h-20 w-28 shrink-0 border border-kraft-line bg-kraft-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={form.image || "/images/source-image-unavailable.png"}
+                  src={photo(form.image || "lotka:counter")}
                   alt=""
                   className="h-full w-full object-cover"
                 />
@@ -470,7 +464,7 @@ function ProductDialog({
               <input
                 value={form.image}
                 onChange={(e) => set("image", e.target.value)}
-                placeholder="/images/… یا آدرس اینترنتی"
+                placeholder="کلید تصویر یا نشانی اینترنتی"
                 dir="ltr"
                 className="field min-w-[220px] flex-1"
               />

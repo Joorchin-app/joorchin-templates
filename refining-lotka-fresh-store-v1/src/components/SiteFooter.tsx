@@ -1,6 +1,4 @@
-"use client";
-
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/Logo";
 import { useSettings } from "@/lib/useSettings";
 
@@ -35,7 +33,7 @@ export function SiteFooter() {
               ].map((l) => (
                 <li key={l.href}>
                   <Link
-                    href={l.href}
+                    to={l.href}
                     className="text-ink-soft transition hover:text-deep hover:underline hover:underline-offset-4"
                   >
                     {l.label}
@@ -103,7 +101,7 @@ export function SiteFooter() {
               ) : null}
             </ul>
             <Link
-              href="/contact"
+              to="/contact"
               className="mt-5 inline-block rounded-full border border-deep px-5 py-2.5 text-sm font-bold text-deep transition hover:bg-deep hover:text-ice"
             >
               ثبت سفارش تلفنی

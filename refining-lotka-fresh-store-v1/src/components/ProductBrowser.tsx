@@ -1,11 +1,10 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ProductCard } from "@/components/ProductCard";
-import { CardSkeleton, EmptyState, ErrorState } from "@/components/States";
-import { api } from "@/lib/client";
+import { EmptyState } from "@/components/States";
+import { useStore } from "@/lib/store";
+import { useSearchParams } from "react-router-dom";
 import { faNum } from "@/lib/format";
-import type { Category, Product } from "@/lib/types";
+import type { Category } from "@/lib/types";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "name" | "newest";
 
@@ -24,43 +23,20 @@ export function ProductBrowser({
   categories: Category[];
   initialCategory?: string;
 }) {
-  const [category, setCategory] = useState(initialCategory);
+  const [, setParams] = useSearchParams();
+  const category = initialCategory;
+  const setCategory = (value: string) => setParams(value ? { category: value } : {}, { replace: true, preventScrollReset: true });
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("featured");
-  const [products, setProducts] = useState<Product[] | null>(null);
-  const [error, setError] = useState("");
-  const [attempt, setAttempt] = useState(0);
-  const requestId = useRef(0);
-
-  const load = useCallback(async () => {
-    const id = ++requestId.current;
-    setError("");
-    const params = new URLSearchParams();
-    if (category) params.set("category", category);
-    if (q.trim()) params.set("q", q.trim());
-    if (sort !== "featured") params.set("sort", sort);
-    try {
-      const res = await api<{ products: Product[] }>(`/api/products?${params.toString()}`);
-      if (id !== requestId.current) return;
-      setProducts(res.products);
-    } catch (err) {
-      if (id !== requestId.current) return;
-      setProducts([]);
-      setError(err instanceof Error ? err.message : "محصولات بارگذاری نشدند.");
-    }
-  }, [category, q, sort]);
-
-  useEffect(() => {
-    const timer = window.setTimeout(load, q ? 260 : 0);
-    return () => window.clearTimeout(timer);
-  }, [load, q, attempt]);
-
-  useEffect(() => {
-    const url = new URL(window.location.href);
-    if (category) url.searchParams.set("category", category);
-    else url.searchParams.delete("category");
-    window.history.replaceState(null, "", url);
-  }, [category]);
+  const term = q.trim().toLowerCase();
+  const products = useStore().products.filter(p =>
+    (!category || p.categorySlug === category) &&
+    (!term || (p.name + " " + p.description).toLowerCase().includes(term)),
+  );
+  if (sort === "price-asc") products.sort((a, b) => a.priceToman - b.priceToman);
+  if (sort === "price-desc") products.sort((a, b) => b.priceToman - a.priceToman);
+  if (sort === "name") products.sort((a, b) => a.name.localeCompare(b.name, "fa"));
+  if (sort === "featured") products.sort((a, b) => Number(b.featured) - Number(a.featured) || a.sortOrder - b.sortOrder);
 
   const activeCategory = categories.find((c) => c.slug === category);
 
@@ -140,11 +116,7 @@ export function ProductBrowser({
         ) : null}
       </div>
 
-      {error ? (
-        <ErrorState message={error} onRetry={() => setAttempt((n) => n + 1)} />
-      ) : products === null ? (
-        <CardSkeleton />
-      ) : products.length === 0 ? (
+      {products.length === 0 ? (
         <EmptyState
           title="چیزی با این جست‌وجو پیدا نشد"
           message="فیلترها را بردارید یا عبارت دیگری را امتحان کنید."

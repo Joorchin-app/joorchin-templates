@@ -1,8 +1,6 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { api } from "@/lib/client";
+import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { getClient, asset } from "@/lib/joorchin";
 
 const ITEMS = [
   { href: "/admin", label: "نمای کلی", icon: "◎" },
@@ -14,16 +12,10 @@ const ITEMS = [
 ];
 
 export function AdminNav() {
-  const pathname = usePathname();
-  const router = useRouter();
+  const pathname = useLocation().pathname;
 
   const logout = async () => {
-    try {
-      await api("/api/auth/logout", { method: "POST" });
-    } finally {
-      router.push("/admin/login");
-      router.refresh();
-    }
+    await getClient().auth.logout(asset("admin/login"));
   };
 
   return (
@@ -34,7 +26,7 @@ export function AdminNav() {
           return (
             <li key={item.href}>
               <Link
-                href={item.href}
+                to={item.href}
                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.88rem] transition ${
                   active
                     ? "bg-deep font-bold text-ice"

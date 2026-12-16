@@ -7,10 +7,8 @@ import { createClient } from "@joorchin/client-sdk";
  * All VITE_* values are browser-visible: never put a secret here.
  *
  * Hosted mode (appId present): real backend, errors stay errors.
- * No appId: `configured` is false. Callers must disable writes and show a
- * setup message. Do NOT fabricate success or substitute fixtures after an API
- * failure. Demo fixtures are allowed only behind an explicit opt-in flag and a
- * persistent visible label.
+ * Without an app ID the public storefront uses the bundled read-only catalog.
+ * Never fall back to sample rows when a connected store request fails.
  */
 type Env = {
   VITE_APP_ID?: string;

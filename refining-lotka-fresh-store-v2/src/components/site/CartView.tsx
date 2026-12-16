@@ -1,3 +1,4 @@
+import { configured } from "@/lib/joorchin";
 import { sendMessage } from "@/lib/entities";
 import { photo } from "@/lib/images";
 
@@ -221,10 +222,10 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
           <button
             type="button"
             onClick={submitDraft}
-            disabled={state === "sending"}
+            disabled={!configured || state === "sending"}
             className="btn-solid mt-4 w-full"
           >
-            {state === "sending" ? (
+            {!configured ? "ثبت سفارش در پیش‌نمایش غیرفعال است" : state === "sending" ? (
               <>
                 <Loader2 size={17} className="animate-spin" /> در حال ارسال…
               </>

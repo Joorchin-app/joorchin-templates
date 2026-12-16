@@ -1,8 +1,8 @@
-# Form & Home / فرم و خانه
+# فرم و خانه — FORM & HOME
 
-Native bilingual EN/FA `furniture-decor-store` template, based on `Boiler-plate`.
+قالب بومی فروشگاه مبلمان و دکور با رابط کاملاً فارسی و راست‌به‌چپ، بر پایه‌ی React 19، Vite و مسیر‌یابی بومی جورچین.
 
-## Run and validate
+## اجرا و بررسی
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -13,22 +13,34 @@ pnpm export:joorchin
 pnpm export:bundle
 ```
 
-## Integration and data boundaries
+برای پیش‌نمایش مرورگر Arena، میزبان پروکسی را به سرور توسعه مجاز کنید:
 
-Requires the Joorchin `ecommerce` plugin for live products and server-cart actions. No generic commerce models are declared. Checkout/payment is deliberately unavailable. Product records, variants and authentication require destination configuration.
+```sh
+__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=.e2b.app pnpm dev --host 0.0.0.0
+```
 
-The demo bag is local to this browser and separate from the server cart. Sample prices use USD. Live product data never falls back to demo products on failure. The server owns commerce prices and totals; the client never submits them.
+## مسیرها و مالکیت افزونه‌ها
 
-All editorial cards, staff profiles, prices, dates and business details are clearly labeled demo content. Replace them with verified information in `src/site/config.json` before publishing. Illustrations are original procedural geometric artwork, not photos. Images are declared in `joorchin/assets.json` and accessed through `image()`.
+- صفحه‌ی خانه، جست‌وجو، دسته‌ها، مجموعه‌ها، داستان برند، تماس، اطلاعات خرید و صفحات حقوقی در `src/pages/` پیاده‌سازی شده‌اند.
+- فروشگاه، جزئیات کالا، سبد، حساب، سفارش‌ها و ورود، مسیرهای بومی افزونه‌های E-commerce و Auth هستند. مقصدهایشان از `SHOP_ROUTES` و `AUTH_LOGIN_PATH` خوانده می‌شوند و در این مخزن دوباره ساخته نمی‌شوند.
+- شناسه، قیمت، تصویر، گزینه‌ها و موجودی کالا از کاتالوگ جورچین می‌آیند. هیچ فهرست محصول یا قیمت نمایشی جایگزین خطا یا پاسخ خالی نمی‌شود.
+- افزودن کالا به سبد و شمارنده‌ی سربرگ از پاسخ سبد سمت سرور تغذیه می‌شوند. جمع کل و سفارش در مرورگر محاسبه نمی‌شود.
 
-EN/FA dictionaries are site-owned, language selection persists per template, and document language/direction plus scoped RTL styles switch together. Demo amounts, counts and dates are localized. Visitor-authored live records are not machine-translated.
+## افزونه‌ها و داده‌ها
 
-## Acceptance checks
+افزونه‌های موردنیاز در `joorchin/plugins.json` اعلام شده‌اند: `ecommerce`, `auth`, `forms`, `contact-info` و `newsletter`. نصب و فعال‌سازی آن‌ها در مقصد جورچین باید پس از درون‌ریزی تأیید شود. مقدارهای تولیدشده در `src/config/plugins.js` متعلق به پلتفرم‌اند و نباید دستی ویرایش شوند.
 
-- Toggle English/فارسی in both header and footer; reload, and inspect RTL at mobile widths.
-- Search and filter content; open available detail/profile routes directly and from cards.
-- Verify that no app identity means no API writes. Use a configured destination to exercise authorized persistence, denied permissions, expired sessions and network failures.
-- Verify real records in Joorchin after writes. Never infer successful server integration from a standalone preview.
-- Configure an authorized owner session through the destination platform before using private live data; this template does not provide an authentication screen.
+- فرم تماس از `submitContactMessage` استفاده می‌کند.
+- کانال‌های ارتباطی فقط از `useContactInfo` خوانده می‌شوند؛ تا زمانی که مالک آن‌ها را در جورچین تنظیم نکند، اطلاعات تماس ساختگی نمایش داده نمی‌شود.
+- فرم خبرنامه از `subscribe` استفاده می‌کند و تأیید ارسال ایمیل یا عضویت نهایی را ادعا نمی‌کند.
+- کالا، دسته و مجموعه‌ی خالی به حالت خالی فارسی می‌رسند؛ خطاها پیام و امکان تلاش دوباره دارند.
+- برای ثبت سفارش و پرداخت، مسیر در این نسخه فعال نشده است. سفارش یا پرداخت موفق شبیه‌سازی نمی‌شود. سبد سمت سرور و مسیر پرداخت دو قابلیت جدا هستند.
+- حریم خصوصی، شرایط استفاده، بازگشت کالا و جزئیات ارسال تا زمان ثبت و تأیید مالک، متن حقوقی یا وعده‌ی تجاری ساختگی ندارند.
 
-See the canonical `START_HERE.md`, `docs/REPOSITORY_CONTRACT.md` and this directory's `JOORCHIN_INTEGRATION.md`. Protected platform bytes and delivered SDKs are unchanged.
+## طراحی، تصاویر و یکپارچه‌سازی
+
+راهنمای طراحی: `DESIGN.md` و `design-system/MASTER.md`.
+گزارش مرزها و راه‌اندازی مقصد: `JOORCHIN_INTEGRATION.md`.
+تصاویر تحریریه در `public/images/` نگهداری شده، کلیدهایشان در `joorchin/assets.json` اعلام شده و از `image()` خوانده می‌شوند. این تصاویر برای حال‌وهوای برند هستند، نه کالاهای واقعی فروشگاه.
+
+پیش‌نمایش محلی فقط صحت رابط و مسیرهای قابل‌مشاهده را بررسی می‌کند. فعال‌بودن افزونه‌ها، داده‌ی زنده، ورود، دریافت پیام، پایداری سبد و رفتار مقصد میزبانی‌شده پس از درون‌ریزی باید جداگانه بررسی شوند.

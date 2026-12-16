@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, ShoppingBasket, Snowflake, User, X } from "lucide-react";
@@ -20,7 +18,7 @@ export const NAV = [
 ];
 
 export default function Header({ site }: { site: SiteConfig }) {
-  const pathname = usePathname();
+  const pathname = useLocation().pathname;
   const { count, setOpen } = useCart();
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -57,7 +55,7 @@ export default function Header({ site }: { site: SiteConfig }) {
         }`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-2.5">
-          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+          <Link to="/" className="group flex shrink-0 items-center gap-2.5">
             <Logo className="h-11 w-11 transition-transform duration-300 group-hover:-rotate-6 sm:h-12 sm:w-12" />
             <span className="flex flex-col leading-none">
               <span className="font-display text-[1.9rem] leading-none text-pine sm:text-[2.1rem]">
@@ -75,7 +73,7 @@ export default function Header({ site }: { site: SiteConfig }) {
               return (
                 <Link
                   key={n.href}
-                  href={n.href}
+                  to={n.href}
                   className={`relative px-3.5 py-2 text-[0.95rem] font-bold transition-colors ${
                     active ? "text-pine" : "text-ink/70 hover:text-persimmon-deep"
                   }`}
@@ -91,7 +89,7 @@ export default function Header({ site }: { site: SiteConfig }) {
 
           <div className="mr-auto flex items-center gap-2 lg:mr-0">
             <Link
-              href="/contact"
+              to="/contact"
               className="hidden items-center gap-1.5 border-2 border-pine px-3 py-2 text-sm font-bold text-pine transition-colors hover:bg-pine hover:text-kraft sm:flex"
             >
               <User size={15} />
@@ -140,7 +138,7 @@ export default function Header({ site }: { site: SiteConfig }) {
                   return (
                     <li key={n.href}>
                       <Link
-                        href={n.href}
+                        to={n.href}
                         className={`flex items-center justify-between border-r-4 px-3 py-2.5 text-[0.98rem] font-bold ${
                           active
                             ? "border-persimmon bg-kraft-deep text-pine"

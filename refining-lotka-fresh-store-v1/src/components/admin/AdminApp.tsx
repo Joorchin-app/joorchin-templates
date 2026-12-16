@@ -1,5 +1,3 @@
-"use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { CategoryManager } from "@/components/admin/CategoryManager";
 import { ContentManager } from "@/components/admin/ContentManager";
@@ -8,7 +6,11 @@ import { OverviewView } from "@/components/admin/OverviewView";
 import { OrdersManager } from "@/components/admin/OrdersManager";
 import { ProductManager } from "@/components/admin/ProductManager";
 import { SettingsManager } from "@/components/admin/SettingsManager";
-import { api } from "@/lib/client";
+import { appId } from "@/lib/joorchin";
+import { getOverview } from "@/lib/store";
+import { SeedPanel } from "./SeedPanel";
+import { useRouteLoaderData } from "react-router-dom";
+import type { requireStaff } from "@/lib/staff";
 
 export type AdminView =
   | "overview"
@@ -18,52 +20,31 @@ export type AdminView =
   | "orders"
   | "settings";
 
-interface Overview {
-  products: number;
-  categories: number;
-  activeProducts: number;
-  featuredProducts: number;
-  orders: number;
-  pendingOrders: number;
-  inquiries: number;
-  mode: "joorchin" | "local";
-}
-
-interface ModeInfo {
-  enabled: boolean;
-  appId: string;
-  serverUrl: string;
-}
-
-export function AdminApp({ view, name }: { view: AdminView; name: string }) {
-  const [overview, setOverview] = useState<Overview | null>(null);
-  const [mode, setMode] = useState<ModeInfo | null>(null);
+export function AdminApp({ view }: { view: AdminView }) {
+  const { name } = useRouteLoaderData<typeof requireStaff>("admin")!;
+  const [overview, setOverview] = useState<Awaited<ReturnType<typeof getOverview>> | null>(null);
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
 
   const load = useCallback(async () => {
     setError("");
     try {
-      const res = await api<{ overview: Overview; mode: ModeInfo }>("/api/admin/overview");
-      setOverview(res.overview);
-      setMode(res.mode);
+      setOverview(await getOverview());
     } catch (err) {
       setError(err instanceof Error ? err.message : "داشبورد بارگذاری نشد.");
     }
   }, []);
 
   useEffect(() => {
-    load();
-  }, [load, attempt]);
+    if (view === "overview") load();
+  }, [load, attempt, view]);
 
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="eyebrow">
-            {mode?.enabled
-              ? `Joorchin · app ${mode.appId}`
-              : "Local content store · PostgreSQL"}
+            Joorchin · {appId}
           </p>
           <h1 className="mt-1 text-[clamp(1.4rem,3vw,2rem)] font-bold">
             {view === "overview"
@@ -78,7 +59,7 @@ export function AdminApp({ view, name }: { view: AdminView; name: string }) {
           </h1>
         </div>
         <a
-          href="/"
+          href={import.meta.env.BASE_URL}
           target="_blank"
           rel="noreferrer"
           className="rounded-full border border-line px-4 py-2 text-[0.82rem] text-ink-soft transition hover:border-deep hover:text-deep"
@@ -87,6 +68,7 @@ export function AdminApp({ view, name }: { view: AdminView; name: string }) {
         </a>
       </div>
 
+      {view === "overview" && <SeedPanel onDone={load} />}
       {error ? <Notice tone="error">{error}</Notice> : null}
 
       {view === "overview" ? (

@@ -1,8 +1,10 @@
-"use client";
+import { uploadPhoto } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
 import { useCallback, useEffect, useState } from "react";
-import { Field, Notice, Panel, RowSkeleton, TextArea, TextInput, inputClass } from "@/components/admin/ui";
-import { api } from "@/lib/client";
+import { Field, Notice, Panel, RowSkeleton, TextArea, TextInput } from "@/components/admin/ui";
+import { getContent } from "@/lib/store";
+import { upsert } from "@/lib/entities";
 import type { ContentBlock } from "@/lib/types";
 
 const BLOCK_META: Record<string, { title: string; hint: string }> = {
@@ -30,8 +32,7 @@ export function ContentManager() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const res = await api<{ content: Record<string, ContentBlock> }>("/api/admin/content");
-      setContent(res.content);
+      setContent(await getContent());
     } catch (err) {
       setContent({});
       setError(err instanceof Error ? err.message : "محتوا بارگذاری نشد.");
@@ -52,13 +53,8 @@ export function ContentManager() {
 
   const upload = async (file: File) => {
     try {
-      const form = new FormData();
-      form.append("file", file);
-      form.append("alt", draft?.title ?? "");
-      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-      const data = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok) throw new Error(data.error || "بارگذاری ناموفق بود.");
-      setDraft((d) => (d ? { ...d, image: data.url ?? d.image } : d));
+      const url = await uploadPhoto(file);
+      setDraft((d) => (d ? { ...d, image: url } : d));
     } catch (err) {
       setError(err instanceof Error ? err.message : "بارگذاری ناموفق بود.");
     }
@@ -83,10 +79,7 @@ export function ContentManager() {
           ]),
         );
       }
-      await api("/api/admin/content", {
-        method: "PUT",
-        body: JSON.stringify({ ...draft, meta }),
-      });
+      await upsert("content", "key", { ...draft, meta });
       setNotice(`بخش «${BLOCK_META[draft.key]?.title ?? draft.key}» ذخیره شد.`);
       setAttempt((n) => n + 1);
     } catch (err) {
@@ -198,8 +191,7 @@ export function ContentManager() {
                 </div>
 
                 {draft.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={draft.image} alt="" className="h-40 w-full rounded-lg object-cover" />
+                  <img src={photo(draft.image)} alt="" className="h-40 w-full rounded-lg object-cover" />
                 ) : null}
 
                 <Field

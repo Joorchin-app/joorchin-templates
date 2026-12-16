@@ -1,8 +1,10 @@
-"use client";
+import { listContent, saveContent } from "@/lib/content";
+import { uploadPhoto } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
 import { useCallback, useEffect, useState } from "react";
 import { ImagePlus, Loader2, Plus, Save, Trash2 } from "lucide-react";
-import { AdminHeader, api, Field, Notice } from "./ui";
+import { AdminHeader, attempt, Field, Notice } from "./ui";
 
 type Spec = {
   name: string;
@@ -132,7 +134,7 @@ export default function ContentEditor() {
   const [uploading, setUploading] = useState(false);
 
   const load = useCallback(async () => {
-    const res = await api<Record<string, AnyBlock>>("/api/admin/content");
+    const res = await attempt(listContent());
     if (!res.ok) {
       setError(res.error);
       setBlocks({});
@@ -167,12 +169,8 @@ export default function ContentEditor() {
     setUploading(true);
     setError("");
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body: fd });
-      const json = (await res.json()) as { ok: boolean; url?: string; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "آپلود ناموفق بود");
-      onDone(json.url!);
+      const url = await uploadPhoto(file);
+      onDone(url);
     } catch (e) {
       setError(e instanceof Error ? e.message : "آپلود ناموفق بود");
     } finally {
@@ -181,13 +179,10 @@ export default function ContentEditor() {
   };
 
   const save = async () => {
+    if (!value) return setError("محتوای بخش موجود نیست.");
     setSaving(true);
     setError("");
-    const res = await api("/api/admin/content", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ key: active, value }),
-    });
+    const res = await attempt(saveContent(active, value));
     setSaving(false);
     if (!res.ok) return setError(res.error);
     setNotice(`«${spec.label}» ذخیره شد`);
@@ -201,8 +196,7 @@ export default function ContentEditor() {
           <div className="flex flex-wrap items-center gap-3">
             {typeof val === "string" && val && (
               <div className="h-20 w-28 shrink-0 border border-kraft-line bg-kraft-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={val} alt="" className="h-full w-full object-cover" />
+                <img src={photo(val)} alt="" className="h-full w-full object-cover" />
               </div>
             )}
             <label className="btn-outline cursor-pointer">

@@ -1,6 +1,7 @@
-"use client";
+import { sendMessage } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import { ArrowLeft, Loader2, Minus, Phone, Plus, ShoppingBasket, Trash2 } from "lucide-react";
 import { useCart } from "./CartProvider";
@@ -31,17 +32,11 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
       .map((i) => `${i.name} × ${i.qty} (${faThousands(i.price * i.qty)} ${currency})`)
       .join("\n");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      await sendMessage({
           name: `پیش‌نویس سفارش — ${phone}`,
           phone,
           message: `پیش‌نویس سفارش از سایت:\n${lines}\n\nجمع کل: ${faThousands(total)} ${currency}`,
-        }),
-      });
-      const json = (await res.json()) as { ok: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "ارسال ناموفق بود");
+        });
       setState("done");
       clear();
     } catch (err) {
@@ -59,7 +54,7 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
           پیشخوان‌دار با شما تماس می‌گیرد، موجودی را کنار می‌گذارد و زمان تحویل را
           هماهنگ می‌کند.
         </p>
-        <Link href="/products" className="btn-outline mt-6">
+        <Link to="/products" className="btn-outline mt-6">
           بازگشت به پیشخوان
         </Link>
       </div>
@@ -74,7 +69,7 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
         <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-ink-soft">
           چیزی از پیشخوان انتخاب نکرده‌اید. بار امروز را ببینید تا اتمام نشده.
         </p>
-        <Link href="/products" className="btn-solid mt-6">
+        <Link to="/products" className="btn-solid mt-6">
           مشاهدهٔ محصولات
           <ArrowLeft size={17} />
         </Link>
@@ -103,13 +98,12 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
               className="flex gap-4 border border-kraft-line bg-paper p-4"
             >
               <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-kraft-deep">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
+                <img src={photo(item.image)} alt={item.name} className="h-full w-full object-cover" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <Link
-                    href={`/products/${item.id}`}
+                    to={`/products/${item.id}`}
                     className="font-display text-[1.02rem] text-pine hover:text-persimmon-deep"
                   >
                     {item.name}

@@ -1,4 +1,5 @@
-"use client";
+import { uploadPhoto } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -11,7 +12,8 @@ import {
   Toggle,
   inputClass,
 } from "@/components/admin/ui";
-import { api } from "@/lib/client";
+import { getClient } from "@/lib/joorchin";
+import { listCategories, saveCatalog } from "@/lib/store";
 import { faNum } from "@/lib/format";
 import type { Category } from "@/lib/types";
 
@@ -38,8 +40,7 @@ export function CategoryManager() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const res = await api<{ categories: Category[] }>("/api/admin/categories");
-      setCategories(res.categories);
+      setCategories(await listCategories());
     } catch (err) {
       setCategories([]);
       setError(err instanceof Error ? err.message : "دسته‌بندی‌ها بارگذاری نشدند.");
@@ -52,13 +53,8 @@ export function CategoryManager() {
 
   const upload = async (file: File) => {
     try {
-      const form = new FormData();
-      form.append("file", file);
-      form.append("alt", draft?.name ?? "");
-      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-      const data = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok) throw new Error(data.error || "بارگذاری ناموفق بود.");
-      setDraft((d) => (d ? { ...d, image: data.url ?? d.image } : d));
+      const url = await uploadPhoto(file);
+      setDraft((d) => (d ? { ...d, image: url } : d));
     } catch (err) {
       setError(err instanceof Error ? err.message : "بارگذاری ناموفق بود.");
     }
@@ -71,10 +67,7 @@ export function CategoryManager() {
     setNotice("");
     try {
       const isNew = !draft.id;
-      await api(isNew ? "/api/admin/categories" : `/api/admin/categories/${draft.id}`, {
-        method: isNew ? "POST" : "PUT",
-        body: JSON.stringify(draft),
-      });
+      await saveCatalog("category", draft);
       setNotice(isNew ? "دسته‌بندی ساخته شد." : "دسته‌بندی به‌روزرسانی شد.");
       setDraft(null);
       setAttempt((n) => n + 1);
@@ -89,7 +82,7 @@ export function CategoryManager() {
     if (!window.confirm(`دستهٔ «${category.name}» حذف شود؟`)) return;
     setBusy(true);
     try {
-      await api(`/api/admin/categories/${category.id}`, { method: "DELETE" });
+      await getClient().entities.category.delete(category.id!);
       setNotice("دسته‌بندی حذف شد.");
       setAttempt((n) => n + 1);
     } catch (err) {
@@ -167,8 +160,7 @@ export function CategoryManager() {
                 </div>
               </Field>
               {draft.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={draft.image} alt="" className="mt-3 h-24 w-32 rounded-lg object-cover" />
+                <img src={photo(draft.image)} alt="" className="mt-3 h-24 w-32 rounded-lg object-cover" />
               ) : null}
             </div>
 
@@ -256,8 +248,7 @@ export function CategoryManager() {
               {categories.map((c) => (
                 <li key={String(c.id ?? c.slug)} className="overflow-hidden rounded-xl border border-line">
                   <div className="aspect-[3/2] w-full bg-ice-deep">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.image} alt="" className="h-full w-full object-cover" />
+                    <img src={photo(c.image)} alt="" className="h-full w-full object-cover" />
                   </div>
                   <div className="p-4">
                     <div className="flex items-center gap-2">

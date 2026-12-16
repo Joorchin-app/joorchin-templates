@@ -1,0 +1,32 @@
+{
+  "cat-fish": {
+    "file": "public/images/cat-fish.jpg"
+  },
+  "cat-shrimp": {
+    "file": "public/images/cat-shrimp.jpg"
+  },
+  "cat-salted": {
+    "file": "public/images/cat-salted.jpg"
+  },
+  "cat-poultry": {
+    "file": "public/images/cat-poultry.jpg"
+  },
+  "cat-meat": {
+    "file": "public/images/cat-meat.jpg"
+  },
+  "counter": {
+    "file": "public/images/counter.jpg"
+  },
+  "shop": {
+    "file": "public/images/shop.jpg"
+  },
+  "packing": {
+    "file": "public/images/packing.jpg"
+  },
+  "kitchen": {
+    "file": "public/images/kitchen.jpg"
+  },
+  "hero": {
+    "file": "public/images/hero.jpg"
+  }
+}

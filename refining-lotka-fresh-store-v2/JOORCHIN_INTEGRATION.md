@@ -1,87 +1,33 @@
-# لوتکا — Joorchin integration
+# Lotka Fresh Store v2
 
-This storefront is a **customer-hosted** Next.js application. All backend access
-goes through the official **`@joorchin/client-sdk`** (`0.4.x`), created lazily in
-`src/lib/joorchin.ts`. No hand-written HTTP client, no invented endpoints.
+This is a static React and Vite BYF application. The site uses the Joorchin client SDK for entities, authentication, media and guest forms. The host supplies `VITE_APP_ID` and the preview prefix `VITE_BASE`. The optional `VITE_JOORCHIN_SERVER_URL` overrides the public API origin. Keep secrets out of all Vite variables.
 
-## Configuration
+## Import and first sign-in
 
-| Variable | Where | Purpose |
-| --- | --- | --- |
-| `JOORCHIN_APP_ID` | server | app identity; when absent the app runs against its own store and the dashboard says so |
-| `JOORCHIN_SERVER_URL` | server | optional API origin (defaults to the SDK production origin) |
-| `NEXT_PUBLIC_JOORCHIN_APP_ID` | public | fallback for the browser bundle |
-| `NEXT_PUBLIC_SITE_URL` | server | `appBaseUrl` passed to the SDK client |
-| `ADMIN_PHONE` / `ADMIN_INITIAL_PASSWORD` | server | bootstrap credentials for the local staff account |
-| `DATABASE_URL` | server | PostgreSQL for Drizzle |
+1. Import this directory as the source root of a new BYF app. The importer provisions the declarations in `joorchin/` and generates `src/joorchin-assets.generated.json`. Keep the checked-in map empty. Verify the Forms plugin installed and allows guest messages.
+2. Open `/admin/login` in the preview and sign in with a Joorchin site administrator who has app-wide read, write and bulk data access. There is no local administrator or default password.
+3. On explicit sign-in, the app checks all seed collections. When all are empty it adds 5 categories, 16 products and 9 site content blocks including site settings from `joorchin/seed.json`. A failed read stops initialization. The importer itself does not restore rows. Public pages and builds never write sample data.
+4. To resume an interrupted import, open **اطلاعات نمونهٔ لوتکا** on the dashboard and choose **افزودن اطلاعات نمونه**. This inserts missing slugs and keys, including deliberately deleted samples. It preserves rows with matching identities. If you empty every seed collection, another eligible sign-in will initialize them again.
+5. Check prices, availability, delivery terms, sample reviews, contact details and generated photos before publishing. Replace examples with the store's own information.
 
-Nothing secret is exposed to the client: the SDK client is only constructed
-inside server code (route handlers, server components).
+## Data and access
 
-## Models
+The site uses `category`, `product` and `site_content`. Product and category URLs use slugs. The SDK updates and deletes by record ID. List blocks use `value.items`. Contact messages and cart drafts go to the Forms message inbox for follow-up by phone.
 
-Content is stored through the Joorchin entity API when an app identity exists,
-and mirrored into PostgreSQL so the storefront still renders when the backend is
-unreachable or not yet provisioned.
+Public reads use explicit field lists and restrict catalog rows to `published` records. The model rules name the site administrator, site administrator with team management, and shop manager presets. Platform capabilities and data policies still apply. The dashboard checks site staff membership. Media uploads use the staff SDK. Only the unfinished cart is kept in app-scoped browser storage. There is no payment processing or stock reservation.
 
-| Joorchin model | Table | Fields |
-| --- | --- | --- |
-| `category` | `categories` | `id` (slug), `name`, `tagline`, `description`, `image`, `hue`, `sortOrder`, `visible` |
-| `product` | `products` | `id` (slug), `name`, `description`, `categoryId`, `price`, `unit`, `stock`, `origin`, `tags[]`, `image`, `gallery[]`, `featured`, `visible`, `rating`, `reviewCount`, `sortOrder` |
-| `site_content` | `content_blocks` | `key`, `value` (jsonb) — blocks: `site`, `hero`, `home`, `promo`, `about`, `services`, `faq`, `gallery`, `testimonials` |
-| `inquiry` | `inquiries` | `name`, `phone`, `email`, `message` — public create permission |
+## Verification
 
-`site` is the website **configuration** block (name, tagline, city, phone,
-address, hours, announcement, free-shipping threshold, currency, tax id,
-Instagram). Everything else is editable **website content**.
+Run the following commands from this directory.
 
-## SDK methods used
+```sh
+pnpm install --frozen-lockfile
+pnpm test
+pnpm typecheck
+pnpm check:joorchin
+pnpm build
+pnpm export:joorchin
+pnpm export:bundle
+```
 
-| Concern | Call |
-| --- | --- |
-| read own model | `client.entities.<model>.list(sort, limit)` / `.get(id)` |
-| write own model | `client.entities.<model>.create(data)` / `.update(id, data)` / `.delete(id)` |
-| staff sign-in | `client.auth.loginStaffWithPassword(phone, password)` |
-| session | `client.auth.me()` / `client.auth.logout()` |
-| public form | `client.entities.inquiry.create(...)` |
-
-Staff sign-in is **Joorchin's** API, not a local one: the login handler tries
-`loginStaffWithPassword` first and stores the returned access token with the
-session so later dashboard writes carry Joorchin authority. Only when no app
-identity is provisioned does it fall back to the local staff account, and it
-reports which mode it used (`via: "joorchin" | "local"`).
-
-## Frontend ↔ dashboard synchronisation
-
-* Every public page is `force-dynamic` and reads through `src/lib/content.ts`.
-* Every dashboard mutation goes through `/api/admin/*`, which calls the same
-  repository functions, so a change is visible on the public site on the next
-  request — no caches in between.
-* Images uploaded in the dashboard are stored under `/public/uploads` and
-  referenced by URL; the Joorchin media API (`backoffice.media.uploadAsset`) is
-  the intended replacement once a staff session carries a Joorchin token.
-* Unpublished (`visible: false`) products and categories are filtered out of the
-  public queries but remain in the dashboard.
-* Missing blocks, empty catalogues and failed reads render explicit empty/error
-  states; `src/app/error.tsx` and `src/app/admin/(dashboard)/error.tsx` keep a
-  failed request from becoming a blank page.
-
-## Verified
-
-* Login / session / logout / expired-session rejection (`401` on protected API).
-* Unauthenticated visitors are redirected from `/admin` to `/admin/login`.
-* Product, category and content create → update → unpublish → delete, each
-  confirmed against the public pages.
-* Contact form persistence, image upload, settings round-trip.
-
-## Known limitations
-
-* Checkout/payment is intentionally **not** implemented: the `ecommerce` plugin's
-  order flow needs a provisioned backend. The cart produces a persisted order
-  draft (an `inquiry`) plus a phone-order action, and the UI says so plainly.
-* Uploaded assets live on this host. When a Joorchin media library is available,
-  switch `src/app/api/upload/route.ts` to `backoffice.media.uploadAsset`.
-* `JOORCHIN_APP_ID` is not set in this environment, so live SDK round-trips could
-  not be exercised here; the code paths are typed against the shipped
-  `.d.ts` of `@joorchin/client-sdk@0.4.2` and degrade to the local store with a
-  visible status banner in the dashboard.
+Local checks cover the model and image contracts, seed integrity, retry behavior, TypeScript, and static builds at root and preview paths. Browser checks used the actual client SDK with simulated API responses. No hosted app was mapped at delivery. Verify live sign-in, permissions, asset uploads and the guest Forms inbox after import.

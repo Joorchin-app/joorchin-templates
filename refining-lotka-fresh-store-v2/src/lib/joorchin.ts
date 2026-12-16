@@ -1,75 +1,42 @@
+import { createClient } from "@joorchin/client-sdk";
+
 /**
- * Joorchin backend connection.
+ * The ONLY place that configures the Joorchin client.
  *
- * Uses the official `@joorchin/client-sdk` (customer-hosted transport). The
- * client is created lazily and dynamically so the SDK is only evaluated on the
- * server, and only when an app identity is actually provisioned.
+ * Joorchin injects VITE_APP_ID (and VITE_BASE) at preview/publish build time.
+ * All VITE_* values are browser-visible: never put a secret here.
  *
- * Configuration (server-side, never exposed to the browser bundle):
- *   JOORCHIN_APP_ID       — the app identity Joorchin injects/provisions
- *   JOORCHIN_SERVER_URL   — optional, defaults to the SDK's production origin
- *
- * When neither is present the site renders from its own PostgreSQL store and
- * the dashboard reports "not connected"; no SDK method is faked.
+ * Hosted mode (appId present): real backend, errors stay errors.
+ * No appId: `configured` is false. Callers must disable writes and show a
+ * setup message. Do NOT fabricate success or substitute fixtures after an API
+ * failure. Demo fixtures are allowed only behind an explicit opt-in flag and a
+ * persistent visible label.
  */
-import type { JoorchinClient } from "@joorchin/client-sdk";
-
-const appId = process.env.JOORCHIN_APP_ID ?? process.env.NEXT_PUBLIC_JOORCHIN_APP_ID;
-const serverUrl =
-  process.env.JOORCHIN_SERVER_URL ?? process.env.NEXT_PUBLIC_JOORCHIN_SERVER_URL;
-
-export type JoorchinStatus = {
-  configured: boolean;
-  appId: string | null;
-  serverUrl: string | null;
-  mode: "live" | "local";
+type Env = {
+  VITE_APP_ID?: string;
+  VITE_JOORCHIN_APP_ID?: string; // legacy alias; prefer VITE_APP_ID
+  VITE_JOORCHIN_SERVER_URL?: string; // optional API origin override
 };
 
-export function joorchinStatus(): JoorchinStatus {
-  const configured = Boolean(appId);
-  return {
-    configured,
-    appId: appId ?? null,
-    serverUrl: serverUrl ?? null,
-    mode: configured ? "live" : "local",
-  };
-}
+const env = import.meta.env as unknown as Env;
 
-let clientPromise: Promise<JoorchinClient | null> | null = null;
+export const appId: string = env.VITE_APP_ID || env.VITE_JOORCHIN_APP_ID || "";
+export const serverUrl: string | undefined = env.VITE_JOORCHIN_SERVER_URL || undefined;
+export const configured = appId.length > 0;
 
-/** Returns the shared SDK client, or `null` when no app identity is provisioned. */
-export async function getJoorchin(): Promise<JoorchinClient | null> {
-  if (!appId) return null;
-  if (!clientPromise) {
-    clientPromise = import("@joorchin/client-sdk")
-      .then((sdk) =>
-        sdk.createClient({
-          appId,
-          ...(serverUrl ? { serverUrl } : {}),
-          appBaseUrl: process.env.NEXT_PUBLIC_SITE_URL,
-          requiresAuth: false,
-        }),
-      )
-      .catch((error) => {
-        console.error("[joorchin] client init failed", error);
-        return null;
-      });
+let client: ReturnType<typeof createClient> | null = null;
+
+export function getClient() {
+  if (!configured) {
+    throw new Error("Joorchin is not configured: VITE_APP_ID is missing.");
   }
-  return clientPromise;
+  client ??= createClient({
+    appId,
+    serverUrl,
+    tokenStorageKey: `joorchin_token_${appId}`,
+  });
+  return client;
 }
 
-/** True when the SDK answered the last call we made against it. */
-export function errorMessage(error: unknown): string {
-  if (error && typeof error === "object") {
-    const e = error as { message?: string; status?: number; data?: { message?: string } };
-    const nested = e.data && typeof e.data.message === "string" ? e.data.message : null;
-    if (nested) return nested;
-    if (typeof e.message === "string" && e.message) return e.message;
-  }
-  return "خطای ناشناختهٔ ارتباط با سرور";
-}
-
-export function isAuthError(error: unknown): boolean {
-  const status = (error as { status?: number } | null)?.status;
-  return status === 401 || status === 403;
-}
+/** Use for every public asset path so the /app/<id>/ preview prefix works. */
+export const asset = (p: string) => `${import.meta.env.BASE_URL}${p.replace(/^\//, "")}`;

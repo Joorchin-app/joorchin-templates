@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/Logo";
 import { useCart } from "@/lib/cart";
@@ -17,7 +15,7 @@ const NAV = [
 ];
 
 export function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = useLocation().pathname;
   const { count, setOpen } = useCart();
   const { ui } = useSettings();
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +46,7 @@ export function SiteHeader() {
         }`}
       >
         <div className="mx-auto flex h-[72px] w-full max-w-6xl items-center gap-4 px-5">
-          <Link href="/" aria-label="لوتکا — صفحهٔ اصلی" className="shrink-0">
+          <Link to="/" aria-label="لوتکا — صفحهٔ اصلی" className="shrink-0">
             <Logo />
           </Link>
 
@@ -59,7 +57,7 @@ export function SiteHeader() {
                 return (
                   <li key={item.href}>
                     <Link
-                      href={item.href}
+                      to={item.href}
                       className={`relative rounded-full px-4 py-2 text-[0.95rem] transition-colors ${
                         active
                           ? "font-bold text-deep"
@@ -79,7 +77,7 @@ export function SiteHeader() {
 
           <div className="mr-auto flex items-center gap-2 lg:mr-0">
             <Link
-              href="/admin"
+              to="/admin"
               className="hidden rounded-full border border-line px-4 py-2 text-[0.85rem] text-ink-soft transition hover:border-deep hover:text-deep sm:block"
             >
               ورود مدیر
@@ -139,7 +137,7 @@ export function SiteHeader() {
               {NAV.map((item) => (
                 <li key={item.href}>
                   <Link
-                    href={item.href}
+                    to={item.href}
                     className="block border-b border-line/70 py-3 text-[1rem] text-ink transition hover:text-deep last:border-0"
                   >
                     {item.label}
@@ -147,7 +145,7 @@ export function SiteHeader() {
                 </li>
               ))}
               <li>
-                <Link href="/admin" className="block py-3 text-[1rem] text-crest">
+                <Link to="/admin" className="block py-3 text-[1rem] text-crest">
                   ورود مدیر
                 </Link>
               </li>

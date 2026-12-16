@@ -1,54 +1,28 @@
-"use client";
-
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { initializeOnLogin } from "@/lib/staff";
+import { getClient, asset } from "@/lib/joorchin";
+import { useState } from "react";
 import { Eye, EyeOff, Loader2, Lock, Phone, ShieldCheck } from "lucide-react";
 import Logo from "@/components/site/Logo";
 
-type Info = { defaultPhone: string; hasCustomPassword: boolean };
-
 export default function LoginForm() {
-  const router = useRouter();
-  const [info, setInfo] = useState<Info | null>(null);
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [state, setState] = useState<"idle" | "sending">("idle");
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    fetch("/api/auth/session")
-      .then((r) => r.json())
-      .then((j) => {
-        if (j?.data?.user) router.replace("/admin");
-      })
-      .catch(() => undefined);
-    fetch("/api/auth/login")
-      .then((r) => r.json())
-      .then((j) => {
-        const d = j?.data as Info | undefined;
-        if (d) {
-          setInfo(d);
-          setPhone((p) => p || d.defaultPhone);
-        }
-      })
-      .catch(() => undefined);
-  }, [router]);
-
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setState("sending");
     setError("");
     try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, password }),
-      });
-      const json = (await res.json()) as { ok: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "ورود ناموفق بود");
-      router.replace("/admin");
-      router.refresh();
+      await getClient().auth.loginStaffWithPassword(phone, password);
+      try {
+        await initializeOnLogin();
+        window.location.replace(asset("admin"));
+      } catch {
+        window.location.replace(asset("admin?setup=incomplete"));
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "ورود ناموفق بود");
       setState("idle");
@@ -123,15 +97,6 @@ export default function LoginForm() {
           </>
         )}
       </button>
-
-      {info && !info.hasCustomPassword && (
-        <p className="border border-dashed border-kraft-line bg-kraft/60 px-3 py-2.5 text-[0.78rem] leading-6 text-ink-soft">
-          این محیط به Joorchin متصل نیست؛ ورود با حساب محلی انجام می‌شود. شمارهٔ
-          پیش‌فرض <span className="num font-bold" dir="ltr">{info.defaultPhone}</span>{" "}
-          و رمز پیش‌فرض از متغیر <code className="num">ADMIN_INITIAL_PASSWORD</code>{" "}
-          خوانده می‌شود.
-        </p>
-      )}
 
       <div className="flex items-center gap-2 text-[0.78rem] text-ink-faint">
         <Logo className="h-6 w-6" />

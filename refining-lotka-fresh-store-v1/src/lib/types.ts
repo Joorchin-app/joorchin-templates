@@ -5,7 +5,7 @@ export interface Variant {
 }
 
 export interface Category {
-  id?: string | number;
+  id?: string;
   slug: string;
   name: string;
   tagline: string;
@@ -16,7 +16,7 @@ export interface Category {
 }
 
 export interface Product {
-  id?: string | number;
+  id?: string;
   slug: string;
   name: string;
   categorySlug: string;
@@ -49,7 +49,7 @@ export interface ContentBlock {
 export type ContentMap = Record<string, ContentBlock>;
 
 export interface Inquiry {
-  id?: number;
+  id?: string;
   name: string;
   email: string;
   phone: string;
@@ -57,41 +57,12 @@ export interface Inquiry {
   createdAt?: string;
 }
 
-export interface OrderItem {
-  slug: string;
-  name: string;
-  qty: number;
-  price: number;
-  variant?: string;
-}
-
 export interface Order {
-  id?: number;
+  id: string;
   code: string;
   customer: string;
   phone: string;
-  address: string;
-  note: string;
-  items: OrderItem[];
-  total: number;
+  summary: string;
   status: "pending" | "confirmed" | "delivered" | "cancelled";
-  createdAt?: string;
-}
-
-export interface ProductQuery {
-  category?: string;
-  featured?: boolean;
-  q?: string;
-  sort?: "featured" | "price-asc" | "price-desc" | "name" | "newest";
-  limit?: number;
-}
-
-export interface AdminSession {
-  sub: string;
-  name: string;
-  role: string;
-  exp: number;
-  /** Joorchin staff access token, present only in Joorchin mode. */
-  token?: string;
-  mode: "joorchin" | "local";
+  createdAt: string;
 }

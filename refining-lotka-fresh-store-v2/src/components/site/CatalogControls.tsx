@@ -1,6 +1,4 @@
-"use client";
-
-import { useRouter, useSearchParams } from "next/navigation";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTransition } from "react";
 import { Search, SortAsc } from "lucide-react";
 
@@ -12,8 +10,8 @@ const SORTS = [
 ];
 
 export default function CatalogControls({ total }: { total: number }) {
-  const router = useRouter();
-  const params = useSearchParams();
+  const router = useNavigate();
+  const [params] = useSearchParams();
   const [pending, startTransition] = useTransition();
 
   const apply = (next: Record<string, string | null>) => {
@@ -23,7 +21,7 @@ export default function CatalogControls({ total }: { total: number }) {
       else q.set(k, v);
     }
     startTransition(() => {
-      router.replace(`/products${q.toString() ? `?${q}` : ""}`, { scroll: false });
+      router(`/products${q.toString() ? `?${q}` : ""}`, { replace: true, preventScrollReset: true });
     });
   };
 

@@ -1,6 +1,6 @@
-"use client";
+import { photo } from "@/lib/images";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBasket, Trash2, X } from "lucide-react";
 import { useCart } from "./CartProvider";
@@ -77,9 +77,8 @@ export default function CartDrawer({ currency = "تومان" }: { currency?: str
                       className="flex gap-3 border border-kraft-line bg-paper p-3"
                     >
                       <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-kraft-deep">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={item.image}
+                          src={photo(item.image)}
                           alt={item.name}
                           className="h-full w-full object-cover"
                         />
@@ -139,7 +138,7 @@ export default function CartDrawer({ currency = "تومان" }: { currency?: str
                   </span>
                 </div>
                 <Link
-                  href="/cart"
+                  to="/cart"
                   onClick={() => setOpen(false)}
                   className="btn-solid mt-4 w-full"
                 >

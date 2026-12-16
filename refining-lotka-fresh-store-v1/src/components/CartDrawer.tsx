@@ -1,9 +1,9 @@
-"use client";
+import { photo } from "@/lib/images";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
-import { api } from "@/lib/client";
+import { sendMessage } from "@/lib/entities";
 import { faInt, faNum, toman } from "@/lib/format";
 import { useSettings } from "@/lib/useSettings";
 
@@ -40,20 +40,16 @@ export function CartDrawer() {
     setError("");
     setStage("sending");
     try {
-      const res = await api<{ order: { code: string; total: number } }>("/api/orders", {
-        method: "POST",
-        body: JSON.stringify({
-          ...form,
-          items: lines.map((l) => ({
-            slug: l.slug,
-            name: l.name,
-            qty: l.qty,
-            price: l.price,
-            variant: l.variant,
-          })),
-        }),
-      });
-      setOrderCode(res.order.code);
+      if (!form.customer.trim() || !form.phone.trim()) throw new Error("نام و شمارهٔ تماس الزامی است.");
+      if (total < (general.minOrder ?? 0)) throw new Error("حداقل سفارش " + toman(general.minOrder!) + " است.");
+      const code = "LK-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+      const summary = [
+        ...lines.map(l => l.name + " · " + l.variant + " × " + l.qty + " — " + toman(l.price * l.qty)),
+        "جمع با ارسال: " + toman(total + deliveryFee),
+        "نشانی: " + form.address, "یادداشت: " + form.note,
+      ].join("\n");
+      await sendMessage({ name: form.customer, phone: form.phone, subject: code, message: summary });
+      setOrderCode(code);
       clear();
       setStage("done");
     } catch (err) {
@@ -138,7 +134,7 @@ export function CartDrawer() {
                 از روی یخِ امروز چیزی انتخاب کنید تا همین امشب برسد.
               </p>
               <Link
-                href="/products"
+                to="/products"
                 onClick={() => setOpen(false)}
                 className="mt-6 inline-block rounded-full bg-deep px-6 py-2.5 text-sm font-bold text-ice transition hover:bg-ink"
               >
@@ -152,9 +148,8 @@ export function CartDrawer() {
                   key={`${line.slug}-${line.variant}`}
                   className="flex gap-3 border-b border-line/70 pb-4"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={line.image}
+                    src={photo(line.image)}
                     alt=""
                     className="h-20 w-16 shrink-0 rounded-lg object-cover"
                     loading="lazy"
@@ -280,7 +275,7 @@ export function CartDrawer() {
               </div>
             )}
             <p className="mt-2 text-center text-[0.7rem] text-ink-soft">
-              پرداخت در محل یا آنلاین — تأیید نهایی پس از تماس پشتیبانی
+              تأیید نهایی و هماهنگی پرداخت پس از تماس پشتیبانی
             </p>
           </div>
         ) : null}

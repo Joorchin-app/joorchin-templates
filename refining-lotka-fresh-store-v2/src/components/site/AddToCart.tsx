@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
 import { useCart } from "./CartProvider";

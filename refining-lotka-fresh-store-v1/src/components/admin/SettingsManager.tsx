@@ -1,8 +1,7 @@
-"use client";
-
 import { useCallback, useEffect, useState } from "react";
 import { Field, Notice, Panel, RowSkeleton, TextArea, TextInput, inputClass } from "@/components/admin/ui";
-import { api } from "@/lib/client";
+import { getSettings } from "@/lib/store";
+import { upsert } from "@/lib/entities";
 
 type Settings = Record<string, Record<string, unknown>>;
 
@@ -39,8 +38,7 @@ export function SettingsManager() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const res = await api<{ settings: Settings }>("/api/admin/settings");
-      setSettings(res.settings ?? {});
+      setSettings(await getSettings());
     } catch (err) {
       setSettings({});
       setError(err instanceof Error ? err.message : "تنظیمات بارگذاری نشدند.");
@@ -57,10 +55,7 @@ export function SettingsManager() {
     setError("");
     setNotice("");
     try {
-      await api("/api/admin/settings", {
-        method: "PUT",
-        body: JSON.stringify({ key, value: settings[key] ?? {} }),
-      });
+      await upsert("setting", "key", { key, value: settings[key] ?? {} });
       setNotice(`تنظیمات «${key === "general" ? "فروشگاه" : "ظاهر"}» ذخیره شد.`);
       setAttempt((n) => n + 1);
     } catch (err) {
@@ -159,13 +154,13 @@ export function SettingsManager() {
           <div className="rounded-lg border border-line p-3">
             <dt className="eyebrow">منبع داده</dt>
             <dd className="mt-1 font-heading font-bold">
-              {process.env.NEXT_PUBLIC_JOORCHIN_APP_ID ? "Joorchin SDK" : "PostgreSQL محلی"}
+              Joorchin SDK
             </dd>
           </div>
           <div className="rounded-lg border border-line p-3">
             <dt className="eyebrow">متغیر پیکربندی</dt>
             <dd dir="ltr" className="mt-1 text-left font-mono text-[0.75rem] text-ink-soft">
-              NEXT_PUBLIC_JOORCHIN_APP_ID
+              VITE_APP_ID
             </dd>
           </div>
         </dl>

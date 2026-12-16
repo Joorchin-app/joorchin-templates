@@ -1,9 +1,9 @@
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import { AtSign, Clock, MapPin, Phone } from "lucide-react";
 import { faNum, faThousands } from "@/lib/format";
 import type { SiteConfig } from "@/lib/content";
-import type { Category } from "@/db/schema";
+import type { CategoryRow as Category } from "@/lib/content";
 
 const SERVICE_LINKS = [
   { href: "/services", label: "ارسال و زنجیرهٔ سرد" },
@@ -57,14 +57,14 @@ export default function Footer({
           </h3>
           <ul className="grid gap-2.5 text-sm">
             <li>
-              <Link href="/products" className="text-kraft/75 hover:text-persimmon">
+              <Link to="/products" className="text-kraft/75 hover:text-persimmon">
                 همهٔ محصولات
               </Link>
             </li>
             {categories.map((c) => (
               <li key={c.id}>
                 <Link
-                  href={`/products?cat=${c.id}`}
+                  to={`/products?cat=${c.id}`}
                   className="text-kraft/75 hover:text-persimmon"
                 >
                   {c.name}
@@ -81,7 +81,7 @@ export default function Footer({
           <ul className="grid gap-2.5 text-sm">
             {SERVICE_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-kraft/75 hover:text-persimmon">
+                <Link to={l.href} className="text-kraft/75 hover:text-persimmon">
                   {l.label}
                 </Link>
               </li>
@@ -126,7 +126,7 @@ export default function Footer({
             <span>
               ارسال رایگان از {faThousands(site.freeShippingFrom)} {site.currency}
             </span>
-            <Link href="/admin/login" className="hover:text-persimmon">
+            <Link to="/admin/login" className="hover:text-persimmon">
               ورود مدیران
             </Link>
           </p>

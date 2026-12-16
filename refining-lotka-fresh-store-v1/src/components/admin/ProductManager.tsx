@@ -1,4 +1,5 @@
-"use client";
+import { uploadPhoto } from "@/lib/entities";
+import { photo } from "@/lib/images";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -13,7 +14,8 @@ import {
   Toggle,
   inputClass,
 } from "@/components/admin/ui";
-import { api } from "@/lib/client";
+import { getClient } from "@/lib/joorchin";
+import { listCategories, listProducts, saveCatalog } from "@/lib/store";
 import { faInt, faNum } from "@/lib/format";
 import type { Category, Product, Variant } from "@/lib/types";
 
@@ -66,12 +68,9 @@ export function ProductManager() {
   const load = useCallback(async () => {
     setError("");
     try {
-      const [p, c] = await Promise.all([
-        api<{ products: Product[] }>("/api/admin/products"),
-        api<{ categories: Category[] }>("/api/admin/categories"),
-      ]);
-      setProducts(p.products);
-      setCategories(c.categories);
+      const [p, c] = await Promise.all([listProducts(), listCategories()]);
+      setProducts(p);
+      setCategories(c);
     } catch (err) {
       setProducts([]);
       setError(err instanceof Error ? err.message : "محصولات بارگذاری نشدند.");
@@ -86,13 +85,8 @@ export function ProductManager() {
     setUploading(true);
     setNotice("");
     try {
-      const form = new FormData();
-      form.append("file", file);
-      form.append("alt", draft?.name ?? "");
-      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-      const data = (await res.json()) as { url?: string; error?: string };
-      if (!res.ok) throw new Error(data.error || "بارگذاری ناموفق بود.");
-      setDraft((d) => (d ? { ...d, image: data.url ?? d.image } : d));
+      const url = await uploadPhoto(file);
+      setDraft((d) => (d ? { ...d, image: url } : d));
       setNotice("تصویر بارگذاری شد.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "بارگذاری ناموفق بود.");
@@ -108,10 +102,7 @@ export function ProductManager() {
     setNotice("");
     try {
       const isNew = !draft.id;
-      await api(isNew ? "/api/admin/products" : `/api/admin/products/${draft.id}`, {
-        method: isNew ? "POST" : "PUT",
-        body: JSON.stringify(draft),
-      });
+      await saveCatalog("product", draft);
       setNotice(isNew ? "محصول تازه ساخته شد." : "محصول به‌روزرسانی شد.");
       setDraft(null);
       setAttempt((n) => n + 1);
@@ -127,7 +118,7 @@ export function ProductManager() {
     setBusy(true);
     setError("");
     try {
-      await api(`/api/admin/products/${product.id}`, { method: "DELETE" });
+      await getClient().entities.product.delete(product.id!);
       setNotice("محصول حذف شد.");
       setAttempt((n) => n + 1);
     } catch (err) {
@@ -294,9 +285,8 @@ export function ProductManager() {
                 </div>
               </Field>
               {draft.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={draft.image}
+                  src={photo(draft.image)}
                   alt=""
                   className="mt-3 h-28 w-28 rounded-lg object-cover"
                 />
@@ -388,9 +378,8 @@ export function ProductManager() {
                     <tr key={String(p.id ?? p.slug)} className="border-b border-line/70">
                       <td className="py-3 pl-3">
                         <div className="flex items-center gap-3">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={p.image}
+                            src={photo(p.image)}
                             alt=""
                             className="h-11 w-11 shrink-0 rounded-lg object-cover"
                           />

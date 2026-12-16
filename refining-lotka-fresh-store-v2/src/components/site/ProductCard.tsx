@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { photo } from "@/lib/images";
+import { Link } from "react-router-dom";
 import AddToCart from "./AddToCart";
 import { faThousands, stockLabel } from "@/lib/format";
 import type { ProductRow } from "@/lib/content";
@@ -20,12 +21,11 @@ export default function ProductCard({
   return (
     <article className="group relative flex flex-col border border-kraft-line bg-paper transition-shadow duration-300 hover:shadow-lift">
       <Link
-        href={`/products/${product.id}`}
+        to={`/products/${product.id}`}
         className="relative block aspect-[3/2] overflow-hidden bg-kraft-deep"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={product.image || "/images/source-image-unavailable.png"}
+          src={photo(product.image || "lotka:counter")}
           alt={product.name}
           loading={priority ? "eager" : "lazy"}
           decoding="async"
@@ -55,7 +55,7 @@ export default function ProductCard({
         </div>
 
         <h3 className="mt-2 font-display text-lg leading-7 text-pine">
-          <Link href={`/products/${product.id}`} className="hover:text-persimmon-deep">
+          <Link to={`/products/${product.id}`} className="hover:text-persimmon-deep">
             {product.name}
           </Link>
         </h3>

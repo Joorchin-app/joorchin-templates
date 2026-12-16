@@ -1,4 +1,4 @@
-"use client";
+import { sendMessage } from "@/lib/entities";
 
 import { useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
@@ -16,13 +16,7 @@ export default function ContactForm() {
     setState("sending");
     setError("");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = (await res.json()) as { ok: boolean; error?: string };
-      if (!res.ok || !json.ok) throw new Error(json.error ?? "ارسال ناموفق بود");
+      await sendMessage(data);
       setState("done");
       form.reset();
     } catch (err) {

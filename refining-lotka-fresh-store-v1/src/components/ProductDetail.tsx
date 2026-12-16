@@ -1,8 +1,7 @@
-"use client";
+import { photo } from "@/lib/images";
 
-import Link from "next/link";
+import { Link } from "react-router-dom";
 import { useMemo, useState } from "react";
-import { AddButton } from "@/components/AddButton";
 import { useCart } from "@/lib/cart";
 import { faInt, faNum, stars } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
@@ -35,9 +34,8 @@ export function ProductDetail({ product, category }: { product: Product; categor
       <div>
         <div className="overflow-hidden rounded-2xl bg-ice-deep">
           <div className="aspect-square w-full">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={product.image}
+              src={photo(product.image)}
               alt={product.name}
               className="h-full w-full object-cover transition-all duration-500"
               style={{ objectPosition: CROPS[crop].position }}
@@ -58,9 +56,8 @@ export function ProductDetail({ product, category }: { product: Product; categor
               }`}
             >
               <div className="aspect-[4/3] w-full">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={product.image}
+                  src={photo(product.image)}
                   alt=""
                   aria-hidden="true"
                   className="h-full w-full object-cover"
@@ -77,16 +74,16 @@ export function ProductDetail({ product, category }: { product: Product; categor
       {/* Info */}
       <div>
         <nav aria-label="مسیر صفحه" className="mb-4 text-[0.8rem] text-ink-soft">
-          <Link href="/" className="transition hover:text-deep">
+          <Link to="/" className="transition hover:text-deep">
             خانه
           </Link>
           <span className="mx-2">/</span>
-          <Link href="/products" className="transition hover:text-deep">
+          <Link to="/products" className="transition hover:text-deep">
             محصولات
           </Link>
           <span className="mx-2">/</span>
           <Link
-            href={`/products?category=${product.categorySlug}`}
+            to={`/products?category=${product.categorySlug}`}
             className="transition hover:text-deep"
           >
             {category?.name ?? "محصول"}

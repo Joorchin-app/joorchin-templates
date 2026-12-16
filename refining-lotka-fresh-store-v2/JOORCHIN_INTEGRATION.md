@@ -2,6 +2,10 @@
 
 This is a static React and Vite BYF application. The site uses the Joorchin client SDK for entities, authentication, media and guest forms. The host supplies `VITE_APP_ID` and the preview prefix `VITE_BASE`. The optional `VITE_JOORCHIN_SERVER_URL` overrides the public API origin. Keep secrets out of all Vite variables.
 
+## Public design preview
+
+Build without an app ID to browse the bundled catalog and local photos. The cart works locally. Checkout and contact submissions are disabled, and admin links return to the home page. Set the app ID when connecting to Joorchin. Connected stores always use live data.
+
 ## Import and first sign-in
 
 1. Import this directory as the source root of a new BYF app. The importer provisions the declarations in `joorchin/` and generates `src/joorchin-assets.generated.json`. Keep the checked-in map empty. Verify the Forms plugin installed and allows guest messages.

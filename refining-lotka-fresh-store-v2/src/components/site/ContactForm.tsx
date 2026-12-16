@@ -1,3 +1,4 @@
+import { configured } from "@/lib/joorchin";
 import { sendMessage } from "@/lib/entities";
 
 import { useState } from "react";
@@ -79,8 +80,8 @@ export default function ContactForm() {
         </p>
       )}
 
-      <button type="submit" disabled={state === "sending"} className="btn-solid justify-self-start">
-        {state === "sending" ? (
+      <button type="submit" disabled={!configured || state === "sending"} className="btn-solid justify-self-start">
+        {!configured ? "ارسال پیام در پیش‌نمایش غیرفعال است" : state === "sending" ? (
           <>
             <Loader2 size={17} className="animate-spin" /> در حال ارسال…
           </>

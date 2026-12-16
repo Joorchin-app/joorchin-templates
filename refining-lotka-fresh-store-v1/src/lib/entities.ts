@@ -1,4 +1,4 @@
-import { getClient } from "./joorchin";
+import { configured, getClient } from "./joorchin";
 
 export type Row = Record<string, unknown>;
 
@@ -9,6 +9,15 @@ export function recordId(row: Row) {
 }
 
 export async function listRows(model: string, sort?: string) {
+  if (!configured) {
+    const { default: seed } = await import("../../joorchin/seed.json");
+    const samples: Record<string, Row[]> = seed;
+    const rows: Row[] = samples[model].map(row => ({
+      ...row, id: `preview-${model}-${row.slug ?? row.key}`,
+    }));
+    if (sort === "sortOrder") rows.sort((a, b) => Number(a.sortOrder) - Number(b.sortOrder));
+    return rows;
+  }
   const rows: Row[] = [];
   const entity = getClient().entities[model];
   const size = 100;

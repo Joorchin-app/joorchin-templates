@@ -1,3 +1,4 @@
+import { configured } from "@/lib/joorchin";
 import { photo } from "@/lib/images";
 
 import { Link } from "react-router-dom";
@@ -267,10 +268,10 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={submit}
-                  disabled={stage === "sending"}
+                  disabled={!configured || stage === "sending"}
                   className="flex-1 rounded-full bg-deep py-3 text-sm font-bold text-ice transition hover:bg-ink disabled:opacity-60"
                 >
-                  {stage === "sending" ? "در حال ثبت…" : `ثبت سفارش · ${faInt(total + deliveryFee)}`}
+                  {!configured ? "ثبت سفارش در پیش‌نمایش غیرفعال است" : stage === "sending" ? "در حال ثبت…" : `ثبت سفارش · ${faInt(total + deliveryFee)}`}
                 </button>
               </div>
             )}

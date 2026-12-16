@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { createBrowserRouter, RouterProvider, Outlet, Link, ScrollRestoration, useRouteError } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Navigate, Outlet, Link, ScrollRestoration, useRouteError } from "react-router-dom";
 import { configured } from "./lib/joorchin";
 import { requireStaff } from "./lib/staff";
 import NotFound from "./pages/not-found";
@@ -40,16 +40,14 @@ function Shell() {
 }
 
 function start() {
-  if (!configured) {
-    return <main className="mx-auto max-w-lg p-12 text-center">برای راه‌اندازی فروشگاه، شناسهٔ برنامهٔ جورچین (VITE_APP_ID) را تنظیم کنید.</main>;
-  }
+  const previewRedirect = <Navigate to="/" replace />;
   const router = createBrowserRouter([{
     Component: Shell,
     errorElement: <Failure />,
     hydrateFallbackElement: <p role="status" className="p-12 text-center">در حال بارگذاری لوتکا…</p>,
     children: [
-      { path: "admin/login", Component: Login },
-      { path: "admin", Component: AdminLayout, loader: requireStaff, children: [
+      { path: "admin/login", element: configured ? <Login /> : previewRedirect },
+      { path: "admin", element: configured ? <AdminLayout /> : previewRedirect, loader: configured ? requireStaff : undefined, children: [
         { index: true, Component: AdminOverview },
         { path: "categories", Component: AdminCategories },
         { path: "products", Component: AdminProducts },

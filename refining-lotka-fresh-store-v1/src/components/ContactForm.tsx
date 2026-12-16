@@ -1,3 +1,4 @@
+import { configured } from "@/lib/joorchin";
 import { sendMessage } from "@/lib/entities";
 
 import { useState } from "react";
@@ -112,10 +113,10 @@ export function ContactForm() {
 
       <button
         type="submit"
-        disabled={state === "sending"}
+        disabled={!configured || state === "sending"}
         className="mt-5 w-full rounded-full bg-deep py-3.5 text-sm font-bold text-ice transition hover:bg-ink disabled:opacity-60 sm:w-auto sm:px-10"
       >
-        {state === "sending" ? "در حال ارسال…" : "ارسال پیام"}
+        {!configured ? "ارسال پیام در پیش‌نمایش غیرفعال است" : state === "sending" ? "در حال ارسال…" : "ارسال پیام"}
       </button>
 
       <p className="mt-4 text-[0.75rem] leading-relaxed text-ink-soft">

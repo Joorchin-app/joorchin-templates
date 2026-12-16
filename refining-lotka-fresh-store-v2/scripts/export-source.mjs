@@ -17,8 +17,8 @@ for (const base of ["/", "/app/joorchin-compat/"]) {
 }
 const out = resolve(process.argv[2] || "joorchin-source.tar.gz");
 if (!out.endsWith(".tar.gz")) throw new Error("Output must end in .tar.gz");
-const skip = new Set(["node_modules", "dist", ".git", "coverage", ".DS_Store", "starters"]);
-const filter = (path) => !path.split("/").some((part) => skip.has(part) || /^\.env(?:\.|$)/.test(part)) && !path.endsWith(".tar.gz");
+const skip = new Set(["node_modules", "dist", ".git", "coverage", ".DS_Store", "starters", ".wrangler", "wrangler.jsonc"]);
+const filter = (path) => !path.split("/").some((part) => skip.has(part) || /^\.(?:env|dev\.vars)(?:\.|$)/.test(part)) && !path.endsWith(".tar.gz");
 await create({ file: out, gzip: true, portable: true, noMtime: true, noPax: true,
   filter: (path, stat) => {
     if (!filter(path)) return false;

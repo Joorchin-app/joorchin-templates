@@ -13,5 +13,20 @@
   },
   "card2": {
     "file": "public/images/card2.png"
+  },
+  "heroEditorial": {
+    "file": "public/images/hero-editorial.jpg"
+  },
+  "categoryLounge": {
+    "file": "public/images/category-lounge.jpg"
+  },
+  "categoryDining": {
+    "file": "public/images/category-dining.jpg"
+  },
+  "categoryBedroom": {
+    "file": "public/images/category-bedroom.jpg"
+  },
+  "materialStudy": {
+    "file": "public/images/material-study.jpg"
   }
 }

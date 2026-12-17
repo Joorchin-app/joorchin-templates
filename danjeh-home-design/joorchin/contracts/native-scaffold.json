@@ -1,6 +1,6 @@
 {
-  "revision": "fc9394d982e27b8c85be70519ef2f0ad2708d804fefeff7b93fbd0ed86adb0ab",
-  "sourceCommit": "54a060402ef316ed9ef3be6e9759a2183ba22b3d",
+  "revision": "baf05f46d33a483077b95caa1d5a323caf5f0af03ec306810bf42fc12c664806",
+  "sourceCommit": "4b0a9980fc717fd345f6f08eb6bd3407bc1e9d37",
   "generatedSiteVersion": "1.0.119",
   "scripts": {
     "dev": "vite --config vite.standalone.config.js",
@@ -80,8 +80,8 @@
     "src/api/ecommerce-order-list.js": "a49a028ea4538a9bf5af0b579dc925d93df0eb9049b3b3e816e1ef3e8d0c71d7",
     "src/api/hooks.d.ts": "698a439ced4b735a2fe08bfa4964d5e99d0172010c959a6c7cb6ef33e11e0c85",
     "src/api/hooks.js": "44466aea6eef319e0b3b07ba9b57a7af97616a6552f7a26390c4308566e4a11f",
-    "src/api/joorchin.d.ts": "1049b53ea5d0b8ee63f941b2c8a252ff48e38d8b638ca882f25b5defda8ac16c",
-    "src/api/joorchin.js": "f8c7e95f698d9b6204ad46375d0de3119630ebca8070b16b2390ed8a29340ad7",
+    "src/api/joorchin.d.ts": "ff97127793035b4e5a6412ec61180a41e72ebe3f5778d511ada6ba33c32e4099",
+    "src/api/joorchin.js": "d2b27ff937ce6fa5b9ba974e7c13d36d7422736c900d178a37e989150fdd6d69",
     "src/api/plugin-models.d.ts": "9e49dcb9f8dc6ec8451c7ce95c37f9fc2af7dabc6dfc8fb80d631ca6bd720ca9",
     "src/api/plugin-rules.d.ts": "2de8f5bd3a5230271b4379de1b3c76f4feb54a2bbed4858cb6d8a03825699dfc",
     "src/api/plugin-rules.js": "f3e702b5628bfeb290b505a92e19fc1e8e4b3dbb7b522e94a16db5ea3b40de6b",
@@ -130,7 +130,7 @@
     "src/platform/plugin-delivery.json": "0d5fd4d5a4476b27fc150bfdf4c19a7407394ed95d2b8e978e34bb80dc3b42d1",
     "src/platform/providers/cart-provider.jsx": "b9ab0a2f09556fd15ee9469bd6608eecbd216bfeb5c506a6031195b8cc39e145",
     "src/platform/providers/i18n-provider.jsx": "e22747275a30eb0ea6e6c034a4a551a1e883fddabd18e8da291f8085dd832525",
-    "src/platform/runtime-identity.json": "56c72ea02cb49f3bbe11f5957e2b1f7125de04bf36d4704767eba5cb736ec376",
+    "src/platform/runtime-identity.json": "162244b3798d6cb7e172706ece29d1cbeccd146ce0f24684c2566729524465f5",
     "src/pwa/PwaInstallBanner.jsx": "452494e64e2330c7475d4af97552dba6f3b2e950de788fda4148fe2df5c0d2d1",
     "src/seo/EnamadSeal.jsx": "08c61a929e9b6eaa24e724baf3ee42d7f4b43c36d90d97031c8194779ec84d3d",
     "src/seo/EntitySeo.jsx": "351530545bd95d8552b450e8d60da9ba2104bfcbbd64726b98e22b1877e18ccf",

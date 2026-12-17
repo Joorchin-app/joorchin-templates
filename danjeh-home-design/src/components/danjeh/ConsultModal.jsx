@@ -8,28 +8,27 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, X } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { createEntity } from "@/api/joorchin";
-import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
+import { useConsultRequest } from "@/site/useConsultRequest";
+import { ConsultOtp, VerificationNotice } from "@/components/danjeh/ConsultOtp";
+import { KINDS, trackingCode } from "@/site/persistence";
 import { PROJECT_TYPES } from "@/site/data";
 import { text } from "@/site/shared";
 import { useStudio } from "@/site/content";
 
-const submit = createRequestSubmitter(createEntity);
+export default function ConsultModal({ open, ...props }) {
+  return open ? <ConsultModalContent {...props} /> : null;
+}
 
-export default function ConsultModal({ open, onClose, defaults = {} }) {
+function ConsultModalContent({ onClose, defaults = {} }) {
   const { locale, t } = useLang();
   const studio = useStudio();
   const firstField = useRef(null);
-  const [form, setForm] = useState({ name: "", phone: "", type: "", city: "", area: "", desc: "" });
+  const [form, setForm] = useState({ name: "", phone: "", type: defaults.type || "", city: "", area: "", desc: defaults.desc || "" });
   const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState("idle");
-  const [result, setResult] = useState(null);
+  const flow = useConsultRequest();
+  const { status, result } = flow;
 
   useEffect(() => {
-    if (!open) return undefined;
-    setStatus("idle");
-    setResult(null);
-    setForm((f) => ({ ...f, type: defaults.type || "", desc: defaults.desc || f.desc }));
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const id = window.setTimeout(() => firstField.current?.focus(), 30);
@@ -40,34 +39,24 @@ export default function ConsultModal({ open, onClose, defaults = {} }) {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
     };
-  }, [open, defaults, onClose]);
+  }, [onClose]);
 
-  if (!open) return null;
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus("submitting");
-    try {
-      const res = await submit(
-        {
-          name: form.name,
-          phone: form.phone,
-          kind: KINDS.consult,
-          subject: [form.type, defaults.subject].filter(Boolean).join(" — "),
-          location: form.city,
-          area: form.area,
-          services: defaults.services,
-          message: form.desc,
-          consent,
-        },
-        locale,
-      );
-      setResult(res);
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
+    void flow.submit({
+      name: form.name,
+      phone: form.phone,
+      kind: KINDS.consult,
+      subject: [form.type, defaults.subject].filter(Boolean).join(" — "),
+      location: form.city,
+      area: form.area,
+      services: defaults.services,
+      message: form.desc,
+      consent,
+      language: locale,
+    });
   };
 
   const types = PROJECT_TYPES.map((x) => text(x, locale));
@@ -90,6 +79,8 @@ export default function ConsultModal({ open, onClose, defaults = {} }) {
             {result?.local ? <p className="dj-note">{t("contact.sentLocal")}</p> : <p>{t("consult.successLead", { code: trackingCode(result?.id) })}</p>}
             <button type="button" onClick={onClose} className="dj-btn dj-btn-primary w-full">{t("common.close")}</button>
           </div>
+        ) : flow.phone ? (
+          <ConsultOtp flow={flow} modal />
         ) : (
           <form onSubmit={handleSubmit} className="dj-modal-body dj-form">
             <p className="dj-muted text-sm">{t("consult.lead")}</p>
@@ -124,9 +115,10 @@ export default function ConsultModal({ open, onClose, defaults = {} }) {
               <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>{t("consult.consent")}</span>
             </label>
+            <VerificationNotice />
             {status === "error" ? (
               <p className="dj-error" role="alert">
-                {t("contact.error")}
+                {t(flow.error || "contact.error")}
                 {studio.whatsappHref ? (
                   <>{" "}<a href={studio.whatsappHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></>
                 ) : null}

@@ -83,9 +83,9 @@ Before publishing, the studio should:
 
 ## Integration and data boundaries
 
-- One platform plugin is declared: `contact-info` (`joorchin/plugins.json`). No separate backend is required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+- The template uses the contact-info, media and auth plugins (`joorchin/plugins.json`). No separate backend is required. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
 - **Visitor requests:**
-  - `consult_request` is create-only for visitors: contact details cannot be read, updated or deleted publicly.
+  - `consult_request` requires sign-in to create a record. Enable customer signup and SMS login. The forms verify the mobile number in place and send the request automatically. Visitors cannot read, update or delete requests.
   - Forms require consent and record the selected language.
   - A form shows success only after the platform returns a persisted row id. Hosted failures show an error and offer WhatsApp instead.
 - **Local preview without app identity:** requests are kept only in the browser's `localStorage`. The form says this explicitly and never claims the request reached the studio.

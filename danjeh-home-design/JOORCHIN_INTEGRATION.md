@@ -1,6 +1,6 @@
 # Destination setup
 
-One platform plugin is declared (`contact-info`); no separate backend is needed. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
+The template uses the contact-info, media and auth plugins. No separate backend is needed. Records are provisioned from `joorchin/models.json`, and no demo records are imported.
 
 ## Contact & social channels (`contact-info` plugin)
 
@@ -22,7 +22,11 @@ start with no channels (see `docs/PLATFORM_CHANGES.md`).
 
 ## Visitor requests: `consult_request`
 
-**Permissions:** `create: public`. Read, update and delete are denied, so visitor contact details are never publicly readable.
+Only authenticated users can create requests. Visitors have no read, update or delete access.
+
+Enable customer signup and SMS sign-in in the destination app. For an existing installation, also apply the updated consult_request permissions from joorchin/models.json. Test with a new mobile number and again with the same signed-in number.
+
+The form verifies the entered mobile by SMS unless it matches the signed-in customer. Verification signs the visitor in, creating a site user on first use, then submits the pending form in place. Editing the request preserves the fields. No account page or login redirect is needed.
 
 **Where requests come from:**
 

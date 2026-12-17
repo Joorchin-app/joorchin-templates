@@ -335,6 +335,21 @@
     "localTitle": "Saved in preview only",
     "email": "Email"
   },
+  "verification": {
+    "notice": "If needed, we’ll text you a code to sign in and send your request.",
+    "sent": "Enter the code we sent to",
+    "code": "SMS verification code",
+    "confirm": "Verify and send request",
+    "edit": "Edit request",
+    "resend": "Resend code",
+    "wait": "Resend in {seconds}s",
+    "phoneError": "Enter an Iranian mobile number, such as 09123456789.",
+    "required": "Enter your name and agree to be contacted.",
+    "sessionError": "We couldn’t confirm your sign-in. Please try again.",
+    "sendError": "We couldn’t send the code. Check your number and try again.",
+    "codeError": "The code is incorrect or expired. Try again or request a new code.",
+    "limit": "Too many attempts. Please wait a moment and try again."
+  },
   "consult": {
     "title": "Request a consultation",
     "lead": "Your contact details and a few lines about the project are enough; use the full form on the contact page for more detail.",

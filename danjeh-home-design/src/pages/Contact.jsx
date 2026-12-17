@@ -5,21 +5,21 @@
  * the consult_request model, plus the studio's contact channels
  * (`contact-info` plugin) and a map when the channel carries a pin.
  *
- * Anonymous visitors cannot upload files to the app, so selected file names
+ * The form does not upload files to the app. Selected file names
  * are recorded with the request and the visitor is offered a WhatsApp link to
  * send the files themselves — no upload is ever faked.
  */
 import { useState } from "react";
 import { Check, Instagram, Mail, MapPin, MessageCircle, Navigation, Paperclip, Phone } from "lucide-react";
 import { useLang } from "@/lib/danjeh-i18n";
-import { createEntity } from "@/api/joorchin";
-import { createRequestSubmitter, KINDS, trackingCode } from "@/site/persistence";
+import { useConsultRequest } from "@/site/useConsultRequest";
+import { ConsultOtp, VerificationNotice } from "@/components/danjeh/ConsultOtp";
+import { KINDS, trackingCode } from "@/site/persistence";
 import { BUDGETS, PROJECT_TYPES } from "@/site/data";
 import { img, mapDirectionsUrl, mapEmbedUrl, neshanUrl, numText, text, withMessage } from "@/site/shared";
 import { useServices, useStudio } from "@/site/content";
 import { usePageMeta } from "@/components/danjeh/kit";
 
-const submit = createRequestSubmitter(createEntity);
 const EMPTY = { name: "", phone: "", type: "", location: "", area: "", budget: "", message: "" };
 
 export default function Contact() {
@@ -31,37 +31,28 @@ export default function Contact() {
   const [picked, setPicked] = useState([]);
   const [files, setFiles] = useState([]);
   const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState("idle");
-  const [result, setResult] = useState(null);
+  const flow = useConsultRequest();
+  const { status, result } = flow;
 
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   const toggle = (value) => setPicked((list) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value]));
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatus("submitting");
-    try {
-      const res = await submit(
-        {
-          name: form.name,
-          phone: form.phone,
-          kind: KINDS.consult,
-          subject: form.type,
-          location: form.location,
-          area: form.area,
-          budget: form.budget,
-          services: picked,
-          message: form.message,
-          attachments: files,
-          consent,
-        },
-        locale,
-      );
-      setResult(res);
-      setStatus("done");
-    } catch {
-      setStatus("error");
-    }
+    void flow.submit({
+      name: form.name,
+      phone: form.phone,
+      kind: KINDS.consult,
+      subject: form.type,
+      location: form.location,
+      area: form.area,
+      budget: form.budget,
+      services: picked,
+      message: form.message,
+      attachments: files,
+      consent,
+      language: locale,
+    });
   };
 
   const reset = () => {
@@ -69,8 +60,7 @@ export default function Contact() {
     setPicked([]);
     setFiles([]);
     setConsent(false);
-    setResult(null);
-    setStatus("idle");
+    flow.reset();
   };
 
   const code = trackingCode(result?.id);
@@ -146,6 +136,8 @@ export default function Contact() {
                   <button type="button" className="dj-btn dj-btn-outline" onClick={reset}>{t("contact.newRequest")}</button>
                 </div>
               </div>
+            ) : flow.phone ? (
+              <ConsultOtp flow={flow} />
             ) : (
               <form onSubmit={handleSubmit} className="dj-form" noValidate={false}>
                 <h2 className="dj-h3">{t("contact.formTitle")}</h2>
@@ -219,9 +211,10 @@ export default function Contact() {
                   <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} />
                   <span>{t("consult.consent")}</span>
                 </label>
+                <VerificationNotice />
                 {status === "error" ? (
                   <p className="dj-error" role="alert">
-                    {t("contact.error")}
+                    {t(flow.error || "contact.error")}
                     {studio.whatsappHref ? (
                       <>{" "}<a href={studio.whatsappHref} target="_blank" rel="noreferrer">{t("contact.whatsapp")}</a></>
                     ) : null}

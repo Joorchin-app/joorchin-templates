@@ -6,7 +6,7 @@
       "description": "درخواست‌های ثبت‌شده از فرم مشاوره معماری، تماس با استودیو و فرم اندازه‌گیری پرده دانژه هوم",
       "permissions": {
         "create": {
-          "public": true
+          "authenticated": true
         },
         "read": {},
         "update": {},

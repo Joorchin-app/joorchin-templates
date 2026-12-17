@@ -1,8 +1,7 @@
-import { APP_ID } from "@/api/joorchin";
 /**
  * Danjeh Home persistence seam.
  * Site forms submit through the platform entity API into the
- * `consult_request` model (joorchin/models.json: public create only).
+ * `consult_request` model (joorchin/models.json: authenticated create only).
  *
  * - Hosted in Joorchin (app id present): the record is created through the
  *   delivered SDK (`createEntity` from `@/api/joorchin`). If the server rejects
@@ -11,7 +10,7 @@ import { APP_ID } from "@/api/joorchin";
  * - Outside Joorchin (local preview): the record is kept in localStorage and
  *   the result is flagged `local: true` so the UI can say it is a demo.
  */
-import { createEntity } from "@/api/joorchin";
+import { APP_ID, createEntity } from "@/api/joorchin";
 
 const LS_KEY = "danjeh.consultRequests";
 
@@ -60,23 +59,6 @@ export function normalize(payload) {
   return data;
 }
 
-/** Validate and save a public inquiry through the platform entity API. */
-export async function savePublic(create, appId, model, payload) {
-  requireIdentity(appId);
-  const data = normalize(payload);
-  if (!data.name || !data.phone || !data.kind || !data.message) {
-    throw new Error("Incomplete request; all required fields are needed.");
-  }
-  if (!data.consent) {
-    throw new Error("Consent is required before submitting the request.");
-  }
-  if (!create) throw new Error("Public create is not available; import the template into Joorchin.");
-  const result = await create(model, data);
-  const recordId = result?._id || result?.id;
-  if (!recordId) throw new Error("The request was rejected by the server.");
-  return recordId;
-}
-
 /** Local preview fallback: store the record in localStorage. */
 export async function saveLocal(payload) {
   const data = normalize(payload);
@@ -103,35 +85,16 @@ export function loadLocalRequests() {
   return readLocal();
 }
 
-/**
- * Create a submit handler for site forms. Resolves to `{ id, local }`.
- * Hosted failures reject so the form can show an error and offer WhatsApp.
- *
- * Submissions go through the delivered SDK (`createEntity` on the declared
- * `consult_request` model), so the platform owns the transport, session and
- * error shape. The optional argument is accepted for signature compatibility
- * with older call sites; the delivered helper is the single writer.
- * @param {unknown} [create] unused — kept for signature compatibility
- */
-// eslint-disable-next-line no-unused-vars
-export function createRequestSubmitter(create) {
-  return async (values, lang) => {
-    const payload = { ...values, language: lang === "en" ? "en" : "fa" };
-    if (isJoorchinHosted()) {
-      const data = normalize(payload);
-      if (!data.name || !data.phone || !data.kind || !data.message) {
-        throw new Error("Incomplete request; all required fields are needed.");
-      }
-      if (!data.consent) {
-        throw new Error("Consent is required before submitting the request.");
-      }
-      const record = await createEntity("consult_request", data);
-      const recordId = record?._id || record?.id;
-      if (!recordId) throw new Error("The request was rejected by the server.");
-      return { id: recordId, local: false };
-    }
-    return { id: await saveLocal(payload), local: true };
-  };
+/** The customer session is established before a hosted write. */
+export async function saveRequest(payload) {
+  const data = normalize(payload);
+  if (!data.name || !data.phone || !data.consent) throw new Error("Incomplete consultation request.");
+  if (!isJoorchinHosted()) return { id: await saveLocal(data), local: true };
+
+  const record = await createEntity("consult_request", data);
+  const id = record?._id || record?.id;
+  if (!id) throw new Error("The request was rejected by the server.");
+  return { id, local: false };
 }
 
 /** Short, human-friendly tracking code from a record id. */

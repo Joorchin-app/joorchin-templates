@@ -340,6 +340,8 @@ export type RowList<T> = T[] & {
 } & Record<string, any>;
 export type EntityListOptions = {
     filter?: Record<string, unknown>;
+    search?: string;
+    field?: string;
     sort?: string;
     limit?: number;
     skip?: number;
@@ -362,6 +364,6 @@ export type PaymentStartResult = {
     demo?: boolean;
 };
 /** @template T @typedef {T[] & {items:T[],data:T[],results:T[],rows:T[],records:T[],list:T[],total:number} & Record<string,any>} RowList */
-/** @typedef {{filter?:Record<string,unknown>,sort?:string,limit?:number,skip?:number,envelope?:boolean}} EntityListOptions */
+/** @typedef {{filter?:Record<string,unknown>,search?:string,field?:string,sort?:string,limit?:number,skip?:number,envelope?:boolean}} EntityListOptions */
 /** @type {string} */
 export const APP_ID: string;

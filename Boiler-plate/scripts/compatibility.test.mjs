@@ -83,3 +83,44 @@ test('declaring a model that no page reads or writes is reported as not connecte
   writeFileSync(join(root,'src/pages/Leads.jsx'),'import { useEntityList } from "@/api/hooks";\nexport default () => { useEntityList("lead"); return null; };');
   assert.deepEqual(validateRepositoryCompatibility(root), []);
 }));
+
+test('only intact plugin-installed back-office pairs pass the native API check', () => fixture((root) => {
+  const dir = join(root, 'src/api/backoffice');
+  // Smallest complete delivery from @joorchin/backoffice-sdk 0.1.19.
+  const js = `import { pluginAction } from './client.js';
+/**
+ * Send once to a consented waitlist contact. Returns the SMS dispatch outcome;
+ * requires comms:broadcast and the tenant's own SMS integration. Never auto-retry.
+ * @param {{phone: string, text: string}} input
+ * @returns {Promise<Record<string, unknown>>}
+ */
+export const sendWaitlistSms = (input) => pluginAction('waitlist', 'send', { method: 'POST', body: input });
+`;
+  const types = `export function sendWaitlistSms(input: {
+    phone: string;
+    text: string;
+}): Promise<Record<string, unknown>>;
+`;
+  const write = (name, body) => writeFileSync(join(dir, name), body);
+  const rejected = (name) => assert.ok(validateRepositoryCompatibility(root)
+    .some((error) => error.includes('Hand-written API client is not permitted: src/api/backoffice/' + name)));
+
+  write('waitlist.js', js);
+  rejected('waitlist.js');
+  write('waitlist.d.ts', types);
+  assert.deepEqual(validateRepositoryCompatibility(root), []);
+  write('waitlist.js', js.replaceAll('\n', '\r\n'));
+  assert.deepEqual(validateRepositoryCompatibility(root), []);
+  write('waitlist.d.ts', 'export {};');
+  rejected('waitlist.d.ts');
+  write('waitlist.d.ts', types);
+  write('waitlist.js', js + '\nexport const fake = true;');
+  rejected('waitlist.js');
+  write('waitlist.js', js);
+  for (const id of ['media', 'invented']) {
+    write(id + '.js', js);
+    write(id + '.d.ts', types);
+    rejected(id + '.js');
+    rejected(id + '.d.ts');
+  }
+}));

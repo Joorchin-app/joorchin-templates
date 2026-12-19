@@ -940,7 +940,15 @@ export const EXTRA_PRODUCTS = [];
 export function getProductDetail(productId, overrideProducts = null) {
   const resolvedId = PRODUCT_ID_ALIASES[productId] || productId;
   const allProducts = overrideProducts || [...CATALOG_PRODUCTS, ...EXTRA_PRODUCTS];
-  const base = allProducts.find((p) => p.id === resolvedId || p._id === resolvedId) || allProducts[0];
+  const matched = allProducts.find(
+    (p) =>
+      p.id === resolvedId ||
+      p._id === resolvedId ||
+      p.ecommerceId === resolvedId ||
+      p.slug === resolvedId ||
+      p.sku === resolvedId,
+  );
+  const base = matched || (overrideProducts ? null : allProducts[0]);
   if (!base) return null;
 
   const custom = PRODUCT_DETAILS_BY_ID[base.id];
@@ -1017,15 +1025,32 @@ export function getProductDetail(productId, overrideProducts = null) {
     breadcrumbCatMobile:
       custom?.breadcrumbCatMobile || (cats.includes('running') ? 'رانینگ' : 'کتونی'),
     shortBreadcrumbTitle:
-      custom?.shortBreadcrumbTitle || (base.title || '').split('—')[0].trim(),
+      base.ecommerceId && base.title
+        ? base.title.split('—')[0].trim()
+        : custom?.shortBreadcrumbTitle || (base.title || '').split('—')[0].trim(),
     heroCategoryTag: custom?.heroCategoryTag || `${base.brand} • ORIGINAL EDITION`,
     heroCategoryTagMobile: custom?.heroCategoryTagMobile || `${base.brand} • LIFESTYLE`,
-    heading: custom?.heading || `کتونی ${base.title}`,
-    headingMobile: custom?.headingMobile || base.title,
+    heading:
+      base.heading ||
+      (base.ecommerceId && base.title
+        ? `کتونی ${base.title}`
+        : custom?.heading || `کتونی ${base.title}`),
+    headingMobile:
+      base.headingMobile ||
+      (base.ecommerceId && base.title
+        ? base.title
+        : custom?.headingMobile || base.title),
     subtitle:
-      custom?.subtitle ||
-      `${base.description || ''} — تضمین ۱۰۰٪ اصالت و ارسال سریع از انبار تهران.`,
-    subtitleMobile: custom?.subtitleMobile || base.description || '',
+      base.subtitle ||
+      (base.ecommerceId && base.description
+        ? `${base.description} — تضمین ۱۰۰٪ اصالت و ارسال سریع از انبار تهران.`
+        : custom?.subtitle ||
+          `${base.description || ''} — تضمین ۱۰۰٪ اصالت و ارسال سریع از انبار تهران.`),
+    subtitleMobile:
+      base.subtitleMobile ||
+      (base.ecommerceId && base.description
+        ? base.description
+        : custom?.subtitleMobile || base.description || ''),
     badgeDesktop:
       custom?.badgeDesktop || (base.badge ? `${base.badge} • اورجینال` : 'اورجینال'),
     badgeMobile: custom?.badgeMobile || base.badgeMobile || base.badge || 'اورجینال',

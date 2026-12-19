@@ -1,6 +1,7 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import { ANATOMY_TABS, IMAGES } from '@/data/kicklab';
+import { useStoreData } from '@/hooks/useStoreData';
 import { gsap, isReducedMotion, REDUCED_MOTION_QUERY, scrambleMonoElement } from '@/lib/motion';
 
 const RETICLE_COORDS = [
@@ -10,8 +11,36 @@ const RETICLE_COORDS = [
 ];
 
 export default function AnatomySection() {
+  const { catalogProducts, heroModels, vaultItems, lookbookItems } = useStoreData();
   const [activeTab, setActiveTab] = useState(0);
   const activeSpec = ANATOMY_TABS[activeTab] || ANATOMY_TABS[0];
+
+  const candidateImages = useMemo(() => {
+    const urls = [];
+    // Prefer an uploaded anatomy_macro asset from any product gallery
+    for (const p of catalogProducts) {
+      for (const g of p.gallery || []) {
+        const src = typeof g === 'string' ? g : g?.img;
+        if (src && /anatomy/i.test(src)) urls.push(src);
+      }
+    }
+    // Fallback to live backend images (second gallery angle, hero, vault, lookbook, main product image)
+    for (const p of catalogProducts) {
+      const g1 = p.gallery?.[1];
+      const g1Src = typeof g1 === 'string' ? g1 : g1?.img;
+      if (g1Src && /^https?:\/\//i.test(g1Src)) urls.push(g1Src);
+    }
+    if (heroModels?.[0]?.img) urls.push(heroModels[0].img);
+    if (vaultItems?.[0]?.img) urls.push(vaultItems[0].img);
+    if (lookbookItems?.[0]?.img) urls.push(lookbookItems[0].img);
+    if (catalogProducts?.[0]?.img) urls.push(catalogProducts[0].img);
+    urls.push(IMAGES.anatomyMacro);
+    return [...new Set(urls.filter(Boolean))];
+  }, [catalogProducts, heroModels, vaultItems, lookbookItems]);
+
+  const [fallbackIdx, setFallbackIdx] = useState(0);
+  const anatomyImg = candidateImages[fallbackIdx] || candidateImages[0] || IMAGES.anatomyMacro;
+
   const sectionRef = useRef(null);
   const tagRef = useRef(null);
   const specBadgeRef = useRef(null);
@@ -126,9 +155,14 @@ export default function AnatomySection() {
           <div className="anatomy-media lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
             <div className="relative aspect-video w-full overflow-hidden">
               <img
-                src={IMAGES.anatomyMacro}
+                src={anatomyImg}
                 alt="نمای نزدیک متریال، دوخت و کفی کتونی اورجینال"
                 className="w-full h-full object-cover"
+                onError={() => {
+                  setFallbackIdx((prev) =>
+                    prev + 1 < candidateImages.length ? prev + 1 : prev,
+                  );
+                }}
               />
               {/* Optical Lab Scan Beam */}
               <div

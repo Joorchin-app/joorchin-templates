@@ -22,6 +22,7 @@ export default function DropBentoSection() {
   const leadDrop = activeDrops[0] || null;
   const wideDrop = activeDrops[1] || null;
   const compactDrops = activeDrops.slice(2, 4);
+  const bottomWideDrop = activeDrops[4] || null;
   const leadSizes = leadDrop?.sizes?.length ? leadDrop.sizes : BENTO_SIZES;
 
   const resolveProductLink = (item) => {
@@ -139,6 +140,72 @@ export default function DropBentoSection() {
     );
   }
 
+  const renderWideDropCard = (item) => (
+    <article
+      key={item.id || item._id || item.title}
+      className="bento-secondary kl-card-interactive group bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-on-surface rounded-md overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch"
+    >
+      <Link
+        to={resolveProductLink(item)}
+        className="sm:col-span-6 bg-light-surface-container-low aspect-[4/3] sm:aspect-auto overflow-hidden block"
+      >
+        <img
+          src={item.img}
+          alt={item.alt || item.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter"
+        />
+      </Link>
+      <div className="sm:col-span-6 p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md border-t sm:border-t-0 border-light-outline-variant">
+        <div className="flex flex-col gap-gutter-xs">
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-mono-sm text-light-primary">
+              {(item.brandKey || 'DROP').toUpperCase()}
+            </span>
+            {item.badgePrimary ? (
+              <span className="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2 py-0.5 rounded-sm">
+                {item.badgePrimary}
+              </span>
+            ) : null}
+          </div>
+          <h3 className="font-title lg:font-headline text-title-lg lg:text-headline-sm text-light-on-surface">
+            <Link
+              to={resolveProductLink(item)}
+              className="hover:text-light-primary transition-colors duration-state-change"
+            >
+              {item.title}
+            </Link>
+          </h3>
+          {item.desc ? (
+            <p className="hidden sm:block font-body text-body-sm text-light-secondary">
+              {item.desc}
+            </p>
+          ) : null}
+        </div>
+        <div className="flex items-center justify-between pt-gutter-xs lg:pt-gutter-sm border-t border-light-outline-variant">
+          <span className="font-label lg:font-title text-label-lg lg:text-title-md text-light-on-surface tabular-nums">
+            {item.price}
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              addToCart({
+                id: item.productId || item.id,
+                title: item.title,
+                price: item.price,
+                priceNumeric: item.priceNumeric,
+                img: item.img,
+                size: item.defaultSize || item.sizes?.[0] || '42',
+              })
+            }
+            className="kl-press font-label text-label-md text-light-primary hover:text-light-primary-container"
+          >
+            <span>خرید سریع</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <section
       ref={sectionRef}
@@ -253,76 +320,17 @@ export default function DropBentoSection() {
           </article>
 
           {/* End Stacked Bento Column (6 cols) */}
-          <div className="lg:col-span-6 flex flex-col gap-gutter-md lg:gap-gutter-lg h-full">
+          <div className="lg:col-span-6 flex flex-col justify-between gap-gutter-md lg:gap-gutter-lg h-full">
             {/* Top Wide Horizontal Card */}
-            {wideDrop ? (
-              <article className="bento-secondary kl-card-interactive group bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-on-surface rounded-md overflow-hidden grid grid-cols-1 sm:grid-cols-12 items-stretch">
-                <Link
-                  to={resolveProductLink(wideDrop)}
-                  className="sm:col-span-6 bg-light-surface-container-low aspect-[4/3] sm:aspect-auto overflow-hidden block"
-                >
-                  <img
-                    src={wideDrop.img}
-                    alt={wideDrop.alt || wideDrop.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter"
-                  />
-                </Link>
-                <div className="sm:col-span-6 p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm lg:gap-gutter-md border-t sm:border-t-0 border-light-outline-variant">
-                  <div className="flex flex-col gap-gutter-xs">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-mono-sm text-light-primary">
-                        {(wideDrop.brandKey || 'DROP').toUpperCase()}
-                      </span>
-                      {wideDrop.badgePrimary ? (
-                        <span className="font-label text-label-sm bg-light-surface-container text-light-on-surface px-2 py-0.5 rounded-sm">
-                          {wideDrop.badgePrimary}
-                        </span>
-                      ) : null}
-                    </div>
-                    <h3 className="font-title lg:font-headline text-title-lg lg:text-headline-sm text-light-on-surface">
-                      <Link
-                        to={resolveProductLink(wideDrop)}
-                        className="hover:text-light-primary transition-colors duration-state-change"
-                      >
-                        {wideDrop.title}
-                      </Link>
-                    </h3>
-                    <p className="hidden sm:block font-body text-body-sm text-light-secondary">
-                      {wideDrop.desc}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between pt-gutter-xs lg:pt-gutter-sm border-t border-light-outline-variant">
-                    <span className="font-label lg:font-title text-label-lg lg:text-title-md text-light-on-surface tabular-nums">
-                      {wideDrop.price}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        addToCart({
-                          id: wideDrop.productId || wideDrop.id,
-                          title: wideDrop.title,
-                          price: wideDrop.price,
-                          priceNumeric: wideDrop.priceNumeric,
-                          img: wideDrop.img,
-                          size: wideDrop.defaultSize || wideDrop.sizes?.[0] || '42',
-                        })
-                      }
-                      className="kl-press font-label text-label-md text-light-primary hover:text-light-primary-container"
-                    >
-                      <span>خرید سریع</span>
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ) : null}
+            {wideDrop ? renderWideDropCard(wideDrop) : null}
 
-            {/* Bottom Compact Studio Cards */}
+            {/* Middle Compact Studio Cards */}
             {compactDrops.length > 0 ? (
-              <div className="grid grid-cols-2 gap-gutter-sm sm:gap-gutter-lg flex-1 items-stretch">
+              <div className="grid grid-cols-2 gap-gutter-sm sm:gap-gutter-lg items-stretch">
                 {compactDrops.map((item) => (
                   <article
                     key={item.id || item._id || item.title}
-                    className="bento-secondary kl-card-interactive group bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-on-surface rounded-md overflow-hidden flex flex-col h-full"
+                    className="bento-secondary kl-card-interactive group bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-on-surface rounded-md overflow-hidden flex flex-col"
                   >
                     <Link
                       to={resolveProductLink(item)}
@@ -339,7 +347,7 @@ export default function DropBentoSection() {
                         </span>
                       ) : null}
                     </Link>
-                    <div className="p-3 sm:p-gutter-md flex flex-col flex-1 justify-between gap-gutter-xs sm:gap-gutter-sm">
+                    <div className="p-3 sm:p-gutter-md flex flex-col justify-between gap-gutter-xs sm:gap-gutter-sm flex-1">
                       <div className="flex flex-col gap-gutter-xs">
                         <span className="font-mono text-mono-sm text-light-secondary truncate">
                           {item.stockLabel || (item.brandKey || 'DROP').toUpperCase()}
@@ -379,6 +387,9 @@ export default function DropBentoSection() {
                 ))}
               </div>
             ) : null}
+
+            {/* Bottom Wide Horizontal Card */}
+            {bottomWideDrop ? renderWideDropCard(bottomWideDrop) : null}
           </div>
         </div>
       </div>

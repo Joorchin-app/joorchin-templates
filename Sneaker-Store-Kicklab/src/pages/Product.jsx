@@ -259,6 +259,9 @@ function ProductView({ product }) {
   const handleAddToCart = () => {
     addToCart({
       id: `${product.id}-${selectedColor.id}`,
+      _id: product._id,
+      ecommerceId: product.ecommerceId,
+      sku: product.sku,
       title: product.title,
       price: product.price,
       priceNumeric: product.priceNumeric,

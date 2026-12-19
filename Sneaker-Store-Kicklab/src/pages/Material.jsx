@@ -1,7 +1,8 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useGSAP } from '@gsap/react';
 import { IMAGES } from '@/data/kicklab';
+import { useStoreData } from '@/hooks/useStoreData';
 import {
   animateNumericCounter,
   gsap,
@@ -150,8 +151,55 @@ const MATERIAL_MATRIX = [
 ];
 
 export default function Material() {
+  const { catalogProducts, drops, heroModels, vaultItems, lookbookItems, journalArticles } =
+    useStoreData();
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
-  const activeLayer = MOBILE_LAYERS[activeLayerIdx] || MOBILE_LAYERS[0];
+
+  const liveImages = useMemo(() => {
+    const allUrls = [];
+    const pushUrl = (u) => {
+      if (typeof u === 'string' && u.trim()) allUrls.push(u.trim());
+    };
+    catalogProducts.forEach((p) => {
+      pushUrl(p.img);
+      (p.gallery || []).forEach((g) => pushUrl(typeof g === 'string' ? g : g?.img));
+    });
+    drops.forEach((d) => pushUrl(d.img));
+    heroModels.forEach((h) => pushUrl(h.img));
+    vaultItems.forEach((v) => pushUrl(v.img));
+    lookbookItems.forEach((l) => pushUrl(l.img));
+    journalArticles.forEach((a) => pushUrl(a.coverImg));
+
+    const unique = [...new Set(allUrls)];
+    const remote = unique.filter((u) => /^https?:\/\//i.test(u));
+    const findByPattern = (pattern, fallbackIdx, localFallback) =>
+      unique.find((u) => pattern.test(u)) ||
+      remote[fallbackIdx % Math.max(1, remote.length)] ||
+      localFallback;
+
+    return {
+      anatomyMacro: findByPattern(/anatomy/i, 0, IMAGES.anatomyMacro),
+      nb9060: findByPattern(/nb[_-]?9060/i, 1, IMAGES.nb9060),
+      asicsGelNyc: findByPattern(/asics/i, 2, IMAGES.asicsGelNyc),
+      sambaWhite: findByPattern(/samba/i, 3, IMAGES.sambaWhite),
+      bentoJordanBredToe: findByPattern(/bento|bred[_-]?toe|jordan/i, 4, IMAGES.bentoJordanBredToe),
+    };
+  }, [catalogProducts, drops, heroModels, vaultItems, lookbookItems, journalArticles]);
+
+  const mobileLayers = useMemo(
+    () =>
+      MOBILE_LAYERS.map((layer) => ({
+        ...layer,
+        img:
+          layer.id === 0
+            ? liveImages.nb9060
+            : layer.id === 1
+              ? liveImages.asicsGelNyc
+              : liveImages.sambaWhite,
+      })),
+    [liveImages],
+  );
+  const activeLayer = mobileLayers[activeLayerIdx] || mobileLayers[0];
 
   const pageRef = useRef(null);
   const heroTagRef = useRef(null);
@@ -314,7 +362,7 @@ export default function Material() {
           <div className="px-gutter-md pb-gutter-md">
             <div className="relative aspect-[16/10] w-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
               <img
-                src={IMAGES.anatomyMacro}
+                src={liveImages.anatomyMacro}
                 alt="نمای ماکرو از دوخت، چرم و جیر کتونی"
                 className="w-full h-full object-cover"
               />
@@ -410,7 +458,7 @@ export default function Material() {
           <div className="mat-hero-media col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
             <div className="aspect-[16/10] w-full overflow-hidden bg-light-surface-container-low">
               <img
-                src={IMAGES.anatomyMacro}
+                src={liveImages.anatomyMacro}
                 alt="نمای ماکرو از دوخت، چرم و جیر کتونی"
                 className="mat-hero-img w-full h-full object-cover will-change-transform"
               />
@@ -554,7 +602,7 @@ export default function Material() {
             </div>
             <div className="col-span-6 aspect-[4/3] rounded overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
               <img
-                src={IMAGES.nb9060}
+                src={liveImages.nb9060}
                 alt="نمونه‌های چرم تمام‌دانه، جیر و دوخت دوبل"
                 className="w-full h-full object-cover"
               />
@@ -565,7 +613,7 @@ export default function Material() {
           <div className="mat-layer-2 grid grid-cols-12 gap-gutter-xl items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg">
             <div className="col-span-6 aspect-[4/3] rounded overflow-hidden bg-light-surface-container-low border border-light-outline-variant">
               <img
-                src={IMAGES.asicsGelNyc}
+                src={liveImages.asicsGelNyc}
                 alt="برش مقطعی کفی میانی EVA، کپسول ژل و زیره رابر"
                 className="w-full h-full object-cover"
               />
@@ -632,7 +680,7 @@ export default function Material() {
 
           <div className="aspect-[16/9] lg:aspect-[21/9] w-full rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
             <img
-              src={IMAGES.bentoJordanBredToe}
+              src={liveImages.bentoJordanBredToe}
               alt="قالب کفش و ابزار دقیق طراحی صنعتی کتونی"
               className="w-full h-full object-cover"
             />

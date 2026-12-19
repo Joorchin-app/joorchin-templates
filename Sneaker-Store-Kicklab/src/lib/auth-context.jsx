@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { IMAGES } from '@/data/kicklab';
 import { AuthContext } from '@/lib/auth-store';
+// import { IMAGES } from '@/data/kicklab';
 import {
   extractJoorchinError,
   getRecordId,
@@ -9,11 +9,19 @@ import {
   unwrapRecord,
   unwrapRows,
 } from '@/lib/joorchin';
+import {
+  checkoutEcommerceOrder,
+  fetchEcommerceOrder,
+  fetchEcommerceOrders,
+  formatToman,
+  payEcommerceOrder,
+} from '@/lib/joorchin-payment';
 
 const STORAGE_KEY = 'kicklab_user_session';
 const ADDRESSES_STORAGE_KEY = 'kicklab_user_addresses';
 const ORDERS_STORAGE_KEY = 'kicklab_user_orders';
 
+/* MOCK DATA COMMENTED OUT FOR BACKEND TESTING
 const DEFAULT_ADDRESSES = [
   {
     id: 'addr-1',
@@ -44,13 +52,22 @@ const DEFAULT_ORDERS = [
     ],
   },
 ];
+*/
+const DEFAULT_ADDRESSES = [];
+
+const DEFAULT_ORDERS = [];
 
 const ORDER_STATUS_LABELS = {
-  pending: { label: 'ثبت اولیه', tone: 'primary' },
+  pending: { label: 'در انتظار پرداخت', tone: 'primary' },
+  awaiting_manual_approval: { label: 'در انتظار تایید فیش', tone: 'primary' },
+  paid: { label: 'پرداخت‌شده', tone: 'success' },
+  processing: { label: 'در حال پردازش و ارسال', tone: 'primary' },
   inspecting: { label: 'در حال کارشناسی و ارسال', tone: 'primary' },
   shipped: { label: 'ارسال‌شده', tone: 'primary' },
   delivered: { label: 'تحویل‌شده', tone: 'success' },
   cancelled: { label: 'لغوشده', tone: 'error' },
+  canceled: { label: 'لغوشده', tone: 'error' },
+  failed: { label: 'ناموفق', tone: 'error' },
 };
 
 function readJson(key, fallback) {
@@ -74,16 +91,62 @@ function writeJson(key, value) {
   }
 }
 
-function mapOrderRecord(rec) {
-  const statusInfo = ORDER_STATUS_LABELS[rec.status] || { label: rec.status || 'ثبت اولیه', tone: 'primary' };
+function mapOrderRecord(rec, extra = {}) {
+  const rawStatus = String(rec.status || rec.paymentStatus || rec.fulfillmentStatus || 'pending').toLowerCase();
+  const statusInfo = ORDER_STATUS_LABELS[rawStatus] || { label: rec.status || 'ثبت اولیه', tone: 'primary' };
+  const recId = getRecordId(rec);
+  const numericAmount = Number(rec.total ?? rec.totalNumeric ?? rec.amount ?? 0);
+  const formattedTotal =
+    typeof rec.total === 'string' && rec.total.includes('تومان')
+      ? rec.total
+      : formatToman(numericAmount);
+  const rawItems = Array.isArray(rec.items)
+    ? rec.items
+    : Array.isArray(rec.orderProducts)
+      ? rec.orderProducts
+      : [];
+  const mappedItems = rawItems.map((it) => ({
+    ...it,
+    title: it.title || it.product?.title || it.name || 'محصول کیک‌لب',
+    size: it.size || it.variant?.size || '42',
+    qty: Number(it.qty ?? it.quantity ?? 1),
+    priceNumeric: Number(it.priceNumeric ?? it.price ?? it.unitPrice ?? 0),
+    img:
+      it.img ||
+      it.image ||
+      it.product?.images?.main ||
+      it.product?.image ||
+      '/images/hero_jordan_bred.jpg',
+  }));
+  const createdRaw = rec.created_at || rec.createdAt;
+  const dateLabel =
+    rec.dateLabel ||
+    (createdRaw
+      ? new Intl.DateTimeFormat('fa-IR', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        }).format(new Date(createdRaw))
+      : 'امروز');
+
   return {
-    _id: getRecordId(rec),
-    id: rec.orderNumber || getRecordId(rec) || `KL-${Date.now().toString().slice(-4)}`,
-    date: rec.dateLabel || 'امروز',
+    _id: recId,
+    id: rec.orderNumber || rec.orderCode || recId || `KL-${Date.now().toString().slice(-4)}`,
+    orderNumber: rec.orderNumber || rec.orderCode || recId || '',
+    customerId: typeof rec.customerId === 'object' ? getRecordId(rec.customerId) : rec.customerId,
+    addressId: typeof rec.addressId === 'object' ? getRecordId(rec.addressId) : rec.addressId,
+    date: dateLabel,
     status: statusInfo.label,
+    statusCode: rawStatus,
     statusTone: statusInfo.tone,
-    total: rec.total || `${new Intl.NumberFormat('fa-IR').format(rec.totalNumeric || 0)} تومان`,
-    items: Array.isArray(rec.items) ? rec.items : [],
+    paymentStatus: String(rec.paymentStatus || '').toLowerCase(),
+    total: formattedTotal,
+    totalNumeric: numericAmount,
+    items: mappedItems,
+    notes: rec.notes || '',
+    addressSnapshot: extra.addressSnapshot || rec.shippingAddress || rec.address || null,
+    createdAt: createdRaw || new Date().toISOString(),
+    ...extra,
   };
 }
 
@@ -164,11 +227,9 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        const orderRows = unwrapRows(
-          await joorchinClient.entities.order.filter({ customerId }, '-created_at'),
-        );
+        const orderRows = await fetchEcommerceOrders();
         if (orderRows.length > 0) {
-          persistOrders(orderRows.map(mapOrderRecord));
+          persistOrders(orderRows.map((o) => mapOrderRecord(o, { syncedToServer: true })));
         }
       } catch {
         // ignore if empty or offline
@@ -357,6 +418,7 @@ export function AuthProvider({ children }) {
         }
       }
       persistAddresses([...base, created]);
+      return created;
     },
     [addresses, persistAddresses, user],
   );
@@ -419,45 +481,244 @@ export function AuthProvider({ children }) {
     [addresses, persistAddresses],
   );
 
+  const ensureCustomerId = useCallback(async () => {
+    if (user?.customerId && isObjectIdLike(user.customerId)) {
+      return user.customerId;
+    }
+    const phone = user?.phone || '';
+    if (!phone) return null;
+    try {
+      const existingList = unwrapRows(await joorchinClient.entities.customer.filter({ phone }));
+      let customerRecord = existingList[0];
+      if (!customerRecord) {
+        customerRecord = unwrapRecord(
+          await joorchinClient.entities.customer.create({
+            fullName: user?.name || 'کاربر کیک‌لب',
+            phone,
+            email: user?.email || '',
+            memberSince: user?.memberSince || 'آذر ۱۴۰۵',
+          }),
+        );
+      }
+      const customerId = getRecordId(customerRecord);
+      if (customerId) {
+        setUser((prev) => {
+          if (!prev) return prev;
+          const updated = { ...prev, customerId };
+          writeJson(STORAGE_KEY, updated);
+          return updated;
+        });
+      }
+      return customerId || null;
+    } catch {
+      return null;
+    }
+  }, [user]);
+
+  const refreshCustomerData = useCallback(async () => {
+    if (!user?.isServerSession) return;
+    try {
+      const me = await joorchinClient.auth.me();
+      if (me) {
+        await syncCustomerRelations(me, user);
+      }
+    } catch {
+      // ignore refresh error if offline
+    }
+  }, [syncCustomerRelations, user]);
+
+  const refreshCustomerOrders = useCallback(async () => {
+    try {
+      const orderRows = await fetchEcommerceOrders();
+      const mapped = orderRows.map((o) => mapOrderRecord(o, { syncedToServer: true }));
+      persistOrders(mapped);
+      return mapped;
+    } catch {
+      return orders;
+    }
+  }, [orders, persistOrders]);
+
   const placeOrder = useCallback(
-    async ({ items, totalNumeric, totalFormatted, notes = '' }) => {
-      const orderNumber = `KL-1405-${Math.floor(1000 + Math.random() * 9000)}`;
-      const defaultAddr = addresses.find((a) => a.isDefault) || addresses[0];
+    async ({
+      shippingMethodId,
+      pickupLocationId,
+      addressSnapshot = null,
+      shippingMethod = 'courier_tehran',
+      paymentMethod = 'cardtocard',
+      gateway = 'cardtocard',
+      callbackUrl = '',
+      notes = '',
+      trackingCode = '',
+      cardLast4 = '',
+    }) => {
+      const customerId = await ensureCustomerId();
+      const chosenAddr =
+        addressSnapshot ||
+        addresses.find((a) => a.isDefault) ||
+        addresses[0] ||
+        null;
+
       const payload = {
-        orderNumber,
-        ...(user?.customerId && isObjectIdLike(user.customerId)
-          ? { customerId: user.customerId }
+        ...(shippingMethodId ? { shippingMethodId } : {}),
+        ...(pickupLocationId ? { pickupLocationId } : {}),
+        paymentMethod,
+        gateway,
+        ...(callbackUrl ? { callbackUrl } : {}),
+        ...(notes ? { notes } : {}),
+        ...(trackingCode ? { trackingCode, referenceCode: trackingCode } : {}),
+        ...(cardLast4 ? { cardLast4 } : {}),
+        ...(chosenAddr
+          ? {
+              shippingAddress: {
+                title: chosenAddr.title || 'آدرس ارسال',
+                recipient: chosenAddr.recipient || user?.name || '',
+                phone: chosenAddr.phone || user?.phone || '',
+                city: chosenAddr.city || 'تهران',
+                addressLine: chosenAddr.addressLine || '',
+                postalCode: chosenAddr.postalCode || '',
+              },
+            }
           : {}),
-        ...(defaultAddr?._id && isObjectIdLike(defaultAddr._id)
-          ? { addressId: defaultAddr._id }
-          : {}),
-        dateLabel: 'امروز',
-        status: 'pending',
-        totalNumeric,
-        total: totalFormatted,
-        items: items.map((item) => ({
-          productId: item.id,
-          title: item.title,
-          size: item.size || '42',
-          qty: item.qty || 1,
-          priceNumeric: item.priceNumeric || 0,
-          img: item.img,
-        })),
-        notes,
+        customer: {
+          ...(customerId ? { customerId } : {}),
+          fullName: user?.name || chosenAddr?.recipient || '',
+          phone: user?.phone || chosenAddr?.phone || '',
+          email: user?.email || '',
+        },
       };
 
-      let savedOrder = mapOrderRecord(payload);
-      try {
-        const res = unwrapRecord(await joorchinClient.entities.order.create(payload));
-        if (res) savedOrder = mapOrderRecord(res);
-      } catch {
-        // still keep local order record if unauthenticated or guest checkout
+      const res = await checkoutEcommerceOrder(payload);
+      if (!res.ok) {
+        return {
+          ok: false,
+          status: res.status,
+          error: res.error,
+          data: res.data,
+        };
       }
 
-      persistOrders([savedOrder, ...orders]);
-      return savedOrder;
+      const rawOrder = res.data?.order || res.data;
+      const mapped = mapOrderRecord(rawOrder || {}, {
+        syncedToServer: true,
+        addressSnapshot: chosenAddr,
+        shippingMethod,
+        paymentMethod,
+      });
+
+      persistOrders([mapped, ...orders.filter((o) => o._id !== mapped._id && o.id !== mapped.id)]);
+      return {
+        ok: true,
+        order: mapped,
+        payment: res.data?.payment || null,
+        checkoutUrl: res.data?.checkoutUrl || res.data?.paymentUrl || null,
+        redirect: res.data?.redirect || res.data?.payment?.redirect || null,
+        raw: res.data,
+      };
     },
-    [addresses, orders, persistOrders, user],
+    [addresses, ensureCustomerId, orders, persistOrders, user],
+  );
+
+  const payExistingOrder = useCallback(
+    async (orderId, payload = {}) => {
+      const res = await payEcommerceOrder(orderId, payload);
+      if (!res.ok) {
+        return res;
+      }
+      const rawOrder = res.data?.order;
+      if (rawOrder) {
+        const mapped = mapOrderRecord(rawOrder, { syncedToServer: true });
+        persistOrders([mapped, ...orders.filter((o) => o._id !== mapped._id && o.id !== mapped.id)]);
+      }
+      return {
+        ok: true,
+        order: rawOrder ? mapOrderRecord(rawOrder, { syncedToServer: true }) : null,
+        payment: res.data?.payment || null,
+        checkoutUrl: res.data?.checkoutUrl || res.data?.paymentUrl || null,
+        redirect: res.data?.redirect || res.data?.payment?.redirect || null,
+        raw: res.data,
+      };
+    },
+    [orders, persistOrders],
+  );
+
+  const updateOrderStatus = useCallback(
+    async (orderIdOrNumber, patch) => {
+      const nextOrders = orders.map((o) => {
+        const isMatch =
+          o._id === orderIdOrNumber ||
+          o.id === orderIdOrNumber ||
+          o.orderNumber === orderIdOrNumber;
+        if (!isMatch) return o;
+        const statusKey = String(patch.status || o.statusCode || 'pending').toLowerCase();
+        const statusInfo = ORDER_STATUS_LABELS[statusKey] || { label: patch.status, tone: 'primary' };
+        return {
+          ...o,
+          ...patch,
+          status: statusInfo.label,
+          statusCode: statusKey,
+          statusTone: statusInfo.tone,
+        };
+      });
+      persistOrders(nextOrders);
+
+      return (
+        nextOrders.find(
+          (o) =>
+            o._id === orderIdOrNumber ||
+            o.id === orderIdOrNumber ||
+            o.orderNumber === orderIdOrNumber,
+        ) || null
+      );
+    },
+    [orders, persistOrders],
+  );
+
+  const fetchOrderById = useCallback(
+    async (orderIdOrNumber) => {
+      if (!orderIdOrNumber) return null;
+      const localMatch = orders.find(
+        (o) =>
+          o._id === orderIdOrNumber ||
+          o.id === orderIdOrNumber ||
+          o.orderNumber === orderIdOrNumber,
+      );
+
+      try {
+        let serverRecord = null;
+        if (isObjectIdLike(orderIdOrNumber)) {
+          serverRecord = await fetchEcommerceOrder(orderIdOrNumber);
+        } else {
+          const allOrders = await fetchEcommerceOrders();
+          serverRecord =
+            allOrders.find(
+              (o) =>
+                getRecordId(o) === orderIdOrNumber ||
+                o.orderNumber === orderIdOrNumber ||
+                o.orderCode === orderIdOrNumber,
+            ) || null;
+        }
+        if (serverRecord) {
+          const mapped = mapOrderRecord(serverRecord, {
+            syncedToServer: true,
+            addressSnapshot: localMatch?.addressSnapshot || serverRecord.shippingAddress || null,
+            shippingMethod: localMatch?.shippingMethod,
+            paymentMethod: localMatch?.paymentMethod,
+          });
+          persistOrders([
+            mapped,
+            ...orders.filter(
+              (o) => o._id !== mapped._id && o.id !== mapped.id && o.orderNumber !== mapped.orderNumber,
+            ),
+          ]);
+          return mapped;
+        }
+      } catch {
+        // fallback to local cache if offline
+      }
+
+      return localMatch || null;
+    },
+    [orders, persistOrders],
   );
 
   const value = useMemo(
@@ -472,11 +733,16 @@ export function AuthProvider({ children }) {
       login,
       logout,
       updateProfile,
+      refreshCustomerData,
+      refreshCustomerOrders,
       addAddress,
       updateAddress,
       deleteAddress,
       setDefaultAddress,
       placeOrder,
+      payExistingOrder,
+      updateOrderStatus,
+      fetchOrderById,
     }),
     [
       user,
@@ -488,11 +754,16 @@ export function AuthProvider({ children }) {
       login,
       logout,
       updateProfile,
+      refreshCustomerData,
+      refreshCustomerOrders,
       addAddress,
       updateAddress,
       deleteAddress,
       setDefaultAddress,
       placeOrder,
+      payExistingOrder,
+      updateOrderStatus,
+      fetchOrderById,
     ],
   );
 

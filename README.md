@@ -71,6 +71,7 @@ The source default-branch commits are retained in the history of `main`. Additio
 | [job-board](./job-board/) | new template (this repo) | created 2026-12-03 |
 | [kindergarten-website](./kindergarten-website/) | new template (this repo) | created 2026-12-03 |
 | [sports-club](./sports-club/) | new template (this repo) | created 2026-12-03 |
+| [yalda-game](./yalda-game/) | new template (this repo) | created 2026-12-19 |
 | [yoga-studio](./yoga-studio/) | new template (this repo) | created 2026-12-03 |
 | [furniture-decor-store](./furniture-decor-store/) | new template (this repo) | created 2026-12-03 |
 | [jewelry-store](./jewelry-store/) | new template (this repo) | created 2026-12-03 |

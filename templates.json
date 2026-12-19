@@ -220,6 +220,11 @@
     "joorchinAppId": null
   },
   {
+    "path": "yalda-game",
+    "framework": "react-vite",
+    "joorchinAppId": null
+  },
+  {
     "path": "yoga-studio",
     "framework": "react-vite",
     "joorchinAppId": null

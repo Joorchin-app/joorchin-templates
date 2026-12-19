@@ -14,6 +14,20 @@ Run [preflight](../START_HERE.md) before generation and handoff. Compare the ful
 
 The repository workflow checks the committed baseline on pull requests, pushes to main and a weekly schedule. Set the GitHub Actions repository variable `JOORCHIN_NATIVE_REVISION` from the target platform's trusted manifest to detect release drift. A manual run can supply a specific revision. Without a target, CI reports the baseline result and warns that deployment compatibility is unknown.
 
+## Plugin-installed staff clients
+
+Joorchin installs some staff SDK files only after import. A clean checkout can pass
+validation even when a publish would fail. Test the native validator with both
+`src/api/backoffice/media.js` and `media.d.ts` from the target platform installed.
+
+For SDK updates, compare the platform's `BACKOFFICE_PLUGIN_SOURCES` and
+`BACKOFFICE_PLUGIN_DECLARATIONS` in `be/core/src/modules/plugins/shared/backoffice-sdk.generated.ts`.
+Each `BACKOFFICE_PAIRS` value in `joorchin/contracts/compatibility.mjs` is SHA-256
+of the official JavaScript, a single NUL byte, and its declaration, in UTF-8 with
+CRLF normalized to LF. Refresh the affected entries from reviewed platform files
+and test the installed pairs before copying the validator to native templates.
+Keep visitor pages on the visitor SDK. Do not edit the native scaffold manifest.
+
 ## Maintainer refresh
 
 1. Confirm the destination release. Use its clean LF checkout and a fresh output directory outside this repository. From the platform monorepo run:

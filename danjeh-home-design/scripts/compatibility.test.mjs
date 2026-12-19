@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, sep } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { validateRepositoryCompatibility } from '../joorchin/contracts/compatibility.mjs';
@@ -9,7 +9,7 @@ import { validateRepositoryCompatibility } from '../joorchin/contracts/compatibi
 function fixture(run) {
   const root = mkdtempSync(join(tmpdir(), 'native-contract-'));
   try {
-    cpSync(process.cwd(), root, { recursive: true, filter: (path) => !path.split('/').some((part) => ['node_modules', '.git', 'dist', 'starters'].includes(part)) && !path.endsWith('.tar.gz') });
+    cpSync(process.cwd(), root, { recursive: true, filter: (path) => !path.split(sep).some((part) => ['node_modules', '.git', 'dist', 'starters'].includes(part)) && !path.endsWith('.tar.gz') });
     run(root);
   } finally { rmSync(root, { recursive: true, force: true }); }
 }
@@ -60,7 +60,7 @@ function pristine(root) {
   const strip = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const p = join(dir, entry.name);
-      const rel = p.slice(root.length + 1);
+      const rel = p.slice(root.length + 1).split(sep).join('/');
       if (entry.isDirectory()) { if (entry.name !== 'api') strip(p); }
       else if (/\.(?:[jt]sx?|mjs|cjs)$/.test(entry.name) && !protectedFiles.has(rel) && readFileSync(p, 'utf8').includes('@/api/')) rmSync(p);
     }

@@ -46,6 +46,46 @@ function checkRuntime(root, files, pkg, errors) {
 const authoredSource = /^src\/.+\.(?:[jt]sx?|mjs|cjs)$/;
 const DELIVERED_PLUGIN_FILE = /^src\/api\/plugins\/[a-z0-9-]+(?:-contracts)?\.(?:js|d\.ts)$/;
 
+// The platform delivers staff modules as JS/declaration pairs after import.
+// Pin both files so an API client cannot pass just by borrowing a plugin name.
+// @joorchin/backoffice-sdk 0.1.19 (see Boiler-plate/docs/PLATFORM_CHANGES.md).
+const BACKOFFICE_PAIRS = new Map([
+  ['accounting-sync', '143203a2dca6e3a0632d6d85bfcb5959f88a0d125272703c831c6176faa96456'],
+  ['affiliate', 'dd15481709fd7cc17a1c24efc413dba3399a46872d16419d5bee1ab90dfe4f9a'],
+  ['cms', '2489ffbbca46f5e11aba479ff2661f64919cd22af0f54fda99ed01253ef372a4'],
+  ['comments', 'cc1169941a24e96a5157c856c79fdd6df94cf75d0867f787131543a48e72ff1e'],
+  ['discounts', 'ebec2039d97d25621cd0e7357718fe1349d466fcf39157086e747b62c71d2224'],
+  ['faq-kb', '2fa1d4ce5ed09af31e3546227cc0e30f711b4f919b78dd084ea1bb6ff5b8600a'],
+  ['forms', '55b0cd404c939e317878c6169c35fd66b077dc5ed980970c3311183e6fdf504c'],
+  ['inventory', 'f19cc5777c409bdb4c2529954ced31f09d5caf8155f459ed2bcef67b94814108'],
+  ['listings', '0a6808703e1e73bf476032cd99ccf4907a97b3c9ae69ac2c2ca1a7afc107b318'],
+  ['loyalty-club', 'd539dea9e30c2769e4e2e4f6bcf1bd0aab0b08321f749d69532378af48e4c8ef'],
+  ['maps', '6f4ae2bf5099101f4fa9e9ea901ca60801d40a759506dab8bc4f972041b1b64f'],
+  ['media', '9efd77774f1477adf9692df166eeb98b28411c6c052849c0eea62ff5c893c34b'],
+  ['merchants', '4f83ef9211dea2868d9986d69a979a5b8c449c3bd906717bc2a84e808cb139d2'],
+  ['moodian', 'd214089b75c8a726585f0627aa22aab8a10f78ae51e500122bf046a43c760062'],
+  ['notifications', 'b361464d5f5f2d7ed2c6e6430af444e770a7daaf30a06ef88a9c971c4539f51b'],
+  ['push', '5d70915de9fa59fa016ebdb7c7805b197ce67fcc26a72bc5bb4344475b8044b6'],
+  ['restaurant-menu', 'bff6760159b9dd9354892432856b11617043036a20be52aacbb05617ba81cd46'],
+  ['reviews', '1f30ab63a640a41d2d2e86cf168d57bac37ae36a78fa46265d1136d251a03ab5'],
+  ['social', 'b5863dc1a1bb9ea8bf76f8f17e0f29ca4e276d9050cb2895bd5650527a37f0bb'],
+  ['waitlist', '60dcb63e8afb9f4a08cee5e98fe07b0ba7714709413e73fda96cd6dda03f7834'],
+  ['whatsapp', '708ee2ad6888c0e2c5b167491300e4af69d80897d2cd34709cea189548ca7dfe'],
+]);
+
+function includeBackofficeClients(root, files, scaffold) {
+  const paths = new Set(files);
+  for (const [id, expected] of BACKOFFICE_PAIRS) {
+    const base = 'src/api/backoffice/' + id;
+    const pair = [base + '.js', base + '.d.ts'];
+    if (!pair.every((path) => paths.has(path))) continue;
+    const contents = pair.map((path) => readFileSync(join(root, path), 'utf8').replaceAll('\r\n', '\n'));
+    if (hash(contents.join('\0')) === expected) {
+      for (const path of pair) scaffold.add(path);
+    }
+  }
+}
+
 function readJson(root, files, path, fallback) {
   if (!files.includes(path)) return fallback;
   try { return JSON.parse(readFileSync(join(root, path), 'utf8')); } catch { return fallback; }
@@ -60,6 +100,7 @@ function readJson(root, files, path, fallback) {
  */
 export function checkSdkWiring(root, files, pkg, errors, protectedFiles = trusted.files, scaffoldFiles = trusted.scaffoldFiles ?? []) {
   const scaffold = new Set(scaffoldFiles);
+  includeBackofficeClients(root, files, scaffold);
   const dependencies = { ...pkg.dependencies, ...pkg.devDependencies };
   if (dependencies['@joorchin/client-sdk'])
     errors.push('@joorchin/client-sdk is for BYF apps; native sites use the delivered @/api/* files');

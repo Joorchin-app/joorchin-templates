@@ -85,11 +85,14 @@ export default function Category() {
     const q = search.trim().toLowerCase();
 
     const filtered = catalogProducts.filter((product) => {
-      const hay = `${product.title} ${product.brand} ${product.sku}`.toLowerCase();
+      const hay = `${product.title || ''} ${product.brand || ''} ${product.sku || ''}`.toLowerCase();
       const matchSearch = !q || hay.includes(q);
-      const matchCat = cat === 'all' || product.categories.includes(cat);
-      const matchGender = gender === 'all' || product.gender.includes(gender);
-      const matchSize = size === 'all' || product.sizes.includes(size);
+      const matchCat =
+        cat === 'all' || (Array.isArray(product.categories) && product.categories.includes(cat));
+      const matchGender =
+        gender === 'all' || (Array.isArray(product.gender) && product.gender.includes(gender));
+      const matchSize =
+        size === 'all' || (Array.isArray(product.sizes) && product.sizes.includes(size));
       const matchBrand =
         selectedBrands.length === 0 || selectedBrands.includes(product.brand);
       const matchStock = !stockOnly || product.inStock;
@@ -97,10 +100,10 @@ export default function Category() {
     });
 
     return [...filtered].sort((a, b) => {
-      if (sort === 'price-asc') return a.priceNumeric - b.priceNumeric;
-      if (sort === 'price-desc') return b.priceNumeric - a.priceNumeric;
-      if (sort === 'popular') return b.popular - a.popular;
-      return b.newest - a.newest;
+      if (sort === 'price-asc') return Number(a.priceNumeric || 0) - Number(b.priceNumeric || 0);
+      if (sort === 'price-desc') return Number(b.priceNumeric || 0) - Number(a.priceNumeric || 0);
+      if (sort === 'popular') return Number(b.popular || 0) - Number(a.popular || 0);
+      return Number(b.newest || 0) - Number(a.newest || 0);
     });
   }, [catalogProducts, search, cat, gender, size, selectedBrands, stockOnly, sort]);
 

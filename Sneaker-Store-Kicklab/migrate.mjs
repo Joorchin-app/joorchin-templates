@@ -785,10 +785,11 @@ async function syncEcommercePluginCatalog(client, normalizedProducts, { updateEx
       productType: 'PRODUCT',
       image: rec.img,
       img: rec.img,
-      images: {
-        main: rec.img,
-        gallery: Array.isArray(rec.gallery) ? rec.gallery : [rec.img].filter(Boolean),
-      },
+      images: [
+        ...new Set(
+          [rec.img, ...(Array.isArray(rec.gallery) ? rec.gallery : [])].filter(Boolean),
+        ),
+      ],
       brand: rec.brand,
       ...(categoryId ? { categoryId } : {}),
       variants,

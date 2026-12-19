@@ -595,17 +595,22 @@ export function StoreProvider({ children }) {
 
       if (anySucceeded) {
         const productIdMap = new Map();
-        const ecomBySku = new Map();
-        const ecomByTitle = new Map();
-        (ecomProductRows || []).forEach((ep) => {
-          const eid = getRecordId(ep);
-          if (!eid) return;
-          if (ep.sku) ecomBySku.set(String(ep.sku).toLowerCase(), { ...ep, _id: eid });
-          if (ep.slug) ecomBySku.set(String(ep.slug).toLowerCase(), { ...ep, _id: eid });
-          if (ep.title) ecomByTitle.set(String(ep.title).toLowerCase(), { ...ep, _id: eid });
-        });
 
-        let hydratedProducts =
+        const extractEcomImages = (ep) => {
+          const rawImages = Array.isArray(ep?.images)
+            ? ep.images.filter(Boolean)
+            : Array.isArray(ep?.images?.gallery)
+              ? [ep.images?.main, ...ep.images.gallery].filter(Boolean)
+              : [ep?.images?.main, ep?.image, ep?.img].filter(Boolean);
+          const img = rawImages[0] || ep?.image || ep?.img || '/images/hero_jordan_bred.jpg';
+          return {
+            img,
+            galleryUrls: rawImages.length ? rawImages : [img],
+            hasImages: rawImages.length > 0,
+          };
+        };
+
+        const legacyHydrated =
           productRows && productRows.length > 0
             ? hydrateProductsFromBackend(
                 productRows,
@@ -613,57 +618,108 @@ export function StoreProvider({ children }) {
                 reviewRows || [],
                 qaRows || [],
               )
-            : null;
+            : [];
 
-        if ((!hydratedProducts || hydratedProducts.length === 0) && ecomProductRows?.length > 0) {
-          hydratedProducts = ecomProductRows.map((ep) => {
+        const legacyBySku = new Map();
+        const legacyByTitle = new Map();
+        legacyHydrated.forEach((lp) => {
+          if (lp._id) productIdMap.set(lp._id, lp.id);
+          if (lp.sku) legacyBySku.set(String(lp.sku).toLowerCase(), lp);
+          if (lp.id) legacyBySku.set(String(lp.id).toLowerCase(), lp);
+          if (lp.title) legacyByTitle.set(String(lp.title).toLowerCase(), lp);
+        });
+
+        let hydratedProducts = null;
+
+        if (ecomProductRows && ecomProductRows.length > 0) {
+          hydratedProducts = ecomProductRows.map((ep, idx) => {
             const eid = getRecordId(ep);
-            const priceNum = Number(ep.price ?? ep.priceNumeric ?? 0);
-            const sizes = Array.isArray(ep.variants) && ep.variants.length
-              ? [...new Set(ep.variants.map((v) => String(v.size || '')).filter(Boolean))]
-              : ['40', '41', '42', '43'];
-            const img = ep.images?.main || ep.image || ep.img || '/images/hero_jordan_bred.jpg';
+            const matchedLegacy =
+              (ep.sku && legacyBySku.get(String(ep.sku).toLowerCase())) ||
+              (ep.slug && legacyBySku.get(String(ep.slug).toLowerCase())) ||
+              (ep.title && legacyByTitle.get(String(ep.title).toLowerCase()));
+
+            const ecomPrice = Number(ep.price ?? ep.priceNumeric);
+            const hasValidPrice = Number.isFinite(ecomPrice) && ecomPrice > 0;
+            const priceNum = hasValidPrice
+              ? ecomPrice
+              : matchedLegacy?.priceNumeric || 0;
+
+            const sizes =
+              Array.isArray(ep.variants) && ep.variants.length
+                ? [...new Set(ep.variants.map((v) => String(v.size || '')).filter(Boolean))]
+                : matchedLegacy?.sizes || ['40', '41', '42', '43'];
+
+            const { img, galleryUrls, hasImages } = extractEcomImages(ep);
+            const resolvedImg = hasImages ? img : matchedLegacy?.img || img;
+            const resolvedGallery = hasImages
+              ? galleryUrls.map((g, gIdx) => ({
+                  img: g,
+                  alt: `${ep.title || matchedLegacy?.title || 'محصول'} — ${gIdx + 1}`,
+                }))
+              : matchedLegacy?.gallery || [
+                  {
+                    img: resolvedImg,
+                    alt: `${ep.title || 'محصول'} — 1`,
+                  },
+                ];
+
+            const resolvedCategories = Array.isArray(ep.categories) && ep.categories.length
+              ? ep.categories
+              : Array.isArray(matchedLegacy?.categories)
+                ? matchedLegacy.categories
+                : [];
+            const resolvedGender = Array.isArray(ep.gender) && ep.gender.length
+              ? ep.gender
+              : Array.isArray(matchedLegacy?.gender) && matchedLegacy.gender.length
+                ? matchedLegacy.gender
+                : ['men', 'women'];
+            const resolvedBrand = ep.brand || matchedLegacy?.brand || 'KICKLAB';
+            const minSize = sizes[0] || '40';
+            const maxSize = sizes[sizes.length - 1] || minSize;
+            const resolvedId = matchedLegacy?.id || ep.slug || eid;
+            if (eid) productIdMap.set(eid, resolvedId);
+
             return normalizeProduct(
               {
+                ...(matchedLegacy || {}),
                 _id: eid,
                 ecommerceId: eid,
-                id: ep.slug || eid,
-                title: ep.title,
-                sku: ep.sku || ep.slug || eid,
-                brand: ep.brand || 'KICKLAB',
+                id: resolvedId,
+                title: ep.title || matchedLegacy?.title || 'محصول جدید',
+                sku: ep.sku || matchedLegacy?.sku || ep.slug || eid,
+                brand: resolvedBrand,
+                brandRange:
+                  matchedLegacy?.brandRange ||
+                  `${resolvedBrand} • EU ${minSize}${maxSize !== minSize ? `–${maxSize}` : ''}`,
+                categories: resolvedCategories,
+                gender: resolvedGender,
                 priceNumeric: priceNum,
                 price: formatTomanString(priceNum),
-                img,
-                gallery: (ep.images?.gallery || [img]).map((g, idx) => ({
-                  img: g,
-                  alt: `${ep.title} — ${idx + 1}`,
-                })),
-                inStock: ep.status !== 'UNMARKETABLE' && Number(ep.stock ?? 1) > 0,
+                img: resolvedImg,
+                gallery: resolvedGallery,
+                inStock:
+                  ep.status !== undefined || ep.stock !== undefined
+                    ? ep.status !== 'UNMARKETABLE' && Number(ep.stock ?? 1) > 0
+                    : matchedLegacy?.inStock ?? true,
                 sizes,
-                ecommerceVariants: ep.variants || [],
+                newest: Number(
+                  ep.newest ?? matchedLegacy?.newest ?? 1000 + (ecomProductRows.length - idx),
+                ),
+                popular: Number(ep.popular ?? matchedLegacy?.popular ?? 50),
+                isExtra:
+                  typeof ep.isExtra === 'boolean'
+                    ? ep.isExtra
+                    : Boolean(matchedLegacy?.isExtra),
+                ecommerceVariants: Array.isArray(ep.variants) ? ep.variants : [],
               },
-              false,
+              typeof ep.isExtra === 'boolean'
+                ? ep.isExtra
+                : Boolean(matchedLegacy?.isExtra),
             );
           });
-        }
-
-        if (hydratedProducts) {
-          hydratedProducts = hydratedProducts.map((p) => {
-            const matchedEcom =
-              (p.sku && ecomBySku.get(String(p.sku).toLowerCase())) ||
-              (p.id && ecomBySku.get(String(p.id).toLowerCase())) ||
-              (p.title && ecomByTitle.get(String(p.title).toLowerCase()));
-            if (p._id) productIdMap.set(p._id, p.id);
-            return matchedEcom
-              ? {
-                  ...p,
-                  ecommerceId: matchedEcom._id,
-                  ecommerceVariants: Array.isArray(matchedEcom.variants)
-                    ? matchedEcom.variants
-                    : [],
-                }
-              : p;
-          });
+        } else if (legacyHydrated.length > 0) {
+          hydratedProducts = legacyHydrated;
         }
 
         const resolveProductRef = (val) => {
@@ -831,6 +887,11 @@ export function StoreProvider({ children }) {
       });
     });
 
+    const galleryUrls = (prod.gallery || [])
+      .map((g) => (typeof g === 'string' ? g : g?.img))
+      .filter(Boolean);
+    const imagesArray = [...new Set([prod.img, ...galleryUrls].filter(Boolean))];
+
     return {
       title: prod.title,
       titleEn: prod.title,
@@ -843,10 +904,7 @@ export function StoreProvider({ children }) {
       productType: 'PRODUCT',
       image: prod.img,
       img: prod.img,
-      images: {
-        main: prod.img,
-        gallery: (prod.gallery || []).map((g) => (typeof g === 'string' ? g : g?.img)).filter(Boolean),
-      },
+      images: imagesArray,
       brand: prod.brand,
       variants,
     };
@@ -1183,62 +1241,19 @@ export function StoreProvider({ children }) {
 
       if (joorchinAdminClient.auth.getSession()?.access_token) {
         try {
-          const brandRec = state.brandRecords.find((b) => b.name === newProd.brand);
-          const catRec = state.categories.find((c) => c.slug === newProd.categories?.[0]);
-          const {
-            id: _idField,
-            sizes: _s,
-            sizeStock: _ss,
-            colorways: _cw,
-            ...rest
-          } = newProd;
-          const created = unwrapRecord(
-            await joorchinAdminClient.entities.product.create(
-              sanitizeForJoorchin({
-                ...rest,
-                ...(isObjectIdLike(brandRec?._id) ? { brandId: brandRec._id } : {}),
-                ...(isObjectIdLike(catRec?._id) ? { primaryCategoryId: catRec._id } : {}),
-              }),
+          const ecomCreated = unwrapRecord(
+            await joorchinAdminClient.backoffice.ecommerce.saveProduct(
+              buildEcommerceProductPayload(newProd),
             ),
           );
-          const remoteId = getRecordId(created);
-          if (remoteId) {
-            newProd._id = remoteId;
-            newProd.id = remoteId;
-            const cw = newProd.colorways?.[0] || {
-              id: 'default',
-              label: 'اصلی',
-              shortLabel: 'اصلی',
-              swatchClass: 'bg-light-primary',
-            };
-            const variants = newProd.sizes.map((sz) => ({
-              productId: remoteId,
-              colorId: cw.id,
-              colorLabel: cw.label,
-              colorShortLabel: cw.shortLabel,
-              swatchClass: cw.swatchClass,
-              sizeEu: sz,
-              sizeCm: EU_CM_MAP[sz]?.cm || '26.5',
-              stock: Number(newProd.sizeStock?.[sz] || 0),
-              isAvailable: newProd.inStock,
-            }));
-            if (variants.length) {
-              await joorchinAdminClient.entities.product_variant.bulkCreate(variants);
-            }
-          }
-          try {
-            const ecomCreated = unwrapRecord(
-              await joorchinAdminClient.backoffice.ecommerce.saveProduct(
-                buildEcommerceProductPayload(newProd),
-              ),
-            );
-            const eid = getRecordId(ecomCreated);
-            if (eid) newProd.ecommerceId = eid;
-          } catch {
-            // ignore if ecommerce save schema rejects optional fields
+          const eid = getRecordId(ecomCreated);
+          if (eid) {
+            newProd.ecommerceId = eid;
+            newProd._id = eid;
+            newProd.id = eid;
           }
         } catch (err) {
-          commit((prev) => prev, extractJoorchinError(err, 'خطا در ذخیره محصول در سرور'), 'error');
+          commit((prev) => prev, extractJoorchinError(err, 'خطا در ذخیره محصول در پلاگین فروشگاهی'), 'error');
         }
       }
 
@@ -1249,7 +1264,7 @@ export function StoreProvider({ children }) {
       );
       return newProd;
     },
-    [buildEcommerceProductPayload, commit, state.brandRecords, state.categories, state.products],
+    [buildEcommerceProductPayload, commit, state.products],
   );
 
   const updateProduct = useCallback(
@@ -1285,25 +1300,29 @@ export function StoreProvider({ children }) {
         `محصول «${patch.title || existing?.title || id}» ویرایش شد`,
       );
 
-      const remoteId = existing?._id || (isObjectIdLike(id) ? id : null);
-      if (remoteId && joorchinAdminClient.auth.getSession()?.access_token) {
+      if (joorchinAdminClient.auth.getSession()?.access_token) {
+        const mergedProd = { ...existing, ...updatedFields };
+        const ecomId = existing?.ecommerceId || (isObjectIdLike(id) ? id : null);
         try {
-          const {
-            id: _idField,
-            sizes: _s,
-            sizeStock: _ss,
-            colorways: _cw,
-            ...rest
-          } = updatedFields;
-          await joorchinAdminClient.entities.product.update(remoteId, sanitizeForJoorchin(rest));
-          if (existing?.ecommerceId) {
-            try {
-              await joorchinAdminClient.backoffice.ecommerce.saveProduct({
-                _id: existing.ecommerceId,
-                ...buildEcommerceProductPayload({ ...existing, ...updatedFields }),
-              });
-            } catch {
-              // ignore ecommerce mirror error
+          if (ecomId) {
+            await joorchinAdminClient.backoffice.ecommerce.saveProduct({
+              _id: ecomId,
+              ...buildEcommerceProductPayload(mergedProd),
+            });
+          } else {
+            const ecomCreated = unwrapRecord(
+              await joorchinAdminClient.backoffice.ecommerce.saveProduct(
+                buildEcommerceProductPayload(mergedProd),
+              ),
+            );
+            const newEid = getRecordId(ecomCreated);
+            if (newEid) {
+              setState((prev) => ({
+                ...prev,
+                products: prev.products.map((p) =>
+                  p.id === id || p._id === id ? { ...p, ecommerceId: newEid } : p,
+                ),
+              }));
             }
           }
         } catch (err) {
@@ -1325,16 +1344,12 @@ export function StoreProvider({ children }) {
         `محصول «${target?.title || id}» حذف شد`,
         'error',
       );
-      const remoteId = target?._id || (isObjectIdLike(id) ? id : null);
-      if (remoteId && joorchinAdminClient.auth.getSession()?.access_token) {
+      if (joorchinAdminClient.auth.getSession()?.access_token) {
         try {
-          await joorchinAdminClient.entities.product.delete(remoteId);
           if (target?.ecommerceId) {
-            try {
-              await joorchinAdminClient.backoffice.ecommerce.deleteProduct(target.ecommerceId);
-            } catch {
-              // ignore ecommerce delete error
-            }
+            await joorchinAdminClient.backoffice.ecommerce.deleteProduct(target.ecommerceId);
+          } else if (isObjectIdLike(target?._id || id)) {
+            await joorchinAdminClient.entities.product.delete(target?._id || id);
           }
         } catch (err) {
           commit((prev) => prev, extractJoorchinError(err, 'خطا در حذف محصول از سرور'), 'error');

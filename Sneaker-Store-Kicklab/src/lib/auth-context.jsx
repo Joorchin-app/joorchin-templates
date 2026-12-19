@@ -114,7 +114,7 @@ function mapOrderRecord(rec, extra = {}) {
     img:
       it.img ||
       it.image ||
-      it.product?.images?.main ||
+      (Array.isArray(it.product?.images) ? it.product.images[0] : it.product?.images?.main) ||
       it.product?.image ||
       '/images/hero_jordan_bred.jpg',
   }));

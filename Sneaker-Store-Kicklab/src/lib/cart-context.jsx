@@ -171,7 +171,9 @@ export function CartProvider({ children }) {
               price: storeProd?.price || formatToman(priceNum),
               priceNumeric: priceNum,
               img:
-                si.product?.images?.main ||
+                (Array.isArray(si.product?.images)
+                  ? si.product.images[0]
+                  : si.product?.images?.main) ||
                 si.product?.image ||
                 storeProd?.img ||
                 '/images/hero_jordan_bred.jpg',

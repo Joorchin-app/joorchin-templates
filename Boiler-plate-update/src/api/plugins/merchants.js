@@ -1,6 +1,7 @@
 /** Merchants client — public merchant directory and a signed-in user's merchant application. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { APP_ID } from "@/api/joorchin";
+import { decodeJwtPayload, resolveAppId } from '../auth.js';
 import { getUserAuthHeaders } from "./auth.js";
 import { requestPluginAction } from "@/api/joorchin";
 
@@ -49,7 +50,7 @@ export function listMyMerchantApplications() {
 export function withdrawMerchantApplication(applicationId) {
   return requestPluginAction(
     PLUGIN_ID,
-    `applications/${applicationId}/withdraw`,
+    `applications/${encodeURIComponent(applicationId)}/withdraw`,
     {
       method: "POST",
       data: {},
@@ -71,8 +72,12 @@ export function useMerchantDirectory({ limit = 20, skip = 0 } = {}) {
  * @returns {import('../hooks.js').QueryState<import('../joorchin.js').ApiResult>}
  */
 export function useMerchantApplications() {
+  const appId = resolveAppId();
+  const auth = getUserAuthHeaders().Authorization || "";
+  const payload = auth ? decodeJwtPayload(auth.replace(/^Bearer\s+/i, "")) : null;
+  const sessionKey = payload ? `${payload.sub || ""}:${payload.tokenKind || ""}` : "anon";
   return useQuery({
-    queryKey: ["joorchin", APP_ID, "merchants", "mine", getUserAuthHeaders()],
+    queryKey: ["joorchin", appId, "merchants", "mine", sessionKey],
     queryFn: listMyMerchantApplications,
     retry: false,
   });

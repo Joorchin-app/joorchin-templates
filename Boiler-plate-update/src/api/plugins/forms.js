@@ -137,12 +137,14 @@ export async function deleteForm(id) {
 }
 
 
-import { getPluginAction, requestAppApi } from '@/api/joorchin';
+import { getPluginAction, postPublicPluginAction } from '@/api/joorchin';
+import { getSiteSessionHeaders } from '../auth.js';
 
 /**
- * Submit a contact message with the current site session when available. This is intentionally separate from
- * createMessage(): public callers may submit, but only managers may access the
- * generic message inbox or mutate its read/replied lifecycle.
+ * Submit a contact message with the current site session when available (never
+ * a Studio preview token). This is intentionally separate from createMessage():
+ * public callers may submit, but only managers may access the generic message
+ * inbox or mutate its read/replied lifecycle.
  * @param {Record<string,unknown>} data
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  * @example
@@ -153,9 +155,10 @@ export async function submitContactMessage(data) {
 }
 
 /**
- * Submit a form by key with the current site session when available. `contact` is the built-in inbox form;
- * other keys load the stored field spec. Do not POST generic plugin-data
- * submissions from a published page — that path is no longer anonymous.
+ * Submit a form by key with the current site session when available (never a
+ * Studio preview token). `contact` is the built-in inbox form; other keys load
+ * the stored field spec. Do not POST generic plugin-data submissions from a
+ * published page — that path is no longer anonymous.
  * @param {string} formKey
  * @param {Record<string,unknown>} data
  * @returns {Promise<import('../joorchin.js').ApiResult>}
@@ -169,10 +172,8 @@ export async function submitForm(formKey, data) {
  * @param {Record<string,unknown>} data
  */
 function postForm(action, data) {
-  return requestAppApi(`plugins/forms/${action}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
+  return postPublicPluginAction('forms', action, data, {
+    headers: getSiteSessionHeaders(),
   });
 }
 
@@ -181,5 +182,5 @@ function postForm(action, data) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function getFormSchema(formKey) {
-  return getPluginAction('forms', `schemas/${formKey}`);
+  return getPluginAction('forms', `schemas/${encodeURIComponent(formKey)}`);
 }

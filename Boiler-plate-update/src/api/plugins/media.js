@@ -3,11 +3,14 @@
  * Import from '@/api/plugins/media'.
  */
 
+import { resolveAppId } from '../auth.js';
+
 /** @type {string} */
-const APP_ID = import.meta.env.VITE_APP_ID;
+const APP_ID = resolveAppId();
 
 /**
- * Build a public asset URL (permalink has no file extension).
+ * Build a public asset URL (permalink has no file extension). Scoped under
+ * `/api/v1/apps/:appId/assets/...` when an app ID is active.
  * @param {unknown} permalink
  */
 export function getAssetUrl(permalink, /** @type {{download?: boolean, width?: unknown, height?: unknown, format?: unknown, quality?: unknown}} */ { download = false, width, height, format, quality } = {}) {
@@ -18,7 +21,10 @@ export function getAssetUrl(permalink, /** @type {{download?: boolean, width?: u
   if (format) params.set('format', format);
   if (quality) params.set('quality', String(quality));
   const qs = params.toString();
-  return '/assets/' + permalink + (qs ? '?' + qs : '');
+  const appId = resolveAppId();
+  const encoded = encodeURIComponent(String(permalink ?? ''));
+  const prefix = appId ? `/api/v1/apps/${encodeURIComponent(appId)}/assets/` : '/assets/';
+  return prefix + encoded + (qs ? '?' + qs : '');
 }
 
 /**

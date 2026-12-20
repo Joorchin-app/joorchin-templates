@@ -76,5 +76,5 @@ export function listMyReviews(/** @type {{targetId?: unknown}} */ { targetId } =
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function updateMyReview(id, data) {
-  return requestPluginAction('reviews', `reviews/${id}`, { method: 'PUT', data });
+  return requestPluginAction('reviews', `reviews/${encodeURIComponent(id)}`, { method: 'PUT', data });
 }

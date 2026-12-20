@@ -1,0 +1,10 @@
+# Keep protected scaffold text files normalized to LF on every OS (including Windows).
+* text=auto eol=lf
+*.woff2 -text
+*.mp4 -text
+*.png -text
+*.webp -text
+*.jpg -text
+*.jpeg -text
+*.avif -text
+*.gif -text

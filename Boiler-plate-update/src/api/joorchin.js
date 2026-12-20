@@ -3,13 +3,34 @@
  * APP_ID is injected at build/dev time via VITE_APP_ID (set from the preview container).
  */
 
-import { getAuthHeaders } from "./auth.js";
+import { getAuthHeaders, refreshAccessToken, resolveAppId } from "./auth.js";
 
 /** @template T @typedef {T[] & {items:T[],data:T[],results:T[],rows:T[],records:T[],list:T[],total:number} & Record<string,any>} RowList */
 /** @typedef {{filter?:Record<string,unknown>,sort?:string,limit?:number,skip?:number,envelope?:boolean}} EntityListOptions */
 
+/** Resolve the active app ID at call time (VITE_APP_ID, else /app/:id/ or subdomain). */
+export function getAppId() {
+  return resolveAppId();
+}
+
+/** Throw a clear Joorchin error instead of firing requests to `/api/v1/apps/undefined/...`. */
+export function requireAppId() {
+  const id = getAppId();
+  if (!id) {
+    const error = new Error(
+      "شناسه برنامه (VITE_APP_ID) تنظیم نشده است. این پروژه را به یک اپ جورچین متصل یا ایمپورت کنید.",
+    );
+    error.name = "JoorchinApiError";
+    error.status = 0;
+    error.code = "missing_app_id";
+    error.retryable = false;
+    throw error;
+  }
+  return id;
+}
+
 /** @type {string} */
-const APP_ID = import.meta.env.VITE_APP_ID;
+const APP_ID = resolveAppId();
 
 if (!APP_ID) {
   console.warn(
@@ -29,7 +50,7 @@ export function entitiesUrl(entity, id) {
         'Call listEntities("Task", { filter }) — the entity name is the first argument.',
     );
   }
-  const base = `/api/v1/apps/${APP_ID}/entities/${encodeURIComponent(entity)}`;
+  const base = `/api/v1/apps/${encodeURIComponent(requireAppId())}/entities/${encodeURIComponent(entity)}`;
   return id ? `${base}/${encodeURIComponent(id)}` : base;
 }
 
@@ -266,19 +287,40 @@ function withClientHeader(init) {
   return { ...init, headers };
 }
 
+const NON_REFRESH_URL = /\/auth\/(?:initiate|verify-otp|login|refresh|logout|forgot-password|reset-password)/;
+
 /**
- * `fetch` with the network failure mapped to Persian copy. Aborts are
- * rethrown untouched so callers can still ignore their own cancellations.
+ * `fetch` with the network failure mapped to Persian copy and a single-flight
+ * 401 refresh retry when a site refresh token is stored. Aborts are rethrown
+ * untouched so callers can still ignore their own cancellations.
  * @param {string} url
  * @param {RequestInit=} init
  */
 export async function joorchinFetch(url, init) {
+  const prepared = withClientHeader(init);
+  let response;
   try {
-    return await globalThis.fetch(url, withClientHeader(init));
+    response = await globalThis.fetch(url, prepared);
   } catch (cause) {
     if (cause?.name === "AbortError") throw cause;
     throw createJoorchinNetworkError(cause);
   }
+  if (response.status === 401 && typeof url === "string" && !NON_REFRESH_URL.test(url)) {
+    const headers = new Headers(prepared?.headers);
+    if (headers.get("Authorization")?.startsWith("Bearer ")) {
+      const refreshed = await refreshAccessToken();
+      if (refreshed?.token) {
+        headers.set("Authorization", `Bearer ${refreshed.token}`);
+        try {
+          return await globalThis.fetch(url, { ...prepared, headers });
+        } catch (cause) {
+          if (cause?.name === "AbortError") throw cause;
+          throw createJoorchinNetworkError(cause);
+        }
+      }
+    }
+  }
+  return response;
 }
 
 function toastOwnerActionableError(status, text) {
@@ -556,8 +598,8 @@ export async function bulkDeleteEntities(entity, filter, options = {}) {
  * @param {string} pluginId
  * ------------------------------------------------------------------------- */
 export function pluginDataUrl(pluginId, entity, id) {
-  const base = `/api/v1/apps/${APP_ID}/plugins/${pluginId}/data/${entity}`;
-  return id ? `${base}/${id}` : base;
+  const base = `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/${encodeURIComponent(pluginId)}/data/${encodeURIComponent(entity)}`;
+  return id ? `${base}/${encodeURIComponent(id)}` : base;
 }
 
 /**
@@ -642,7 +684,7 @@ export async function deletePluginRecord(pluginId, entity, id) {
 export async function requestAppApi(path, init = {}) {
   const cleanPath = String(path || "").replace(/^\/+/, "");
   return parseResponse(
-    await joorchinFetch(`/api/v1/apps/${APP_ID}/${cleanPath}`, {
+    await joorchinFetch(`/api/v1/apps/${encodeURIComponent(requireAppId())}/${cleanPath}`, {
       ...init,
       headers: { ...getAuthHeaders(), ...(init.headers || {}) },
     }),
@@ -657,9 +699,10 @@ export async function requestAppApi(path, init = {}) {
  * @param {string} pluginId
  * @param {string} action
  * @param {Record<string,unknown>} data
+ * @param {{headers?: Record<string,string>}=} options
  * @returns {Promise<ApiResult>}
  */
-export async function postPublicPluginAction(pluginId, action, data) {
+export async function postPublicPluginAction(pluginId, action, data, options = {}) {
   if (typeof pluginId !== "string" || !pluginId.trim()) {
     throw new Error("[joorchin] plugin id must be a non-empty string");
   }
@@ -671,11 +714,11 @@ export async function postPublicPluginAction(pluginId, action, data) {
     .filter(Boolean)
     .map(encodeURIComponent)
     .join("/");
-  const url = `/api/v1/apps/${APP_ID}/plugins/${encodeURIComponent(pluginId)}/${path}`;
+  const url = `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/${encodeURIComponent(pluginId)}/${path}`;
   return parseResponse(
     await joorchinFetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...(options?.headers || {}) },
       body: JSON.stringify(data),
     }),
   );
@@ -732,7 +775,7 @@ export async function requestPluginAction(
   }
   const suffix = path ? `/${path}` : "";
   const qs = search.toString();
-  const url = `/api/v1/apps/${APP_ID}/plugins/${encodeURIComponent(pluginId)}${suffix}${qs ? `?${qs}` : ""}`;
+  const url = `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/${encodeURIComponent(pluginId)}${suffix}${qs ? `?${qs}` : ""}`;
   return parseResponse(
     await joorchinFetch(url, {
       method,
@@ -764,7 +807,7 @@ export async function postIntegrationAction(packageName, endpoint, data) {
       "[joorchin] integration endpoint must be a non-empty string",
     );
   }
-  const url = `/api/v1/apps/${APP_ID}/integration-endpoints/${encodeURIComponent(packageName)}/${encodeURIComponent(endpoint)}`;
+  const url = `/api/v1/apps/${encodeURIComponent(requireAppId())}/integration-endpoints/${encodeURIComponent(packageName)}/${encodeURIComponent(endpoint)}`;
   return parseResponse(
     await joorchinFetch(url, {
       method: "POST",
@@ -793,35 +836,44 @@ const publicSettingsCache = new Map();
  * @returns {Promise<Record<string,unknown>>}
  */
 export function getPublicSettings(pluginId = "ecommerce") {
-  const cached = publicSettingsCache.get(pluginId);
+  const appId = getAppId();
+  if (!appId) return Promise.resolve({});
+  const cacheKey = `${appId}:${pluginId}`;
+  const cached = publicSettingsCache.get(cacheKey);
   if (cached) return cached;
 
-  const url = `/api/v1/apps/${APP_ID}/plugins/${pluginId}/setup/public`;
+  const url = `/api/v1/apps/${encodeURIComponent(appId)}/plugins/${encodeURIComponent(pluginId)}/setup/public`;
   const request = (async () => {
     try {
       return await parseResponse(await joorchinFetch(url));
     } catch {
       // Evict so a transient failure does not poison the page: the next mount
       // (or a later navigation) retries instead of caching `{}` forever.
-      publicSettingsCache.delete(pluginId);
+      publicSettingsCache.delete(cacheKey);
       return {};
     }
   })();
 
-  publicSettingsCache.set(pluginId, request);
+  publicSettingsCache.set(cacheKey, request);
   return request;
 }
 
 let publicSiteSettingsRequest;
+let publicSiteSettingsAppId;
 
 /**
  * App-wide tracking, ownership-verification, and custom head settings.
  * @returns {Promise<Record<string,unknown>>}
  */
 export function getPublicSiteSettings() {
-  if (publicSiteSettingsRequest) return publicSiteSettingsRequest;
+  const appId = getAppId();
+  if (!appId) return Promise.resolve({});
+  if (publicSiteSettingsRequest && publicSiteSettingsAppId === appId) {
+    return publicSiteSettingsRequest;
+  }
 
-  const url = `/api/v1/apps/${APP_ID}/site-settings/public`;
+  publicSiteSettingsAppId = appId;
+  const url = `/api/v1/apps/${encodeURIComponent(appId)}/site-settings/public`;
   publicSiteSettingsRequest = (async () => {
     try {
       return await parseResponse(await joorchinFetch(url));

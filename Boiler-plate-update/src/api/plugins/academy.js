@@ -8,11 +8,14 @@ import { joorchinFetch as fetch } from "../joorchin.js";
 import { getAuthHeaders } from '../auth.js';
 import {
   joorchinResponseError,
-  APP_ID,
+  requireAppId,
 } from '@/api/joorchin';
 
 const PLUGIN_ID = 'academy';
-const BASE = `/api/v1/apps/${APP_ID}/plugins/${PLUGIN_ID}`;
+
+function academyBase() {
+  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/${PLUGIN_ID}`;
+}
 
 function headers(json = false) {
   const h = { ...getAuthHeaders() };
@@ -29,7 +32,7 @@ async function parse(response) {
 }
 
 async function call(path, options = {}) {
-  return parse(await fetch(`${BASE}${path}`, options));
+  return parse(await fetch(`${academyBase()}${path}`, options));
 }
 
 // --- Catalog -----------------------------------------------------------------
@@ -96,7 +99,7 @@ export function getLessonPreviewUrl(lessonId) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function enroll(courseId) {
-  return call(`/courses/${courseId}/enroll`, { method: 'POST', headers: headers(true), body: '{}' });
+  return call(`/courses/${encodeURIComponent(courseId)}/enroll`, { method: 'POST', headers: headers(true), body: '{}' });
 }
 
 /**
@@ -105,7 +108,7 @@ export function enroll(courseId) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function confirmEnrollment(enrollmentId, /** @type {{authority?: unknown, status?: unknown}} */ { authority, status } = {}) {
-  return call(`/enrollments/${enrollmentId}/confirm`, {
+  return call(`/enrollments/${encodeURIComponent(enrollmentId)}/confirm`, {
     method: 'POST',
     headers: headers(true),
     body: JSON.stringify({ authority, status }),
@@ -125,7 +128,7 @@ export function listMyCourses() {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function getLessonPlaybackUrl(lessonId) {
-  return call(`/lessons/${lessonId}/playback-url`);
+  return call(`/lessons/${encodeURIComponent(lessonId)}/playback-url`);
 }
 
 /**
@@ -135,7 +138,7 @@ export function getLessonPlaybackUrl(lessonId) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function saveProgress(courseId, lessonId, seconds) {
-  return call(`/my/courses/${courseId}/progress`, {
+  return call(`/my/courses/${encodeURIComponent(courseId)}/progress`, {
     method: 'PUT',
     headers: headers(true),
     body: JSON.stringify({ lessonId, seconds }),

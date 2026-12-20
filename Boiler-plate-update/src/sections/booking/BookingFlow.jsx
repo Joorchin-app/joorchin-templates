@@ -16,6 +16,7 @@
  * the flow also shows an inline "login required" message.
  */
 import { useEffect, useState } from 'react';
+import { normalizeIranianMobile } from '@/api/auth';
 import { BookingWizard } from './BookingWizard';
 import { SlotPicker } from './SlotPicker';
 import { slotId } from './slot-utils';
@@ -35,16 +36,21 @@ export function BookingFlow({
   onBooked,
   /** Optional pre-seed for the notes field (e.g. chosen service). */
   initialNotes,
+  /** Require customerPhone before submitting (matches bookSlot contract). */
+  requirePhone = true,
   homeHref = '/',
   title = 'رزرو نوبت',
   subtitle = 'در دو مرحله ساده نوبت خود را ثبت کنید',
   stepLabels = ['انتخاب زمان', 'اطلاعات'],
   loginRequiredMessage = 'برای ثبت رزرو ابتدا وارد حساب کاربری شوید.',
   genericErrorMessage = 'ثبت رزرو ناموفق بود. دوباره تلاش کنید.',
+  slotsErrorMessage = 'دریافت زمان‌های آزاد ناموفق بود. لطفاً دوباره تلاش کنید.',
+  missingHandlerMessage = 'ثبت رزرو به سرور متصل نیست.',
 }) {
   const [step, setStep] = useState(0);
   const [slots, setSlots] = useState([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
+  const [slotsError, setSlotsError] = useState(null);
   const [slot, setSlot] = useState(null);
   const [formData, setFormData] = useState({
     customerName: '',
@@ -59,12 +65,16 @@ export function BookingFlow({
     if (!listSlots) return undefined;
     let cancelled = false;
     setLoadingSlots(true);
+    setSlotsError(null);
     Promise.resolve(listSlots({ filter: { available: true }, sort: 'startsAt' }))
       .then((rows) => {
         if (!cancelled) setSlots(Array.isArray(rows) ? rows : (rows?.items ?? []));
       })
-      .catch(() => {
-        if (!cancelled) setSlots([]);
+      .catch((err) => {
+        if (!cancelled) {
+          setSlots([]);
+          setSlotsError(err?.message || slotsErrorMessage);
+        }
       })
       .finally(() => {
         if (!cancelled) setLoadingSlots(false);
@@ -72,14 +82,18 @@ export function BookingFlow({
     return () => {
       cancelled = true;
     };
-  }, [listSlots]);
+  }, [listSlots, slotsErrorMessage]);
 
   const canProceed = () => {
     switch (STEPS[step]) {
       case 'slot':
         return slot != null;
       case 'details':
-        return Boolean(formData.customerName.trim());
+        if (!formData.customerName.trim()) return false;
+        if (requirePhone && !normalizeIranianMobile(formData.customerPhone) && !formData.customerPhone?.trim()) {
+          return false;
+        }
+        return true;
       default:
         return true;
     }
@@ -88,25 +102,19 @@ export function BookingFlow({
   const submit = async () => {
     setError(null);
     if (!createBooking) {
-      setStep(2);
+      setError(missingHandlerMessage);
       return;
     }
     setSubmitting(true);
     try {
-      // Exact `booking` entity shape — optional fields omitted when empty.
+      const normalizedPhone = normalizeIranianMobile(formData.customerPhone) ?? formData.customerPhone?.trim();
       const body = {
         slotId: slotId(slot),
         customerName: formData.customerName.trim(),
-        startsAt: slot.startsAt,
-        status: 'pending',
+        ...(normalizedPhone ? { customerPhone: normalizedPhone } : {}),
+        ...(formData.customerEmail?.trim() ? { customerEmail: formData.customerEmail.trim() } : {}),
+        ...(formData.notes?.trim() ? { notes: formData.notes.trim() } : {}),
       };
-      if (formData.customerPhone?.trim()) {
-        body.customerPhone = formData.customerPhone.trim();
-      }
-      if (formData.customerEmail?.trim()) {
-        body.customerEmail = formData.customerEmail.trim();
-      }
-      if (formData.notes?.trim()) body.notes = formData.notes.trim();
 
       const booking = await createBooking(body);
       onBooked?.(booking);
@@ -146,12 +154,19 @@ export function BookingFlow({
       subtitle={subtitle}
     >
       {STEPS[step] === 'slot' ? (
-        <SlotPicker
-          slots={slots}
-          loading={loadingSlots}
-          selectedSlot={slot}
-          onSelect={setSlot}
-        />
+        <>
+          {slotsError ? (
+            <p role="alert" className="mx-auto mb-6 max-w-2xl text-center text-sm text-state-error-ink">
+              {slotsError}
+            </p>
+          ) : null}
+          <SlotPicker
+            slots={slots}
+            loading={loadingSlots}
+            selectedSlot={slot}
+            onSelect={setSlot}
+          />
+        </>
       ) : null}
       {STEPS[step] === 'details' ? (
         <BookingDetailsForm formData={formData} onChange={setFormData} />

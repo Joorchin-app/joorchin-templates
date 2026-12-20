@@ -49,6 +49,30 @@ test("delivery checks also require documentation for a single static page", () =
   const partial = lint({ ...files, "DESIGN.md": "Complete", "JOORCHIN_INTEGRATION.md": "## Plugins\nNone" }, { delivery: true });
   assert.match(partial, /Verification evidence/);
 });
+test("public writes on models, unused declared plugins, landlines and placement fallbacks are rejected", () => {
+  const out = lint({
+    "joorchin/plugins.json": '{"plugins":["contact-info","bookings","auth"]}',
+    "joorchin/models.json": JSON.stringify([{
+      name: "appointmentrequest",
+      schemaDefinition: {
+        permissions: { create: { public: true }, read: {}, update: {}, delete: {} },
+        properties: { name: { type: "string" } },
+      },
+    }]),
+    "src/pages/Home.jsx": [
+      'import { createEntity } from "@/api/joorchin";',
+      'import { useContactInfo } from "@/api/plugins/contact-info";',
+      'export default () => { const { byPlacement, channels } = useContactInfo(); const rows = byPlacement?.footer?.length ? byPlacement.footer : channels; return <div>021-88001122 {rows.length}</div>; };',
+      'async function send() { try { await createEntity("appointmentrequest", { name: "x" }); } catch { return false; } }',
+    ].join("\n"),
+  });
+  assert.match(out, /permissions\.create\.public cannot be true/);
+  assert.match(out, /plugin "bookings" is declared but no page/);
+  assert.doesNotMatch(out, /plugin "auth" is declared/);
+  assert.match(out, /landline phone number/);
+  assert.match(out, /byPlacement\[placement\]/);
+  assert.match(out, /catch block around a backend write/);
+});
 test("every authored page renders its first frame", () => {
   const out = execFileSync(process.execPath, ["scripts/check-routes.mjs"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   assert.match(out, /pages rendered a first frame/);

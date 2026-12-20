@@ -23,6 +23,17 @@ pnpm install --frozen-lockfile --ignore-scripts
 pnpm dev
 ```
 
+For local connected development against a live Joorchin app before first import (so `image()` renders local files instead of throwing on an empty asset map):
+
+```sh
+VITE_APP_ID=<appId> \
+JOORCHIN_LOCAL_API_URL=https://api.joorchin.ai \
+JOORCHIN_DEV_LOCAL_IMAGES=1 \
+pnpm dev
+```
+
+`JOORCHIN_DEV_LOCAL_IMAGES=1` works **only** in `import.meta.env.DEV`; production builds still require an imported `src/joorchin-assets.generated.json`. For offline mock development, run `node scripts/dev-mock.mjs`.
+
 Exercise the important journeys with [the quality checklist](docs/QUALITY.md). Record the evidence in [JOORCHIN_INTEGRATION.md](JOORCHIN_INTEGRATION.md). Use “pending” for checks that still need a hosted app.
 
 ## 3. Verify and hand off

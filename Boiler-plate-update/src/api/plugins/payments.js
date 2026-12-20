@@ -4,12 +4,12 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  * Product, order, enrollment, membership, booking, invoice and SKU prices must
  * use their owning plugin checkout so the server resolves the amount.
  */
-import { getAuthHeaders } from '../auth.js';
-import { joorchinResponseError, normalizeGatewayReturn, redirectToPayment } from '@/api/joorchin';
+import { getAuthHeaders, resolveAppId } from '../auth.js';
+import { joorchinResponseError, normalizeGatewayReturn, redirectToPayment, requireAppId } from '@/api/joorchin';
 export { redirectToPayment };
 
 /** @type {string} */
-const APP_ID = import.meta.env.VITE_APP_ID;
+const APP_ID = resolveAppId();
 
 async function parse(response) {
   if (!response.ok) {
@@ -26,7 +26,7 @@ async function parse(response) {
  * @param {{amount: number, description?: string, callbackUrl?: string, metadata?: Record<string, unknown>}} input
  */
 export async function createPayment({ amount, description, callbackUrl, metadata }) {
-  return parse(await fetch(`/api/v1/payments/${APP_ID}`, {
+  return parse(await fetch(`/api/v1/payments/${encodeURIComponent(requireAppId())}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify({
@@ -44,7 +44,7 @@ export async function createPayment({ amount, description, callbackUrl, metadata
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function getPayment(id) {
-  return parse(await fetch(`/api/v1/payments/${id}`, { headers: getAuthHeaders() }));
+  return parse(await fetch(`/api/v1/payments/${encodeURIComponent(String(id))}`, { headers: getAuthHeaders() }));
 }
 
 /**

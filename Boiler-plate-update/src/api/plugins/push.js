@@ -14,8 +14,8 @@
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { joorchinFetch as fetch } from '../joorchin.js';
-import { getAuthHeaders } from '../auth.js';
-import { joorchinResponseError } from '@/api/joorchin';
+import { getAuthHeaders, resolveAppId } from '../auth.js';
+import { joorchinResponseError, requireAppId } from '@/api/joorchin';
 
 /**
  * @typedef {'unsupported' | 'needs-install' | 'default' | 'denied' | 'subscribed'} PushState
@@ -36,8 +36,10 @@ import { joorchinResponseError } from '@/api/joorchin';
  */
 
 /** @type {string} */
-const APP_ID = import.meta.env.VITE_APP_ID;
-const BASE = `/api/v1/apps/${APP_ID}/plugins/push`;
+const APP_ID = resolveAppId();
+function pushBase() {
+  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/push`;
+}
 const DEVICE_KEY = 'joorchin-push-device';
 const SUB_KEY = 'joorchin-push-subscription';
 const SW_CONFIG_CACHE = 'joorchin-push-config';
@@ -207,7 +209,7 @@ let configPromise = null;
  */
 export function getPushConfig() {
   if (!configPromise) {
-    configPromise = fetch(`${BASE}/config`, { headers: getAuthHeaders() })
+    configPromise = fetch(`${pushBase()}/config`, { headers: getAuthHeaders() })
       .then(parse)
       .catch(() => {
         configPromise = null;
@@ -305,7 +307,7 @@ async function publishSwConfig(config) {
       new Response(
         JSON.stringify({
           appId: APP_ID,
-          apiBase: BASE,
+          apiBase: pushBase(),
           deviceId: getDeviceId(),
           platform: detectPlatform(navigator),
           publicKey: config.publicKey,
@@ -352,7 +354,7 @@ export async function subscribe({ topics } = {}) {
   const json = subscription.toJSON();
   const saved = await parse(
     await fetch(
-      `${BASE}/subscriptions`,
+      `${pushBase()}/subscriptions`,
       jsonRequest('POST', {
         deviceId: getDeviceId(),
         endpoint: subscription.endpoint,
@@ -388,7 +390,7 @@ export async function unsubscribe() {
   if (id) {
     await parse(
       await fetch(
-        `${BASE}/subscriptions/${encodeURIComponent(id)}?deviceId=${encodeURIComponent(getDeviceId())}`,
+        `${pushBase()}/subscriptions/${encodeURIComponent(id)}?deviceId=${encodeURIComponent(getDeviceId())}`,
         {
           method: 'DELETE',
           headers: getAuthHeaders(),
@@ -418,7 +420,7 @@ export async function refreshSubscription() {
     if (!subscription) return;
     const json = subscription.toJSON();
     await fetch(
-      `${BASE}/subscriptions`,
+      `${pushBase()}/subscriptions`,
       jsonRequest('POST', {
         deviceId: getDeviceId(),
         endpoint: subscription.endpoint,
@@ -440,7 +442,7 @@ export async function refreshSubscription() {
 export async function getPreferences() {
   return parse(
     await fetch(
-      `${BASE}/preferences?deviceId=${encodeURIComponent(getDeviceId())}`,
+      `${pushBase()}/preferences?deviceId=${encodeURIComponent(getDeviceId())}`,
       { headers: getAuthHeaders() },
     ),
   );
@@ -454,7 +456,7 @@ export async function getPreferences() {
 export async function setPreferences(patch) {
   return parse(
     await fetch(
-      `${BASE}/preferences`,
+      `${pushBase()}/preferences`,
       jsonRequest('PUT', { ...patch, deviceId: getDeviceId() }),
     ),
   );
@@ -469,7 +471,7 @@ export async function setPreferences(patch) {
 export async function scheduleReminder(reminder) {
   return parse(
     await fetch(
-      `${BASE}/reminders`,
+      `${pushBase()}/reminders`,
       jsonRequest('POST', {
         body: '',
         ...reminder,
@@ -487,7 +489,7 @@ export async function scheduleReminder(reminder) {
 export async function listReminders() {
   return parse(
     await fetch(
-      `${BASE}/reminders?deviceId=${encodeURIComponent(getDeviceId())}`,
+      `${pushBase()}/reminders?deviceId=${encodeURIComponent(getDeviceId())}`,
       { headers: getAuthHeaders() },
     ),
   );
@@ -501,7 +503,7 @@ export async function listReminders() {
 export async function cancelReminder(id) {
   return parse(
     await fetch(
-      `${BASE}/reminders/${encodeURIComponent(id)}?deviceId=${encodeURIComponent(getDeviceId())}`,
+      `${pushBase()}/reminders/${encodeURIComponent(id)}?deviceId=${encodeURIComponent(getDeviceId())}`,
       { method: 'DELETE', headers: getAuthHeaders() },
     ),
   );
@@ -517,7 +519,7 @@ export async function cancelReminder(id) {
  */
 export async function reportEngagement(deliveryId, event) {
   return parse(
-    await fetch(`${BASE}/beacon`, {
+    await fetch(`${pushBase()}/beacon`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
       body: JSON.stringify({ deliveryId, event }),

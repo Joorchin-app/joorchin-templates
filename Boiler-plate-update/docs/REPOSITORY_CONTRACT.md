@@ -39,7 +39,7 @@ email, address, postal code or opening hours in JSX (a placeholder such as
 {"plugins": ["contact-info"]}
 ```
 
-Read it through the delivered client, which Joorchin writes on import:
+Read it through the bundled client at `src/api/plugins/contact-info.js` (the platform re-syncs it on install):
 
 ```js
 import { useContactInfo, getContactChannel } from "@/api/plugins/contact-info";

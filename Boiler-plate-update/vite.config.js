@@ -24,7 +24,9 @@ export default defineConfig(async ({ command }) => {
     : null;
   const base = process.env.VITE_BASE || "/";
   const appId =
-    process.env.VITE_APP_ID || process.env.MODAL_SANDBOX_ID || "test-id";
+    process.env.VITE_APP_ID ||
+    process.env.MODAL_SANDBOX_ID ||
+    (command === "serve" ? "test-id" : "");
 
   return {
     base,
@@ -116,8 +118,8 @@ export default defineConfig(async ({ command }) => {
           display: pwaConfig.display || "standalone",
           lang: pwaConfig.lang || "fa",
           dir: pwaConfig.dir || "rtl",
-          start_url: pwaConfig.startUrl || "/",
-          scope: pwaConfig.scope || "/",
+          start_url: pwaConfig.startUrl || base,
+          scope: pwaConfig.scope || base,
           icons: [
             {
               src: "icons/icon-192.png",
@@ -137,7 +139,7 @@ export default defineConfig(async ({ command }) => {
           // Platform push handlers (public/push-sw.js) run inside this worker
           // so precaching and navigation fallback stay vite-plugin-pwa's.
           importScripts: ["push-sw.js"],
-          navigateFallback: "/index.html",
+          navigateFallback: `${base.endsWith("/") ? base : `${base}/`}index.html`,
           navigateFallbackDenylist: [/^\/api\//, /^\/miniapp(?:\/|$)/],
           globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,webmanifest}"],
         },

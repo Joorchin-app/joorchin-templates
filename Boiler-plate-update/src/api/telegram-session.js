@@ -1,8 +1,12 @@
 import { joorchinFetch as fetch } from "./joorchin.js";
-import { clearInMemoryAuthToken, setInMemoryAuthToken } from "./auth.js";
+import { clearInMemoryAuthToken, decodeJwtPayload, resolveAppId, setInMemoryAuthToken } from "./auth.js";
 
-const AUTH_URL = `/api/v1/apps/${import.meta.env.VITE_APP_ID}/plugins/telegram/miniapp/auth`;
-const SESSION_URL = AUTH_URL.replace(/auth$/, "session");
+function authUrl() {
+  return `/api/v1/apps/${encodeURIComponent(resolveAppId())}/plugins/telegram/miniapp/auth`;
+}
+function sessionUrl() {
+  return authUrl().replace(/auth$/, "session");
+}
 let currentSession = null;
 let accessToken = null;
 let expiresAt = 0;
@@ -22,8 +26,8 @@ export function clearMiniAppSession() {
 }
 
 function adopt(verified) {
-  const payload = JSON.parse(atob(verified.token.split(".")[1].replaceAll("-", "+").replaceAll("_", "/")));
-  if (!Number.isFinite(payload.exp) || payload.exp * 1000 <= Date.now() || !setInMemoryAuthToken(verified.token))
+  const payload = decodeJwtPayload(verified?.token);
+  if (!payload || !Number.isFinite(payload.exp) || payload.exp * 1000 <= Date.now() || !setInMemoryAuthToken(verified.token))
     throw new Error("Invalid Mini App session");
   accessToken = verified.token;
   expiresAt = payload.exp * 1000;
@@ -45,7 +49,7 @@ export async function authenticateMiniApp(app, previewUser) {
   }
   if (!app?.initData) return null;
   try {
-    const response = await fetch(AUTH_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: app.initData }) });
+    const response = await fetch(authUrl(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ initData: app.initData }) });
     if (!response.ok) throw new Error("Telegram authentication failed");
     return adopt(await response.json());
   } catch (error) { clearMiniAppSession(); throw error; }
@@ -59,7 +63,7 @@ export async function renewMiniAppSession() {
   renewal = (async () => {
     try {
       if (!accessToken || expiresAt <= Date.now()) throw new Error("Mini App session expired");
-      const response = await fetch(SESSION_URL, { method: "POST", headers: { Authorization: `Bearer ${accessToken}` } });
+      const response = await fetch(sessionUrl(), { method: "POST", headers: { Authorization: `Bearer ${accessToken}` } });
       if (!response.ok) throw new Error("Mini App session renewal failed");
       const verified = await response.json();
       if (epoch !== sessionEpoch) throw new Error("Mini App session ended");

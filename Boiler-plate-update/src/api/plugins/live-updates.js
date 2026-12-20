@@ -15,9 +15,9 @@ import { sdkClientIdentity } from "../joorchin.js";
  */
 import { useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { getAuthHeaders } from '../auth.js';
+import { decodeJwtPayload, getAuthHeaders, resolveAppId } from '../auth.js';
 
-const APP_ID = import.meta.env.VITE_APP_ID;
+const APP_ID = resolveAppId();
 
 /** Fallback cadence. Slow on purpose: a disconnected client is the exception. */
 const DEFAULT_MIN_POLL_MS = 60000;
@@ -28,13 +28,9 @@ const RECONNECT_MAX_MS = 30000;
 
 /** Signed-in user id, read from the JWT payload. Empty when signed out. */
 export function currentUserId() {
-  try {
-    const token = getAuthHeaders().Authorization?.replace(/^Bearer\s+/i, '') || '';
-    const payload = JSON.parse(atob(token.split('.')[1] || ''));
-    return String(payload.sub || '');
-  } catch {
-    return '';
-  }
+  const token = getAuthHeaders().Authorization?.replace(/^Bearer\s+/i, '') || '';
+  const payload = decodeJwtPayload(token);
+  return payload?.sub ? String(payload.sub) : '';
 }
 
 /**
@@ -122,11 +118,12 @@ export function createLiveChannel({
   }
 
   function connect() {
-    if (closed || !targetRoom) return;
+    const appId = resolveAppId();
+    if (closed || !targetRoom || !appId) return;
     try {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const token = getAuthHeaders().Authorization?.replace(/^Bearer\s+/i, '') || '';
-      const params = new URLSearchParams({ app_id: APP_ID });
+      const params = new URLSearchParams({ app_id: appId });
       if (token) params.set('token', token);
       const identity = sdkClientIdentity();
       if (identity) params.set('client', identity);

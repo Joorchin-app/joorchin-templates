@@ -6,7 +6,7 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  * never hard-code these values. Import from '@/api/plugins/contact-info'.
  */
 import { useEffect, useState } from "react";
-import { APP_ID, joorchinResponseError } from "@/api/joorchin";
+import { joorchinResponseError, requireAppId } from "@/api/joorchin";
 
 /** @typedef {'header' | 'footer' | 'contact' | 'about' | 'floating'} ContactPlacement */
 /**
@@ -42,7 +42,9 @@ import { APP_ID, joorchinResponseError } from "@/api/joorchin";
  * @property {unknown} error
  */
 
-const BASE = `/api/v1/apps/${APP_ID}/plugins/contact-info`;
+function contactInfoBase() {
+  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/contact-info`;
+}
 /** The server revalidates by ETag; this only spares duplicate calls on one page. */
 const FRESH_MS = 60_000;
 
@@ -57,9 +59,11 @@ const EMPTY = Object.freeze({
 
 /** @type {ContactInfoBundle | null} */
 let cache = null;
+let cachedAppId = "";
 let cachedAt = 0;
 /** @type {Promise<ContactInfoBundle> | null} */
 let inflight = null;
+let inflightAppId = "";
 
 /**
  * The whole contact bundle: { channels, byPlacement, byKind, version }.
@@ -68,17 +72,21 @@ let inflight = null;
  * @returns {Promise<ContactInfoBundle>}
  */
 export async function getContactInfo() {
-  if (cache && Date.now() - cachedAt < FRESH_MS) return cache;
-  if (inflight) return inflight;
+  const url = contactInfoBase();
+  const appId = requireAppId();
+  if (cache && cachedAppId === appId && Date.now() - cachedAt < FRESH_MS) return cache;
+  if (inflight && inflightAppId === appId) return inflight;
+  inflightAppId = appId;
   inflight = (async () => {
-    const res = await fetch(BASE);
+    const res = await fetch(url);
     if (!res.ok)
       throw joorchinResponseError(res.status, await res.text().catch(() => ""));
     cache = await res.json();
+    cachedAppId = appId;
     cachedAt = Date.now();
     return cache;
   })().finally(() => {
-    inflight = null;
+    if (inflightAppId === appId) inflight = null;
   });
   return inflight;
 }
@@ -141,6 +149,8 @@ export function useContactInfo() {
 /** Test seam: forget the in-memory copy. */
 export function resetContactInfoCache() {
   cache = null;
+  cachedAppId = "";
   cachedAt = 0;
   inflight = null;
+  inflightAppId = "";
 }

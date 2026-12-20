@@ -4,13 +4,29 @@ import {
   requestPluginAction,
 } from "@/api/joorchin";
 
+let memoryBookingSession = null;
+
 function bookingSession() {
-  let id = localStorage.getItem("joorchin-booking-session");
-  if (!id) {
-    id = crypto.randomUUID();
-    localStorage.setItem("joorchin-booking-session", id);
+  const key = "joorchin-booking-session";
+  try {
+    let id = typeof localStorage !== "undefined" ? localStorage.getItem(key) : null;
+    if (!id) {
+      id =
+        (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `bs_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`);
+      if (typeof localStorage !== "undefined") localStorage.setItem(key, id);
+    }
+    return id;
+  } catch {
+    if (!memoryBookingSession) {
+      memoryBookingSession =
+        (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID()
+          : `bs_${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`);
+    }
+    return memoryBookingSession;
   }
-  return id;
 }
 
 function bookingAction(action, data, method = "POST") {
@@ -32,7 +48,7 @@ export function listAvailability({ from, to, resourceId, serviceId } = {}) {
     method: "GET",
     query: { from, to, resourceId, serviceId },
     headers: { "x-booking-session": bookingSession() },
-  }).then((res) => res.slots || []);
+  }).then((res) => res?.slots || []);
 }
 
 /**
@@ -141,7 +157,7 @@ export function listMyBookings() {
   return requestPluginAction("bookings", "my", {
     method: "GET",
     headers: { "x-booking-session": bookingSession() },
-  }).then((res) => res.items || []);
+  }).then((res) => res?.items || []);
 }
 
 /** Alias for listMyBookings. */
@@ -192,7 +208,7 @@ export function myCredits() {
   return requestPluginAction("bookings", "credits/my", {
     method: "GET",
     headers: { "x-booking-session": bookingSession() },
-  }).then((res) => res.items || []);
+  }).then((res) => res?.items || []);
 }
 
 /**
@@ -206,7 +222,7 @@ export function listEvents(query = {}) {
     method: "GET",
     query: { from, to, status, includePast, limit, skip },
     headers: { "x-booking-session": bookingSession() },
-  }).then((res) => res.items || []);
+  }).then((res) => res?.items || []);
 }
 
 /**
@@ -275,7 +291,7 @@ export function listMyEvents() {
   return requestPluginAction("bookings", "events/my", {
     method: "GET",
     headers: { "x-booking-session": bookingSession() },
-  }).then((res) => res.items || []);
+  }).then((res) => res?.items || []);
 }
 
 /**
@@ -291,7 +307,7 @@ export function listSlotBookings(slotId) {
       method: "GET",
       headers: { "x-booking-session": bookingSession() },
     },
-  ).then((res) => res.items || []);
+  ).then((res) => res?.items || []);
 }
 
 /**

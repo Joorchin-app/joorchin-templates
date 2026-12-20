@@ -85,6 +85,21 @@ if a hand-written client appears in `src/api/`.
 
 ## 7. Verify like the platform does
 
+### Read-only live probes (before building or after import)
+
+```sh
+BASE=https://api.joorchin.ai/api/v1/apps/<appId>
+curl -si "$BASE/site-settings/public"               # 200 {} → server + app ID valid (does NOT prove plugins exist)
+curl -si "$BASE/plugins/contact-info"               # 200 bundle → installed | 403 → NOT installed
+curl -si "$BASE/plugins/bookings/availability"      # 200 {slots:[]} → installed | 403 → NOT installed
+curl -si "$BASE/plugins/forms/schemas/contact"      # 200 → installed | 403 → NOT installed (forms may be unavailable)
+```
+
+> **Two common probe traps:**
+> - `GET /plugins/<id>/setup/public` can return **`200 {}` even when the plugin is not installed** — never use it alone to verify installation.
+> - `GET /entities/<model>` returns **`401` anonymously for both missing models and deny-read models** — confirm custom models in Studio Data after import.
+> - `api.joorchin.ai` serves same-origin requests only (no CORS headers for external origins). Use the Vite dev proxy (`JOORCHIN_LOCAL_API_URL`) locally.
+
 After import, on the hosted preview: open a list and follow a link to a detail page, reload it, create
 or edit one record as the owner, submit the contact form signed out, and confirm the submission in
 the authorized inbox. Record results in `JOORCHIN_INTEGRATION.md`.

@@ -10,30 +10,26 @@
  * `@/api/plugins/<id>`. Never import a back-office module from a storefront or
  * customer-account page. Platform-owned: re-synced from the template.
  */
-import { getAuthHeaders as getSessionHeaders } from "../auth.js";
+import { getAuthHeaders as getSessionHeaders, resolveAppId } from "../auth.js";
 import { orderListQuery } from "../ecommerce-order-list.js";
 import {
   APP_ID,
   asRowList,
   joorchinFetch,
+  requireAppId,
   sdkClientIdentity,
   parseJoorchinResponse,
 } from "../joorchin.js";
 
-/** Same storage key as the auth plugin client; admin OTP login writes it. */
-const SITE_TOKEN_KEY = `joorchin_user_token:${import.meta.env?.VITE_APP_ID}`;
+export const BACKOFFICE_APP_BASE = `/api/v1/apps/${resolveAppId()}`;
 
-export const BACKOFFICE_APP_BASE = `/api/v1/apps/${APP_ID}`;
+function backofficeAppBase() {
+  return `/api/v1/apps/${encodeURIComponent(requireAppId())}`;
+}
 
-/** The signed-in staff token, else the preview / Mini App session token. */
+/** The validated signed-in staff token, else the Mini App / preview session token. */
 export function backofficeAuthHeaders() {
-  let token = null;
-  try {
-    token = globalThis.localStorage?.getItem(SITE_TOKEN_KEY) ?? null;
-  } catch {
-    // Storage blocked (private mode, sandboxed frame): fall back to the session.
-  }
-  return token ? { Authorization: `Bearer ${token}` } : getSessionHeaders();
+  return getSessionHeaders();
 }
 
 function withQuery(path, query) {
@@ -54,7 +50,7 @@ export async function backofficeRequest(path, /** @type {{method?: string, body?
   const identity = sdkClientIdentity("backoffice-sdk");
   const headers = { ...backofficeAuthHeaders(), ...(identity ? { "X-Joorchin-Client": identity } : {}) };
   if (body !== undefined) headers["Content-Type"] = "application/json";
-  const response = await joorchinFetch(BACKOFFICE_APP_BASE + withQuery(path, query), {
+  const response = await joorchinFetch(backofficeAppBase() + withQuery(path, query), {
     method,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
@@ -93,7 +89,8 @@ export async function backofficeFetch(url, /** @type {{method?: string, body?: u
 
 /** A plugin service action: `pluginAction('reviews', 'reviews/42/approve', { method: 'POST' })`. */
 export function pluginAction(pluginId, action, /** @type {{method?: string, body?: unknown, query?: unknown}} */ { method = "GET", body, query } = {}) {
-  return backofficeRequest(`/plugins/${pluginId}/${action}`, { method, body, query });
+  const cleanAction = String(action || "").split("/").filter(Boolean).map(encodeURIComponent).join("/");
+  return backofficeRequest(`/plugins/${encodeURIComponent(pluginId)}/${cleanAction}`, { method, body, query });
 }
 
 /**
@@ -102,7 +99,7 @@ export function pluginAction(pluginId, action, /** @type {{method?: string, body
  * (orders, carts, enrollments) refuse `create`/`update`/`delete`.
  */
 export function pluginRecords(pluginId, entity) {
-  const base = `/plugins/${pluginId}/data/${entity}`;
+  const base = `/plugins/${encodeURIComponent(pluginId)}/data/${encodeURIComponent(entity)}`;
   const one = (id) => `${base}/${encodeURIComponent(String(id))}`;
   return Object.freeze({
     list: (query = {}) => backofficeList(base, query),
@@ -145,7 +142,7 @@ export async function backofficeDownload(
 ) {
   const identity = sdkClientIdentity("backoffice-sdk");
   const response = await joorchinFetch(
-    BACKOFFICE_APP_BASE + withQuery(path, query),
+    backofficeAppBase() + withQuery(path, query),
     {
       method,
       headers: {

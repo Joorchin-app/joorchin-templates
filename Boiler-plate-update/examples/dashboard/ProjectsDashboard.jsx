@@ -6,8 +6,11 @@ import { useEntityList, useEntityMutation } from "@/api/hooks";
 import { getAuthHeaders } from "@/api/auth";
 import { SITE_ADMIN_LOGIN_PATH } from "@/api/plugins/auth";
 
-/** @param {unknown} error */
-const unauthorized = (error) => error instanceof Error && /\b(401|403)\b|sign in|forbidden|unauthori[sz]ed/i.test(error.message);
+/** @param {any} error */
+const unauthorized = (error) =>
+  error?.status === 401 ||
+  error?.status === 403 ||
+  (error instanceof Error && /\b(401|403)\b|sign in|forbidden|unauthori[sz]ed/i.test(error.message));
 
 export default function Dashboard() {
   // Convenience only: the server decides what a session may read or write.

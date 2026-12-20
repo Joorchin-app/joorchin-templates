@@ -3,8 +3,88 @@
  * Preview mode is set only via a server-minted JWT — never from client flags.
  */
 
-const PREVIEW_TOKEN_KEY = `joorchin_preview_token:${import.meta.env?.VITE_APP_ID}`;
-const USER_TOKEN_KEY = `joorchin_user_token:${import.meta.env?.VITE_APP_ID}`;
+/** Decode a base64url JWT payload safely (returns null for malformed tokens). */
+export function decodeJwtPayload(token) {
+  if (typeof token !== 'string') return null;
+  const part = token.split('.')[1];
+  if (!part) return null;
+  try {
+    const padded = part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=');
+    const payload = JSON.parse(atob(padded));
+    return payload && typeof payload === 'object' ? payload : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Resolve the active app ID: explicit VITE_APP_ID (except placeholder "test-id"), else URL/host. */
+export function resolveAppId() {
+  const envId = String(import.meta.env?.VITE_APP_ID || '').trim();
+  if (envId && envId !== 'test-id') return envId;
+  return currentAppId() || envId || '';
+}
+
+function previewTokenKey() {
+  return `joorchin_preview_token:${resolveAppId()}`;
+}
+
+function userTokenKey() {
+  return `joorchin_user_token:${resolveAppId()}`;
+}
+
+function userRefreshKey() {
+  return `joorchin_user_refresh:${resolveAppId()}`;
+}
+
+function safeStorageGet(storage, key) {
+  try {
+    return storage?.getItem(key) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(storage, key, value) {
+  try {
+    storage?.setItem(key, value);
+  } catch {
+    /* private mode or sandboxed frame */
+  }
+}
+
+function safeStorageRemove(storage, key) {
+  try {
+    storage?.removeItem(key);
+  } catch {
+    /* private mode or sandboxed frame */
+  }
+}
+
+export function getUserToken() {
+  if (typeof localStorage === 'undefined') return null;
+  return safeStorageGet(localStorage, userTokenKey());
+}
+
+export function setUserToken(token) {
+  if (typeof localStorage === 'undefined' || !token) return;
+  safeStorageSet(localStorage, userTokenKey(), token);
+}
+
+export function getUserRefreshToken() {
+  if (typeof localStorage === 'undefined') return null;
+  return safeStorageGet(localStorage, userRefreshKey());
+}
+
+export function setUserRefreshToken(token) {
+  if (typeof localStorage === 'undefined' || !token) return;
+  safeStorageSet(localStorage, userRefreshKey(), token);
+}
+
+export function clearUserTokens() {
+  if (typeof localStorage === 'undefined') return;
+  safeStorageRemove(localStorage, userTokenKey());
+  safeStorageRemove(localStorage, userRefreshKey());
+}
 
 /** Current app id from the served path `/app/{appId}/...`. */
 function currentAppId() {
@@ -15,12 +95,8 @@ function currentAppId() {
 
 /** Decode the `appId` claim from a JWT without verifying its signature. */
 function tokenAppId(token) {
-  try {
-    const payload = JSON.parse(atob(token.split('.')[1]));
-    return payload && payload.appId ? String(payload.appId) : null;
-  } catch {
-    return null;
-  }
+  const payload = decodeJwtPayload(token);
+  return payload && payload.appId ? String(payload.appId) : null;
 }
 
 /**
@@ -29,9 +105,9 @@ function tokenAppId(token) {
  * sessionStorage by a previously-previewed app must never be reused here —
  * doing so makes the backend return 403 (appId mismatch in assertAppAccess).
  */
-function tokenMatchesApp(token) {
+export function tokenMatchesApp(token) {
   if (!token) return false;
-  const appId = currentAppId() || import.meta.env?.VITE_APP_ID;
+  const appId = resolveAppId();
   if (!appId) return false;
   return tokenAppId(token) === appId;
 }
@@ -40,11 +116,12 @@ let previewToken = null;
 let runtimeToken = null;
 let runtimeSessionActive = false;
 if (typeof sessionStorage !== 'undefined') {
-  const stored = sessionStorage.getItem(PREVIEW_TOKEN_KEY);
+  const key = previewTokenKey();
+  const stored = safeStorageGet(sessionStorage, key);
   if (tokenMatchesApp(stored)) {
     previewToken = stored;
   } else if (stored) {
-    sessionStorage.removeItem(PREVIEW_TOKEN_KEY); // drop a stale cross-app token
+    safeStorageRemove(sessionStorage, key); // drop a stale cross-app token
   }
 }
 
@@ -56,7 +133,7 @@ export function setPreviewToken(token) {
   previewToken = token;
   if (typeof window !== 'undefined') window.dispatchEvent(new Event('joorchin:preview-auth-ready'));
   if (typeof sessionStorage !== 'undefined') {
-    sessionStorage.setItem(PREVIEW_TOKEN_KEY, token);
+    safeStorageSet(sessionStorage, previewTokenKey(), token);
   }
 }
 
@@ -82,21 +159,64 @@ export function getPreviewToken() {
   return previewToken;
 }
 
-export function getAuthHeaders() {
+/**
+ * Resolve auth headers for the active app.
+ * @param {{includePreview?: boolean}} [options]
+ */
+export function getAuthHeaders({ includePreview = true } = {}) {
   if (runtimeToken && tokenMatchesApp(runtimeToken)) {
     return { Authorization: `Bearer ${runtimeToken}` };
   }
   if (runtimeSessionActive) return {};
   // The auth plugin stores signed-in visitor sessions here. Use that identity
   // for plugin calls; preview JWTs only identify the iframe viewer.
-  const userToken = typeof localStorage !== 'undefined'
-    ? localStorage.getItem(USER_TOKEN_KEY)
-    : null;
+  const userToken = getUserToken();
   if (userToken && tokenMatchesApp(userToken)) {
     return { Authorization: `Bearer ${userToken}` };
   }
-  if (!previewToken) return {};
+  if (!includePreview || !previewToken || !tokenMatchesApp(previewToken)) return {};
   return { Authorization: `Bearer ${previewToken}` };
+}
+
+/** Site session only (Mini App runtime or signed-in site_user); never sends a Studio preview token. */
+export function getSiteSessionHeaders() {
+  return getAuthHeaders({ includePreview: false });
+}
+
+let refreshInflight = null;
+
+/**
+ * Single-flight refresh of the stored site access token (when a refresh token exists).
+ * Skips Mini App runtime sessions, which renew via `renewMiniAppSession`.
+ */
+export async function refreshAccessToken() {
+  if (runtimeSessionActive) return null;
+  const appId = resolveAppId();
+  const refreshToken = getUserRefreshToken();
+  if (!appId || !refreshToken) return null;
+  if (refreshInflight) return refreshInflight;
+  refreshInflight = (async () => {
+    try {
+      const response = await globalThis.fetch('/api/v1/auth/refresh', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-app-id': appId },
+        body: JSON.stringify({ refreshToken }),
+      });
+      if (!response.ok) {
+        if (response.status === 401 || response.status === 403) clearUserTokens();
+        return null;
+      }
+      const data = await response.json();
+      if (data?.token) setUserToken(data.token);
+      if (data?.refreshToken) setUserRefreshToken(data.refreshToken);
+      return data;
+    } catch {
+      return null;
+    } finally {
+      refreshInflight = null;
+    }
+  })();
+  return refreshInflight;
 }
 
 /** Accept preview token from studio iframe parent or ?preview_token= URL param. */
@@ -126,10 +246,8 @@ export function initPreviewAuthListener() {
 /** UI-only hint visibility; backend authorization still verifies the token. */
 export function isOwnerStudioPreview() {
   if (!import.meta.env?.DEV || typeof window === 'undefined' || window.parent === window) return false;
-  try {
-    const claims = JSON.parse(atob((getPreviewToken() || '').split('.')[1]));
-    return claims.tokenKind === 'preview' && claims.exp * 1000 > Date.now() && tokenMatchesApp(getPreviewToken());
-  } catch { return false; }
+  const claims = decodeJwtPayload(getPreviewToken());
+  return Boolean(claims && claims.tokenKind === 'preview' && claims.exp * 1000 > Date.now() && tokenMatchesApp(getPreviewToken()));
 }
 
 /** Persian and Arabic digits to ASCII. @param {unknown} value */

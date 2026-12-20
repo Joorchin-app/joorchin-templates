@@ -13,5 +13,20 @@
   },
   "nails": {
     "file": "public/images/nails.jpg"
+  },
+  "lounge": {
+    "file": "public/images/lounge.jpg"
+  },
+  "makeup": {
+    "file": "public/images/makeup.jpg"
+  },
+  "entrance": {
+    "file": "public/images/entrance.jpg"
+  },
+  "tea": {
+    "file": "public/images/tea.jpg"
+  },
+  "products": {
+    "file": "public/images/products.jpg"
   }
 }

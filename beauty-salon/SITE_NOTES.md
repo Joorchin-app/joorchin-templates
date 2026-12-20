@@ -1,9 +1,8 @@
-# Māh Beauty Studio — EN / فارسی
+# سالن زیبایی ماه — Persian RTL app
 
-A responsive, bilingual beauty salon website built on the native root of
-[tahalahij/J-T](https://github.com/tahalahij/J-T), imported December 1, 2026.
-The platform entries, SDKs, router, native Vite configuration, vendored UI,
-fonts, package manifest, and lockfile remain unchanged.
+A responsive, fully Persian (RTL) beauty-salon app built on the native J-T scaffold.
+The platform entries, SDKs, router, native Vite configuration, vendored UI, fonts,
+package manifest, and lockfile remain unchanged.
 
 ## Run
 
@@ -19,60 +18,75 @@ the starter's absolute sitemap generation.
 
 ## Site
 
-- `src/pages/Home.jsx`: bilingual content, discovered by the native platform router.
-- `src/styles/salon.css`: scoped theme, local fonts, mobile layouts, RTL styles.
-- Sections: hero, care commitments, service collections, story, care ritual,
-  artists, gallery, testimonials, FAQ, visit information, footer.
-- Persistent EN/FA toggle, document language/direction, localized prices,
-  Persian typography, keyboard-accessible dialogs and navigation.
-- Treatment menu with category tabs and 11 treatment options.
-- Gallery lightbox, navigable reviews, FAQs, artist-specific booking requests.
-- All four salon/beauty photographs are original AI-generated illustrative assets,
-  stored in `public/images`, declared in `joorchin/assets.json`, and resolved
-  exclusively via the delivered `image()` helper.
+Six routed pages, all Persian with `dir="rtl"` and `lang="fa"`:
+
+- `src/pages/Home.jsx` (`/`) — hero, promises, featured services, story, ritual,
+  artists, gallery, reviews, FAQ, visit CTA.
+- `src/pages/Services.jsx` (`/services`) — tabbed treatment menu (11 treatments,
+  3 categories) with durations and base prices; every row deep-links into the
+  booking form with the treatment preselected.
+- `src/pages/Gallery.jsx` (`/gallery`) — nine-image grid with a keyboard-navigable
+  lightbox.
+- `src/pages/Team.jsx` (`/team`) — three artist cards with per-artist booking links.
+- `src/pages/About.jsx` (`/about`) — story, ritual steps, image strip.
+- `src/pages/Booking.jsx` (`/booking`) — appointment-request form + visit info;
+  accepts `?treatment=` and `?artist=` preselection.
+
+Shared chrome: `src/components/Layout.jsx` (announcement, header, animated mobile
+nav, footer with contact-info channels, scroll-to-top, page-stage fade). Content
+lives in `src/content/salon.js`; styling and motion tokens in `src/styles/salon.css`.
+
+Design system: warm cream (`#faf8f3`) + wine (`#723b43`), Estedad headings, Sahel
+body, Aref Ruqaa wordmark, arch-shaped photography. Motion uses CSS tokens with
+IntersectionObserver reveals, staggered hero entrance, tab/accordion/lightbox
+transitions — all disabled under `prefers-reduced-motion`.
+
+All ten salon photographs are original AI-generated illustrative assets, stored in
+`public/images`, declared in `joorchin/assets.json`, and resolved exclusively via
+the delivered `image()` helper.
 
 ## Before publishing
 
 Māh is a demonstration brand. Replace the illustrative artist names, testimonials,
 rating, establishment date, approximate Tehran address, hours, services, and prices
-with verified business information. Artist initials are deliberately used instead
-of photos purporting to show real staff. Replace the testimonial content before
-making claims about real customer experiences.
+with verified business information. Artist initials are deliberately used instead of
+photos purporting to show real staff. Replace the testimonial content before making
+claims about real customer experiences.
 
 ## Real appointment-request integration
 
-- Model: `appointmentrequest`, declared in `joorchin/models.json`.
+- Model: `appointmentrequest`, declared in `joorchin/models.json` (unchanged).
 - Fields: name, phone, treatment, artist, preferredDate, preferredTime, note,
-  language. All except note are required. Dates use Gregorian ISO format;
-  UI copy and prices are localized.
-- Audience: anonymous visitors may create requests. Public reads, updates,
-  and deletes are explicitly denied, protecting contact information.
+  language. All except note are required. Dates use Gregorian ISO format; UI copy
+  and prices are Persian-localized (display digits via `fa-IR`).
+- Audience: anonymous visitors may create requests. Public reads, updates, and
+  deletes are explicitly denied, protecting contact information.
 - API: the native visitor `createEntity` helper, not backoffice APIs.
-- No extra backend, database, plugin, secret, or service token is required.
-- Standalone preview has no `VITE_APP_ID`: submission is visibly disabled,
-  while visitors can still explore and plan a visit.
+- Plugin: `contact-info` — footer and booking aside render the owner's configured
+  channels through `useContactInfo()`; unconfigured sites show an address/hours
+  fallback. No contact data is hard-coded in source.
+- No extra backend, database, secret, or service token is required.
+- Standalone preview has no injected app id: submission is visibly disabled with an
+  explanatory notice, while visitors can still explore and plan a visit.
 - Import the source/bundle into a native Joorchin website. The destination
-  provisions the declared model and image mappings, and supplies its app ID.
+  provisions the declared model, plugin and image mappings, and supplies its app ID.
   Do not manually author asset IDs or put credentials in VITE values.
-- Requests are not confirmed appointments. The owner must contact the visitor
-  to confirm availability. There is no fake availability calendar, automatic
+- Requests are not confirmed appointments. The owner must contact the visitor to
+  confirm availability. There is no fake availability calendar, automatic
   confirmation, payment, email delivery, or staff dashboard.
 
 ## Verification
 
 ```sh
+pnpm check:joorchin
 pnpm test
 pnpm build
 pnpm export:joorchin
 pnpm export:bundle
 ```
 
-The original contract tests are retained; starter-specific model/image fixtures
-were updated to the actual salon declarations, preserving all rejection checks.
-Exports validate and build at both `/` and `/app/joorchin-compat/`.
-
-Browser smoke coverage: desktop/mobile EN/FA rendering, complete images, treatment
-tabs → preselected booking, preview submission disabled, FAQ, persistent language,
-RTL, and no uncaught browser errors. Real writes must be verified after import:
-submit a valid request, confirm the record in the owner workspace, verify anonymous
-read/update/delete are denied, and test a rejected request without showing success.
+Local run 2026-12-19: preflight PASS (repository baseline), check:joorchin PASS,
+27/27 tests pass (including first-frame render of all six pages), build PASS.
+Hosted checks pending after import: real request write + owner visibility,
+anonymous read/update/delete denial, contact-info channel configuration, preview
+routes under `/app/<appId>/`, and RTL/SEO rendering on the destination.

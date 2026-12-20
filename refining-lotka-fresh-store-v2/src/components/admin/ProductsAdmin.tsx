@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { AdminHeader, attempt, EmptyState, Field, Notice, Toggle } from "./ui";
+import { useDialog } from "@/lib/useDialog";
 import type { CategoryRow, ProductRow } from "@/lib/content";
 import { faThousands } from "@/lib/format";
 
@@ -188,7 +189,12 @@ export default function ProductsAdmin() {
           }
         />
       ) : (
-        <div className="overflow-x-auto border border-kraft-line bg-paper">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="جدول محصولات؛ برای دیدن همهٔ ستون‌ها به‌صورت افقی پیمایش کنید"
+          className="overflow-x-auto border border-kraft-line bg-paper"
+        >
           <table className="w-full min-w-[820px] text-sm">
             <thead>
               <tr className="border-b-2 border-pine bg-kraft/70 text-right">
@@ -258,7 +264,7 @@ export default function ProductsAdmin() {
                         type="button"
                         aria-label={`ویرایش ${r.name}`}
                         onClick={() => setEditing(r)}
-                        className="grid h-8 w-8 place-items-center border border-kraft-line text-pine hover:bg-pine hover:text-kraft"
+                        className="grid h-11 w-11 place-items-center border border-kraft-line text-pine hover:bg-pine hover:text-kraft"
                       >
                         <Pencil size={14} />
                       </button>
@@ -266,7 +272,7 @@ export default function ProductsAdmin() {
                         type="button"
                         aria-label={`حذف ${r.name}`}
                         onClick={() => remove(r)}
-                        className="grid h-8 w-8 place-items-center border border-kraft-line text-danger hover:bg-danger hover:text-white"
+                        className="grid h-11 w-11 place-items-center border border-kraft-line text-danger hover:bg-danger hover:text-white"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -305,6 +311,7 @@ function ProductDialog({
   onClose: () => void;
   onSave: (d: ProductRow) => Promise<boolean>;
 }) {
+  const panelRef = useDialog<HTMLDivElement>(true, onClose);
   const [form, setForm] = useState<ProductRow>(draft);
   const [err, setErr] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -336,23 +343,24 @@ function ProductDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-pine/50 p-3 backdrop-blur-[2px] sm:p-6">
-      <div className="paper-grain relative my-6 w-full max-w-3xl border-4 border-pine bg-paper shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-pine/50 p-3 backdrop-blur-[2px] sm:p-6">
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-label={draft.name ? `ویرایش ${draft.name}` : "محصول جدید"} className="paper-grain relative my-6 w-full max-w-3xl border-4 border-pine bg-paper shadow-2xl">
         <div className="flex items-center justify-between border-b-4 border-pine bg-pine px-5 py-3.5 text-kraft">
           <h2 className="font-display text-lg text-white">
             {draft.name ? `ویرایش «${draft.name}»` : "محصول جدید"}
           </h2>
           <button
             type="button"
+            data-autofocus
             onClick={onClose}
             aria-label="بستن"
-            className="grid h-9 w-9 place-items-center border border-kraft/40 hover:bg-kraft/15"
+            className="grid h-11 w-11 shrink-0 place-items-center border border-kraft/40 hover:bg-kraft/15"
           >
             <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={submit} className="grid max-h-[75vh] gap-4 overflow-y-auto p-5 sm:grid-cols-2">
+        <form onSubmit={submit} className="grid max-h-[75dvh] gap-4 overflow-y-auto p-5 sm:grid-cols-2">
           <Field label="شناسه (slug) *" hint="حروف انگلیسی، بدون فاصله">
             <input
               readOnly={Boolean(form.recordId)}
@@ -395,6 +403,7 @@ function ProductDialog({
           <Field label="قیمت (تومان)">
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               value={form.price}
               onChange={(e) => set("price", Number(e.target.value))}
@@ -412,6 +421,7 @@ function ProductDialog({
           <Field label="موجودی">
             <input
               type="number"
+              inputMode="numeric"
               min={0}
               value={form.stock}
               onChange={(e) => set("stock", Number(e.target.value))}
@@ -490,7 +500,7 @@ function ProductDialog({
                     type="button"
                     aria-label="حذف تصویر"
                     onClick={() => set("gallery", form.gallery.filter((_, j) => j !== i))}
-                    className="grid h-10 w-10 shrink-0 place-items-center border border-kraft-line text-danger hover:bg-danger hover:text-white"
+                    className="grid h-11 w-11 shrink-0 place-items-center border border-kraft-line text-danger hover:bg-danger hover:text-white"
                   >
                     <Trash2 size={15} />
                   </button>
@@ -511,6 +521,7 @@ function ProductDialog({
           <Field label="ترتیب نمایش">
             <input
               type="number"
+              inputMode="numeric"
               value={form.sortOrder}
               onChange={(e) => set("sortOrder", Number(e.target.value))}
               className="field num"
@@ -520,6 +531,7 @@ function ProductDialog({
           <Field label="امتیاز (۰ تا ۵۰)">
             <input
               type="number"
+              inputMode="decimal"
               min={0}
               max={50}
               value={form.rating}

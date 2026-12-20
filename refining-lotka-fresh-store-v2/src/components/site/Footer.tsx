@@ -26,7 +26,7 @@ export default function Footer({
         <div className="mx-auto max-w-[1400px] px-4 pt-8">
           <span
             aria-hidden
-            className="block select-none whitespace-nowrap text-center font-display text-[clamp(4.5rem,18vw,14rem)] leading-[0.78] text-persimmon/45"
+            className="block select-none whitespace-nowrap text-center font-display text-[clamp(3.2rem,15vw,13rem)] leading-[0.78] text-persimmon/45"
           >
             {site.name}
           </span>
@@ -52,12 +52,12 @@ export default function Footer({
         </div>
 
         <nav>
-          <h3 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
+          <h2 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
             پیشخوان
-          </h3>
+          </h2>
           <ul className="grid gap-2.5 text-sm">
             <li>
-              <Link to="/products" className="text-kraft/75 hover:text-persimmon">
+              <Link to="/products" className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 text-kraft/75 hover:text-persimmon-light">
                 همهٔ محصولات
               </Link>
             </li>
@@ -65,7 +65,7 @@ export default function Footer({
               <li key={c.id}>
                 <Link
                   to={`/products?cat=${c.id}`}
-                  className="text-kraft/75 hover:text-persimmon"
+                  className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 text-kraft/75 hover:text-persimmon-light"
                 >
                   {c.name}
                 </Link>
@@ -75,13 +75,13 @@ export default function Footer({
         </nav>
 
         <nav>
-          <h3 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
+          <h2 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
             خدمات
-          </h3>
+          </h2>
           <ul className="grid gap-2.5 text-sm">
             {SERVICE_LINKS.map((l) => (
               <li key={l.href}>
-                <Link to={l.href} className="text-kraft/75 hover:text-persimmon">
+                <Link to={l.href} className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 text-kraft/75 hover:text-persimmon-light">
                   {l.label}
                 </Link>
               </li>
@@ -90,9 +90,9 @@ export default function Footer({
         </nav>
 
         <div>
-          <h3 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
+          <h2 className="mb-4 border-b-2 border-persimmon pb-2 text-xl text-white">
             تماس
-          </h3>
+          </h2>
           <ul className="grid gap-3 text-sm text-kraft/80">
             <li className="flex gap-2.5">
               <MapPin size={16} className="mt-0.5 shrink-0 text-persimmon" />
@@ -100,7 +100,7 @@ export default function Footer({
             </li>
             <li className="flex gap-2.5">
               <Phone size={16} className="mt-0.5 shrink-0 text-persimmon" />
-              <a href={`tel:${site.phoneHref}`} className="hover:text-persimmon" dir="ltr">
+              <a href={`tel:${site.phoneHref}`} className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 hover:text-persimmon-light" dir="ltr">
                 {site.phone}
               </a>
             </li>
@@ -126,7 +126,7 @@ export default function Footer({
             <span>
               ارسال رایگان از {faThousands(site.freeShippingFrom)} {site.currency}
             </span>
-            <Link to="/admin/login" className="hover:text-persimmon">
+            <Link to="/admin/login" className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 hover:text-persimmon-light">
               ورود مدیران
             </Link>
           </p>

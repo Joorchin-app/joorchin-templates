@@ -41,23 +41,32 @@ export default function AdminNav({ user, backend }: Props) {
         <Logo className="h-10 w-10" />
         <div className="leading-none">
           <span className="block font-display text-2xl text-white">لوتکا</span>
-          <span className="eyebrow mt-1 block text-[0.58rem] text-persimmon">
+          <span className="eyebrow mt-1 block text-[0.58rem] text-persimmon-light">
             پنل مدیریت
           </span>
         </div>
+        <button
+          type="button"
+          onClick={logout}
+          disabled={busy}
+          aria-label="خروج"
+          className="mr-auto grid h-11 w-11 shrink-0 place-items-center border border-kraft/30 text-kraft/80 transition-colors hover:bg-persimmon hover:text-white disabled:opacity-50 lg:hidden"
+        >
+          <LogOut size={16} />
+        </button>
       </div>
 
-      <nav className="flex-1 px-3 py-4">
-        <ul className="grid gap-1">
+      <nav aria-label="ناوبری مدیریت" className="px-3 py-3 lg:flex-1 lg:py-4">
+        <ul className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 lg:pb-0">
           {LINKS.map((l) => {
             const active =
               l.href === "/admin" ? pathname === "/admin" : pathname.startsWith(l.href);
             const Icon = l.icon;
             return (
-              <li key={l.href}>
+              <li key={l.href} className="shrink-0">
                 <Link
                   to={l.href}
-                  className={`flex items-center gap-3 border-r-4 px-3 py-2.5 text-[0.92rem] font-bold transition-colors ${
+                  className={`flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap border-r-4 px-3 py-2.5 text-[0.92rem] font-bold transition-colors lg:gap-3 ${
                     active
                       ? "border-persimmon bg-kraft/15 text-white"
                       : "border-transparent text-kraft/70 hover:bg-kraft/10 hover:text-white"
@@ -69,10 +78,18 @@ export default function AdminNav({ user, backend }: Props) {
               </li>
             );
           })}
+          <li className="shrink-0 lg:hidden">
+            <Link
+              to="/"
+              className="flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap border-r-4 border-transparent px-3 py-2.5 text-[0.92rem] font-bold text-kraft/70 transition-colors hover:bg-kraft/10 hover:text-white"
+            >
+              مشاهدهٔ سایت
+            </Link>
+          </li>
         </ul>
       </nav>
 
-      <div className="border-t border-kraft/15 px-5 py-4">
+      <div className="hidden border-t border-kraft/15 px-5 py-4 lg:block">
         <div className="flex items-center gap-2 text-[0.7rem]">
           <span
             className={`h-2 w-2 rounded-full ${
@@ -90,7 +107,7 @@ export default function AdminNav({ user, backend }: Props) {
         <div className="mt-3 flex items-center gap-2">
           <Link
             to="/"
-            className="flex-1 border border-kraft/30 px-2 py-1.5 text-center text-[0.75rem] text-kraft/80 transition-colors hover:bg-kraft/15"
+            className="flex min-h-11 flex-1 items-center justify-center border border-kraft/30 px-2 py-1.5 text-center text-[0.75rem] text-kraft/80 transition-colors hover:bg-kraft/15"
           >
             مشاهدهٔ سایت
           </Link>
@@ -99,7 +116,7 @@ export default function AdminNav({ user, backend }: Props) {
             onClick={logout}
             disabled={busy}
             aria-label="خروج"
-            className="grid h-9 w-9 place-items-center border border-kraft/30 text-kraft/80 transition-colors hover:bg-persimmon hover:border-persimmon hover:text-white disabled:opacity-50"
+            className="grid h-11 w-11 place-items-center border border-kraft/30 text-kraft/80 transition-colors hover:bg-persimmon hover:border-persimmon hover:text-white disabled:opacity-50"
           >
             <LogOut size={16} />
           </button>

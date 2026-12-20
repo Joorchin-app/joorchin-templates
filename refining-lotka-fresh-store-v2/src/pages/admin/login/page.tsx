@@ -3,8 +3,10 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import LoginForm from "@/components/admin/LoginForm";
 import Logo from "@/components/site/Logo";
+import { usePageMeta } from "@/lib/meta";
 
 export default function AdminLoginPage() {
+  usePageMeta("ورود مدیران | لوتکا");
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
       {/* brand plane */}
@@ -22,7 +24,7 @@ export default function AdminLoginPage() {
             <span className="font-display text-3xl">لوتکا</span>
           </div>
           <div>
-            <span className="eyebrow text-persimmon">پنل مدیریت</span>
+            <span className="eyebrow text-persimmon-light">پنل مدیریت</span>
             <p className="mt-4 max-w-md font-display text-[clamp(1.6rem,2.4vw,2.3rem)] leading-[1.4] text-white">
               هر تغییری که اینجا بدهید، همان لحظه روی پیشخوان عمومی می‌نشیند.
             </p>
@@ -34,7 +36,7 @@ export default function AdminLoginPage() {
           </div>
           <Link
             to="/"
-            className="group inline-flex w-fit items-center gap-1.5 text-sm text-kraft/70 hover:text-persimmon"
+            className="group inline-flex min-h-11 w-fit items-center gap-1.5 py-1 text-sm text-kraft/70 hover:text-persimmon-light"
           >
             <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
             بازگشت به سایت عمومی

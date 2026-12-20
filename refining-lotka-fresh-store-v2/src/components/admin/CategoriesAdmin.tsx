@@ -5,6 +5,7 @@ import { photo } from "@/lib/images";
 import { useCallback, useEffect, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
 import { AdminHeader, attempt, EmptyState, Field, Notice, Toggle } from "./ui";
+import { useDialog } from "@/lib/useDialog";
 import type { CategoryRow } from "@/lib/content";
 
 const BLANK: CategoryRow = {
@@ -158,7 +159,7 @@ export default function CategoriesAdmin() {
                     type="button"
                     onClick={() => toggle(c)}
                     aria-label="تغییر نمایش"
-                    className="grid h-9 w-9 place-items-center border-2 border-pine text-pine hover:bg-pine hover:text-kraft"
+                    className="grid h-11 w-11 place-items-center border-2 border-pine text-pine hover:bg-pine hover:text-kraft"
                   >
                     {c.visible ? (
                       <span className="text-[0.65rem] font-black">ON</span>
@@ -170,7 +171,7 @@ export default function CategoriesAdmin() {
                     type="button"
                     onClick={() => remove(c)}
                     aria-label={`حذف ${c.name}`}
-                    className="grid h-9 w-9 place-items-center border-2 border-kraft-line text-danger hover:bg-danger hover:text-white"
+                    className="grid h-11 w-11 place-items-center border-2 border-kraft-line text-danger hover:bg-danger hover:text-white"
                   >
                     <Trash2 size={15} />
                   </button>
@@ -204,6 +205,7 @@ function CategoryDialog({
   onClose: () => void;
   onSave: (d: CategoryRow) => Promise<boolean>;
 }) {
+  const panelRef = useDialog<HTMLDivElement>(true, onClose);
   const [form, setForm] = useState<CategoryRow>(draft);
   const [err, setErr] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -233,23 +235,24 @@ function CategoryDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-pine/50 p-3 backdrop-blur-[2px] sm:p-6">
-      <div className="paper-grain relative my-6 w-full max-w-2xl border-4 border-pine bg-paper shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto overscroll-contain bg-pine/50 p-3 backdrop-blur-[2px] sm:p-6">
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-label={draft.name ? `ویرایش دستهٔ ${draft.name}` : "دستهٔ جدید"} className="paper-grain relative my-6 w-full max-w-2xl border-4 border-pine bg-paper shadow-2xl">
         <div className="flex items-center justify-between border-b-4 border-pine bg-pine px-5 py-3.5">
           <h2 className="font-display text-lg text-white">
             {draft.name ? `ویرایش «${draft.name}»` : "دستهٔ جدید"}
           </h2>
           <button
             type="button"
+            data-autofocus
             onClick={onClose}
             aria-label="بستن"
-            className="grid h-9 w-9 place-items-center border border-kraft/40 text-kraft hover:bg-kraft/15"
+            className="grid h-11 w-11 shrink-0 place-items-center border border-kraft/40 text-kraft hover:bg-kraft/15"
           >
             <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={submit} className="grid max-h-[75vh] gap-4 overflow-y-auto p-5 sm:grid-cols-2">
+        <form onSubmit={submit} className="grid max-h-[75dvh] gap-4 overflow-y-auto p-5 sm:grid-cols-2">
           <Field label="شناسه (slug) *" hint="حروف انگلیسی، بدون فاصله">
             <input
               readOnly={Boolean(form.recordId)}
@@ -293,6 +296,7 @@ function CategoryDialog({
           <Field label="ترتیب نمایش">
             <input
               type="number"
+              inputMode="numeric"
               value={form.sortOrder}
               onChange={(e) => set("sortOrder", Number(e.target.value))}
               className="field num"

@@ -2,9 +2,11 @@ import { Outlet, useLoaderData } from "react-router-dom";
 import type { requireStaff } from "@/lib/staff";
 import AdminNav from "@/components/admin/AdminNav";
 import { appId } from "@/lib/joorchin";
+import { usePageMeta } from "@/lib/meta";
 
 export default function AdminLayout() {
   const user = useLoaderData<typeof requireStaff>();
+  usePageMeta("پنل مدیریت | لوتکا");
 
   return (
     <div className="min-h-screen bg-kraft/70 lg:grid lg:grid-cols-[260px_1fr]">

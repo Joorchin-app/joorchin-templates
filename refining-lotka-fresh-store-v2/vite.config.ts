@@ -11,4 +11,9 @@ export default defineConfig({
   base: process.env.VITE_BASE || "/",
   plugins: [react()],
   resolve: { alias: { "@": path.resolve(dir, "src") } },
+  // Dev/preview servers run behind the Joorchin/Arena preview proxies, whose
+  // hostnames Vite would otherwise reject (403). This only affects the local
+  // dev servers; production builds are static assets and unaffected.
+  server: { allowedHosts: true },
+  preview: { allowedHosts: true },
 });

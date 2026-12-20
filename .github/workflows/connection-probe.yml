@@ -1,0 +1,45 @@
+name: Connection probe
+# Temporary read-only probe: verifies the beauty-salon template can reach
+# https://api.joorchin.ai for app 6b276d436583732aaca7ae70. No writes, no tokens.
+on:
+  push:
+    branches:
+      - arena/c37a5bb5-joorchin-templates
+    paths:
+      - '.github/workflows/connection-probe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only probe of api.joorchin.ai
+        env:
+          APP_ID: 6b276d436583732aaca7ae70
+          BASE: https://api.joorchin.ai
+        run: |
+          probe() {
+            label="$1"; url="$2"
+            code=$(curl -sS -m 15 -o /tmp/probe.body -w '%{http_code}' "$url" 2>/tmp/probe.err || true)
+            [ -z "$code" ] && code=000
+            echo "$label"
+            echo "  GET $url"
+            echo "  -> HTTP $code"
+            if [ -s /tmp/probe.err ]; then sed 's/^/  curl: /' /tmp/probe.err; fi
+            if [ -s /tmp/probe.body ]; then
+              echo "  body ($(wc -c </tmp/probe.body) bytes):"
+              head -c 400 /tmp/probe.body | sed 's/^/    /'
+              echo
+            fi
+          }
+          echo "== 1. server reachability =="
+          probe "root" "$BASE/"
+          echo "== 2. app identity (site settings, unauthenticated) =="
+          probe "site-settings" "$BASE/api/v1/apps/$APP_ID/site-settings/public"
+          echo "== 3. contact-info plugin installed? =="
+          probe "contact-info" "$BASE/api/v1/apps/$APP_ID/plugins/contact-info/setup/public"
+          echo "== 4. appointmentrequest model provisioned? (read denied by design) =="
+          probe "entities" "$BASE/api/v1/apps/$APP_ID/entities/appointmentrequest?limit=1"

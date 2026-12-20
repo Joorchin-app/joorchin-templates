@@ -898,18 +898,18 @@ export default function Home() {
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-ivory-border flex items-baseline gap-1.5">
+                      <div className="pt-4 border-t border-ivory-border flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
                         <span
-                          className={`font-stat text-[30px] font-bold tabular-nums ${
+                          className={`font-stat text-[28px] xl:text-[30px] font-bold tabular-nums whitespace-nowrap ${
                             plan.featured ? "text-primary" : "text-ivory-on-surface"
                           }`}
                         >
                           {priceText}
                         </span>
-                        <span className="font-label text-[12px] font-bold text-ivory-muted">
+                        <span className="font-label text-[12px] font-bold text-ivory-muted whitespace-nowrap">
                           تومان
                         </span>
-                        <span className="font-body text-[13px] text-ivory-muted">
+                        <span className="font-body text-[13px] text-ivory-muted whitespace-nowrap">
                           {periodLabel}
                         </span>
                       </div>

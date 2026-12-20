@@ -538,6 +538,12 @@ export function normalizeDigits(value = "") {
   });
 }
 
+/** Convert ASCII digits to Persian digits for consistent UI display. */
+export function toPersianDigits(value = "") {
+  const persian = "۰۱۲۳۴۵۶۷۸۹";
+  return String(value).replace(/\d/g, (ch) => persian[Number(ch)]);
+}
+
 /** Basic Iranian mobile validation accepting Persian or ASCII digits. */
 export function isValidIranPhone(raw = "") {
   const clean = normalizeDigits(raw).replace(/[\s\-()]/g, "");

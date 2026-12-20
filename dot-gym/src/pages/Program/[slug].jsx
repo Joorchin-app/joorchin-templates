@@ -11,7 +11,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { image } from "@/lib/images";
-import { COACHES, PROGRAMS } from "@/data/dotGym";
+import { COACHES, PROGRAMS, toPersianDigits } from "@/data/dotGym";
 import DotHeader from "@/components/dot/DotHeader";
 import DotFooter from "@/components/dot/DotFooter";
 import BookingDialog from "@/components/dot/BookingDialog";
@@ -246,7 +246,7 @@ export default function ProgramDetail() {
                         {slot.day}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-label text-[12px] font-bold text-on-surface tabular-nums">
-                        {slot.spotsLeft} ظرفیت خالی
+                        {toPersianDigits(slot.spotsLeft)} ظرفیت خالی
                       </span>
                     </div>
                     <div

@@ -1,0 +1,1160 @@
+/* ============================================================================
+   DOT GYM — Neon Yellow & Orange Design System
+   Interior-inspired dark concrete-charcoal surfaces (#0F0E0D) paired with
+   electric gym orange (#FF8A00), neon yellow (#FFE600), warm amber (#FFB800),
+   neon lime (#C8FF29), and a warm-ivory daylight contrast band (#FFFBF2).
+   Typography (self-hosted): Estedad (display/headline/label) · Vazirmatn (body)
+                             Montserrat (stat numbers & tracked Latin wordmarks)
+   NOTE: The .dg-neon-hero block below is intentionally preserved unchanged.
+   ============================================================================ */
+
+@theme {
+  /* Core Neon Yellow & Orange Palette */
+  --color-primary: #FF8A00;
+  --color-on-primary: #120E09;
+  --color-neon-yellow: #FFE600;
+  --color-neon-amber: #FFB800;
+  --color-neon-lime: #C8FF29;
+  --color-success: #C8FF29;
+  --color-on-success: #120E09;
+  --color-warning: #FFB800;
+  --color-on-warning: #120E09;
+  --color-error: #FF5252;
+  --color-on-error: #120E09;
+
+  /* Dark Concrete-Charcoal Surfaces */
+  --color-dark-surface: #0F0E0D;
+  --color-dark-surface-container-low: #171513;
+  --color-dark-surface-container: #201D1A;
+  --color-dark-surface-container-high: #2B2723;
+  --color-dark-outline: #645E57;
+  --color-dark-outline-variant: #2E2A25;
+  --color-dark-on-surface: #FAF7F2;
+  --color-dark-on-surface-variant: #C7BEB4;
+  --color-dark-accent-text: #FFE600;
+  --color-dark-orange-text: #FFA438;
+
+  /* Warm-Ivory Daylight Contrast Band */
+  --color-light-surface: #FFFBF2;
+  --color-light-surface-container-low: #FFF4DF;
+  --color-light-surface-container: #FCE8C3;
+  --color-light-outline: #A48F6D;
+  --color-light-outline-variant: #E8D4B0;
+  --color-light-on-surface: #181410;
+  --color-light-on-surface-variant: #594E43;
+  --color-light-accent-text: #A84900;
+  --color-light-secondary: #181410;
+  --color-light-on-secondary: #FFFBF2;
+
+  /* Aliases for shared platform primitives */
+  --color-surface: #0F0E0D;
+  --color-on-surface: #FAF7F2;
+  --color-surface-container-low: #171513;
+  --color-surface-container: #201D1A;
+  --color-surface-container-high: #2B2723;
+  --color-on-surface-variant: #C7BEB4;
+  --color-outline: #645E57;
+  --color-outline-variant: #2E2A25;
+
+  /* Brand ramp remapped to Electric Gym Orange */
+  --color-brand-50: #FFF7EB;
+  --color-brand-100: #FFEBCC;
+  --color-brand-200: #FFD394;
+  --color-brand-300: #FFB85C;
+  --color-brand-400: #FFA438;
+  --color-brand-500: #FF8A00;
+  --color-brand-600: #E07400;
+  --color-brand-700: #A84900;
+  --color-brand-800: #803700;
+  --color-brand-900: #592500;
+  --color-brand-950: #331400;
+
+  --color-ink: #FAF7F2;
+  --color-muted: #C7BEB4;
+  --color-accent: #FFE600;
+  --color-secondary: #201D1A;
+  --color-on-brand: #120E09;
+  --color-on-accent: #120E09;
+  --color-on-secondary: #FAF7F2;
+
+  /* Typography */
+  --font-display: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-headline: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-body: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-label: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-stat: "Montserrat", "Estedad", system-ui, sans-serif;
+  --font-latin: "Montserrat", system-ui, sans-serif;
+  --font-heading: var(--font-headline);
+
+  /* Spacing rhythm */
+  --spacing-gutter-xs: 0.5rem;
+  --spacing-gutter-sm: 0.75rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2.5rem;
+  --spacing-section-sm: 3.5rem;
+  --spacing-section: 5.5rem;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #0F0E0D;
+  --foreground: #FAF7F2;
+  --card: #171513;
+  --card-foreground: #FAF7F2;
+  --popover: #171513;
+  --popover-foreground: #FAF7F2;
+  --primary: #FF8A00;
+  --primary-foreground: #120E09;
+  --secondary-foreground: #FAF7F2;
+  --muted-foreground: #C7BEB4;
+  --accent-foreground: #120E09;
+  --subtle: #201D1A;
+  --subtle-foreground: #FAF7F2;
+  --destructive: #FF5252;
+  --destructive-foreground: #120E09;
+  --border: #2E2A25;
+  --input: #2E2A25;
+  --ring: #FFE600;
+  --radius-control: 0.5rem;
+}
+
+html,
+body {
+  background-color: #0F0E0D;
+  color: #FAF7F2;
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #FFE600;
+  color: #120E09;
+}
+
+/* Signature Neon Yellow & Orange Design Utilities */
+.dg-neon-grid {
+  background-image: radial-gradient(rgba(255, 230, 0, 0.16) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.dg-photo-warm {
+  filter: contrast(1.1) saturate(1.12) sepia(0.18) brightness(0.9);
+}
+
+.dg-neon-arch {
+  border-radius: 9999px 9999px 1rem 1rem;
+  box-shadow:
+    0 0 36px rgba(255, 138, 0, 0.24),
+    0 0 14px rgba(255, 230, 0, 0.18);
+}
+
+.dg-neon-frame {
+  box-shadow:
+    0 0 36px rgba(255, 138, 0, 0.24),
+    0 0 14px rgba(255, 230, 0, 0.18);
+  transition: box-shadow 220ms ease, border-color 150ms ease;
+}
+
+.dg-neon-frame:hover {
+  box-shadow:
+    0 0 44px rgba(255, 138, 0, 0.34),
+    0 0 18px rgba(255, 230, 0, 0.26);
+}
+
+.dg-neon-frame-hover {
+  transition: box-shadow 220ms ease, border-color 150ms ease;
+}
+
+.dg-neon-frame-hover:hover {
+  box-shadow:
+    0 0 28px rgba(255, 138, 0, 0.24),
+    0 0 12px rgba(255, 230, 0, 0.18);
+}
+
+.dg-neon-glow-btn {
+  box-shadow: 0 0 22px rgba(255, 138, 0, 0.35);
+}
+
+.dg-neon-line {
+  background: linear-gradient(90deg, #FF8A00 0%, #FFE600 100%);
+}
+
+.dg-card-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 14, 13, 0.1) 18%,
+    rgba(15, 14, 13, 0.9) 62%,
+    #0F0E0D 100%
+  );
+}
+
+/* Warm amber-framed neon logo badge matching desktop dot-logo.jpg */
+.dg-logo-badge {
+  background: #171513;
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  box-shadow: 0 0 18px -6px rgba(255, 138, 0, 0.55);
+}
+
+.dg-logo-badge-img {
+  object-fit: cover;
+  object-position: center 42%;
+  filter: contrast(1.12) saturate(1.12);
+}
+
+/* Matte concrete-charcoal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0E0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2A25;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #645E57;
+}
+
+/* Warm-ivory light band inputs */
+.dg-light-input {
+  background-color: #FFFBF2;
+  color: #181410;
+  border: 1px solid #E8D4B0;
+}
+
+.dg-light-input::placeholder {
+  color: #82735D;
+}
+
+.dg-light-input:focus-visible {
+  outline: none;
+  border-color: #FF8A00;
+  box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.22);
+}
+
+/* Dark concrete-charcoal inputs */
+.dg-dark-input {
+  background-color: #0F0E0D;
+  color: #FAF7F2;
+  border: 1px solid #2E2A25;
+}
+
+.dg-dark-input::placeholder {
+  color: #867C71;
+}
+
+.dg-dark-input:focus-visible {
+  outline: none;
+  border-color: #FFE600;
+  box-shadow: 0 0 0 2px rgba(255, 230, 0, 0.26);
+}
+
+/* ============================================================================
+   Cinematic Neon Wall Hero (inspired by dot_women_s_gym_hero_section.html)
+   Scoped CSS vars on .dg-neon-hero avoid full-page style recalcs.
+   ============================================================================ */
+.dg-neon-hero {
+  --neon-intensity: 0;
+  --neon-secondary-intensity: 0;
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(circle at 30% 50%, #1a1817 0%, #0b0a0d 78%);
+}
+
+.dg-wall-canvas {
+  opacity: 0;
+  transform: scale(1.05);
+  will-change: transform, opacity;
+  transition:
+    opacity 1s var(--ease-cinematic),
+    transform 2.2s var(--ease-cinematic);
+}
+
+.dg-neon-hero.is-loaded .dg-wall-canvas {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.dg-ambient-wall-spill {
+  background: radial-gradient(
+    circle at 28% 52%,
+    rgba(255, 115, 20, calc(0.14 * var(--neon-intensity))) 0%,
+    rgba(255, 85, 0, calc(0.06 * var(--neon-intensity))) 32%,
+    rgba(12, 12, 14, 0) 68%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Entrance choreography */
+.dg-reveal-eyebrow {
+  opacity: 0;
+  transform: translateX(26px);
+  transition:
+    opacity 0.8s var(--ease-cinematic) 0.45s,
+    transform 0.8s var(--ease-cinematic) 0.45s;
+}
+
+.dg-neon-hero.is-loaded .dg-reveal-eyebrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.dg-headline-mask {
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.dg-headline-line-1,
+.dg-headline-line-2 {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+.dg-headline-line-1 {
+  transition:
+    opacity 0.9s var(--ease-cinematic) 0.58s,
+    transform 1s var(--ease-cinematic) 0.58s;
+}
+
+.dg-headline-line-2 {
+  transition:
+    opacity 0.9s var(--ease-cinematic) 0.72s,
+    transform 1s var(--ease-cinematic) 0.72s;
+}
+
+.dg-neon-hero.is-loaded .dg-headline-line-1,
+.dg-neon-hero.is-loaded .dg-headline-line-2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dg-reveal-subtext {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.85s var(--ease-cinematic) 0.88s,
+    transform 0.85s var(--ease-cinematic) 0.88s;
+}
+
+.dg-neon-hero.is-loaded .dg-reveal-subtext {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dg-reveal-cta {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.85s var(--ease-cinematic) 1.02s,
+    transform 0.85s var(--ease-cinematic) 1.02s;
+}
+
+.dg-neon-hero.is-loaded .dg-reveal-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dg-reveal-highlights {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.85s var(--ease-cinematic) 1.18s,
+    transform 0.85s var(--ease-cinematic) 1.18s;
+}
+
+.dg-neon-hero.is-loaded .dg-reveal-highlights {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Luminous amber-gold gradient text */
+.dg-amber-gradient-text {
+  background: linear-gradient(115deg, #fff1d6 0%, #ffb35c 35%, #ff7b1a 75%, #ff5500 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 123, 26, calc(0.28 + 0.2 * var(--neon-intensity))));
+}
+
+@keyframes dgAmberPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 136, 36, 0.72);
+  }
+  50% {
+    transform: scale(1.14);
+    box-shadow: 0 0 0 7px rgba(255, 136, 36, 0);
+  }
+}
+
+.dg-amber-pulse-dot {
+  animation: dgAmberPulse 2.4s infinite ease-in-out;
+}
+
+/* Primary & Secondary CTAs */
+.dg-btn-primary-amber {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a3c 0%, #ff6b14 55%, #e84900 100%);
+  box-shadow:
+    0 10px 30px -6px rgba(255, 98, 15, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.28s var(--ease-cinematic), box-shadow 0.28s ease;
+}
+
+.dg-btn-primary-amber::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s var(--ease-cinematic);
+}
+
+.dg-btn-primary-amber:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 38px -6px rgba(255, 108, 22, 0.7),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+.dg-btn-primary-amber:hover::after {
+  left: 145%;
+}
+
+.dg-btn-secondary-glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 166, 84, 0.26);
+  transition:
+    transform 0.28s var(--ease-cinematic),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.dg-btn-secondary-glass:hover {
+  background: rgba(255, 138, 43, 0.1);
+  border-color: rgba(255, 166, 84, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -8px rgba(255, 115, 20, 0.28);
+}
+
+/* Mounted neon logo stage with 3D parallax (no perspective/z-index isolation
+   so mix-blend-mode: screen blends directly against the plaster wall canvas!) */
+.dg-neon-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.dg-neon-parallax-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 440 / 500;
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+
+.dg-neon-wall-halo {
+  position: absolute;
+  width: 132%;
+  max-width: 620px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(255, 128, 32, calc(0.42 * var(--neon-intensity))) 0%,
+    rgba(255, 82, 0, calc(0.22 * var(--neon-intensity))) 32%,
+    rgba(220, 55, 0, calc(0.08 * var(--neon-intensity))) 56%,
+    rgba(0, 0, 0, 0) 76%
+  );
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+}
+
+/* Real desktop dot-logo.jpg dissolved seamlessly onto the dark plaster wall.
+   Crushing the dark matte background to pure #000 + screen blend leaves only
+   the warm glowing neon tubes floating directly on the charcoal wall. */
+.dg-neon-logo-lit {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: var(--neon-intensity);
+  filter: brightness(0.9) contrast(1.62) saturate(1.25);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-composite: intersect;
+  will-change: opacity;
+}
+
+/* Hero-scoped floating control pill */
+.dg-hero-control-pill {
+  background: rgba(15, 14, 16, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.75s var(--ease-cinematic) 1.3s,
+    transform 0.75s var(--ease-cinematic) 1.3s;
+}
+
+.dg-neon-hero.is-loaded .dg-hero-control-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-wall-canvas,
+  .dg-reveal-eyebrow,
+  .dg-headline-line-1,
+  .dg-headline-line-2,
+  .dg-reveal-subtext,
+  .dg-reveal-cta,
+  .dg-reveal-highlights,
+  .dg-hero-control-pill {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .dg-amber-pulse-dot {
+    animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Branded DOT Gym Route Loading State
+   Restyles the protected platform Suspense fallback (`PageSkeleton.jsx`)
+   without modifying any protected file. Replaces generic gray wireframe
+   blocks with a minimal concrete-charcoal + neon amber/yellow studio loader.
+   ============================================================================ */
+[data-testid="loading-state"] {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 100vh;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2rem !important;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 138, 0, 0.11) 0%, rgba(255, 230, 0, 0.03) 28%, transparent 56%),
+    radial-gradient(circle at 50% 44%, #1B1815 0%, #0F0E0D 70%);
+  animation: none !important;
+  overflow: hidden;
+}
+
+/* Subtle dot-grid studio texture behind the loader */
+[data-testid="loading-state"] > div {
+  margin: 0 !important;
+}
+
+/* Signature glowing neon ring spinner */
+[data-testid="loading-state"]::before {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 2px solid #2E2A25;
+  border-top-color: #FFE600;
+  border-right-color: #FF8A00;
+  box-shadow:
+    0 0 24px -4px rgba(255, 138, 0, 0.45),
+    inset 0 0 12px -4px rgba(255, 230, 0, 0.25);
+  animation: dgLoaderSpin 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+/* First child repurposed into tracked DOT wordmark + glowing yellow dot */
+[data-testid="loading-state"] > div:nth-child(1) {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  direction: ltr;
+}
+
+[data-testid="loading-state"] > div:nth-child(1)::before {
+  content: "DOT";
+  font-family: var(--font-latin);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  color: #FAF7F2;
+  margin-right: -0.24em;
+}
+
+[data-testid="loading-state"] > div:nth-child(1)::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #FFE600;
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.75);
+  animation: dgLoaderDot 1.6s ease-in-out infinite;
+}
+
+/* Second child repurposed into sleek neon hairline progress track */
+[data-testid="loading-state"] > div:nth-child(2) {
+  position: relative;
+  width: 176px !important;
+  height: 2px !important;
+  background: #2E2A25 !important;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+[data-testid="loading-state"] > div:nth-child(2) > div {
+  display: none !important;
+}
+
+[data-testid="loading-state"] > div:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, #FF8A00 35%, #FFE600 85%, transparent 100%);
+  animation: dgLoaderSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Hide the 3 generic gray wireframe card blocks */
+[data-testid="loading-state"] > div:nth-child(3) {
+  display: none !important;
+}
+
+/* Quiet Persian status caption */
+[data-testid="loading-state"]::after {
+  content: "در حال آماده‌سازی فضای باشگاه دات...";
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #C7BEB4;
+  margin-top: -0.25rem;
+}
+
+@keyframes dgLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dgLoaderSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes dgLoaderDot {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="loading-state"]::before,
+  [data-testid="loading-state"] > div:nth-child(1)::after,
+  [data-testid="loading-state"] > div:nth-child(2)::after {
+    animation: none !important;
+  }
+  [data-testid="loading-state"] > div:nth-child(2)::after {
+    width: 100%;
+    transform: none;
+    background: linear-gradient(90deg, #FF8A00 0%, #FFE600 100%);
+    opacity: 0.7;
+  }
+}
+
+/* ============================================================================
+   DOT GYM — Shared Motion Tokens & Page-Unique Keyframes
+   Composite-only properties (transform, opacity, clip-path) where possible.
+   Strictly preserves .dg-neon-hero above untouched.
+   ============================================================================ */
+:root {
+  --dg-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dg-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dg-ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --dg-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dg-dur-micro: 150ms;
+  --dg-dur-ui: 220ms;
+  --dg-dur-reveal: 520ms;
+}
+
+/* --- 1. Live Capacity Meter (Schedule Rows / Slot Cards) --- */
+.dg-meter-track {
+  position: relative;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #26221E;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+  transition: transform 240ms var(--dg-ease-out);
+}
+
+/* Subtle tachometer notch ticks over the track */
+.dg-meter-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to left,
+    transparent 0,
+    transparent calc(12.5% - 1px),
+    rgba(15, 14, 13, 0.65) calc(12.5% - 1px),
+    rgba(15, 14, 13, 0.65) 12.5%
+  );
+}
+
+.dg-meter-fill {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  transform-origin: right center;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.dg-meter-fill-yellow {
+  background: linear-gradient(270deg, #FFE600 0%, #FFB800 58%, #FF8A00 100%);
+}
+
+.dg-meter-fill-primary {
+  background: linear-gradient(270deg, #FF6A00 0%, #FF8A00 55%, #FFB800 100%);
+}
+
+.dg-meter-fill-lime {
+  background: linear-gradient(270deg, #C8FF29 0%, #FFE600 100%);
+}
+
+/* Traveling specular energy sweep across the filled bar */
+.dg-meter-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 251, 232, 0.72) 50%,
+    rgba(255, 255, 255, 0) 68%,
+    transparent 100%
+  );
+  transform: translateX(120%);
+  animation: dgMeterSweep 3.4s var(--dg-ease-in-out) infinite;
+}
+
+.dg-meter-row:nth-child(2) .dg-meter-sheen {
+  animation-delay: 0.75s;
+}
+
+.dg-meter-row:nth-child(3) .dg-meter-sheen {
+  animation-delay: 1.45s;
+}
+
+/* Leading glowing spark at the fill edge (positioned at inline-end of scaled fill) */
+.dg-meter-spark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 14px;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at 18% 50%, rgba(255, 255, 240, 0.92), rgba(255, 230, 0, 0) 72%);
+  animation: dgSparkPulse 2.1s var(--dg-ease-in-out) infinite;
+}
+
+/* Status beacon sonar rings */
+.dg-beacon-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.dg-beacon-dot::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  animation: dgSonarRing 2.4s var(--dg-ease-out) infinite;
+}
+
+.dg-beacon-urgent::before {
+  animation: dgSonarRing 1.35s var(--dg-ease-out) infinite;
+}
+
+.dg-beacon-core {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+@keyframes dgMeterSweep {
+  0% {
+    transform: translateX(130%);
+  }
+  58%, 100% {
+    transform: translateX(-140%);
+  }
+}
+
+@keyframes dgSparkPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dgSonarRing {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  75%, 100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Hover boost on schedule rows (pointer devices only) */
+@media (hover: hover) and (pointer: fine) {
+  .dg-meter-row {
+    transition: background-color 220ms var(--dg-ease-out), transform 260ms var(--dg-ease-out);
+  }
+  .dg-meter-row:hover {
+    background-color: rgba(255, 184, 0, 0.035);
+  }
+  .dg-meter-row:hover .dg-meter-track {
+    transform: scaleY(1.42);
+  }
+  .dg-meter-row:hover .dg-meter-sheen {
+    animation-duration: 1.4s;
+  }
+  .dg-meter-row:hover .dg-meter-pill {
+    transform: translateX(3px);
+    border-color: rgba(255, 230, 0, 0.55);
+  }
+  .dg-meter-row:hover .dg-row-time-dot {
+    transform: scale(1.45);
+  }
+  .dg-meter-row:hover .dg-row-cta {
+    border-color: rgba(255, 184, 0, 0.78);
+    transform: translateX(2px);
+  }
+}
+
+.dg-meter-pill {
+  transition: transform 240ms var(--dg-ease-out), border-color 200ms var(--dg-ease-out);
+}
+
+.dg-row-time-dot {
+  transition: transform 220ms var(--dg-ease-out);
+}
+
+.dg-row-cta {
+  transition:
+    transform 180ms var(--dg-ease-out),
+    border-color 180ms var(--dg-ease-out),
+    background-color 180ms var(--dg-ease-out);
+}
+
+/* --- 2. Pointer-tracked Specular Glare Card (no React re-render) --- */
+.dg-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.dg-spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--dg-px, 50%) var(--dg-py, 50%),
+    rgba(255, 230, 0, 0.13),
+    rgba(255, 138, 0, 0.05) 42%,
+    transparent 70%
+  );
+  transition: opacity 260ms var(--dg-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dg-spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* --- 3. Asymmetric CTA Sheen Sweep --- */
+.dg-sheen-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.dg-sheen-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -120%;
+  width: 65%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: transform 580ms var(--dg-ease-snap);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dg-sheen-btn:hover::after {
+    transform: translateX(360%) skewX(-22deg);
+  }
+}
+
+/* --- 4. Contact Map Animated Route & Radar Waves --- */
+.dg-map-route {
+  stroke-dasharray: 7 6;
+  animation: dgMapRouteFlow 1.6s linear infinite;
+}
+
+@keyframes dgMapRouteFlow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.dg-map-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dgMapRadar 2.8s var(--dg-ease-out) infinite;
+}
+
+.dg-map-radar-delayed {
+  animation-delay: 1.4s;
+}
+
+@keyframes dgMapRadar {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* --- 5. Gallery Darkroom Ambient Dot Drift --- */
+.dg-grid-drift {
+  animation: dgGridDrift 22s linear infinite;
+}
+
+@keyframes dgGridDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(16px, 16px, 0);
+  }
+}
+
+/* --- 6. Membership Featured Badge Shimmer --- */
+.dg-badge-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.dg-badge-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 80%
+  );
+  transform: translateX(-140%);
+  animation: dgBadgeShimmer 4.2s var(--dg-ease-in-out) infinite;
+}
+
+@keyframes dgBadgeShimmer {
+  0%, 62% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(160%);
+  }
+}
+
+/* --- 7. Subtle Animated Neon Edge Line --- */
+.dg-edge-trace {
+  position: relative;
+  overflow: hidden;
+}
+
+.dg-edge-trace::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 138, 0, 0.85) 35%,
+    rgba(255, 230, 0, 1) 50%,
+    rgba(255, 138, 0, 0.85) 65%,
+    transparent 100%
+  );
+  transform: translateX(100%);
+  animation: dgEdgeTrace 5.5s var(--dg-ease-in-out) infinite;
+}
+
+@keyframes dgEdgeTrace {
+  0% {
+    transform: translateX(100%);
+  }
+  42%, 100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- 8. Shared Pointer-Gated Card Micro-Lift --- */
+@media (hover: hover) and (pointer: fine) {
+  .dg-lift-card {
+    transition:
+      transform 240ms var(--dg-ease-out),
+      border-color 200ms var(--dg-ease-out),
+      background-color 200ms var(--dg-ease-out);
+  }
+  .dg-lift-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* --- 9. Live Indicator Breathing Marker --- */
+.dg-live-marker {
+  animation: dgLiveMarker 2s var(--dg-ease-in-out) infinite;
+}
+
+@keyframes dgLiveMarker {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+/* --- 10. Program Detail Equipment Pill Playful Spring --- */
+@media (hover: hover) and (pointer: fine) {
+  .dg-pill-tilt {
+    transition:
+      transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 180ms var(--dg-ease-out),
+      color 180ms var(--dg-ease-out);
+  }
+  .dg-pill-tilt:hover {
+    transform: translateY(-2px) rotate(-1.6deg);
+  }
+  .dg-pill-tilt:nth-child(even):hover {
+    transform: translateY(-2px) rotate(1.6deg);
+  }
+}
+
+/* --- Global Reduced Motion Fallback --- */
+@media (prefers-reduced-motion: reduce) {
+  .dg-meter-sheen,
+  .dg-meter-spark,
+  .dg-beacon-dot::before,
+  .dg-beacon-urgent::before,
+  .dg-map-route,
+  .dg-map-radar,
+  .dg-grid-drift,
+  .dg-badge-shimmer::after,
+  .dg-edge-trace::after,
+  .dg-live-marker {
+    animation: none !important;
+  }
+  .dg-meter-row:hover,
+  .dg-meter-row:hover .dg-meter-track,
+  .dg-meter-row:hover .dg-meter-pill,
+  .dg-meter-row:hover .dg-row-time-dot,
+  .dg-meter-row:hover .dg-row-cta,
+  .dg-lift-card:hover,
+  .dg-pill-tilt:hover,
+  .dg-sheen-btn::after {
+    transform: none !important;
+  }
+}

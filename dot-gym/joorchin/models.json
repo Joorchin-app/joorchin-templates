@@ -1,0 +1,210 @@
+[
+  {
+    "name": "inquiry",
+    "schemaDefinition": {
+      "label": "درخواست‌ها",
+      "description": "پیام‌های ثبت‌شده از فرم تماس سایت",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "label": "نام",
+          "description": "نام ارسال‌کننده پیام"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "پیام",
+          "description": "متن درخواست ارسال‌کننده"
+        }
+      },
+      "required": [
+        "name",
+        "message"
+      ]
+    }
+  },
+  {
+    "name": "membership_order",
+    "schemaDefinition": {
+      "label": "سفارش اشتراک",
+      "description": "درخواست‌های ثبت و خرید آنلاین پلن‌های عضویت باشگاه بانوان دات",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام کامل متقاضی اشتراک"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "label": "شماره موبایل",
+          "description": "شماره تماس متقاضی برای ارسال لینک پرداخت و کارت عضویت"
+        },
+        "planCode": {
+          "type": "string",
+          "enum": [
+            "open-gym",
+            "signature-dot",
+            "private-vip"
+          ],
+          "enumLabels": {
+            "open-gym": "عضویت آزاد بانوان (Open Gym)",
+            "signature-dot": "عضویت جامع + کلاس گروهی (Signature Dot)",
+            "private-vip": "مربیگری خصوصی (Private VIP)"
+          },
+          "label": "کد پلن",
+          "description": "شناسه پلن انتخاب‌شده"
+        },
+        "planTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "label": "عنوان پلن",
+          "description": "نام نمایشی پلن انتخاب‌شده"
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": [
+            "monthly",
+            "quarterly"
+          ],
+          "enumLabels": {
+            "monthly": "۱ ماهه",
+            "quarterly": "۳ ماهه (۱۵٪ تخفیف)"
+          },
+          "label": "دوره پرداخت",
+          "description": "مدت زمان اشتراک انتخاب‌شده"
+        },
+        "priceToman": {
+          "type": "number",
+          "min": 0,
+          "label": "مبلغ (تومان)",
+          "description": "مبلغ قابل پرداخت اشتراک به تومان"
+        },
+        "status": {
+          "type": "string",
+          "default": "pending",
+          "enum": [
+            "pending",
+            "confirmed",
+            "active",
+            "cancelled"
+          ],
+          "enumLabels": {
+            "pending": "در انتظار پیگیری",
+            "confirmed": "تأیید شده",
+            "active": "فعال",
+            "cancelled": "لغو شده"
+          },
+          "label": "وضعیت",
+          "description": "وضعیت فعلی سفارش اشتراک"
+        }
+      },
+      "required": [
+        "fullName",
+        "phone",
+        "planCode",
+        "planTitle",
+        "billingCycle",
+        "priceToman"
+      ]
+    }
+  },
+  {
+    "name": "trial_booking",
+    "schemaDefinition": {
+      "label": "رزرو جلسه و مشاوره",
+      "description": "درخواست‌های رزرو جلسه معارفه، مشاوره یا سانس کلاس‌های باشگاه بانوان دات",
+      "permissions": {
+        "create": {
+          "public": true
+        },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام کامل متقاضی"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "label": "شماره موبایل",
+          "description": "شماره تماس متقاضی برای هماهنگی"
+        },
+        "requestType": {
+          "type": "string",
+          "enum": [
+            "consultation",
+            "class_booking",
+            "trial_session"
+          ],
+          "enumLabels": {
+            "consultation": "درخواست مشاوره و بازدید",
+            "class_booking": "رزرو سانس گروهی",
+            "trial_session": "جلسه معارفه رایگان"
+          },
+          "label": "نوع درخواست",
+          "description": "دسته درخواست رزرو"
+        },
+        "programTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "label": "برنامه یا کلاس",
+          "description": "نام برنامه تمرینی انتخاب‌شده"
+        },
+        "dayName": {
+          "type": "string",
+          "maxLength": 40,
+          "label": "روز هفته",
+          "description": "روز انتخاب‌شده برای حضور"
+        },
+        "timeSlot": {
+          "type": "string",
+          "maxLength": 60,
+          "label": "بازه زمانی",
+          "description": "ساعت سانس انتخاب‌شده"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "توضیحات",
+          "description": "یادداشت یا هدف تمرینی متقاضی"
+        }
+      },
+      "required": [
+        "fullName",
+        "phone",
+        "requestType"
+      ]
+    }
+  }
+]

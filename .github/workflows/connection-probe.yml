@@ -43,3 +43,4 @@ jobs:
           probe "contact-info" "$BASE/api/v1/apps/$APP_ID/plugins/contact-info/setup/public"
           echo "== 4. appointmentrequest model provisioned? (read denied by design) =="
           probe "entities" "$BASE/api/v1/apps/$APP_ID/entities/appointmentrequest?limit=1"
+# probe trigger retry

@@ -4,6 +4,7 @@ import DotHeader from "./DotHeader";
 import DotFooter from "./DotFooter";
 import BookingDialog from "./BookingDialog";
 import MemberPortalDialog from "./MemberPortalDialog";
+import { ScrollProgressRail } from "./motion/pageMotions";
 
 /**
  * Shared chrome shell for dedicated subpages.
@@ -40,6 +41,7 @@ export function DotPageShell({
 
   return (
     <div className={`min-h-screen flex flex-col ${shellClassName}`} dir="rtl">
+      <ScrollProgressRail />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-md font-label text-[13px] font-semibold"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion as Motion } from "framer-motion";
+import { AnimatePresence, motion as Motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, Flame, Sparkles } from "lucide-react";
 import { image } from "@/lib/images";
 import {
@@ -12,27 +12,64 @@ import {
   toPersianDigits,
 } from "@/data/dotGym";
 import DotPageShell from "@/components/dot/DotPageShell";
+import {
+  HairlineDraw,
+  ParallaxDrift,
+} from "@/components/dot/motion/pageMotions";
+import {
+  DG_EASE_OUT,
+  DG_EASE_SNAP,
+  DG_SPRING_SNAPPY,
+  DG_VIEWPORT,
+  asymmetricDelay,
+} from "@/components/dot/motion/motionTokens";
 
-const EASE_OUT = [0.16, 1, 0.3, 1];
+const EASE_OUT = DG_EASE_SNAP;
 
-function DotScale({ value, tone = "yellow", label }) {
+function DotScale({ value, tone = "yellow", label, animateKey = "static" }) {
+  const reduce = useReducedMotion();
   const filledClass = tone === "orange" ? "bg-primary" : "bg-neon-yellow";
   return (
-    <div className="flex items-center gap-1.5" aria-label={`${label}: ${toPersianDigits(value)} از ۵`}>
-      {[1, 2, 3, 4, 5].map((step) => (
-        <span
-          key={step}
-          className={`inline-block h-2 w-2 rounded-full transition-colors ${
-            step <= value ? filledClass : "bg-dark-surface-container-high border border-dark-outline-variant"
-          }`}
-          aria-hidden="true"
-        />
-      ))}
+    <div
+      className="flex items-center gap-1.5"
+      aria-label={`${label}: ${toPersianDigits(value)} از ۵`}
+    >
+      {[1, 2, 3, 4, 5].map((step) => {
+        const active = step <= value;
+        return (
+          <Motion.span
+            key={`${animateKey}-${step}`}
+            initial={
+              reduce
+                ? { opacity: active ? 1 : 0.4 }
+                : { opacity: active ? 0.2 : 0.4, scale: active ? 0.55 : 0.9 }
+            }
+            whileInView={
+              reduce
+                ? { opacity: active ? 1 : 0.4 }
+                : { opacity: 1, scale: 1 }
+            }
+            viewport={DG_VIEWPORT}
+            transition={{
+              duration: reduce ? 0.12 : 0.48,
+              delay: reduce ? 0 : (step - 1) * 0.09,
+              ease: DG_EASE_OUT,
+            }}
+            className={`inline-block h-2 w-2 rounded-full transition-colors ${
+              active
+                ? filledClass
+                : "bg-dark-surface-container-high border border-dark-outline-variant"
+            }`}
+            aria-hidden="true"
+          />
+        );
+      })}
     </div>
   );
 }
 
 export default function Programs() {
+  const reduce = useReducedMotion();
   const [activeSlug, setActiveSlug] = useState(PROGRAMS[0].slug);
   const [selectedGoal, setSelectedGoal] = useState(null);
 
@@ -58,35 +95,63 @@ export default function Programs() {
     <DotPageShell>
       {({ openBooking }) => (
         <>
-          {/* 1. EDITORIAL MASTHEAD */}
+          {/* 1. EDITORIAL MASTHEAD — Parallax watermark + staggered masked title */}
           <section className="relative overflow-hidden border-b border-dark-outline-variant bg-dark-surface pt-12 pb-10 md:pt-20 md:pb-14">
-            <span
-              dir="ltr"
-              aria-hidden="true"
-              className="pointer-events-none select-none font-stat text-[140px] md:text-[260px] font-black leading-none text-dark-surface-container-low/90 absolute -top-6 left-4 md:left-12"
+            <ParallaxDrift
+              offset={36}
+              className="pointer-events-none select-none absolute -top-6 left-4 md:left-12"
             >
-              04
-            </span>
+              <Motion.span
+                dir="ltr"
+                aria-hidden="true"
+                initial={reduce ? { opacity: 0.4 } : { opacity: 0, x: -30 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.85, ease: DG_EASE_SNAP }}
+                className="block font-stat text-[140px] md:text-[260px] font-black leading-none text-dark-surface-container-low/90"
+              >
+                04
+              </Motion.span>
+            </ParallaxDrift>
 
             <div className="relative z-10 max-w-[1216px] mx-auto px-4 md:px-10">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-block w-8 h-0.5 dg-neon-line" aria-hidden="true" />
-                    <span className="font-label text-[12px] font-semibold text-dark-accent-text">
+                    <HairlineDraw className="w-8 h-0.5 dg-neon-line" duration={0.55} />
+                    <Motion.span
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, x: 14 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.4, delay: 0.1, ease: DG_EASE_SNAP }}
+                      className="font-label text-[12px] font-semibold text-dark-accent-text"
+                    >
                       فهرست تخصصی برنامه‌ها · DOT CURRICULUM
-                    </span>
+                    </Motion.span>
                   </div>
-                  <h1 className="font-display text-[36px] md:text-[56px] font-extrabold leading-[1.15] text-dark-on-surface text-balance">
+                  <Motion.h1
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 22 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.56, delay: 0.08, ease: DG_EASE_SNAP }}
+                    className="font-display text-[36px] md:text-[56px] font-extrabold leading-[1.15] text-dark-on-surface text-balance"
+                  >
                     چهار مسیر تمرینی،{" "}
                     <span className="text-dark-accent-text">یک استاندارد واقعی.</span>
-                  </h1>
-                  <p className="mt-5 font-body text-[15px] md:text-[17px] leading-[1.85] text-dark-on-surface-variant max-w-[60ch]">
+                  </Motion.h1>
+                  <Motion.p
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.48, delay: 0.18, ease: DG_EASE_OUT }}
+                    className="mt-5 font-body text-[15px] md:text-[17px] leading-[1.85] text-dark-on-surface-variant max-w-[60ch]"
+                  >
                     اینجا لیست کلاس‌های شلوغ نیست؛ چهار دیسیپلین طراحی‌شده برای بدن بانوان است. روی هر برنامه مکث کنید تا ساختار جلسه، شدت، مربی و تجهیزات آن را در لحظه ببینید.
-                  </p>
+                  </Motion.p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <Motion.div
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.46, delay: 0.22, ease: DG_EASE_SNAP }}
+                  className="flex flex-wrap items-center gap-3 shrink-0"
+                >
                   <Link
                     to="/schedule"
                     className="inline-flex items-center gap-2 min-h-[48px] px-5 rounded-md border border-dark-outline-variant bg-dark-surface-container-low font-label text-[14px] font-semibold text-dark-on-surface hover:border-neon-amber transition-colors"
@@ -104,15 +169,15 @@ export default function Programs() {
                         programTitle: "مشاوره رایگان برای انتخاب مسیر تمرینی مناسب",
                       })
                     }
-                    className="inline-flex items-center gap-2 min-h-[48px] px-6 rounded-md bg-primary text-on-primary font-label text-[14px] font-semibold dg-neon-glow-btn hover:opacity-90 cursor-pointer"
+                    className="dg-sheen-btn inline-flex items-center gap-2 min-h-[48px] px-6 rounded-md bg-primary text-on-primary font-label text-[14px] font-semibold dg-neon-glow-btn hover:opacity-90 active:scale-[0.97] transition-[opacity,transform] cursor-pointer"
                   >
                     <span>مشاوره انتخاب مسیر</span>
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
-                </div>
+                </Motion.div>
               </div>
 
-              {/* Goal Matcher Ribbon */}
+              {/* Goal Matcher Ribbon with gliding lock-on border */}
               <div className="mt-10 pt-7 border-t border-dark-outline-variant">
                 <div className="flex items-center gap-2 mb-4">
                   <Sparkles className="h-4 w-4 text-dark-orange-text" aria-hidden="true" />
@@ -121,34 +186,49 @@ export default function Programs() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {PROGRAM_GOALS.map((goal) => {
+                  {PROGRAM_GOALS.map((goal, idx) => {
                     const isSelected = selectedGoal === goal.id;
                     return (
-                      <button
+                      <Motion.button
                         key={goal.id}
                         type="button"
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.36,
+                          delay: reduce ? 0 : 0.24 + asymmetricDelay(idx, 0.055),
+                          ease: DG_EASE_SNAP,
+                        }}
                         onClick={() => handleGoalSelect(goal)}
-                        className={`text-right px-4 py-3.5 border transition-colors cursor-pointer rounded-md ${
+                        className={`relative text-right px-4 py-3.5 border transition-colors cursor-pointer rounded-md dg-lift-card ${
                           isSelected
-                            ? "border-neon-yellow bg-dark-surface-container text-dark-on-surface"
+                            ? "border-transparent bg-dark-surface-container text-dark-on-surface"
                             : "border-dark-outline-variant bg-dark-surface-container-low/70 text-dark-on-surface-variant hover:border-neon-amber/60 hover:text-dark-on-surface"
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2">
+                        {isSelected ? (
+                          <Motion.span
+                            layoutId="programs-goal-lock"
+                            transition={DG_SPRING_SNAPPY}
+                            className="pointer-events-none absolute inset-0 rounded-md border border-neon-yellow dg-neon-frame"
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                        <div className="relative z-10 flex items-center justify-between gap-2">
                           <span className="font-headline text-[14px] font-bold">
                             {goal.label}
                           </span>
                           <span
                             className={`h-2 w-2 rounded-full shrink-0 ${
-                              isSelected ? "bg-neon-yellow" : "bg-dark-outline"
+                              isSelected ? "bg-neon-yellow dg-live-marker" : "bg-dark-outline"
                             }`}
                             aria-hidden="true"
                           />
                         </div>
-                        <p className="mt-1 font-body text-[12px] text-dark-on-surface-variant leading-[1.6]">
+                        <p className="relative z-10 mt-1 font-body text-[12px] text-dark-on-surface-variant leading-[1.6]">
                           {goal.subtitle}
                         </p>
-                      </button>
+                      </Motion.button>
                     );
                   })}
                 </div>
@@ -311,7 +391,7 @@ export default function Programs() {
                 })}
               </div>
 
-              {/* Sticky Arch-Framed Monolith Preview (Desktop) */}
+              {/* Sticky Arch-Framed Monolith Preview (Desktop) — Vertical curtain wipe */}
               <aside className="hidden lg:block lg:col-span-5 lg:sticky lg:top-[96px]">
                 <div className="relative overflow-hidden border-2 border-neon-amber/60 dg-neon-arch aspect-[4/5] bg-dark-surface">
                   <AnimatePresence mode="wait">
@@ -319,10 +399,34 @@ export default function Programs() {
                       key={activeProgram.slug}
                       src={image(activeProgram.imageKey)}
                       alt={activeProgram.imageAlt}
-                      initial={{ opacity: 0.25, scale: 1.04 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0.25, scale: 0.99 }}
-                      transition={{ duration: 0.32, ease: EASE_OUT }}
+                      initial={
+                        reduce
+                          ? { opacity: 0.2 }
+                          : {
+                              opacity: 0.35,
+                              scale: 1.07,
+                              clipPath: "inset(100% 0% 0% 0%)",
+                            }
+                      }
+                      animate={
+                        reduce
+                          ? { opacity: 1 }
+                          : {
+                              opacity: 1,
+                              scale: 1,
+                              clipPath: "inset(0% 0% 0% 0%)",
+                            }
+                      }
+                      exit={
+                        reduce
+                          ? { opacity: 0 }
+                          : {
+                              opacity: 0.25,
+                              scale: 0.98,
+                              clipPath: "inset(0% 0% 100% 0%)",
+                            }
+                      }
+                      transition={{ duration: reduce ? 0.16 : 0.48, ease: EASE_OUT }}
                       className="h-full w-full object-cover dg-photo-warm"
                     />
                   </AnimatePresence>
@@ -336,17 +440,36 @@ export default function Programs() {
                         {toPersianDigits(activeProgram.scheduleSummary.length)} سانس هفتگی
                       </span>
                     </div>
-                    <div className="font-headline text-[24px] font-bold text-dark-on-surface">
-                      {activeProgram.title}
-                    </div>
+                    <AnimatePresence mode="wait">
+                      <Motion.div
+                        key={`title-${activeProgram.slug}`}
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
+                        transition={{ duration: 0.24, ease: DG_EASE_SNAP }}
+                        className="font-headline text-[24px] font-bold text-dark-on-surface"
+                      >
+                        {activeProgram.title}
+                      </Motion.div>
+                    </AnimatePresence>
                     <div className="grid grid-cols-2 gap-3 pt-3 border-t border-dark-outline-variant/70 text-[12px]">
                       <div className="flex items-center justify-between">
                         <span className="text-dark-on-surface-variant">قدرتی</span>
-                        <DotScale value={activeMetrics.strength} tone="yellow" label="بار قدرتی" />
+                        <DotScale
+                          animateKey={`s-${activeProgram.slug}`}
+                          value={activeMetrics.strength}
+                          tone="yellow"
+                          label="بار قدرتی"
+                        />
                       </div>
                       <div className="flex items-center justify-between">
                         <span className="text-dark-on-surface-variant">قلبی</span>
-                        <DotScale value={activeMetrics.cardio} tone="orange" label="شدت قلبی" />
+                        <DotScale
+                          animateKey={`c-${activeProgram.slug}`}
+                          value={activeMetrics.cardio}
+                          tone="orange"
+                          label="شدت قلبی"
+                        />
                       </div>
                     </div>
                   </div>
@@ -400,11 +523,19 @@ export default function Programs() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-dark-outline-variant">
-                    {PROGRAMS.map((program) => {
+                    {PROGRAMS.map((program, idx) => {
                       const m = PROGRAM_METRICS[program.slug];
                       return (
-                        <tr
+                        <Motion.tr
                           key={program.slug}
+                          initial={reduce ? { opacity: 0 } : { opacity: 0, x: 30 }}
+                          whileInView={reduce ? { opacity: 1 } : { opacity: 1, x: 0 }}
+                          viewport={DG_VIEWPORT}
+                          transition={{
+                            duration: reduce ? 0.2 : 0.72,
+                            delay: reduce ? 0 : asymmetricDelay(idx, 0.14),
+                            ease: DG_EASE_SNAP,
+                          }}
                           className="hover:bg-dark-surface-container-low/70 transition-colors"
                         >
                           <td className="py-5 pl-4">
@@ -419,21 +550,21 @@ export default function Programs() {
                             </div>
                           </td>
                           <td className="py-5 px-3">
-                            <DotScale value={m.strength} tone="yellow" label="بار قدرتی" />
+                            <DotScale animateKey={`m-str-${program.slug}`} value={m.strength} tone="yellow" label="بار قدرتی" />
                           </td>
                           <td className="py-5 px-3">
-                            <DotScale value={m.cardio} tone="orange" label="فشار قلبی" />
+                            <DotScale animateKey={`m-car-${program.slug}`} value={m.cardio} tone="orange" label="فشار قلبی" />
                           </td>
                           <td className="py-5 px-3">
-                            <DotScale value={m.technique} tone="yellow" label="دقت تکنیک" />
+                            <DotScale animateKey={`m-tec-${program.slug}`} value={m.technique} tone="yellow" label="دقت تکنیک" />
                           </td>
                           <td className="py-5 px-3">
-                            <DotScale value={m.beginner} tone="orange" label="مناسب مبتدی" />
+                            <DotScale animateKey={`m-beg-${program.slug}`} value={m.beginner} tone="orange" label="مناسب مبتدی" />
                           </td>
                           <td className="py-5 pr-3 text-left font-stat text-[14px] font-bold text-dark-on-surface tabular-nums">
                             {m.calories} <span className="font-label text-[12px] font-medium text-dark-on-surface-variant">kcal</span>
                           </td>
-                        </tr>
+                        </Motion.tr>
                       );
                     })}
                   </tbody>
@@ -463,13 +594,23 @@ export default function Programs() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-                {FIRST_VISIT_STEPS.map((step) => (
-                  <div key={step.number} className="relative pt-6 border-t-2 border-dark-outline-variant">
-                    <span
-                      className={`absolute -top-[2px] right-0 h-[2px] w-20 ${
+                {FIRST_VISIT_STEPS.map((step, idx) => (
+                  <Motion.div
+                    key={step.number}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 34 + idx * 14 }}
+                    whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    viewport={DG_VIEWPORT}
+                    transition={{
+                      duration: reduce ? 0.24 : 0.78,
+                      delay: reduce ? 0 : asymmetricDelay(idx, 0.15),
+                      ease: DG_EASE_SNAP,
+                    }}
+                    className="relative pt-6 border-t-2 border-dark-outline-variant"
+                  >
+                    <HairlineDraw
+                      className={`absolute -top-[2px] right-0 h-[2px] w-24 ${
                         step.tone === "yellow" ? "bg-neon-yellow" : "bg-primary"
                       }`}
-                      aria-hidden="true"
                     />
                     <div
                       dir="ltr"
@@ -485,7 +626,7 @@ export default function Programs() {
                     <p className="mt-2 font-body text-[14px] leading-[1.8] text-dark-on-surface-variant">
                       {step.detail}
                     </p>
-                  </div>
+                  </Motion.div>
                 ))}
               </div>
             </div>

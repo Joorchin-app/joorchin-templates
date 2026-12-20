@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, Instagram, Maximize2 } from "lucide-react";
-import { AnimatePresence, motion as Motion } from "framer-motion";
+import { AnimatePresence, motion as Motion, useReducedMotion } from "framer-motion";
 import { image } from "@/lib/images";
 import {
   DOT_BRAND,
@@ -11,6 +11,19 @@ import {
 } from "@/data/dotGym";
 import DotPageShell from "@/components/dot/DotPageShell";
 import GalleryLightbox from "@/components/dot/GalleryLightbox";
+import {
+  CurtainReveal,
+  HairlineDraw,
+  ParallaxDrift,
+  ScrollGlide,
+} from "@/components/dot/motion/pageMotions";
+import {
+  DG_EASE_OUT,
+  DG_EASE_SNAP,
+  DG_SPRING_SNAPPY,
+  DG_VIEWPORT,
+  asymmetricDelay,
+} from "@/components/dot/motion/motionTokens";
 
 const LENS_MODES = [
   { id: "natural", label: "نورپردازی واقعی" },
@@ -24,32 +37,48 @@ function getLensClass(lensMode, plate) {
   return plate.warmFilter ? "contrast-[1.04]" : "";
 }
 
-function ExhibitionPlate({ plate, aspectClass, lensMode, onOpen }) {
+function ExhibitionPlate({
+  plate,
+  aspectClass,
+  lensMode,
+  onOpen,
+  shutterDirection = "bottom",
+  shutterDuration = 0.72,
+  delay = 0,
+}) {
   return (
     <figure className="group flex flex-col gap-3.5">
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`مشاهده بزرگ‌نمایی: ${plate.title}`}
-        className={`relative w-full overflow-hidden rounded-lg border border-neon-amber/55 bg-dark-surface-container-low ${aspectClass} dg-neon-frame hover:border-neon-yellow cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow`}
+      <CurtainReveal
+        direction={shutterDirection}
+        duration={shutterDuration}
+        delay={delay}
+        scaleFrom={1.06}
+        className="w-full"
       >
-        <img
-          src={image(plate.imageKey)}
-          alt={plate.alt}
-          className={`h-full w-full object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.025] ${getLensClass(
-            lensMode,
-            plate,
-          )}`}
-        />
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 bg-[#0F0E0D]/0 group-hover:bg-[#0F0E0D]/28 transition-colors flex items-center justify-center"
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`مشاهده بزرگ‌نمایی: ${plate.title}`}
+          className={`relative w-full overflow-hidden rounded-lg border border-neon-amber/55 bg-dark-surface-container-low ${aspectClass} dg-neon-frame hover:border-neon-yellow cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow block`}
         >
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex h-12 w-12 items-center justify-center rounded-full bg-dark-surface/90 border border-neon-amber/70 text-dark-accent-text">
-            <Maximize2 className="h-5 w-5" />
+          <img
+            src={image(plate.imageKey)}
+            alt={plate.alt}
+            className={`h-full w-full object-cover transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.035] ${getLensClass(
+              lensMode,
+              plate,
+            )}`}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#0F0E0D]/0 group-hover:bg-[#0F0E0D]/30 transition-colors duration-200 flex items-center justify-center"
+          >
+            <span className="opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-[opacity,transform] duration-220 inline-flex h-12 w-12 items-center justify-center rounded-full bg-dark-surface/90 border border-neon-amber/70 text-dark-accent-text">
+              <Maximize2 className="h-5 w-5" />
+            </span>
           </span>
-        </span>
-      </button>
+        </button>
+      </CurtainReveal>
 
       <figcaption className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-4 border-b border-dark-outline-variant/80">
         <div className="flex items-baseline gap-3 min-w-0">
@@ -74,6 +103,7 @@ function ExhibitionPlate({ plate, aspectClass, lensMode, onOpen }) {
 }
 
 export default function Gallery() {
+  const reduce = useReducedMotion();
   const [category, setCategory] = useState("all");
   const [lensMode, setLensMode] = useState("natural");
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -107,30 +137,40 @@ export default function Gallery() {
     <DotPageShell>
       {({ openBooking }) => (
         <>
-          {/* 1. DARKROOM EXHIBITION HEADER */}
+          {/* 1. DARKROOM EXHIBITION HEADER — Ambient dot drift + aperture title */}
           <section className="relative bg-dark-surface border-b border-dark-outline-variant pt-14 pb-10 md:pt-20 md:pb-12 overflow-hidden">
             <div
-              className="absolute inset-0 dg-neon-grid opacity-30 pointer-events-none"
+              className="dg-grid-drift absolute -inset-4 dg-neon-grid opacity-30 pointer-events-none"
               aria-hidden="true"
             />
             <div className="relative z-10 max-w-[1280px] mx-auto px-4 md:px-10">
               <div className="max-w-3xl mx-auto text-center">
                 <div className="inline-flex items-center gap-3 mb-4">
-                  <span className="inline-block w-6 h-px bg-neon-amber" aria-hidden="true" />
+                  <HairlineDraw className="w-6 h-px bg-neon-amber" origin="left" duration={0.48} />
                   <span dir="ltr" className="font-latin text-[11px] font-bold tracking-[0.2em] text-dark-accent-text">
                     ARCHIVAL EXHIBITION · {EXHIBITION_PLATES.length.toString().padStart(2, "0")} PLATES
                   </span>
-                  <span className="inline-block w-6 h-px bg-neon-amber" aria-hidden="true" />
+                  <HairlineDraw className="w-6 h-px bg-neon-amber" origin="right" duration={0.48} />
                 </div>
-                <h1 className="font-display text-[36px] md:text-[58px] font-extrabold leading-[1.15] text-dark-on-surface text-balance">
+                <Motion.h1
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0% 18% 0% 18%)", scale: 1.03 }}
+                  animate={reduce ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+                  transition={{ duration: reduce ? 0.2 : 0.72, ease: DG_EASE_SNAP }}
+                  className="font-display text-[36px] md:text-[58px] font-extrabold leading-[1.15] text-dark-on-surface text-balance"
+                >
                   معماری نور و <span className="text-dark-accent-text">آهن خام.</span>
-                </h1>
-                <p className="mt-5 font-body text-[15px] md:text-[17px] leading-[1.85] text-dark-on-surface-variant max-w-[58ch] mx-auto">
+                </Motion.h1>
+                <Motion.p
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.45, delay: 0.16, ease: DG_EASE_OUT }}
+                  className="mt-5 font-body text-[15px] md:text-[17px] leading-[1.85] text-dark-on-surface-variant max-w-[58ch] mx-auto"
+                >
                   گزارش تصویری از فضای اختصاصی باشگاه دات در لاهیجان؛ جایی که آینه‌های قوسی نئون گرم در برابر دیوار بتنی مات و تجهیزات فولادی قرار می‌گیرند.
-                </p>
+                </Motion.p>
               </div>
 
-              {/* Filter Tabs + Lens Toggle */}
+              {/* Filter Tabs + Lens Toggle with gliding indicators */}
               <div className="mt-12 pt-6 border-t border-dark-outline-variant flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div
                   role="tablist"
@@ -149,13 +189,21 @@ export default function Gallery() {
                           setCategory(cat.id);
                           setLightboxIndex(null);
                         }}
-                        className={`pb-2 font-label text-[14px] font-semibold border-b-2 transition-colors cursor-pointer ${
+                        className={`relative pb-2 font-label text-[14px] font-semibold transition-colors cursor-pointer ${
                           selected
-                            ? "border-neon-yellow text-neon-yellow"
-                            : "border-transparent text-dark-on-surface-variant hover:text-dark-on-surface"
+                            ? "text-neon-yellow"
+                            : "text-dark-on-surface-variant hover:text-dark-on-surface"
                         }`}
                       >
                         {cat.label}
+                        {selected ? (
+                          <Motion.span
+                            layoutId="gallery-cat-underline"
+                            transition={DG_SPRING_SNAPPY}
+                            className="absolute inset-x-0 bottom-0 h-[2px] bg-neon-yellow rounded-full"
+                            aria-hidden="true"
+                          />
+                        ) : null}
                       </button>
                     );
                   })}
@@ -174,13 +222,21 @@ export default function Gallery() {
                         type="button"
                         onClick={() => setLensMode(mode.id)}
                         aria-pressed={active}
-                        className={`min-h-[34px] px-3 rounded-full border font-label text-[12px] font-semibold transition-colors cursor-pointer ${
+                        className={`relative min-h-[34px] px-3 rounded-full border font-label text-[12px] font-semibold transition-colors cursor-pointer ${
                           active
-                            ? "bg-dark-surface-container border-neon-amber text-dark-accent-text"
+                            ? "border-transparent text-dark-accent-text"
                             : "border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface"
                         }`}
                       >
-                        {mode.label}
+                        {active ? (
+                          <Motion.span
+                            layoutId="gallery-lens-capsule"
+                            transition={DG_SPRING_SNAPPY}
+                            className="absolute inset-0 rounded-full bg-dark-surface-container border border-neon-amber"
+                            aria-hidden="true"
+                          />
+                        ) : null}
+                        <span className="relative z-10">{mode.label}</span>
                       </button>
                     );
                   })}
@@ -202,63 +258,76 @@ export default function Gallery() {
                     transition={{ duration: 0.25 }}
                     className="flex flex-col gap-16 md:gap-24"
                   >
-                    {/* Plate 01 — Panoramic Centerpiece */}
+                    {/* Plate 01 — Panoramic Centerpiece (Center shutter unfold) */}
                     <ExhibitionPlate
                       plate={EXHIBITION_PLATES[0]}
                       aspectClass="aspect-[16/10] md:aspect-[21/9]"
                       lensMode={lensMode}
+                      shutterDirection="center"
+                      shutterDuration={0.86}
                       onOpen={() => openPlateById(EXHIBITION_PLATES[0].id)}
                     />
 
-                    {/* Plates 02 & 03 — Asymmetric 7 / 5 Diptych */}
+                    {/* Plates 02 & 03 — Asymmetric 7 / 5 Diptych (Opposing shutters + counter parallax) */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                      <div className="lg:col-span-7">
+                      <ParallaxDrift offset={18} className="lg:col-span-7">
                         <ExhibitionPlate
                           plate={EXHIBITION_PLATES[1]}
                           aspectClass="aspect-[4/3]"
                           lensMode={lensMode}
+                          shutterDirection="right"
+                          shutterDuration={0.72}
                           onOpen={() => openPlateById(EXHIBITION_PLATES[1].id)}
                         />
                         <p className="mt-3 font-body text-[14px] leading-[1.85] text-dark-on-surface-variant max-w-[60ch]">
                           {EXHIBITION_PLATES[1].caption}
                         </p>
-                      </div>
-                      <div className="lg:col-span-5 lg:mt-16">
+                      </ParallaxDrift>
+                      <ParallaxDrift offset={-26} className="lg:col-span-5 lg:mt-16">
                         <ExhibitionPlate
                           plate={EXHIBITION_PLATES[2]}
                           aspectClass="aspect-[4/5]"
                           lensMode={lensMode}
+                          shutterDirection="left"
+                          shutterDuration={0.8}
+                          delay={0.1}
                           onOpen={() => openPlateById(EXHIBITION_PLATES[2].id)}
                         />
                         <p className="mt-3 font-body text-[14px] leading-[1.85] text-dark-on-surface-variant">
                           {EXHIBITION_PLATES[2].caption}
                         </p>
-                      </div>
+                      </ParallaxDrift>
                     </div>
 
                     {/* Plates 04 & 05 — Inverted 5 / 7 Diptych */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                      <div className="lg:col-span-5">
+                      <ParallaxDrift offset={-16} className="lg:col-span-5">
                         <ExhibitionPlate
                           plate={EXHIBITION_PLATES[3]}
                           aspectClass="aspect-square"
                           lensMode={lensMode}
+                          shutterDirection="top"
+                          shutterDuration={0.68}
                           onOpen={() => openPlateById(EXHIBITION_PLATES[3].id)}
                         />
-                      </div>
-                      <div className="lg:col-span-7 lg:mt-12">
+                      </ParallaxDrift>
+                      <ParallaxDrift offset={22} className="lg:col-span-7 lg:mt-12">
                         <ExhibitionPlate
                           plate={EXHIBITION_PLATES[4]}
                           aspectClass="aspect-[16/10]"
                           lensMode={lensMode}
+                          shutterDirection="diagonal"
+                          shutterDuration={0.82}
+                          delay={0.08}
                           onOpen={() => openPlateById(EXHIBITION_PLATES[4].id)}
                         />
-                      </div>
+                      </ParallaxDrift>
                     </div>
 
                     {/* Plate 06 — Offset Monograph + Pull Quote */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-                      <div className="lg:col-span-5 flex flex-col gap-5 order-2 lg:order-1">
+                      <ScrollGlide fromX={42} fromY={24} className="lg:col-span-5 order-2 lg:order-1">
+                        <div className="flex flex-col gap-5">
                         <span
                           dir="ltr"
                           className="font-stat text-[11px] font-bold tracking-[0.2em] text-dark-orange-text text-right"
@@ -282,18 +351,21 @@ export default function Gallery() {
                                 programTitle: "بازدید حضوری از فضای باشگاه دات در لاهیجان",
                               })
                             }
-                            className="inline-flex items-center gap-2 min-h-[46px] px-5 rounded-md border border-neon-amber/60 bg-dark-surface text-dark-accent-text font-label text-[13px] font-semibold hover:bg-primary hover:text-on-primary hover:border-primary transition-colors cursor-pointer"
+                            className="dg-sheen-btn inline-flex items-center gap-2 min-h-[46px] px-5 rounded-md border border-neon-amber/60 bg-dark-surface text-dark-accent-text font-label text-[13px] font-semibold hover:bg-primary hover:text-on-primary hover:border-primary transition-colors cursor-pointer"
                           >
                             <span>رزرو بازدید حضوری</span>
                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                           </button>
                         </div>
-                      </div>
+                        </div>
+                      </ScrollGlide>
                       <div className="lg:col-span-7 order-1 lg:order-2">
                         <ExhibitionPlate
                           plate={EXHIBITION_PLATES[5]}
                           aspectClass="aspect-[4/3]"
                           lensMode={lensMode}
+                          shutterDirection="left"
+                          shutterDuration={0.76}
                           onOpen={() => openPlateById(EXHIBITION_PLATES[5].id)}
                         />
                       </div>
@@ -304,6 +376,8 @@ export default function Gallery() {
                       plate={EXHIBITION_PLATES[6]}
                       aspectClass="aspect-[16/10] md:aspect-[16/8]"
                       lensMode={lensMode}
+                      shutterDirection="bottom"
+                      shutterDuration={0.82}
                       onOpen={() => openPlateById(EXHIBITION_PLATES[6].id)}
                     />
 
@@ -322,19 +396,24 @@ export default function Gallery() {
                           </span>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-                          {EXHIBITION_PLATES.slice(7).map((plate) => (
-                            <div key={plate.id} className="flex flex-col gap-3">
-                              <ExhibitionPlate
-                                plate={plate}
-                                aspectClass="aspect-[4/3]"
-                                lensMode={lensMode}
-                                onOpen={() => openPlateById(plate.id)}
-                              />
-                              <p className="font-body text-[13px] leading-[1.8] text-dark-on-surface-variant">
-                                {plate.caption}
-                              </p>
-                            </div>
-                          ))}
+                          {EXHIBITION_PLATES.slice(7).map((plate, idx) => {
+                            const dirs = ["bottom", "right", "left"];
+                            return (
+                              <div key={plate.id} className="flex flex-col gap-3">
+                                <ExhibitionPlate
+                                  plate={plate}
+                                  aspectClass="aspect-[4/3]"
+                                  lensMode={lensMode}
+                                  shutterDirection={dirs[idx % dirs.length]}
+                                  delay={asymmetricDelay(idx, 0.08)}
+                                  onOpen={() => openPlateById(plate.id)}
+                                />
+                                <p className="font-body text-[13px] leading-[1.8] text-dark-on-surface-variant">
+                                  {plate.caption}
+                                </p>
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     ) : null}
@@ -397,14 +476,22 @@ export default function Gallery() {
               </div>
 
               <div className="border-t border-dark-outline-variant divide-y divide-dark-outline-variant">
-                {STUDIO_MATERIALS.map((mat) => (
-                  <div
+                {STUDIO_MATERIALS.map((mat, idx) => (
+                  <Motion.div
                     key={mat.code}
-                    className="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, x: idx % 2 === 0 ? 32 : -32 }}
+                    whileInView={reduce ? { opacity: 1 } : { opacity: 1, x: 0 }}
+                    viewport={DG_VIEWPORT}
+                    transition={{
+                      duration: reduce ? 0.2 : 0.72,
+                      delay: reduce ? 0 : asymmetricDelay(idx, 0.13),
+                      ease: DG_EASE_SNAP,
+                    }}
+                    className="group py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline transition-colors hover:bg-dark-surface-container-low/40 px-2 -mx-2 rounded-md"
                   >
                     <span
                       dir="ltr"
-                      className="md:col-span-2 font-stat text-[13px] font-bold tracking-[0.14em] text-dark-accent-text text-right"
+                      className="md:col-span-2 font-stat text-[13px] font-bold tracking-[0.14em] text-dark-accent-text text-right transition-transform duration-200 group-hover:translate-x-1"
                     >
                       {mat.code}
                     </span>
@@ -414,7 +501,7 @@ export default function Gallery() {
                     <p className="md:col-span-6 font-body text-[14px] leading-[1.8] text-dark-on-surface-variant">
                       {mat.note}
                     </p>
-                  </div>
+                  </Motion.div>
                 ))}
               </div>
             </div>

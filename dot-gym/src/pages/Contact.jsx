@@ -10,7 +10,7 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
-import { AnimatePresence, motion as Motion } from "framer-motion";
+import { AnimatePresence, motion as Motion, useReducedMotion } from "framer-motion";
 import { createEntity } from "@/api/joorchin";
 import {
   CONTACT_ACCESS_NOTES,
@@ -22,6 +22,14 @@ import {
   normalizeDigits,
 } from "@/data/dotGym";
 import DotPageShell from "@/components/dot/DotPageShell";
+import { HairlineDraw, ScrollGlide } from "@/components/dot/motion/pageMotions";
+import {
+  DG_EASE_OUT,
+  DG_EASE_SNAP,
+  DG_SPRING_SNAPPY,
+  DG_VIEWPORT,
+  asymmetricDelay,
+} from "@/components/dot/motion/motionTokens";
 
 function getTehranOpenStatus() {
   try {
@@ -47,6 +55,7 @@ function getTehranOpenStatus() {
 }
 
 export default function Contact() {
+  const reduce = useReducedMotion();
   const configured = Boolean(import.meta.env.VITE_APP_ID);
   const openStatus = useMemo(() => getTehranOpenStatus(), []);
 
@@ -151,30 +160,42 @@ export default function Contact() {
                   <div className="flex flex-wrap items-center gap-3 mb-4">
                     <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-[11px] font-semibold text-dark-on-surface">
                       <span
-                        className={`h-2 w-2 rounded-full ${
-                          openStatus.isOpen ? "bg-neon-lime" : "bg-neon-amber"
+                        className={`dg-beacon-dot ${
+                          openStatus.isOpen ? "text-neon-lime" : "text-neon-amber dg-beacon-urgent"
                         }`}
                         aria-hidden="true"
-                      />
+                      >
+                        <span className="dg-beacon-core" />
+                      </span>
                       <span>{openStatus.label}</span>
                     </span>
                     <span className="font-body text-[12px] text-dark-on-surface-variant">
                       {openStatus.sub}
                     </span>
                   </div>
-                  <h1 className="font-display text-[36px] md:text-[54px] font-extrabold leading-[1.15] text-dark-on-surface">
+                  <Motion.h1
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, ease: DG_EASE_SNAP }}
+                    className="font-display text-[36px] md:text-[54px] font-extrabold leading-[1.15] text-dark-on-surface"
+                  >
                     میز پذیرش و <span className="text-dark-accent-text">مسیریابی.</span>
-                  </h1>
-                  <p className="mt-4 font-body text-[15px] md:text-[17px] leading-[1.8] text-dark-on-surface-variant max-w-[56ch]">
+                  </Motion.h1>
+                  <Motion.p
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.44, delay: 0.12, ease: DG_EASE_OUT }}
+                    className="mt-4 font-body text-[15px] md:text-[17px] leading-[1.8] text-dark-on-surface-variant max-w-[56ch]"
+                  >
                     برای بازدید حضوری از فضا، استعلام ظرفیت کلاس‌ها یا پرسیدن هر سؤال درباره شروع تمرین، با ما در ارتباط باشید.
-                  </p>
+                  </Motion.p>
                 </div>
 
-                {/* One-click Action Pills */}
+                {/* One-click Action Pills with tactile check morph */}
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={DOT_BRAND.phoneHref}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md bg-primary text-on-primary font-label text-[13px] font-semibold dg-neon-glow-btn hover:opacity-90"
+                    className="dg-sheen-btn inline-flex items-center gap-2 min-h-[44px] px-4 rounded-md bg-primary text-on-primary font-label text-[13px] font-semibold dg-neon-glow-btn hover:opacity-90 active:scale-[0.97] transition-[opacity,transform]"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />
                     <span dir="ltr" className="tabular-nums">{DOT_BRAND.phoneDisplay}</span>
@@ -182,41 +203,73 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={() => handleCopy("phone", "09333305509")}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md border border-dark-outline-variant bg-dark-surface-container-low font-label text-[13px] font-semibold text-dark-on-surface hover:border-neon-amber cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md border border-dark-outline-variant bg-dark-surface-container-low font-label text-[13px] font-semibold text-dark-on-surface hover:border-neon-amber active:scale-[0.97] transition-[border-color,transform] cursor-pointer"
                   >
-                    {copiedKey === "phone" ? (
-                      <>
-                        <Check className="h-4 w-4 text-neon-lime" aria-hidden="true" />
-                        <span>شماره کپی شد</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4 text-dark-accent-text" aria-hidden="true" />
-                        <span>کپی شماره</span>
-                      </>
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copiedKey === "phone" ? (
+                        <Motion.span
+                          key="phone-copied"
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.85 }}
+                          transition={{ duration: 0.16, ease: DG_EASE_OUT }}
+                          className="inline-flex items-center gap-1.5 text-neon-lime"
+                        >
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                          <span>شماره کپی شد</span>
+                        </Motion.span>
+                      ) : (
+                        <Motion.span
+                          key="phone-copy"
+                          initial={{ opacity: 0, scale: 0.92 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.92 }}
+                          transition={{ duration: 0.14 }}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <Copy className="h-4 w-4 text-dark-accent-text" aria-hidden="true" />
+                          <span>کپی شماره</span>
+                        </Motion.span>
+                      )}
+                    </AnimatePresence>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleCopy("address", DOT_BRAND.address)}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md border border-dark-outline-variant bg-dark-surface-container-low font-label text-[13px] font-semibold text-dark-on-surface hover:border-neon-amber cursor-pointer"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-md border border-dark-outline-variant bg-dark-surface-container-low font-label text-[13px] font-semibold text-dark-on-surface hover:border-neon-amber active:scale-[0.97] transition-[border-color,transform] cursor-pointer"
                   >
-                    {copiedKey === "address" ? (
-                      <>
-                        <Check className="h-4 w-4 text-neon-lime" aria-hidden="true" />
-                        <span>نشانی کپی شد</span>
-                      </>
-                    ) : (
-                      <>
-                        <MapPin className="h-4 w-4 text-dark-orange-text" aria-hidden="true" />
-                        <span>کپی نشانی</span>
-                      </>
-                    )}
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copiedKey === "address" ? (
+                        <Motion.span
+                          key="addr-copied"
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.85 }}
+                          transition={{ duration: 0.16, ease: DG_EASE_OUT }}
+                          className="inline-flex items-center gap-1.5 text-neon-lime"
+                        >
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                          <span>نشانی کپی شد</span>
+                        </Motion.span>
+                      ) : (
+                        <Motion.span
+                          key="addr-copy"
+                          initial={{ opacity: 0, scale: 0.92 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.92 }}
+                          transition={{ duration: 0.14 }}
+                          className="inline-flex items-center gap-1.5"
+                        >
+                          <MapPin className="h-4 w-4 text-dark-orange-text" aria-hidden="true" />
+                          <span>کپی نشانی</span>
+                        </Motion.span>
+                      )}
+                    </AnimatePresence>
                   </button>
                 </div>
               </div>
 
-              {/* Studio Hours Visual Rhythm Bar */}
+              {/* Studio Hours Visual Rhythm Bar — Sequential GPU charge */}
               <div className="mt-10 pt-7 border-t border-dark-outline-variant">
                 <div className="flex items-center justify-between gap-4 mb-3">
                   <span className="inline-flex items-center gap-2 font-label text-[12px] font-semibold text-dark-on-surface-variant">
@@ -228,7 +281,7 @@ export default function Contact() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                  {STUDIO_SHIFT_BANDS.map((band) => {
+                  {STUDIO_SHIFT_BANDS.map((band, idx) => {
                     const barColor =
                       band.tone === "orange"
                         ? "bg-primary"
@@ -237,7 +290,20 @@ export default function Contact() {
                           : "bg-dark-outline";
                     return (
                       <div key={band.id} className="flex flex-col gap-1.5">
-                        <div className={`h-1.5 w-full rounded-full ${barColor}`} />
+                        <div className="h-1.5 w-full rounded-full bg-dark-surface-container-high overflow-hidden">
+                          <Motion.div
+                            className={`h-full w-full rounded-full ${barColor}`}
+                            style={{ transformOrigin: "right center" }}
+                            initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
+                            whileInView={{ scaleX: 1 }}
+                            viewport={DG_VIEWPORT}
+                            transition={{
+                              duration: reduce ? 0 : 0.88,
+                              delay: reduce ? 0 : 0.12 + idx * 0.2,
+                              ease: DG_EASE_SNAP,
+                            }}
+                          />
+                        </div>
                         <div className="flex items-baseline justify-between gap-2 text-[12px]">
                           <span className="font-label font-semibold text-dark-on-surface">
                             {band.label}
@@ -257,8 +323,9 @@ export default function Contact() {
           {/* 2. ASYMMETRIC SPLIT: ARCHITECTURAL WAYFINDING MAP + CONCIERGE DESK */}
           <section className="py-12 md:py-20 bg-dark-surface-container-low border-b border-dark-outline-variant">
             <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-              {/* Architectural Wayfinding Map */}
-              <div className="lg:col-span-6 flex flex-col rounded-xl border border-dark-outline-variant bg-dark-surface overflow-hidden">
+              {/* Architectural Wayfinding Map — Scroll-synced glide */}
+              <ScrollGlide fromX={42} fromY={24} className="lg:col-span-6 flex">
+              <div className="flex flex-col w-full rounded-xl border border-dark-outline-variant bg-dark-surface overflow-hidden">
                 <div className="p-5 md:p-6 border-b border-dark-outline-variant flex items-center justify-between gap-3">
                   <div>
                     <span dir="ltr" className="font-latin text-[10px] font-bold tracking-[0.18em] text-dark-orange-text">
@@ -308,14 +375,14 @@ export default function Contact() {
                     {/* Vertical side avenue */}
                     <line x1="234" y1="0" x2="234" y2="360" stroke="#25221E" strokeWidth="20" />
 
-                    {/* Alley into Dot Gym */}
+                    {/* Alley into Dot Gym — Live animated flowing route */}
                     <line x1="425" y1="0" x2="425" y2="175" stroke="#25221E" strokeWidth="14" />
                     <path
                       d="M360 175 L425 175 L425 104 L478 104"
                       fill="none"
                       stroke="#FFE600"
                       strokeWidth="2.5"
-                      strokeDasharray="6 5"
+                      className="dg-map-route"
                     />
 
                     {/* Terminal landmark */}
@@ -335,8 +402,26 @@ export default function Contact() {
                       کوچه باشگاه
                     </text>
 
-                    {/* Glowing Beacon for DOT GYM */}
+                    {/* Glowing Beacon + Concentric Radar Waves for DOT GYM */}
                     <circle cx="486" cy="104" r="56" fill="url(#dg-beacon)" />
+                    <circle
+                      cx="486"
+                      cy="104"
+                      r="20"
+                      fill="none"
+                      stroke="#FFE600"
+                      strokeWidth="1.5"
+                      className="dg-map-radar"
+                    />
+                    <circle
+                      cx="486"
+                      cy="104"
+                      r="20"
+                      fill="none"
+                      stroke="#FF8A00"
+                      strokeWidth="1.5"
+                      className="dg-map-radar dg-map-radar-delayed"
+                    />
                     <circle cx="486" cy="104" r="14" fill="#FF8A00" />
                     <circle cx="486" cy="104" r="5.5" fill="#FFE600" />
 
@@ -360,9 +445,11 @@ export default function Contact() {
                   </p>
                 </div>
               </div>
+              </ScrollGlide>
 
-              {/* Dual-Mode Concierge Form */}
-              <div className="lg:col-span-6 rounded-xl border border-dark-outline-variant bg-dark-surface p-6 md:p-9 flex flex-col">
+              {/* Dual-Mode Concierge Form — Scroll-synced opposite glide */}
+              <ScrollGlide fromX={-42} fromY={28} className="lg:col-span-6 flex">
+              <div className="dg-edge-trace w-full rounded-xl border border-dark-outline-variant bg-dark-surface p-6 md:p-9 flex flex-col">
                 <div
                   role="tablist"
                   aria-label="نوع درخواست"
@@ -377,13 +464,21 @@ export default function Contact() {
                       setError("");
                       setSuccess("");
                     }}
-                    className={`pb-3 font-label text-[14px] font-bold border-b-2 transition-colors cursor-pointer ${
+                    className={`relative pb-3 font-label text-[14px] font-bold transition-colors cursor-pointer ${
                       mode === "visit"
-                        ? "border-neon-yellow text-neon-yellow"
-                        : "border-transparent text-dark-on-surface-variant hover:text-dark-on-surface"
+                        ? "text-neon-yellow"
+                        : "text-dark-on-surface-variant hover:text-dark-on-surface"
                     }`}
                   >
                     هماهنگی بازدید حضوری
+                    {mode === "visit" ? (
+                      <Motion.span
+                        layoutId="contact-mode-underline"
+                        transition={DG_SPRING_SNAPPY}
+                        className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-neon-yellow rounded-full"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                   </button>
                   <button
                     type="button"
@@ -394,13 +489,21 @@ export default function Contact() {
                       setError("");
                       setSuccess("");
                     }}
-                    className={`pb-3 font-label text-[14px] font-bold border-b-2 transition-colors cursor-pointer ${
+                    className={`relative pb-3 font-label text-[14px] font-bold transition-colors cursor-pointer ${
                       mode === "message"
-                        ? "border-neon-yellow text-neon-yellow"
-                        : "border-transparent text-dark-on-surface-variant hover:text-dark-on-surface"
+                        ? "text-neon-yellow"
+                        : "text-dark-on-surface-variant hover:text-dark-on-surface"
                     }`}
                   >
                     ارسال پیام و پرسش
+                    {mode === "message" ? (
+                      <Motion.span
+                        layoutId="contact-mode-underline"
+                        transition={DG_SPRING_SNAPPY}
+                        className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-neon-yellow rounded-full"
+                        aria-hidden="true"
+                      />
+                    ) : null}
                   </button>
                 </div>
 
@@ -557,13 +660,21 @@ export default function Contact() {
                   ) : null}
                 </form>
               </div>
+              </ScrollGlide>
             </div>
           </section>
 
-          {/* 3. THREE-LANE DIRECT REACH STRIP */}
-          <section className="py-14 md:py-18 bg-dark-surface border-b border-dark-outline-variant">
+          {/* 3. THREE-LANE DIRECT REACH STRIP — Asymmetric converging reveal */}
+          <section className="py-14 md:py-18 bg-dark-surface border-b border-dark-outline-variant overflow-hidden">
             <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
-              <div className="pt-5 border-t border-dark-outline-variant flex flex-col gap-2">
+              <Motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 34 }}
+                whileInView={reduce ? { opacity: 1 } : { opacity: 1, x: 0 }}
+                viewport={DG_VIEWPORT}
+                transition={{ duration: 0.78, ease: DG_EASE_SNAP }}
+                className="pt-5 relative flex flex-col gap-2"
+              >
+                <HairlineDraw className="h-px bg-dark-outline-variant absolute top-0 right-0 left-0" />
                 <MapPin className="h-5 w-5 text-dark-accent-text mb-1" aria-hidden="true" />
                 <h3 className="font-headline text-[18px] font-bold text-dark-on-surface">
                   مراجعه حضوری
@@ -571,9 +682,16 @@ export default function Contact() {
                 <p className="font-body text-[14px] leading-[1.75] text-dark-on-surface-variant">
                   {DOT_BRAND.address}
                 </p>
-              </div>
+              </Motion.div>
 
-              <div className="pt-5 border-t border-dark-outline-variant flex flex-col gap-2">
+              <Motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 32 }}
+                whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                viewport={DG_VIEWPORT}
+                transition={{ duration: 0.78, delay: 0.14, ease: DG_EASE_SNAP }}
+                className="pt-5 relative flex flex-col gap-2"
+              >
+                <HairlineDraw className="h-px bg-dark-outline-variant absolute top-0 right-0 left-0" />
                 <Phone className="h-5 w-5 text-dark-orange-text mb-1" aria-hidden="true" />
                 <h3 className="font-headline text-[18px] font-bold text-dark-on-surface">
                   پاسخگویی تلفنی
@@ -588,9 +706,16 @@ export default function Contact() {
                 <p className="font-body text-[13px] text-dark-on-surface-variant">
                   {DOT_BRAND.hoursLabel}
                 </p>
-              </div>
+              </Motion.div>
 
-              <div className="pt-5 border-t border-dark-outline-variant flex flex-col gap-2">
+              <Motion.div
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: -34 }}
+                whileInView={reduce ? { opacity: 1 } : { opacity: 1, x: 0 }}
+                viewport={DG_VIEWPORT}
+                transition={{ duration: 0.78, delay: 0.24, ease: DG_EASE_SNAP }}
+                className="pt-5 relative flex flex-col gap-2"
+              >
+                <HairlineDraw className="h-px bg-dark-outline-variant absolute top-0 right-0 left-0" />
                 <Instagram className="h-5 w-5 text-dark-accent-text mb-1" aria-hidden="true" />
                 <h3 className="font-headline text-[18px] font-bold text-dark-on-surface">
                   پیام در اینستاگرام
@@ -607,7 +732,7 @@ export default function Contact() {
                 <p className="font-body text-[13px] text-dark-on-surface-variant">
                   اطلاع‌رسانی ظرفیت‌های آزاد و رویدادهای باشگاه
                 </p>
-              </div>
+              </Motion.div>
             </div>
           </section>
 
@@ -623,10 +748,18 @@ export default function Contact() {
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {CONTACT_ACCESS_NOTES.map((item) => (
-                  <article
+                {CONTACT_ACCESS_NOTES.map((item, idx) => (
+                  <Motion.article
                     key={item.code}
-                    className="rounded-lg border border-dark-outline-variant bg-dark-surface p-5 flex flex-col gap-2.5"
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 + (idx % 2) * 14 }}
+                    whileInView={reduce ? { opacity: 1 } : { opacity: 1, y: 0 }}
+                    viewport={DG_VIEWPORT}
+                    transition={{
+                      duration: reduce ? 0.22 : 0.72,
+                      delay: reduce ? 0 : asymmetricDelay(idx, 0.13),
+                      ease: DG_EASE_SNAP,
+                    }}
+                    className="dg-lift-card rounded-lg border border-dark-outline-variant hover:border-neon-amber/55 bg-dark-surface p-5 flex flex-col gap-2.5"
                   >
                     <span
                       dir="ltr"
@@ -640,7 +773,7 @@ export default function Contact() {
                     <p className="font-body text-[13px] leading-[1.75] text-dark-on-surface-variant">
                       {item.detail}
                     </p>
-                  </article>
+                  </Motion.article>
                 ))}
               </div>
             </div>

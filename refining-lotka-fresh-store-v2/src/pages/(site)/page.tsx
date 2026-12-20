@@ -67,11 +67,17 @@ export default function HomePage() {
     <>
       {/* ── Hero: full-bleed plane + paper card breaking the grid edge ──── */}
       <section className="relative">
-        <div className="relative h-[clamp(400px,70vh,720px)] w-full overflow-hidden bg-pine">
+        <div className="relative h-[clamp(400px,70svh,720px)] w-full overflow-hidden bg-pine">
           <img
             src={photo(hero.image)}
             alt=""
             aria-hidden
+            width={1672}
+            height={941}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            sizes="100vw"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-l from-ink/75 via-ink/30 to-ink/10" />
@@ -131,7 +137,7 @@ export default function HomePage() {
           action={
             <Link
               to="/products"
-              className="group flex items-center gap-1.5 text-sm font-bold text-persimmon-deep hover:underline"
+              className="group inline-flex min-h-11 items-center gap-1.5 py-1 text-sm font-bold text-persimmon-deep hover:underline"
             >
               همهٔ محصولات
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
@@ -156,6 +162,9 @@ export default function HomePage() {
                 <img
                   src={photo(c.image)}
                   alt={c.name}
+                  width={411}
+                  height={398}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
@@ -192,7 +201,7 @@ export default function HomePage() {
           action={
             <Link
               to="/products"
-              className="group flex items-center gap-1.5 text-sm font-bold text-persimmon-deep hover:underline"
+              className="group inline-flex min-h-11 items-center gap-1.5 py-1 text-sm font-bold text-persimmon-deep hover:underline"
             >
               مشاهدهٔ همه
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />
@@ -222,7 +231,7 @@ export default function HomePage() {
       <section className="paper-grain mt-16 border-y-4 border-pine bg-pine text-kraft sm:mt-24">
         <div className="mx-auto grid max-w-[1400px] items-stretch gap-0 md:grid-cols-2">
           <div className="flex flex-col justify-center px-4 py-12 sm:px-10">
-            <span className="eyebrow text-persimmon">{promo.eyebrow}</span>
+            <span className="eyebrow text-persimmon-light">{promo.eyebrow}</span>
             <h2 className="mt-4 font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-[1.3] text-white">
               {promo.title}
             </h2>
@@ -248,6 +257,9 @@ export default function HomePage() {
             <img
               src={photo(promo.image)}
               alt={promo.title}
+              width={411}
+              height={398}
+              sizes="(min-width: 768px) 50vw, 100vw"
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
@@ -262,11 +274,14 @@ export default function HomePage() {
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             <div className="relative">
-              <div className="absolute -inset-3 border-2 border-kraft-line" aria-hidden />
+              <div className="absolute -inset-2 border-2 border-kraft-line sm:-inset-3" aria-hidden />
               <div className="relative aspect-[4/3] overflow-hidden bg-kraft-deep">
                 <img
                   src={photo(about.image)}
                   alt={about.title}
+                  width={411}
+                  height={398}
+                  sizes="(min-width: 1024px) 50vw, 100vw"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover"
@@ -306,7 +321,7 @@ export default function HomePage() {
       <section className="mx-auto mt-16 max-w-[1400px] px-4 sm:mt-24">
         <div className="grid gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <div className="relative border border-kraft-line bg-kraft/60 p-7 rule-paper">
+            <figure className="relative border border-kraft-line bg-kraft/60 p-7 rule-paper">
               <Quote size={34} className="text-persimmon" />
               <blockquote className="mt-4 font-display text-[clamp(1.2rem,2.2vw,1.7rem)] leading-[1.75] text-pine">
                 {home.quote}
@@ -314,7 +329,7 @@ export default function HomePage() {
               <figcaption className="mt-5 border-t border-kraft-line pt-4 text-sm font-bold text-ink-soft">
                 {home.quoteBy}
               </figcaption>
-            </div>
+            </figure>
           </Reveal>
 
           <div className="lg:col-span-7">
@@ -323,8 +338,7 @@ export default function HomePage() {
               {(services ?? []).map((s, i) => {
                 const Icon = ICONS[s.icon] ?? Award;
                 return (
-                  <Reveal key={s.key ?? i} delay={i * 0.05}>
-                    <li className="group flex gap-4 border-t border-kraft-line py-5 last:border-b">
+                  <Reveal as="li" key={s.key ?? i} delay={i * 0.05} className="group flex gap-4 border-t border-kraft-line py-5 last:border-b">
                       <span className="num w-8 shrink-0 pt-1 text-lg text-sage">
                         {String(i + 1).padStart(2, "0")}
                       </span>
@@ -337,7 +351,6 @@ export default function HomePage() {
                           {s.body}
                         </p>
                       </div>
-                    </li>
                   </Reveal>
                 );
               })}
@@ -359,7 +372,7 @@ export default function HomePage() {
           {(testimonials ?? []).map((t, i) => (
             <Reveal key={t.name} delay={i * 0.07}>
               <figure className="flex h-full flex-col border border-kraft-line bg-kraft/50 p-6">
-                <div className="flex gap-0.5 text-persimmon" aria-label="پنج ستاره">
+                <div className="flex gap-0.5 text-persimmon" role="img" aria-label="پنج ستاره">
                   {[0, 1, 2, 3, 4].map((n) => (
                     <span key={n} aria-hidden>
                       ★

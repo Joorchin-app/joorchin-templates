@@ -3,7 +3,7 @@ import { ArrowLeft, Package } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto grid min-h-[70vh] max-w-[1400px] place-items-center px-4 py-16">
+    <div className="mx-auto grid min-h-[70svh] max-w-[1400px] place-items-center px-4 py-16">
       <div className="max-w-lg border-4 border-pine bg-paper p-8 text-center shadow-[10px_10px_0_rgba(15,59,51,0.2)] sm:p-10">
         <Package size={44} className="mx-auto text-persimmon" strokeWidth={1.3} />
         <p className="num mt-4 text-5xl font-black text-pine">۴۰۴</p>

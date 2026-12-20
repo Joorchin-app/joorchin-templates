@@ -164,6 +164,7 @@ export default function SettingsForm() {
               <Field label="سقف ارسال رایگان (تومان)">
                 <input
                   type="number"
+                  inputMode="decimal"
                   min={0}
                   value={form.freeShippingFrom}
                   onChange={(e) => set("freeShippingFrom", Number(e.target.value))}

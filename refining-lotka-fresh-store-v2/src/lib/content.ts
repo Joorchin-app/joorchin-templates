@@ -72,7 +72,7 @@ export async function listCategories() {
 export async function listContent(): Promise<Record<string, Block>> {
   const rows = await listRows("site_content");
   return Object.fromEntries(rows.map(row => {
-    const value = row.value as Row;
+    const value = (row.value ?? {}) as Row;
     return [String(row.key), Array.isArray(value.items) ? value.items : value];
   }));
 }
@@ -81,7 +81,11 @@ export async function loadStore() {
   const [products, categories, content] = await Promise.all([
     listProducts(), listCategories(), listContent(),
   ]);
-  if (!content.site) {
+  // Fail once, in the loader, with one clear setup message instead of
+  // crashing mid-render (readContent throws) on the first missing block.
+  const required = ["site", "hero", "home", "promo", "about", "services", "testimonials", "faq", "gallery"];
+  const missing = required.filter((key) => !content[key]);
+  if (missing.length) {
     throw new Error("فروشگاه هنوز راه‌اندازی نشده است. در بخش مدیریت، اطلاعات نمونه را اضافه کنید.");
   }
   return {

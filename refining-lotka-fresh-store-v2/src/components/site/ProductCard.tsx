@@ -27,6 +27,9 @@ export default function ProductCard({
         <img
           src={photo(product.image || "lotka:counter")}
           alt={product.name}
+          width={411}
+          height={398}
+          sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
           loading={priority ? "eager" : "lazy"}
           decoding="async"
           className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05] ${
@@ -97,6 +100,7 @@ export default function ProductCard({
               price={product.price}
               unit={product.unit}
               image={product.image}
+              max={product.stock}
               compact
             />
           </div>

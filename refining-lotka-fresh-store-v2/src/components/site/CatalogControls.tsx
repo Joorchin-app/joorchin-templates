@@ -1,6 +1,6 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { useTransition } from "react";
-import { Search, SortAsc } from "lucide-react";
+import { useEffect, useState, useTransition } from "react";
+import { Search, SortAsc, X } from "lucide-react";
 
 const SORTS = [
   { value: "newest", label: "پیشفرض پیشخوان" },
@@ -27,6 +27,10 @@ export default function CatalogControls({ total }: { total: number }) {
 
   const q = params.get("q") ?? "";
   const sort = params.get("sort") ?? "newest";
+  // Controlled input: an uncontrolled defaultValue kept showing the old query
+  // after "remove filters" navigation, lying about the active filter.
+  const [value, setValue] = useState(q);
+  useEffect(() => setValue(q), [q]);
 
   return (
     <div className="flex flex-col gap-3 border-b border-kraft-line pb-5 sm:flex-row sm:items-center">
@@ -35,8 +39,7 @@ export default function CatalogControls({ total }: { total: number }) {
         className="relative flex-1"
         onSubmit={(e) => {
           e.preventDefault();
-          const value = new FormData(e.currentTarget).get("q");
-          apply({ q: String(value ?? "").trim() || null });
+          apply({ q: value.trim() || null });
         }}
       >
         <Search
@@ -46,11 +49,25 @@ export default function CatalogControls({ total }: { total: number }) {
         <input
           type="search"
           name="q"
-          defaultValue={q}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
           placeholder="جستجو در پیشخوان…"
           aria-label="جستجوی محصول"
-          className="field pr-9"
+          className="field pl-11 pr-9 [&::-webkit-search-cancel-button]:hidden"
         />
+        {value && (
+          <button
+            type="button"
+            aria-label="پاک کردن جستجو"
+            onClick={() => {
+              setValue("");
+              apply({ q: null });
+            }}
+            className="absolute inset-y-0 left-1 my-auto grid h-11 w-11 place-items-center text-ink-faint hover:text-pine"
+          >
+            <X size={16} />
+          </button>
+        )}
       </form>
 
       <div className="flex items-center gap-3">
@@ -60,7 +77,7 @@ export default function CatalogControls({ total }: { total: number }) {
           <select
             value={sort}
             onChange={(e) => apply({ sort: e.target.value })}
-            className="field cursor-pointer pr-9 sm:w-52"
+            className="field min-h-11 cursor-pointer pr-9 sm:w-52"
           >
             {SORTS.map((s) => (
               <option key={s.value} value={s.value}>

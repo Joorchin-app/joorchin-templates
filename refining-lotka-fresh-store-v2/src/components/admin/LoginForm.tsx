@@ -24,7 +24,15 @@ export default function LoginForm() {
         window.location.replace(asset("admin?setup=incomplete"));
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "ورود ناموفق بود");
+      // One generic message for credential failures: distinct SDK errors
+      // would let anyone probe which phone numbers have staff accounts.
+      console.error("Staff login failed", err);
+      const status = (err as { status?: number })?.status;
+      setError(
+        status === 401 || status === 403
+          ? "شمارهٔ موبایل یا رمز عبور درست نیست"
+          : "ورود ناموفق بود؛ دوباره تلاش کنید",
+      );
       setState("idle");
     }
   };
@@ -45,7 +53,7 @@ export default function LoginForm() {
             inputMode="tel"
             autoComplete="username"
             required
-            className="field pr-9"
+            className="field pr-9 text-left"
             placeholder="09…"
           />
         </div>
@@ -64,13 +72,13 @@ export default function LoginForm() {
             onChange={(e) => setPassword(e.target.value)}
             autoComplete="current-password"
             required
-            className="field pr-9 pl-10"
+            className="field pl-12 pr-9"
           />
           <button
             type="button"
             onClick={() => setShow((v) => !v)}
             aria-label={show ? "پنهان کردن رمز" : "نمایش رمز"}
-            className="absolute inset-y-0 left-2 my-auto grid h-8 w-8 place-items-center text-ink-faint hover:text-pine"
+            className="absolute inset-y-0 left-1 my-auto grid h-11 w-11 place-items-center text-ink-faint hover:text-pine"
           >
             {show ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -100,9 +108,7 @@ export default function LoginForm() {
 
       <div className="flex items-center gap-2 text-[0.78rem] text-ink-faint">
         <Logo className="h-6 w-6" />
-        <span>
-          فقط اعضای تیم {`{`}{`لوتکا`}{`}`} به این بخش دسترسی دارند.
-        </span>
+        <span>فقط اعضای تیم لوتکا به این بخش دسترسی دارند.</span>
       </div>
     </form>
   );

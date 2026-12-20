@@ -76,7 +76,7 @@ export default function ServicesPage() {
             <Reveal key={s.key ?? i} delay={i * 0.06}>
               <article
                 id={s.key}
-                className="flex h-full flex-col border border-kraft-line bg-paper p-6 transition-shadow hover:shadow-lift"
+                className="flex h-full scroll-mt-40 flex-col border border-kraft-line bg-paper p-6 transition-shadow hover:shadow-lift"
               >
                 <div className="flex items-start gap-4">
                   <span className="grid h-12 w-12 shrink-0 place-items-center border-2 border-pine text-pine">
@@ -128,7 +128,7 @@ export default function ServicesPage() {
       <div className="mt-10">
         <Link
           to="/faq"
-          className="group inline-flex items-center gap-1.5 text-sm font-bold text-persimmon-deep hover:underline"
+          className="group inline-flex min-h-11 items-center gap-1.5 py-1 text-sm font-bold text-persimmon-deep hover:underline"
         >
           سوالات متداول
           <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />

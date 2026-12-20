@@ -2,12 +2,22 @@ import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
 import Reveal from "@/components/site/Reveal";
 import { useStore } from "@/lib/content";
+import { useJsonLd } from "@/lib/meta";
 
 type QA = { q: string; a: string };
 
 export default function FaqPage() {
   const { site, readContent } = useStore();
   const faq = readContent<QA[]>("faq");
+  useJsonLd("faq", faq.length ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  } : null);
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-10 sm:py-14">
       <header className="border-b-4 border-pine pb-8">
@@ -29,8 +39,7 @@ export default function FaqPage() {
           ) : (
             <ul className="grid gap-2">
               {faq.map((item, i) => (
-                <Reveal key={item.q} delay={Math.min(i * 0.04, 0.2)}>
-                  <li className="border border-kraft-line bg-paper">
+                <Reveal as="li" key={item.q} delay={Math.min(i * 0.04, 0.2)} className="border border-kraft-line bg-paper">
                     <details className="group" open={i === 0}>
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-display text-[1.02rem] text-pine marker:hidden hover:text-persimmon-deep">
                         <span className="flex items-start gap-3">
@@ -41,6 +50,7 @@ export default function FaqPage() {
                         </span>
                         <ChevronDown
                           size={18}
+                          aria-hidden
                           className="shrink-0 text-persimmon transition-transform duration-200 group-open:rotate-180"
                         />
                       </summary>
@@ -48,7 +58,6 @@ export default function FaqPage() {
                         {item.a}
                       </div>
                     </details>
-                  </li>
                 </Reveal>
               ))}
             </ul>
@@ -58,14 +67,14 @@ export default function FaqPage() {
         <aside className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
             <div className="border border-kraft-line bg-pine p-6 text-kraft">
-              <span className="eyebrow text-persimmon">جواب را پیدا نکردید؟</span>
+              <span className="eyebrow text-persimmon-light">جواب را پیدا نکردید؟</span>
               <p className="mt-3 text-[0.9rem] leading-8 text-kraft/80">
                 پیشخوان‌دار هر روز پاسخگوی تماس‌هاست؛ یا پیام بگذارید تا همان روز
                 برگردیم.
               </p>
               <a
                 href={`tel:${site.phoneHref}`}
-                className="mt-4 block font-display text-xl text-white hover:text-persimmon"
+                className="mt-4 flex min-h-11 items-center font-display text-xl text-white hover:text-persimmon-light"
                 dir="ltr"
               >
                 {site.phone}

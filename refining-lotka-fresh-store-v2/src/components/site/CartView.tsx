@@ -22,9 +22,10 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
   const progress = freeShippingFrom > 0 ? Math.min(100, (total / freeShippingFrom) * 100) : 100;
 
   const submitDraft = async () => {
-    if (!phone.trim()) {
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 8 || digits.length > 15) {
       setState("error");
-      setError("شمارهٔ تماس را وارد کنید");
+      setError("شمارهٔ تماس معتبر وارد کنید");
       return;
     }
     setState("sending");
@@ -41,8 +42,9 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
       setState("done");
       clear();
     } catch (err) {
+      console.error("Cart draft submission failed", err);
       setState("error");
-      setError(err instanceof Error ? err.message : "ارسال ناموفق بود");
+      setError("ارسال سفارش انجام نشد؛ کمی بعد دوباره تلاش کنید یا تلفنی سفارش دهید");
     }
   };
 
@@ -86,7 +88,7 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
           <button
             type="button"
             onClick={clear}
-            className="text-sm text-ink-faint hover:text-danger"
+            className="inline-flex min-h-11 items-center px-2 text-sm text-ink-faint hover:text-danger"
           >
             خالی کردن سبد
           </button>
@@ -122,7 +124,7 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
                       type="button"
                       aria-label="کم کردن"
                       onClick={() => setQty(item.id, item.qty - 1)}
-                      className="grid h-8 w-8 place-items-center text-pine hover:bg-pine hover:text-kraft"
+                      className="grid h-11 w-11 place-items-center text-pine hover:bg-pine hover:text-kraft"
                     >
                       <Minus size={14} />
                     </button>
@@ -133,7 +135,7 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
                       type="button"
                       aria-label="زیاد کردن"
                       onClick={() => setQty(item.id, item.qty + 1)}
-                      className="grid h-8 w-8 place-items-center text-pine hover:bg-pine hover:text-kraft"
+                      className="grid h-11 w-11 place-items-center text-pine hover:bg-pine hover:text-kraft"
                     >
                       <Plus size={14} />
                     </button>
@@ -142,7 +144,7 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
                     type="button"
                     aria-label={`حذف ${item.name}`}
                     onClick={() => remove(item.id)}
-                    className="grid h-8 w-8 place-items-center text-ink-faint hover:bg-danger hover:text-white"
+                    className="grid h-11 w-11 place-items-center text-ink-faint hover:bg-danger hover:text-white"
                   >
                     <Trash2 size={15} />
                   </button>
@@ -204,17 +206,21 @@ export default function CartView({ currency, freeShippingFrom, phoneHref }: {
             </label>
             <input
               id="order-phone"
+              type="tel"
+              autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               dir="ltr"
               inputMode="tel"
+              aria-invalid={state === "error" || undefined}
+              aria-describedby={state === "error" ? "order-phone-error" : undefined}
               placeholder="09…"
               className="field mt-2"
             />
           </div>
 
           {state === "error" && (
-            <p role="alert" className="mt-3 border-r-4 border-danger bg-danger/10 px-3 py-2 text-sm text-danger">
+            <p id="order-phone-error" role="alert" className="mt-3 border-r-4 border-danger bg-danger/10 px-3 py-2 text-sm text-danger">
               {error}
             </p>
           )}

@@ -1,0 +1,39 @@
+diff --git a/dist/client.d.ts b/dist/client.d.ts
+index 9781baf..3c9ca81 100644
+--- a/dist/client.d.ts
++++ b/dist/client.d.ts
+@@ -11,7 +11,7 @@ type MakeMotionHelper<T> = {
+ };
+ type MakeCustomValueTypeHelper<T> = MakeMotionHelper<T>;
+ type MakeMotion<T> = MakeCustomValueTypeHelper<T>;
+-type MotionCSS = MakeMotion<Omit<CSSProperties, "rotate" | "scale" | "perspective" | "x" | "y" | "z">>;
++type MotionCSS = MakeMotion<Omit<CSSProperties, "rotate" | "scale" | "perspective" | "pathLength" | "x" | "y" | "z">>;
+ /**
+  * @public
+  */
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+index 4542f26..6f934dd 100644
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -151,7 +151,7 @@ type MakeMotionHelper<T> = {
+ };
+ type MakeCustomValueTypeHelper<T> = MakeMotionHelper<T>;
+ type MakeMotion<T> = MakeCustomValueTypeHelper<T>;
+-type MotionCSS = MakeMotion<Omit<CSSProperties, "rotate" | "scale" | "perspective" | "x" | "y" | "z">>;
++type MotionCSS = MakeMotion<Omit<CSSProperties, "rotate" | "scale" | "perspective" | "pathLength" | "x" | "y" | "z">>;
+ /**
+  * @public
+  */
+diff --git a/dist/m.d.ts b/dist/m.d.ts
+index b155f07..968ae9d 100644
+--- a/dist/m.d.ts
++++ b/dist/m.d.ts
+@@ -13,7 +13,7 @@ type MakeMotionHelper<T> = {
+ };
+ type MakeCustomValueTypeHelper<T> = MakeMotionHelper<T>;
+ type MakeMotion<T> = MakeCustomValueTypeHelper<T>;
+-type MotionCSS = MakeMotion<Omit<CSSProperties, "rotate" | "scale" | "perspective" | "x" | "y" | "z">>;
++type MotionCSS = MakeMotion<Omit<CSSProperties, "rotate" | "scale" | "perspective" | "pathLength" | "x" | "y" | "z">>;
+ /**
+  * @public
+  */

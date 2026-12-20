@@ -8,9 +8,9 @@ import {
   Clock,
   Dumbbell,
   MapPin,
+  Maximize2,
   Phone,
   ShieldCheck,
-  Maximize2,
 } from "lucide-react";
 import { createEntity } from "@/api/joorchin";
 import { image } from "@/lib/images";
@@ -64,20 +64,6 @@ export default function Home() {
   const activeDayLabel =
     WEEKLY_DAYS.find((d) => d.id === selectedDay)?.label || "شنبه";
 
-  // Membership billing cycle & checkout selection
-  const [billingCycle, setBillingCycle] = useState("monthly");
-  const [selectedPlanCode, setSelectedPlanCode] = useState("signature-dot");
-  const selectedPlan =
-    MEMBERSHIP_PLANS.find((p) => p.code === selectedPlanCode) ||
-    MEMBERSHIP_PLANS[1];
-
-  // Checkout form state
-  const [buyerName, setBuyerName] = useState("");
-  const [buyerPhone, setBuyerPhone] = useState("");
-  const [purchasePending, setPurchasePending] = useState(false);
-  const [purchaseError, setPurchaseError] = useState("");
-  const [purchaseSuccess, setPurchaseSuccess] = useState("");
-
   // Contact form state
   const [memberName, setMemberName] = useState("");
   const [memberPhone, setMemberPhone] = useState("");
@@ -103,7 +89,7 @@ export default function Home() {
   function openGeneralBooking() {
     setBookingContext({
       eyebrow: "شروع مسیر",
-      heading: "رزرو جلسه معارفه",
+      heading: "رزرو جلسه اول",
       requestType: "trial_session",
       programTitle: "بازدید و ارزیابی اولیه رایگان در باشگاه دات",
     });
@@ -120,66 +106,18 @@ export default function Home() {
     });
   }
 
-  function selectPlanAndScroll(planCode) {
-    setSelectedPlanCode(planCode);
-    setPurchaseError("");
-    setPurchaseSuccess("");
-    const el = document.getElementById("plan-checkout");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  function openPlanInquiry(plan) {
+    setBookingContext({
+      eyebrow: "استعلام و ثبت‌نام",
+      heading: plan.title,
+      requestType: "consultation",
+      programTitle: `${plan.fullTitle} — شروع از ${plan.monthlyFormatted} تومان / ماهانه`,
+    });
   }
 
   function scrollToSection(id) {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  async function handlePlanPurchase(event) {
-    event.preventDefault();
-    setPurchaseError("");
-    setPurchaseSuccess("");
-
-    const trimmedName = buyerName.trim();
-    if (trimmedName.length < 2) {
-      setPurchaseError("لطفاً نام و نام خانوادگی خود را کامل وارد کنید.");
-      return;
-    }
-    if (!isValidIranPhone(buyerPhone)) {
-      setPurchaseError("لطفاً شماره موبایل معتبر وارد کنید (مثلاً 09333305509).");
-      return;
-    }
-    if (!configured) {
-      setPurchaseError("برای ثبت واقعی سفارش، سایت باید در جورچین بارگذاری شده باشد.");
-      return;
-    }
-
-    const priceToman =
-      billingCycle === "monthly"
-        ? selectedPlan.monthlyPrice
-        : selectedPlan.quarterlyPrice;
-
-    setPurchasePending(true);
-    try {
-      await createEntity("membership_order", {
-        fullName: trimmedName,
-        phone: normalizeDigits(buyerPhone).replace(/[\s\-()]/g, ""),
-        planCode: selectedPlan.code,
-        planTitle: selectedPlan.fullTitle,
-        billingCycle,
-        priceToman,
-        status: "pending",
-      });
-      setPurchaseSuccess(
-        `درخواست اشتراک «${selectedPlan.title}» ثبت شد. همکاران ما لینک پرداخت امن و جزئیات کارت عضویت را برای شما ارسال می‌کنند.`,
-      );
-      setBuyerName("");
-      setBuyerPhone("");
-    } catch (err) {
-      setPurchaseError(
-        err instanceof Error ? err.message : "ثبت سفارش انجام نشد. لطفاً دوباره تلاش کنید.",
-      );
-    } finally {
-      setPurchasePending(false);
-    }
   }
 
   async function handleContactSubmit(event) {
@@ -206,10 +144,10 @@ export default function Home() {
     try {
       await createEntity("inquiry", {
         name: trimmedName,
-        message: `درخواست مشاوره و هماهنگی جلسه معارفه — شماره تماس: ${normalizedPhone}`,
+        message: `درخواست مشاوره و هماهنگی جلسه اول — شماره تماس: ${normalizedPhone}`,
       });
       setContactSuccess(
-        "درخواست شما با موفقیت ثبت شد. همکاران ما در ساعات کاری با شما تماس می‌گیرند.",
+        "درخواست شما ثبت شد. همکاران ما در ساعات کاری با شما تماس می‌گیرند.",
       );
       setMemberName("");
       setMemberPhone("");
@@ -223,10 +161,10 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface" dir="rtl">
+    <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface" dir="rtl">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-lg font-label text-[13px] font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-50 focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-md font-label text-[13px] font-semibold"
       >
         رفتن به محتوای اصلی
       </a>
@@ -237,7 +175,7 @@ export default function Home() {
       />
 
       <main id="main-content" className="flex-1">
-        {/* 1. CINEMATIC NEON WALL HERO */}
+        {/* 1. HERO SECTION — PRESERVED UNCHANGED */}
         <DotHero
           onStartMembership={() => scrollToSection("membership")}
           onViewGallery={() => scrollToSection("gallery")}
@@ -246,26 +184,28 @@ export default function Home() {
         {/* 2. STATS BAND */}
         <section
           aria-label="آمار و مشخصات باشگاه"
-          className="bg-surface-container-low border-b border-outline-variant"
+          className="bg-dark-surface-container-low border-b border-dark-outline-variant"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8">
-            <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-outline-variant">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10">
+            <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-dark-outline-variant">
               {STATS.map((stat) => {
                 const Icon = STAT_ICONS[stat.icon] || Clock;
+                const iconColor =
+                  stat.tone === "yellow" ? "text-dark-accent-text" : "text-dark-orange-text";
                 return (
                   <div
                     key={stat.id}
                     className="py-6 px-4 flex items-center gap-4"
                   >
-                    <Icon className="h-6 w-6 text-champagne shrink-0" aria-hidden="true" />
+                    <Icon className={`h-6 w-6 ${iconColor} shrink-0`} aria-hidden="true" />
                     <div>
                       <div
                         dir="ltr"
-                        className="font-stat text-[30px] md:text-[42px] leading-[1.1] font-bold text-on-surface tabular-nums"
+                        className="font-stat text-[28px] md:text-[36px] leading-[1.1] font-extrabold text-dark-on-surface tabular-nums"
                       >
                         {stat.value}
                       </div>
-                      <div className="font-label text-[12px] font-bold text-on-surface-variant mt-1">
+                      <div className="font-label text-[12px] font-semibold text-dark-on-surface-variant mt-1">
                         {stat.label}
                       </div>
                     </div>
@@ -279,29 +219,29 @@ export default function Home() {
         {/* 3. PROGRAMS SECTION */}
         <section
           id="programs"
-          className="py-14 md:py-22 bg-surface border-b border-outline-variant scroll-mt-[72px]"
+          className="py-14 md:py-22 bg-dark-surface border-b border-dark-outline-variant scroll-mt-[68px]"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-              <div className="flex flex-col gap-2.5 max-w-xl">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                  <span className="font-label text-[12px] font-bold text-champagne">
+              <div className="flex flex-col gap-3 max-w-xl">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-dark-accent-text">
                     برنامه‌های تمرینی
                   </span>
                 </div>
-                <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-on-surface text-balance">
-                  مسیر خودت را <span className="text-rose-ink">انتخاب کن.</span>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface text-balance">
+                  مسیر خودت را <span className="text-dark-accent-text">انتخاب کن.</span>
                 </h2>
-                <p className="font-body text-[15px] md:text-[16px] leading-[1.75] text-on-surface-variant text-pretty">
-                  از تمرینات پایه قدرتی تا چربی‌سوزی اینتروال و حرکات اصلاحی؛ هر برنامه با توجه به تناسب و آمادگی بدنی شما تنظیم می‌شود.
+                <p className="font-body text-[15px] leading-[1.75] text-dark-on-surface-variant text-pretty">
+                  از تمرینات پایه قدرتی تا چربی‌سوزی اینتروال و حرکات اصلاحی؛ هر برنامه با توجه به آمادگی بدنی شما تنظیم می‌شود.
                 </p>
               </div>
 
               <div
                 role="tablist"
                 aria-label="فیلتر برنامه‌های تمرینی"
-                className="flex flex-wrap items-center gap-6 border-b border-outline-variant"
+                className="flex flex-wrap items-center gap-6 border-b border-dark-outline-variant"
               >
                 {PROGRAM_FILTERS.map((filter) => {
                   const selected = programFilter === filter.id;
@@ -312,10 +252,10 @@ export default function Home() {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setProgramFilter(filter.id)}
-                      className={`pb-2.5 font-label text-[15px] font-semibold border-b-2 transition-colors cursor-pointer ${
+                      className={`pb-3 font-label text-[15px] font-semibold border-b-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow cursor-pointer ${
                         selected
-                          ? "border-primary text-on-surface"
-                          : "border-transparent text-on-surface-variant hover:text-on-surface"
+                          ? "border-neon-yellow text-neon-yellow"
+                          : "border-transparent text-dark-on-surface-variant hover:text-dark-on-surface"
                       }`}
                     >
                       {filter.label}
@@ -330,77 +270,98 @@ export default function Home() {
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch"
             >
               <AnimatePresence mode="popLayout">
-                {filteredPrograms.map((program) => (
-                  <Motion.div
-                    layout
-                    key={program.slug}
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.24, ease: EASE_OUT }}
-                  >
-                    <Link
-                      to={`/program/${program.slug}`}
-                      className="group relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low aspect-[3/4] flex flex-col justify-end p-6 hover:border-champagne transition-colors"
+                {filteredPrograms.map((program) => {
+                  const sideBorder =
+                    program.accent === "yellow"
+                      ? "border-s-2 border-s-neon-yellow"
+                      : "border-s-2 border-s-primary";
+                  const labelColor =
+                    program.labelTone === "orange"
+                      ? "text-dark-orange-text"
+                      : "text-dark-accent-text";
+
+                  return (
+                    <Motion.div
+                      layout
+                      key={program.slug}
+                      initial={{ opacity: 0, scale: 0.97 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.97 }}
+                      transition={{ duration: 0.22, ease: EASE_OUT }}
                     >
-                      <img
-                        src={image(program.imageKey)}
-                        alt={program.imageAlt}
-                        className="absolute inset-0 h-full w-full object-cover dg-photo-editorial transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                      />
-                      <div
-                        className="absolute inset-0 dg-editorial-scrim pointer-events-none"
-                        aria-hidden="true"
-                      />
-                      <div className="relative z-10 flex flex-col gap-1.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span
-                            dir="ltr"
-                            className="font-editorial italic text-[17px] text-champagne"
-                          >
-                            {program.englishLabel}
-                          </span>
-                          <span className="font-label text-[12px] font-bold text-on-surface">
-                            {program.duration}
-                          </span>
+                      <Link
+                        to={`/program/${program.slug}`}
+                        className={`group relative overflow-hidden rounded-lg border border-dark-outline-variant ${sideBorder} bg-dark-surface-container-low aspect-[3/4] flex flex-col justify-end p-6 transition-colors duration-220 hover:border-neon-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow`}
+                      >
+                        <img
+                          src={image(program.imageKey)}
+                          alt={program.imageAlt}
+                          className="absolute inset-0 h-full w-full object-cover dg-photo-warm transition-transform duration-350 ease-out group-hover:scale-[1.03]"
+                        />
+                        <div
+                          className="absolute inset-0 dg-card-scrim pointer-events-none"
+                          aria-hidden="true"
+                        />
+                        <div className="relative z-10 flex flex-col gap-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              dir="ltr"
+                              className={`font-latin text-[11px] font-bold tracking-[0.14em] ${labelColor}`}
+                            >
+                              {program.englishLabel}
+                            </span>
+                            <span className="font-label text-[12px] font-semibold text-dark-on-surface">
+                              {program.duration}
+                            </span>
+                          </div>
+                          <h3 className="font-headline text-[20px] font-bold leading-[1.4] text-dark-on-surface">
+                            {program.title}
+                          </h3>
+                          <div className="border-t border-dark-outline-variant pt-2 mt-0.5 flex items-end justify-between gap-2">
+                            <p className="font-body text-[13px] leading-[1.65] text-dark-on-surface-variant">
+                              {program.shortDescription}
+                            </p>
+                            <ArrowLeft
+                              className="h-4 w-4 text-dark-accent-text shrink-0 transition-transform duration-150 group-hover:-translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </div>
                         </div>
-                        <h3 className="font-headline text-[20px] font-bold text-on-surface">
-                          {program.title}
-                        </h3>
-                        <div className="border-t border-outline-variant/80 pt-2 mt-0.5 flex items-end justify-between gap-2">
-                          <p className="font-body text-[13px] leading-[1.6] text-on-surface-variant">
-                            {program.shortDescription}
-                          </p>
-                          <ArrowLeft
-                            className="h-4 w-4 text-champagne shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </div>
-                    </Link>
-                  </Motion.div>
-                ))}
+                      </Link>
+                    </Motion.div>
+                  );
+                })}
               </AnimatePresence>
             </Motion.div>
+
+            <div className="mt-8 flex justify-end">
+              <Link
+                to="/programs"
+                className="inline-flex items-center gap-2 font-label text-[13px] font-semibold text-dark-accent-text hover:text-dark-orange-text transition-colors duration-150"
+              >
+                <span>مشاهده فهرست کامل و مقایسه برنامه‌ها</span>
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* 4. WEEKLY TIMETABLE */}
         <section
           id="schedule"
-          className="py-14 md:py-22 bg-surface-container-low border-b border-outline-variant scroll-mt-[72px]"
+          className="py-14 md:py-22 bg-dark-surface-container-low border-b border-dark-outline-variant scroll-mt-[68px]"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                  <span className="font-label text-[12px] font-bold text-champagne">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-dark-accent-text">
                     برنامه هفتگی
                   </span>
                 </div>
-                <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-on-surface">
-                  سانس‌های <span className="text-rose-ink">امروز و هفته.</span>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface">
+                  سانس‌های <span className="text-dark-accent-text">امروز و فردا.</span>
                 </h2>
               </div>
 
@@ -418,10 +379,10 @@ export default function Home() {
                       role="tab"
                       aria-selected={selected}
                       onClick={() => setSelectedDay(day.id)}
-                      className={`px-4 py-2 rounded-full font-label text-[13px] font-semibold transition-colors cursor-pointer ${
+                      className={`min-h-[40px] px-4 py-1.5 rounded-full font-label text-[13px] font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow cursor-pointer ${
                         selected
                           ? "bg-primary text-on-primary"
-                          : "bg-surface-container text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-champagne/60"
+                          : "bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant hover:text-dark-on-surface hover:border-neon-amber/60"
                       }`}
                     >
                       {day.label}
@@ -431,7 +392,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="bg-surface border border-outline-variant rounded-2xl divide-y divide-outline-variant overflow-hidden">
+            <div className="bg-dark-surface border border-dark-outline-variant rounded-lg divide-y divide-dark-outline-variant overflow-hidden">
               <AnimatePresence mode="wait">
                 <Motion.div
                   key={selectedDay}
@@ -439,21 +400,23 @@ export default function Home() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.18, ease: "easeOut" }}
-                  className="divide-y divide-outline-variant"
+                  className="divide-y divide-dark-outline-variant"
                 >
                   {daySessions.map((session) => {
                     const percent = Math.min(
                       100,
                       Math.round((session.enrolled / session.capacity) * 100),
                     );
-                    const dotColor =
-                      session.statusTone === "success"
-                        ? "bg-success"
-                        : session.statusTone === "warning"
-                          ? "bg-warning"
-                          : "bg-primary";
-                    const barColor =
-                      session.statusTone === "warning" ? "bg-warning" : "bg-primary";
+                    const timeDot =
+                      session.dotTone === "primary" ? "bg-primary" : "bg-neon-yellow";
+                    const barClass =
+                      session.barStyle === "primary" ? "bg-primary" : "dg-neon-line";
+                    const statusDot =
+                      session.statusTone === "lime"
+                        ? "bg-neon-lime"
+                        : session.statusTone === "amber"
+                          ? "bg-neon-amber"
+                          : "bg-neon-yellow";
 
                     return (
                       <div
@@ -462,12 +425,12 @@ export default function Home() {
                       >
                         <div className="md:col-span-3 lg:col-span-2 flex items-center gap-2.5">
                           <span
-                            className="inline-block w-2 h-2 rounded-full bg-primary shrink-0"
+                            className={`inline-block w-2 h-2 rounded-full ${timeDot} shrink-0`}
                             aria-hidden="true"
                           />
                           <span
                             dir="ltr"
-                            className="font-headline text-[16px] font-bold text-on-surface tabular-nums"
+                            className="font-headline text-[16px] font-semibold text-dark-on-surface tabular-nums"
                           >
                             {session.time}
                           </span>
@@ -476,28 +439,31 @@ export default function Home() {
                         <div className="md:col-span-4">
                           <Link
                             to={`/program/${session.programSlug}`}
-                            className="font-headline text-[17px] font-bold text-on-surface hover:text-champagne transition-colors"
+                            className="font-headline text-[17px] font-semibold text-dark-on-surface hover:text-dark-accent-text transition-colors duration-150"
                           >
                             {session.title}
                           </Link>
-                          <div className="font-body text-[13px] text-on-surface-variant mt-0.5">
+                          <div className="font-body text-[13px] text-dark-on-surface-variant mt-0.5">
                             مربی {session.coach} · {session.hall}
                           </div>
                         </div>
 
                         <div className="md:col-span-3 lg:col-span-4 flex items-center gap-4">
-                          <div className="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+                          <div className="flex-1 h-1.5 bg-dark-surface-container-high rounded-full overflow-hidden">
                             <div
-                              className={`h-full ${barColor} rounded-full transition-[width] duration-300`}
+                              className={`h-full ${barClass} rounded-full transition-[width] duration-300`}
                               style={{ width: `${percent}%` }}
                             />
                           </div>
-                          <span className="inline-flex items-center gap-1.5 min-h-[28px] px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface border border-outline-variant shrink-0">
+                          <span
+                            role="status"
+                            className="inline-flex items-center gap-2 min-h-[28px] px-3 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant shrink-0"
+                          >
                             <span
-                              className={`inline-block w-2 h-2 rounded-full ${dotColor} shrink-0`}
+                              className={`inline-block w-2 h-2 rounded-full ${statusDot} shrink-0`}
                               aria-hidden="true"
                             />
-                            <span className="font-label text-[12px] font-bold tabular-nums">
+                            <span className="font-label text-[12px] font-semibold tabular-nums">
                               {session.statusLabel}
                             </span>
                           </span>
@@ -507,7 +473,7 @@ export default function Home() {
                           <button
                             type="button"
                             onClick={() => openClassBooking(session)}
-                            className="inline-flex items-center justify-center min-h-[42px] px-4 bg-surface-container text-on-surface border border-outline-variant rounded-lg font-label text-[13px] font-semibold hover:border-champagne transition-colors cursor-pointer"
+                            className="inline-flex items-center justify-center min-h-[44px] px-4 bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant rounded-md font-label text-[13px] font-semibold hover:border-neon-amber transition-colors duration-150 cursor-pointer"
                           >
                             رزرو سانس
                           </button>
@@ -518,27 +484,37 @@ export default function Home() {
                 </Motion.div>
               </AnimatePresence>
             </div>
+
+            <div className="mt-6 flex justify-end">
+              <Link
+                to="/schedule"
+                className="inline-flex items-center gap-2 font-label text-[13px] font-semibold text-dark-accent-text hover:text-dark-orange-text transition-colors duration-150"
+              >
+                <span>مشاهده ماتریس کامل هفتگی و فیلتر مربی</span>
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* 5. WHY DOT */}
+        {/* 5. WHY DOT — ARCHED-MIRROR NEON INTERIOR */}
         <section
           id="why-dot"
-          className="py-14 md:py-22 bg-surface border-b border-outline-variant scroll-mt-[72px]"
+          className="py-14 md:py-22 bg-dark-surface border-b border-dark-outline-variant scroll-mt-[68px]"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <Motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.45, ease: EASE_OUT }}
+              transition={{ duration: 0.35, ease: EASE_OUT }}
               className="lg:col-span-6"
             >
-              <div className="relative rounded-2xl overflow-hidden border border-outline-variant aspect-[4/3]">
+              <div className="relative overflow-hidden border-2 border-neon-amber/60 dg-neon-arch aspect-[4/3] bg-dark-surface-container-low">
                 <img
                   src={image("gym-interior")}
-                  alt="فضای داخلی سالن بدنسازی دات با نورپردازی حرفه‌ای و تجهیزات مشکی"
-                  className="h-full w-full object-cover dg-photo-editorial"
+                  alt="آینه‌های قوسی با نورپردازی نئون زرد و نارنجی و دیوار بتنی مات در فضای داخلی باشگاه دات"
+                  className="h-full w-full object-cover"
                 />
               </div>
             </Motion.div>
@@ -547,35 +523,40 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT }}
+              transition={{ duration: 0.35, delay: 0.06, ease: EASE_OUT }}
               className="lg:col-span-6 flex flex-col gap-6"
             >
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                  <span className="font-label text-[12px] font-bold text-champagne">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-dark-accent-text">
                     چرا باشگاه دات
                   </span>
                 </div>
-                <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-on-surface">
-                  آرامش، نظم و <span className="text-rose-ink">نتیجه واقعی.</span>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface text-balance">
+                  نور گرم، تمرین واقعی،{" "}
+                  <span className="text-dark-accent-text">بدون حاشیه.</span>
                 </h2>
               </div>
 
-              <div className="divide-y divide-outline-variant border-t border-b border-outline-variant">
+              <div className="divide-y divide-dark-outline-variant border-t border-b border-dark-outline-variant">
                 {WHY_DOT_REASONS.map((reason) => (
                   <div key={reason.number} className="py-4 flex items-start gap-4">
                     <span
                       dir="ltr"
-                      className="font-editorial italic text-[32px] leading-none text-champagne tabular-nums shrink-0 mt-0.5"
+                      className={`font-headline text-[24px] leading-[1.35] font-bold tabular-nums shrink-0 ${
+                        reason.tone === "yellow"
+                          ? "text-dark-accent-text"
+                          : "text-dark-orange-text"
+                      }`}
                     >
                       {reason.number}
                     </span>
                     <div>
-                      <h3 className="font-headline text-[17px] font-bold text-on-surface mb-1">
+                      <h3 className="font-headline text-[17px] font-semibold text-dark-on-surface mb-1">
                         {reason.title}
                       </h3>
-                      <p className="font-body text-[14px] leading-[1.7] text-on-surface-variant text-pretty">
+                      <p className="font-body text-[13px] md:text-[14px] leading-[1.7] text-dark-on-surface-variant text-pretty">
                         {reason.description}
                       </p>
                     </div>
@@ -589,57 +570,72 @@ export default function Home() {
         {/* 6. COACHES SECTION */}
         <section
           id="coaches"
-          className="py-14 md:py-22 bg-surface-container-low border-b border-outline-variant scroll-mt-[72px]"
+          className="py-14 md:py-22 bg-dark-surface-container-low border-b border-dark-outline-variant scroll-mt-[68px]"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8">
-            <div className="flex flex-col gap-2.5 mb-10">
-              <div className="flex items-center gap-2.5">
-                <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                <span className="font-label text-[12px] font-bold text-champagne">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10">
+            <div className="flex flex-col gap-3 mb-10">
+              <div className="flex items-center gap-3">
+                <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                <span className="font-label text-[12px] font-semibold text-dark-accent-text">
                   تیم مربیان
                 </span>
               </div>
-              <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-on-surface">
-                همراهان <span className="text-rose-ink">مسیر شما.</span>
+              <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface">
+                همراهان <span className="text-dark-accent-text">مسیر شما.</span>
               </h2>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-              {COACHES.map((coach) => (
-                <article
-                  key={coach.id}
-                  className="group bg-surface border border-outline-variant rounded-2xl p-6 flex flex-col justify-between gap-6 hover:border-champagne transition-colors"
-                >
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant font-headline text-[18px] font-bold text-champagne">
-                        {coach.initials}
-                      </span>
-                      <span className="font-label text-[12px] font-bold text-on-surface-variant">
-                        {coach.shift}
-                      </span>
+              {COACHES.map((coach) => {
+                const monogramColor =
+                  coach.tone === "yellow"
+                    ? "text-dark-accent-text"
+                    : "text-dark-orange-text";
+                const underlineHover =
+                  coach.tone === "yellow"
+                    ? "group-hover:border-neon-yellow"
+                    : "group-hover:border-primary";
+
+                return (
+                  <article
+                    key={coach.id}
+                    className="group bg-dark-surface border border-dark-outline-variant rounded-lg p-6 flex flex-col justify-between gap-6 hover:border-neon-amber/60 transition-colors duration-150"
+                  >
+                    <div className="flex flex-col gap-4">
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`inline-flex items-center justify-center w-12 h-12 rounded-md bg-dark-surface-container-high border border-neon-amber/40 font-headline text-[20px] font-bold ${monogramColor}`}
+                        >
+                          {coach.initials}
+                        </span>
+                        <span className="font-label text-[12px] font-semibold text-dark-on-surface-variant">
+                          {coach.shift}
+                        </span>
+                      </div>
+                      <div>
+                        <h3
+                          className={`font-headline text-[20px] font-bold text-dark-on-surface inline-block border-b border-transparent ${underlineHover} transition-colors duration-150`}
+                        >
+                          {coach.name}
+                        </h3>
+                        <p className="font-body text-[13px] md:text-[14px] leading-[1.7] text-dark-on-surface-variant mt-2 text-pretty">
+                          {coach.bio}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-headline text-[20px] font-bold text-on-surface inline-block border-b border-transparent group-hover:border-primary transition-colors">
-                        {coach.name}
-                      </h3>
-                      <p className="font-body text-[14px] leading-[1.7] text-on-surface-variant mt-2 text-pretty">
-                        {coach.bio}
-                      </p>
+                    <div className="flex flex-wrap gap-2 pt-3 border-t border-dark-outline-variant">
+                      {coach.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-[12px] font-semibold"
+                        >
+                          {tag}
+                        </span>
+                      ))}
                     </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2 pt-3 border-t border-outline-variant">
-                    {coach.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-3 py-1 rounded-full bg-surface-container text-champagne font-label text-[12px] font-bold"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </article>
-              ))}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -647,29 +643,38 @@ export default function Home() {
         {/* 7. GALLERY MOSAIC */}
         <section
           id="gallery"
-          className="py-14 md:py-22 bg-surface border-b border-outline-variant scroll-mt-[72px]"
+          className="py-14 md:py-22 bg-dark-surface border-b border-dark-outline-variant scroll-mt-[68px]"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                  <span className="font-label text-[12px] font-bold text-champagne">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-dark-accent-text">
                     فضای باشگاه
                   </span>
                 </div>
-                <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-on-surface">
-                  جزئیات <span className="text-rose-ink">باشگاه دات.</span>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface">
+                  جزئیات <span className="text-dark-accent-text">باشگاه دات.</span>
                 </h2>
               </div>
-              <a
-                href={DOT_BRAND.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-[13px] font-semibold text-champagne hover:text-on-surface transition-colors"
-              >
-                تصاویر بیشتر در اینستاگرام ←
-              </a>
+              <div className="flex flex-wrap items-center gap-5">
+                <Link
+                  to="/gallery"
+                  className="inline-flex items-center gap-1.5 font-label text-[13px] font-semibold text-dark-accent-text hover:text-dark-orange-text transition-colors duration-150"
+                >
+                  <span>ورود به گالری کامل</span>
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <a
+                  href={DOT_BRAND.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-label text-[13px] font-semibold text-dark-orange-text hover:text-dark-accent-text transition-colors duration-150"
+                >
+                  اینستاگرام {DOT_BRAND.instagramHandle} ←
+                </a>
+              </div>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -679,22 +684,24 @@ export default function Home() {
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   aria-label={`بزرگ‌نمایی: ${item.alt}`}
-                  className={`group relative rounded-2xl overflow-hidden border border-outline-variant hover:border-champagne transition-colors cursor-pointer ${
+                  className={`group relative rounded-lg overflow-hidden border transition-colors duration-150 cursor-pointer ${
                     item.featured
-                      ? "col-span-2 row-span-2 aspect-square md:aspect-auto"
-                      : "aspect-square"
+                      ? "col-span-2 row-span-2 aspect-square md:aspect-auto border-neon-amber/50 hover:border-neon-yellow"
+                      : "aspect-square border-dark-outline-variant hover:border-neon-amber"
                   }`}
                 >
                   <img
                     src={image(item.imageKey)}
                     alt={item.alt}
-                    className="h-full w-full object-cover dg-photo-editorial transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                    className={`h-full w-full object-cover transition-transform duration-350 ease-out group-hover:scale-[1.03] ${
+                      item.warmFilter ? "dg-photo-warm" : ""
+                    }`}
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center"
+                    className="absolute inset-0 bg-[#0F0E0D]/0 group-hover:bg-[#0F0E0D]/28 transition-colors flex items-center justify-center"
                   >
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface/85 border border-champagne/50 text-champagne">
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity inline-flex h-10 w-10 items-center justify-center rounded-full bg-dark-surface/90 border border-neon-amber/70 text-dark-accent-text">
                       <Maximize2 className="h-4 w-4" />
                     </span>
                   </span>
@@ -704,328 +711,228 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 8. SILK IVORY BAND: MONTHLY PLANS & ONLINE PURCHASE */}
+        {/* 8. WARM-IVORY DAYLIGHT BAND: MEMBER PREVIEW & PLANS */}
         <section
           id="membership"
-          className="py-14 md:py-22 bg-ivory-surface text-ivory-on-surface border-b border-ivory-border scroll-mt-[72px]"
+          className="py-14 md:py-22 bg-light-surface text-light-on-surface border-b border-light-outline-variant scroll-mt-[68px]"
         >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8 flex flex-col gap-10">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="flex flex-col gap-2.5 max-w-xl">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-6 h-px bg-primary" aria-hidden="true" />
-                  <span className="font-label text-[12px] font-bold text-primary">
-                    عضویت و خرید آنلاین پلن
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Member Area Preview */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 bg-primary" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-light-accent-text">
+                    حساب کاربری اعضا
                   </span>
                 </div>
-                <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-ivory-on-surface text-balance">
-                  پلن ماهانه خودت را{" "}
-                  <span className="text-primary">انتخاب و فعال کن.</span>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-light-on-surface text-balance">
+                  پیگیری جلسات و{" "}
+                  <span className="text-light-accent-text">پیشرفت هفتگی.</span>
                 </h2>
-                <p className="font-body text-[15px] md:text-[16px] leading-[1.75] text-ivory-muted text-pretty">
-                  بدون پیچیدگی؛ پلن متناسب با هدف تمرینی خود را انتخاب کنید و عضویت خود را همین حالا ثبت نمایید.
+                <p className="font-body text-[15px] leading-[1.75] text-light-on-surface-variant text-pretty">
+                  اعضای باشگاه دات می‌توانند زمان سانس بعدی، تعداد جلسات باقی‌مانده و روند تمرین هفتگی خود را ببینند.
                 </p>
               </div>
 
-              <div
-                className="inline-flex items-center p-1 rounded-full bg-ivory-surface border border-ivory-border self-start lg:self-auto"
-                role="tablist"
-                aria-label="مدت زمان عضویت"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={billingCycle === "monthly"}
-                  onClick={() => setBillingCycle("monthly")}
-                  className={`px-5 py-2.5 rounded-full font-label text-[13px] font-semibold transition-colors cursor-pointer ${
-                    billingCycle === "monthly"
-                      ? "bg-primary text-on-primary"
-                      : "text-ivory-muted hover:text-ivory-on-surface"
-                  }`}
-                >
-                  اشتراک ۱ ماهه
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={billingCycle === "quarterly"}
-                  onClick={() => setBillingCycle("quarterly")}
-                  className={`px-5 py-2.5 rounded-full font-label text-[13px] font-semibold transition-colors cursor-pointer ${
-                    billingCycle === "quarterly"
-                      ? "bg-primary text-on-primary"
-                      : "text-ivory-muted hover:text-ivory-on-surface"
-                  }`}
-                >
-                  ۳ ماهه (۱۵٪ تخفیف)
-                </button>
-              </div>
+              <article className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5">
+                <header className="flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3.5">
+                  <div>
+                    <h3 className="font-headline text-[20px] font-bold text-light-on-surface">
+                      جلسه بعدی شما
+                    </h3>
+                    <p className="font-body text-[13px] text-light-on-surface-variant mt-0.5">
+                      سه‌شنبه · ۱۸:۳۰
+                    </p>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-[12px] font-semibold border border-light-outline-variant">
+                    نمونه پنل
+                  </span>
+                </header>
+
+                <div className="grid grid-cols-2 gap-4 items-center">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-label text-[12px] font-semibold text-light-on-surface-variant">
+                      جلسات باقی‌مانده
+                    </span>
+                    <div className="font-stat text-[30px] md:text-[34px] font-extrabold leading-[1.1] text-light-on-surface tabular-nums">
+                      ۸ از ۱۲
+                    </div>
+                  </div>
+                  <div className="flex justify-end">
+                    <svg
+                      width="72"
+                      height="72"
+                      viewBox="0 0 72 72"
+                      aria-label="۸ جلسه از ۱۲ جلسه باقی‌مانده"
+                    >
+                      <circle
+                        cx="36"
+                        cy="36"
+                        r="30"
+                        fill="none"
+                        stroke="#E8D4B0"
+                        strokeWidth="6"
+                      />
+                      <circle
+                        cx="36"
+                        cy="36"
+                        r="30"
+                        fill="none"
+                        stroke="#FF8A00"
+                        strokeWidth="6"
+                        strokeDasharray="188.4"
+                        strokeDashoffset="62.8"
+                        strokeLinecap="round"
+                        transform="rotate(-90 36 36)"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </article>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-              {MEMBERSHIP_PLANS.map((plan) => {
-                const isSelected = plan.code === selectedPlanCode;
-                const priceText =
-                  billingCycle === "monthly"
-                    ? plan.monthlyFormatted
-                    : plan.quarterlyFormatted;
-                const periodLabel =
-                  billingCycle === "monthly" ? "/ ماهانه" : "/ ۳ ماهه";
+            {/* Membership Plans */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 bg-primary" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-light-accent-text">
+                    تعرفه عضویت
+                  </span>
+                </div>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-light-on-surface">
+                  ثبت‌نام حضوری و{" "}
+                  <span className="text-light-accent-text">شفاف.</span>
+                </h2>
+              </div>
 
-                return (
-                  <article
+              <div className="bg-light-surface-container-low border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+                {MEMBERSHIP_PLANS.map((plan) => (
+                  <div
                     key={plan.code}
-                    className={`bg-ivory-surface rounded-2xl p-6 md:p-8 flex flex-col justify-between gap-6 transition-colors ${
-                      plan.featured
-                        ? "border-2 border-primary"
-                        : isSelected
-                          ? "border-2 border-ivory-on-surface"
-                          : "border border-ivory-border"
-                    }`}
+                    className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          dir="ltr"
-                          className="font-editorial italic text-[19px] font-semibold text-primary"
-                        >
-                          {plan.englishLabel}
-                        </span>
-                        <span
-                          className={`px-3 py-1 rounded-full font-label text-[12px] font-bold ${
-                            plan.featured
-                              ? "bg-primary/10 text-primary border border-primary/20"
-                              : "border border-ivory-border text-ivory-muted"
-                          }`}
-                        >
-                          {plan.badge}
-                        </span>
-                      </div>
-
-                      <div>
-                        <h3 className="font-headline text-[20px] font-bold text-ivory-on-surface">
-                          {plan.title}
-                        </h3>
-                        <p className="font-body text-[14px] text-ivory-muted mt-1 leading-[1.6]">
-                          {plan.subtitle}
-                        </p>
-                      </div>
-
-                      <div className="pt-4 border-t border-ivory-border flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-                        <span
-                          className={`font-stat text-[28px] xl:text-[30px] font-bold tabular-nums whitespace-nowrap ${
-                            plan.featured ? "text-primary" : "text-ivory-on-surface"
-                          }`}
-                        >
-                          {priceText}
-                        </span>
-                        <span className="font-label text-[12px] font-bold text-ivory-muted whitespace-nowrap">
-                          تومان
-                        </span>
-                        <span className="font-body text-[13px] text-ivory-muted whitespace-nowrap">
-                          {periodLabel}
-                        </span>
-                      </div>
-
-                      <ul className="flex flex-col gap-2.5 pt-1">
-                        {plan.features.map((feat) => (
-                          <li
-                            key={feat}
-                            className="flex items-center gap-2.5 font-body text-[14px] text-ivory-on-surface"
-                          >
-                            <span
-                              className="w-1.5 h-1.5 rounded-full bg-primary shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
+                    <div>
+                      <h3 className="font-headline text-[20px] font-bold text-light-on-surface">
+                        {plan.title}
+                      </h3>
+                      <p className="font-body text-[13px] md:text-[14px] text-light-on-surface-variant mt-1 leading-[1.65]">
+                        {plan.subtitle}
+                      </p>
                     </div>
-
                     <button
                       type="button"
-                      onClick={() => selectPlanAndScroll(plan.code)}
-                      className={`w-full min-h-[48px] px-5 rounded-lg font-label text-[15px] font-semibold hover:opacity-90 active:scale-[0.985] transition-[opacity,transform] cursor-pointer ${
+                      onClick={() => openPlanInquiry(plan)}
+                      className={`inline-flex items-center justify-center min-h-[44px] px-5 rounded-md font-label text-[13px] font-semibold shrink-0 hover:opacity-90 active:scale-[0.985] transition-[opacity,transform] duration-150 cursor-pointer ${
                         plan.featured
                           ? "bg-primary text-on-primary"
-                          : "bg-ivory-on-surface text-ivory-surface"
+                          : "bg-light-secondary text-light-on-secondary"
                       }`}
                     >
-                      {isSelected ? "انتخاب‌شده · تکمیل خرید" : "انتخاب و خرید پلن"}
+                      {plan.buttonLabel}
                     </button>
-                  </article>
-                );
-              })}
-            </div>
-
-            {/* Interactive Quick Checkout Panel */}
-            <div
-              id="plan-checkout"
-              className="bg-ivory-surface border border-ivory-border rounded-2xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center scroll-mt-[96px]"
-            >
-              <div className="lg:col-span-5 flex flex-col gap-2.5">
-                <span className="font-label text-[12px] font-bold text-primary">
-                  سبد خرید اشتراک
-                </span>
-                <h3 className="font-headline text-[20px] font-bold text-ivory-on-surface">
-                  {selectedPlan.fullTitle}
-                </h3>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="px-3 py-1 rounded-full border border-ivory-border font-label text-[12px] font-bold text-ivory-muted">
-                    {billingCycle === "monthly" ? "دوره ۱ ماهه" : "دوره ۳ ماهه (۱۵٪ تخفیف)"}
-                  </span>
-                  <span className="font-stat text-[22px] font-bold text-primary tabular-nums">
-                    {billingCycle === "monthly"
-                      ? selectedPlan.monthlyFormatted
-                      : selectedPlan.quarterlyFormatted}{" "}
-                    تومان
-                  </span>
-                </div>
-                <p className="font-body text-[14px] text-ivory-muted leading-[1.65]">
-                  پس از ثبت اطلاعات، لینک پرداخت امن و کارت عضویت دیجیتال برای شما ارسال می‌شود.
-                </p>
+                  </div>
+                ))}
               </div>
 
-              <form
-                onSubmit={handlePlanPurchase}
-                className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-end"
-                noValidate
-              >
-                <div>
-                  <label
-                    htmlFor="buyer-name"
-                    className="block font-label text-[13px] font-semibold text-ivory-on-surface mb-1.5"
-                  >
-                    نام و نام خانوادگی
-                  </label>
-                  <input
-                    id="buyer-name"
-                    type="text"
-                    required
-                    maxLength={120}
-                    value={buyerName}
-                    onChange={(e) => setBuyerName(e.target.value)}
-                    placeholder="مثلاً مریم کریمی"
-                    className="dg-ivory-input w-full min-h-[48px] px-4 rounded-lg text-[14px]"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="buyer-phone"
-                    className="block font-label text-[13px] font-semibold text-ivory-on-surface mb-1.5"
-                  >
-                    شماره موبایل
-                  </label>
-                  <input
-                    id="buyer-phone"
-                    type="tel"
-                    dir="ltr"
-                    required
-                    value={buyerPhone}
-                    onChange={(e) => setBuyerPhone(e.target.value)}
-                    placeholder="09333305509"
-                    className="dg-ivory-input w-full min-h-[48px] px-4 rounded-lg text-[14px]"
-                  />
-                </div>
-                <div className="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-1">
-                  <button
-                    type="submit"
-                    disabled={!configured || purchasePending}
-                    className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 bg-primary text-on-primary rounded-lg font-label text-[15px] font-semibold hover:opacity-90 active:scale-[0.985] disabled:opacity-55 disabled:cursor-not-allowed transition-[opacity,transform] cursor-pointer"
-                  >
-                    <span>
-                      {purchasePending ? "در حال ثبت..." : "تکمیل خرید و فعال‌سازی"}
-                    </span>
-                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  </button>
-
-                  {purchaseSuccess ? (
-                    <span
-                      className="inline-flex items-center gap-1.5 font-body text-[13px] font-medium text-primary"
-                      role="status"
-                    >
-                      <CheckCircle2 className="h-4 w-4 shrink-0" />
-                      {purchaseSuccess}
-                    </span>
-                  ) : purchaseError ? (
-                    <span className="font-body text-[13px] font-medium text-primary" role="alert">
-                      {purchaseError}
-                    </span>
-                  ) : !configured ? (
-                    <span className="font-body text-[12px] text-ivory-muted" role="status">
-                      ثبت آنلاین سفارش پس از بارگذاری سایت در جورچین فعال می‌شود.
-                    </span>
-                  ) : null}
-                </div>
-              </form>
+              <div className="flex justify-end">
+                <Link
+                  to="/membership"
+                  className="inline-flex items-center gap-2 font-label text-[13px] font-bold text-light-accent-text hover:opacity-80 transition-opacity"
+                >
+                  <span>مقایسه پلن‌ها و ثبت‌نام آنلاین</span>
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
           </div>
         </section>
 
         {/* 9. LOCATION, HOURS & CONTACT */}
-        <section id="contact" className="py-14 md:py-22 bg-surface scroll-mt-[72px]">
-          <div className="max-w-[1216px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <section id="contact" className="py-14 md:py-22 bg-dark-surface scroll-mt-[68px]">
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-6 flex flex-col gap-6">
-              <div className="flex flex-col gap-2.5">
-                <div className="flex items-center gap-2.5">
-                  <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                  <span className="font-label text-[12px] font-bold text-champagne">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                  <span className="font-label text-[12px] font-semibold text-dark-accent-text">
                     آدرس و تماس
                   </span>
                 </div>
-                <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.3] font-bold text-on-surface">
-                  به باشگاه دات <span className="text-rose-ink">سر بزنید.</span>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface">
+                  به باشگاه دات{" "}
+                  <span className="text-dark-accent-text">سر بزنید.</span>
                 </h2>
               </div>
 
-              <div className="bg-surface-container-low border border-outline-variant rounded-2xl divide-y divide-outline-variant">
+              <div className="bg-dark-surface-container-low border border-dark-outline-variant rounded-lg divide-y divide-dark-outline-variant">
                 <div className="p-5 flex items-start gap-4">
-                  <MapPin className="h-5 w-5 text-champagne shrink-0 mt-0.5" aria-hidden="true" />
+                  <MapPin
+                    className="h-5 w-5 text-dark-accent-text shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <div className="font-label text-[13px] font-semibold text-on-surface">
+                    <div className="font-label text-[13px] font-semibold text-dark-on-surface">
                       نشانی
                     </div>
-                    <p className="font-body text-[14px] text-on-surface-variant mt-0.5">
+                    <p className="font-body text-[13px] md:text-[14px] text-dark-on-surface-variant mt-0.5">
                       {DOT_BRAND.address}
                     </p>
                   </div>
                 </div>
 
                 <div className="p-5 flex items-start gap-4">
-                  <Clock className="h-5 w-5 text-champagne shrink-0 mt-0.5" aria-hidden="true" />
+                  <Clock
+                    className="h-5 w-5 text-dark-orange-text shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <div className="font-label text-[13px] font-semibold text-on-surface">
+                    <div className="font-label text-[13px] font-semibold text-dark-on-surface">
                       ساعات کاری
                     </div>
-                    <p className="font-body text-[14px] text-on-surface-variant mt-0.5">
+                    <p className="font-body text-[13px] md:text-[14px] text-dark-on-surface-variant mt-0.5">
                       {DOT_BRAND.hoursLabel}
                     </p>
                   </div>
                 </div>
 
                 <div className="p-5 flex items-start gap-4">
-                  <Phone className="h-5 w-5 text-champagne shrink-0 mt-0.5" aria-hidden="true" />
+                  <Phone
+                    className="h-5 w-5 text-dark-accent-text shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <div>
-                    <div className="font-label text-[13px] font-semibold text-on-surface">
+                    <div className="font-label text-[13px] font-semibold text-dark-on-surface">
                       تلفن تماس
                     </div>
                     <a
                       href={DOT_BRAND.phoneHref}
                       dir="ltr"
-                      className="font-body text-[14px] text-on-surface hover:text-champagne transition-colors tabular-nums mt-0.5 inline-block"
+                      className="font-body text-[13px] md:text-[14px] text-dark-on-surface hover:text-dark-accent-text transition-colors duration-150 tabular-nums mt-0.5 inline-block"
                     >
                       {DOT_BRAND.phoneDisplay}
                     </a>
                   </div>
                 </div>
               </div>
+
+              <div>
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 font-label text-[13px] font-semibold text-dark-accent-text hover:text-dark-orange-text transition-colors duration-150"
+                >
+                  <span>نقشه دسترسی و میز پذیرش کامل</span>
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
 
-            <div className="lg:col-span-6 bg-surface-container-low border border-outline-variant rounded-2xl p-6 md:p-8">
-              <h3 className="font-headline text-[21px] font-bold text-on-surface mb-1.5">
+            <div className="lg:col-span-6 bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-6 md:p-10">
+              <h3 className="font-headline text-[20px] font-bold text-dark-on-surface mb-1.5">
                 درخواست مشاوره و رزرو
               </h3>
-              <p className="font-body text-[14px] text-on-surface-variant mb-6 leading-[1.7]">
+              <p className="font-body text-[13px] md:text-[14px] text-dark-on-surface-variant mb-6 leading-[1.7]">
                 شماره تماس خود را بگذارید تا برای هماهنگی ساعت بازدید و جلسه اول با شما تماس بگیریم.
               </p>
 
@@ -1033,7 +940,7 @@ export default function Home() {
                 <div>
                   <label
                     htmlFor="member-name"
-                    className="block font-label text-[13px] font-semibold text-on-surface-variant mb-1.5"
+                    className="block font-label text-[13px] font-semibold text-dark-on-surface-variant mb-1.5"
                   >
                     نام و نام خانوادگی
                   </label>
@@ -1045,13 +952,13 @@ export default function Home() {
                     value={memberName}
                     onChange={(e) => setMemberName(e.target.value)}
                     placeholder="مثلاً سارا احمدی"
-                    className="dg-dark-input w-full min-h-[48px] px-4 rounded-lg text-[14px]"
+                    className="dg-dark-input w-full min-h-[48px] px-4 rounded-md text-[14px]"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="member-phone"
-                    className="block font-label text-[13px] font-semibold text-on-surface-variant mb-1.5"
+                    className="block font-label text-[13px] font-semibold text-dark-on-surface-variant mb-1.5"
                   >
                     شماره موبایل
                   </label>
@@ -1063,29 +970,32 @@ export default function Home() {
                     value={memberPhone}
                     onChange={(e) => setMemberPhone(e.target.value)}
                     placeholder="09333305509"
-                    className="dg-dark-input w-full min-h-[48px] px-4 rounded-lg text-[14px]"
+                    className="dg-dark-input w-full min-h-[48px] px-4 rounded-md text-[14px]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={!configured || contactPending}
-                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-primary text-on-primary rounded-lg font-label text-[15px] font-semibold hover:opacity-90 active:scale-[0.985] disabled:opacity-55 disabled:cursor-not-allowed transition-[opacity,transform] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 bg-primary text-on-primary rounded-md font-label text-[15px] font-semibold dg-neon-glow-btn hover:opacity-90 active:scale-[0.985] disabled:opacity-55 disabled:cursor-not-allowed transition-[opacity,transform] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow cursor-pointer"
                 >
                   <span>{contactPending ? "در حال ثبت..." : "ثبت درخواست تماس"}</span>
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 {contactSuccess ? (
-                  <p className="font-body text-[13px] text-champagne flex items-center gap-1.5" role="status">
-                    <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
+                  <p
+                    className="font-body text-[13px] text-dark-accent-text flex items-center gap-1.5"
+                    role="status"
+                  >
+                    <CheckCircle2 className="h-4 w-4 text-neon-lime shrink-0" />
                     {contactSuccess}
                   </p>
                 ) : contactError ? (
-                  <p className="font-body text-[13px] text-rose-ink" role="alert">
+                  <p className="font-body text-[13px] text-error" role="alert">
                     {contactError}
                   </p>
                 ) : !configured ? (
-                  <p className="font-body text-[12px] text-on-surface-variant" role="status">
+                  <p className="font-body text-[12px] text-dark-on-surface-variant" role="status">
                     در پیش‌نمایش محلی ارسال فرم غیرفعال است؛ پس از ورود سایت در جورچین فعال می‌شود.
                   </p>
                 ) : null}

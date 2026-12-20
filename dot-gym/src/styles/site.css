@@ -1,222 +1,235 @@
 /* ============================================================================
-   Dot Gym (باشگاه بانوان دات) — Design System & Editorial Styles
-   Palette: Obsidian Plum (#121013) · Crimson Rose (#C81D4E) · Champagne (#E6C9B8)
-            Rose Ink (#FF6B8B) · Silk Ivory (#FAF6F4) · Warm Amber Glow (#E89B54)
-   Typography: Estedad (display/headline/stat) · Vazirmatn (body/label)
-               Cormorant Garamond (editorial English accents) — all self-hosted.
+   DOT GYM — Neon Yellow & Orange Design System
+   Interior-inspired dark concrete-charcoal surfaces (#0F0E0D) paired with
+   electric gym orange (#FF8A00), neon yellow (#FFE600), warm amber (#FFB800),
+   neon lime (#C8FF29), and a warm-ivory daylight contrast band (#FFFBF2).
+   Typography (self-hosted): Estedad (display/headline/label) · Vazirmatn (body)
+                             Montserrat (stat numbers & tracked Latin wordmarks)
+   NOTE: The .dg-neon-hero block below is intentionally preserved unchanged.
    ============================================================================ */
 
 @theme {
-  /* Dot Gym brand colors */
-  --color-primary: #C81D4E;
-  --color-on-primary: #FFFFFF;
-  --color-champagne: #E6C9B8;
-  --color-rose-ink: #FF6B8B;
-  --color-gold-glow: #E89B54;
-  --color-success: #3BA55D;
-  --color-warning: #F5B301;
+  /* Core Neon Yellow & Orange Palette */
+  --color-primary: #FF8A00;
+  --color-on-primary: #120E09;
+  --color-neon-yellow: #FFE600;
+  --color-neon-amber: #FFB800;
+  --color-neon-lime: #C8FF29;
+  --color-success: #C8FF29;
+  --color-on-success: #120E09;
+  --color-warning: #FFB800;
+  --color-on-warning: #120E09;
+  --color-error: #FF5252;
+  --color-on-error: #120E09;
 
-  /* Dark editorial surfaces */
-  --color-surface: #121013;
-  --color-on-surface: #FAF6F4;
-  --color-surface-container-low: #1A161B;
-  --color-surface-container: #231E25;
-  --color-surface-container-high: #2D2730;
-  --color-on-surface-variant: #C5BAC0;
-  --color-outline: #8E8289;
-  --color-outline-variant: #352D38;
+  /* Dark Concrete-Charcoal Surfaces */
+  --color-dark-surface: #0F0E0D;
+  --color-dark-surface-container-low: #171513;
+  --color-dark-surface-container: #201D1A;
+  --color-dark-surface-container-high: #2B2723;
+  --color-dark-outline: #645E57;
+  --color-dark-outline-variant: #2E2A25;
+  --color-dark-on-surface: #FAF7F2;
+  --color-dark-on-surface-variant: #C7BEB4;
+  --color-dark-accent-text: #FFE600;
+  --color-dark-orange-text: #FFA438;
 
-  /* Silk Ivory high-contrast band */
-  --color-ivory-surface: #FAF6F4;
-  --color-ivory-on-surface: #121013;
-  --color-ivory-muted: #5B4F56;
-  --color-ivory-border: #E8DFDA;
+  /* Warm-Ivory Daylight Contrast Band */
+  --color-light-surface: #FFFBF2;
+  --color-light-surface-container-low: #FFF4DF;
+  --color-light-surface-container: #FCE8C3;
+  --color-light-outline: #A48F6D;
+  --color-light-outline-variant: #E8D4B0;
+  --color-light-on-surface: #181410;
+  --color-light-on-surface-variant: #594E43;
+  --color-light-accent-text: #A84900;
+  --color-light-secondary: #181410;
+  --color-light-on-secondary: #FFFBF2;
 
-  /* Remap platform brand ramp to crimson-rose so shared primitives stay cohesive */
-  --color-brand-50: #FFF0F3;
-  --color-brand-100: #FFE0E7;
-  --color-brand-200: #FFC2D1;
-  --color-brand-300: #FF8AA8;
-  --color-brand-400: #FF6B8B;
-  --color-brand-500: #E12D5E;
-  --color-brand-600: #C81D4E;
-  --color-brand-700: #A5153F;
-  --color-brand-800: #871235;
-  --color-brand-900: #6F112E;
-  --color-brand-950: #3E0617;
+  /* Aliases for shared platform primitives */
+  --color-surface: #0F0E0D;
+  --color-on-surface: #FAF7F2;
+  --color-surface-container-low: #171513;
+  --color-surface-container: #201D1A;
+  --color-surface-container-high: #2B2723;
+  --color-on-surface-variant: #C7BEB4;
+  --color-outline: #645E57;
+  --color-outline-variant: #2E2A25;
 
-  --color-ink: #FAF6F4;
-  --color-muted: #C5BAC0;
-  --color-accent: #E6C9B8;
-  --color-secondary: #2D2730;
-  --color-on-brand: #FFFFFF;
-  --color-on-accent: #121013;
-  --color-on-secondary: #FAF6F4;
+  /* Brand ramp remapped to Electric Gym Orange */
+  --color-brand-50: #FFF7EB;
+  --color-brand-100: #FFEBCC;
+  --color-brand-200: #FFD394;
+  --color-brand-300: #FFB85C;
+  --color-brand-400: #FFA438;
+  --color-brand-500: #FF8A00;
+  --color-brand-600: #E07400;
+  --color-brand-700: #A84900;
+  --color-brand-800: #803700;
+  --color-brand-900: #592500;
+  --color-brand-950: #331400;
+
+  --color-ink: #FAF7F2;
+  --color-muted: #C7BEB4;
+  --color-accent: #FFE600;
+  --color-secondary: #201D1A;
+  --color-on-brand: #120E09;
+  --color-on-accent: #120E09;
+  --color-on-secondary: #FAF7F2;
 
   /* Typography */
   --font-display: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
   --font-headline: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
   --font-body: "Vazirmatn", system-ui, Tahoma, sans-serif;
-  --font-label: "Vazirmatn", system-ui, Tahoma, sans-serif;
-  --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-stat: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-label: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-stat: "Montserrat", "Estedad", system-ui, sans-serif;
+  --font-latin: "Montserrat", system-ui, sans-serif;
   --font-heading: var(--font-headline);
 
   /* Spacing rhythm */
-  --spacing-gutter-xs: 4px;
-  --spacing-gutter-sm: 8px;
-  --spacing-gutter-md: 16px;
-  --spacing-gutter-lg: 24px;
-  --spacing-gutter-xl: 32px;
-  --spacing-section-sm: 52px;
-  --spacing-section: 88px;
+  --spacing-gutter-xs: 0.5rem;
+  --spacing-gutter-sm: 0.75rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2.5rem;
+  --spacing-section-sm: 3.5rem;
+  --spacing-section: 5.5rem;
 }
 
 :root {
   color-scheme: dark;
-  --background: #121013;
-  --foreground: #FAF6F4;
-  --card: #1A161B;
-  --card-foreground: #FAF6F4;
-  --popover: #1A161B;
-  --popover-foreground: #FAF6F4;
-  --primary: #C81D4E;
-  --primary-foreground: #FFFFFF;
-  --secondary-foreground: #FAF6F4;
-  --muted-foreground: #C5BAC0;
-  --accent-foreground: #121013;
-  --subtle: #231E25;
-  --subtle-foreground: #FAF6F4;
-  --destructive: #E53935;
-  --destructive-foreground: #FFFFFF;
-  --border: #352D38;
-  --input: #352D38;
-  --ring: #C81D4E;
+  --background: #0F0E0D;
+  --foreground: #FAF7F2;
+  --card: #171513;
+  --card-foreground: #FAF7F2;
+  --popover: #171513;
+  --popover-foreground: #FAF7F2;
+  --primary: #FF8A00;
+  --primary-foreground: #120E09;
+  --secondary-foreground: #FAF7F2;
+  --muted-foreground: #C7BEB4;
+  --accent-foreground: #120E09;
+  --subtle: #201D1A;
+  --subtle-foreground: #FAF7F2;
+  --destructive: #FF5252;
+  --destructive-foreground: #120E09;
+  --border: #2E2A25;
+  --input: #2E2A25;
+  --ring: #FFE600;
   --radius-control: 0.5rem;
 }
 
 html,
 body {
-  background-color: #121013;
-  color: #FAF6F4;
+  background-color: #0F0E0D;
+  color: #FAF7F2;
   font-family: var(--font-body);
   overflow-x: clip;
 }
 
 ::selection {
-  background-color: #C81D4E;
-  color: #FFFFFF;
+  background-color: #FFE600;
+  color: #120E09;
 }
 
-/* Editorial dot matrix ornament */
-.dg-dot-matrix {
-  background-image: radial-gradient(rgba(230, 201, 184, 0.2) 1.5px, transparent 1.5px);
+/* Signature Neon Yellow & Orange Design Utilities */
+.dg-neon-grid {
+  background-image: radial-gradient(rgba(255, 230, 0, 0.16) 1.5px, transparent 1.5px);
   background-size: 16px 16px;
 }
 
-/* Signature editorial monochrome photography grading */
-.dg-photo-editorial {
-  filter: grayscale(68%) contrast(1.1) sepia(12%) brightness(0.9);
+.dg-photo-warm {
+  filter: contrast(1.1) saturate(1.12) sepia(0.18) brightness(0.9);
 }
 
-.dg-photo-editorial-bright {
-  filter: grayscale(35%) contrast(1.06) sepia(8%) brightness(0.96);
+.dg-neon-arch {
+  border-radius: 9999px 9999px 1rem 1rem;
+  box-shadow:
+    0 0 36px rgba(255, 138, 0, 0.24),
+    0 0 14px rgba(255, 230, 0, 0.18);
 }
 
-/* Hero directional scrim (RTL: blends seamlessly into the right copy column) */
-.dg-hero-scrim {
-  background: linear-gradient(
-    90deg,
-    rgba(18, 16, 19, 0.14) 0%,
-    rgba(18, 16, 19, 0.72) 56%,
-    #121013 100%
-  );
+.dg-neon-glow-btn {
+  box-shadow: 0 0 22px rgba(255, 138, 0, 0.35);
 }
 
-@media (max-width: 1023px) {
-  .dg-hero-scrim {
-    background: linear-gradient(
-      180deg,
-      rgba(18, 16, 19, 0.2) 0%,
-      rgba(18, 16, 19, 0.82) 72%,
-      #121013 100%
-    );
-  }
+.dg-neon-line {
+  background: linear-gradient(90deg, #FF8A00 0%, #FFE600 100%);
 }
 
-/* Program card vertical scrim */
-.dg-editorial-scrim {
+.dg-card-scrim {
   background: linear-gradient(
     180deg,
-    rgba(18, 16, 19, 0.12) 14%,
-    rgba(18, 16, 19, 0.86) 60%,
-    #121013 100%
+    rgba(15, 14, 13, 0.1) 18%,
+    rgba(15, 14, 13, 0.9) 62%,
+    #0F0E0D 100%
   );
 }
 
 /* Warm amber-framed neon logo badge matching desktop dot-logo.jpg */
 .dg-logo-badge {
-  background: #0e0c0f;
-  border: 1px solid rgba(230, 201, 184, 0.28);
-  box-shadow: 0 0 22px -10px rgba(232, 155, 84, 0.65);
+  background: #171513;
+  border: 1px solid rgba(255, 184, 0, 0.45);
+  box-shadow: 0 0 18px -6px rgba(255, 138, 0, 0.55);
 }
 
 .dg-logo-badge-img {
   object-fit: cover;
   object-position: center 42%;
-  filter: contrast(1.08) saturate(1.08);
+  filter: contrast(1.12) saturate(1.12);
 }
 
-/* Refined obsidian scrollbar */
+/* Matte concrete-charcoal scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #121013;
+  background: #0F0E0D;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #352D38;
+  background: #2E2A25;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5B4F56;
+  background: #645E57;
 }
 
-/* Ivory-band inputs keep dark text and crisp focus states */
-.dg-ivory-input {
-  background-color: #FAF6F4;
-  color: #121013;
-  border: 1px solid #E8DFDA;
+/* Warm-ivory light band inputs */
+.dg-light-input {
+  background-color: #FFFBF2;
+  color: #181410;
+  border: 1px solid #E8D4B0;
 }
 
-.dg-ivory-input::placeholder {
-  color: #7D6F77;
+.dg-light-input::placeholder {
+  color: #82735D;
 }
 
-.dg-ivory-input:focus-visible {
+.dg-light-input:focus-visible {
   outline: none;
-  border-color: #C81D4E;
-  box-shadow: 0 0 0 3px rgba(200, 29, 78, 0.18);
+  border-color: #FF8A00;
+  box-shadow: 0 0 0 3px rgba(255, 138, 0, 0.22);
 }
 
+/* Dark concrete-charcoal inputs */
 .dg-dark-input {
-  background-color: #121013;
-  color: #FAF6F4;
-  border: 1px solid #352D38;
+  background-color: #0F0E0D;
+  color: #FAF7F2;
+  border: 1px solid #2E2A25;
 }
 
 .dg-dark-input::placeholder {
-  color: #8E8289;
+  color: #867C71;
 }
 
 .dg-dark-input:focus-visible {
   outline: none;
-  border-color: #C81D4E;
-  box-shadow: 0 0 0 3px rgba(200, 29, 78, 0.28);
+  border-color: #FFE600;
+  box-shadow: 0 0 0 2px rgba(255, 230, 0, 0.26);
 }
 
 /* ============================================================================
@@ -509,5 +522,169 @@ body {
   }
   .dg-amber-pulse-dot {
     animation: none !important;
+  }
+}
+
+/* ============================================================================
+   Branded DOT Gym Route Loading State
+   Restyles the protected platform Suspense fallback (`PageSkeleton.jsx`)
+   without modifying any protected file. Replaces generic gray wireframe
+   blocks with a minimal concrete-charcoal + neon amber/yellow studio loader.
+   ============================================================================ */
+[data-testid="loading-state"] {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 100vh;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 2rem !important;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 138, 0, 0.11) 0%, rgba(255, 230, 0, 0.03) 28%, transparent 56%),
+    radial-gradient(circle at 50% 44%, #1B1815 0%, #0F0E0D 70%);
+  animation: none !important;
+  overflow: hidden;
+}
+
+/* Subtle dot-grid studio texture behind the loader */
+[data-testid="loading-state"] > div {
+  margin: 0 !important;
+}
+
+/* Signature glowing neon ring spinner */
+[data-testid="loading-state"]::before {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 2px solid #2E2A25;
+  border-top-color: #FFE600;
+  border-right-color: #FF8A00;
+  box-shadow:
+    0 0 24px -4px rgba(255, 138, 0, 0.45),
+    inset 0 0 12px -4px rgba(255, 230, 0, 0.25);
+  animation: dgLoaderSpin 0.95s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+/* First child repurposed into tracked DOT wordmark + glowing yellow dot */
+[data-testid="loading-state"] > div:nth-child(1) {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  direction: ltr;
+}
+
+[data-testid="loading-state"] > div:nth-child(1)::before {
+  content: "DOT";
+  font-family: var(--font-latin);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  color: #FAF7F2;
+  margin-right: -0.24em;
+}
+
+[data-testid="loading-state"] > div:nth-child(1)::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #FFE600;
+  box-shadow: 0 0 12px rgba(255, 230, 0, 0.75);
+  animation: dgLoaderDot 1.6s ease-in-out infinite;
+}
+
+/* Second child repurposed into sleek neon hairline progress track */
+[data-testid="loading-state"] > div:nth-child(2) {
+  position: relative;
+  width: 176px !important;
+  height: 2px !important;
+  background: #2E2A25 !important;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+[data-testid="loading-state"] > div:nth-child(2) > div {
+  display: none !important;
+}
+
+[data-testid="loading-state"] > div:nth-child(2)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent 0%, #FF8A00 35%, #FFE600 85%, transparent 100%);
+  animation: dgLoaderSweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Hide the 3 generic gray wireframe card blocks */
+[data-testid="loading-state"] > div:nth-child(3) {
+  display: none !important;
+}
+
+/* Quiet Persian status caption */
+[data-testid="loading-state"]::after {
+  content: "در حال آماده‌سازی فضای باشگاه دات...";
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #C7BEB4;
+  margin-top: -0.25rem;
+}
+
+@keyframes dgLoaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dgLoaderSweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes dgLoaderDot {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="loading-state"]::before,
+  [data-testid="loading-state"] > div:nth-child(1)::after,
+  [data-testid="loading-state"] > div:nth-child(2)::after {
+    animation: none !important;
+  }
+  [data-testid="loading-state"] > div:nth-child(2)::after {
+    width: 100%;
+    transform: none;
+    background: linear-gradient(90deg, #FF8A00 0%, #FFE600 100%);
+    opacity: 0.7;
   }
 }

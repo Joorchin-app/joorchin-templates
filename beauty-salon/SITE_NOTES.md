@@ -16,6 +16,26 @@ variable `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS`, without modifying the
 protected Vite config. Use `VITE_SITE_URL` at production build time to enable
 the starter's absolute sitemap generation.
 
+## Backend connection
+
+Server `https://api.joorchin.ai`, app id `6b276d436583732aaca7ae70` (public by design —
+`VITE` values are public; credentials are never put there). The delivered `@/api/*`
+files read the id from `VITE_APP_ID`; no npm dependency is added (`@joorchin/client-sdk`
+is for custom frontends, and the native compatibility check rejects it on generated sites).
+
+Connected local run — dev server proxies `/api/v1` to the server:
+
+```sh
+VITE_APP_ID=6b276d436583732aaca7ae70 \
+JOORCHIN_LOCAL_API_URL=https://api.joorchin.ai \
+pnpm dev --host 0.0.0.0 --port 5173
+```
+
+Hosted builds need no env (the platform injects the app id). While the export has not
+been imported yet, `image()` throws by design because the asset map is empty; importing
+the export provisions the model, plugin, and image mappings. Read-only connection
+checks and their interpretation: `JOORCHIN_INTEGRATION.md` → "Backend connection".
+
 ## Site
 
 Six routed pages, all Persian with `dir="rtl"` and `lang="fa"`:

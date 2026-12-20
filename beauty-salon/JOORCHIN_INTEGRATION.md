@@ -52,6 +52,53 @@ admins (contact-info channels) are installed with the plugin.
 6. Footer/booking contact block: configured channels render as links; unconfigured shows the
    address/hours fallback; loading shows the skeleton.
 
+## Backend connection — server `https://api.joorchin.ai`, app `6b276d436583732aaca7ae70`
+
+Connection model (native scaffold, nothing else required):
+
+- The delivered `src/api/joorchin.js` builds every request as
+  `/api/v1/apps/${APP_ID}/…` with `APP_ID = import.meta.env.VITE_APP_ID`. The platform
+  injects that value on hosted builds; locally it comes from the environment (below).
+- `@joorchin/client-sdk@^0.4.3` is a separate public API client for *custom* frontends.
+  Its own README states generated sites use the delivered `@/api/*` files, and the native
+  compatibility check fails sites that add it as a dependency — so it is intentionally
+  not installed. The wiring above is the supported connection path.
+- Connected local run (dev server proxies `/api/v1` to the server):
+
+  ```sh
+  VITE_APP_ID=6b276d436583732aaca7ae70 \
+  JOORCHIN_LOCAL_API_URL=https://api.joorchin.ai \
+  pnpm dev --host 0.0.0.0 --port 5173
+  ```
+
+- Hosted builds need no env: the platform injects the app id and serves `/api/v1`
+  same-origin. Until the export is imported, `image()` throws by design (the asset map
+  is empty) — that resolves automatically when provisioning writes the map.
+
+Verification performed 2026-12-19 (read-only):
+
+| Check | Result |
+| --- | --- |
+| Server reachable, API answers | ✓ `https://api.joorchin.ai/api/v1/…` responds |
+| App id exists on the server | ✓ `GET …/site-settings/public` → `200 {}` for this id; a bogus 24-hex id → error |
+| Plugin route for this app | ✓ `GET …/plugins/contact-info/setup/public` → `200 {}` (route and app valid; anonymous probes cannot distinguish installed-vs-empty config) |
+| Model `appointmentrequest` | non-2xx anonymously — consistent with the declared deny-read (401/403) but indistinguishable from 404 (bundle not yet imported) without status codes; the owner confirms the model in the studio after import |
+| Local dev injection | ✓ the served module carries `"VITE_APP_ID": "6b276d436583732aaca7ae70"` |
+| Local proxy wiring | ✓ vite routes `/api/v1/…` to `https://api.joorchin.ai`; the development sandbox's egress allowlist blocks TLS to it (environment limitation, not a configuration problem) |
+
+Owner-side probe from any machine with internet access (read-only):
+
+```sh
+BASE=https://api.joorchin.ai/api/v1/apps/6b276d436583732aaca7ae70
+curl -si "$BASE/site-settings/public" | head -1                 # 200 → server + app id valid
+curl -si "$BASE/plugins/contact-info/setup/public" | head -1    # 200 → plugin route valid
+curl -si "$BASE/entities/appointmentrequest?limit=1" | head -1  # 401/403 → model provisioned, anonymous read denied (expected)
+                                                                # 404    → bundle not imported yet
+```
+
+After import, the booking form is the end-to-end write test (Test flows §5); no further
+probe is needed.
+
 ## Verification status
 
 Local (recorded 2026-12-19):

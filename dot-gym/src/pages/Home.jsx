@@ -9,7 +9,6 @@ import {
   Dumbbell,
   MapPin,
   Phone,
-  Play,
   ShieldCheck,
   Maximize2,
 } from "lucide-react";
@@ -30,6 +29,7 @@ import {
   normalizeDigits,
 } from "@/data/dotGym";
 import DotHeader from "@/components/dot/DotHeader";
+import DotHero from "@/components/dot/DotHero";
 import DotFooter from "@/components/dot/DotFooter";
 import BookingDialog from "@/components/dot/BookingDialog";
 import MemberPortalDialog from "@/components/dot/MemberPortalDialog";
@@ -237,99 +237,11 @@ export default function Home() {
       />
 
       <main id="main-content" className="flex-1">
-        {/* 1. HERO SECTION */}
-        <section
-          id="hero"
-          className="relative overflow-hidden bg-surface border-b border-outline-variant"
-        >
-          <div className="max-w-[1408px] mx-auto grid grid-cols-1 lg:grid-cols-12 min-h-[600px] lg:min-h-[680px] items-stretch">
-            {/* Hero Copy */}
-            <Motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: EASE_OUT }}
-              className="lg:col-span-6 relative z-10 flex flex-col justify-center px-4 md:px-10 py-14 lg:py-20 gap-6"
-            >
-              <div
-                className="hidden md:block absolute top-8 right-8 w-28 h-28 dg-dot-matrix pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <div className="flex items-center gap-2.5">
-                <span className="inline-block w-6 h-px bg-champagne" aria-hidden="true" />
-                <span className="font-label text-[12px] font-bold text-champagne">
-                  باشگاه تخصصی بانوان · {DOT_BRAND.city}
-                </span>
-              </div>
-
-              <h1 className="font-display text-[36px] leading-[1.28] md:text-[54px] md:leading-[1.18] font-bold text-on-surface text-balance">
-                قدرت تمرین.
-                <span className="block text-rose-ink mt-1">ظرافتِ حضور.</span>
-              </h1>
-
-              <p className="font-body text-[16px] md:text-[17px] leading-[1.85] text-on-surface-variant max-w-[52ch] text-pretty">
-                دات؛ جایی که قدرت بدنی و ظرافت زنانه کنار هم معنا می‌شوند. تمرین اصولی قدرتی و فرم‌دهی با مربیان حرفه‌ای در فضایی آرام و اختصاصی برای بانوان.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-1">
-                <button
-                  type="button"
-                  onClick={openGeneralBooking}
-                  className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 bg-primary text-on-primary rounded-lg font-label text-[15px] font-semibold hover:opacity-90 active:scale-[0.985] transition-[opacity,transform] cursor-pointer"
-                >
-                  <span>رزرو جلسه معارفه</span>
-                  <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("gallery")}
-                  className="inline-flex items-center justify-center gap-3 min-h-[52px] px-3 text-on-surface rounded-lg font-label text-[15px] font-semibold hover:text-champagne transition-colors cursor-pointer"
-                >
-                  <span
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-champagne text-champagne"
-                    aria-hidden="true"
-                  >
-                    <Play className="h-4 w-4 fill-champagne/20" />
-                  </span>
-                  <span>تماشای فضای باشگاه</span>
-                </button>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-5 border-t border-outline-variant">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block w-2 h-2 rounded-full bg-success" aria-hidden="true" />
-                  <span className="font-body text-[14px] text-on-surface-variant">
-                    امروز باز است: {DOT_BRAND.hoursShort}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-champagne shrink-0" aria-hidden="true" />
-                  <span className="font-body text-[14px] text-on-surface-variant">
-                    لاهیجان، کمربندی، نبش ترمینال جدید
-                  </span>
-                </div>
-              </div>
-            </Motion.div>
-
-            {/* Hero Media */}
-            <div className="lg:col-span-6 relative min-h-[340px] lg:min-h-full overflow-hidden">
-              <img
-                src={image("hero-barbell")}
-                alt="تمرین با هالتر و دست‌های آغشته به گچ ورزشی در فضای آرام و حرفه‌ای باشگاه بانوان دات"
-                className="h-full w-full object-cover dg-photo-editorial"
-              />
-              <div className="absolute inset-0 dg-hero-scrim pointer-events-none" aria-hidden="true" />
-
-              <div className="absolute bottom-6 left-6 z-10 bg-surface-container-low/95 backdrop-blur-sm border border-outline-variant rounded-full px-4 py-1.5 flex items-center gap-2.5">
-                <span className="inline-block w-2 h-2 rounded-full bg-primary" aria-hidden="true" />
-                <span dir="ltr" className="font-editorial italic text-[16px] text-champagne">
-                  Strength &amp; Grace · Lahijan
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* 1. CINEMATIC NEON WALL HERO */}
+        <DotHero
+          onStartMembership={() => scrollToSection("membership")}
+          onViewGallery={() => scrollToSection("gallery")}
+        />
 
         {/* 2. STATS BAND */}
         <section

@@ -149,6 +149,29 @@ body {
     0 0 14px rgba(255, 230, 0, 0.18);
 }
 
+.dg-neon-frame {
+  box-shadow:
+    0 0 36px rgba(255, 138, 0, 0.24),
+    0 0 14px rgba(255, 230, 0, 0.18);
+  transition: box-shadow 220ms ease, border-color 150ms ease;
+}
+
+.dg-neon-frame:hover {
+  box-shadow:
+    0 0 44px rgba(255, 138, 0, 0.34),
+    0 0 18px rgba(255, 230, 0, 0.26);
+}
+
+.dg-neon-frame-hover {
+  transition: box-shadow 220ms ease, border-color 150ms ease;
+}
+
+.dg-neon-frame-hover:hover {
+  box-shadow:
+    0 0 28px rgba(255, 138, 0, 0.24),
+    0 0 12px rgba(255, 230, 0, 0.18);
+}
+
 .dg-neon-glow-btn {
   box-shadow: 0 0 22px rgba(255, 138, 0, 0.35);
 }

@@ -18,7 +18,6 @@ export const NAV_ITEMS = [
   { label: "خانه", to: "/" },
   { label: "برنامه‌ها", to: "/programs" },
   { label: "برنامه هفتگی", to: "/schedule" },
-  { label: "مربیان", to: "/#coaches" },
   { label: "گالری", to: "/gallery" },
   { label: "تعرفه عضویت", to: "/membership" },
   { label: "تماس", to: "/contact" },
@@ -414,18 +413,18 @@ export const COACHES = [
 
 export const GALLERY_ITEMS = [
   {
-    id: "arches-rack",
-    imageKey: "gym-interior",
-    alt: "نمای داخلی سالن دات با آینه‌های نئونی زرد و نارنجی",
-    caption: "آینه‌های قوسی با نورپردازی نئون زرد و نارنجی و رک اسکوات در دیوار بتنی مات",
-    featured: true,
-    warmFilter: false,
-  },
-  {
     id: "studio-treadmills",
     imageKey: "studio-arches",
     alt: "تجهیزات تمرینی و تردمیل‌ها در نور گرم نئون باشگاه",
     caption: "ردیف تردمیل‌ها و دمبل‌های نارنجی‌رنگ در کنار قوس‌های نورانی باشگاه دات",
+    featured: true,
+    warmFilter: false,
+  },
+  {
+    id: "arches-rack",
+    imageKey: "gym-interior",
+    alt: "نمای داخلی سالن دات با آینه‌های نئونی زرد و نارنجی",
+    caption: "آینه‌های قوسی با نورپردازی نئون زرد و نارنجی و رک اسکوات در دیوار بتنی مات",
     warmFilter: false,
   },
   {

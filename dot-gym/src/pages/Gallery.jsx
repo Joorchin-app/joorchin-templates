@@ -31,7 +31,7 @@ function ExhibitionPlate({ plate, aspectClass, lensMode, onOpen }) {
         type="button"
         onClick={onOpen}
         aria-label={`مشاهده بزرگ‌نمایی: ${plate.title}`}
-        className={`relative w-full overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low ${aspectClass} transition-colors duration-200 hover:border-neon-amber cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow`}
+        className={`relative w-full overflow-hidden rounded-lg border border-neon-amber/55 bg-dark-surface-container-low ${aspectClass} dg-neon-frame hover:border-neon-yellow cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow`}
       >
         <img
           src={image(plate.imageKey)}

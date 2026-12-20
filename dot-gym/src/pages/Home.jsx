@@ -15,7 +15,6 @@ import {
 import { createEntity } from "@/api/joorchin";
 import { image } from "@/lib/images";
 import {
-  COACHES,
   DOT_BRAND,
   GALLERY_ITEMS,
   MEMBERSHIP_PLANS,
@@ -291,7 +290,7 @@ export default function Home() {
                     >
                       <Link
                         to={`/program/${program.slug}`}
-                        className={`group relative overflow-hidden rounded-lg border border-dark-outline-variant ${sideBorder} bg-dark-surface-container-low aspect-[3/4] flex flex-col justify-end p-6 transition-colors duration-220 hover:border-neon-amber focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow`}
+                        className={`group relative overflow-hidden rounded-lg border border-neon-amber/45 ${sideBorder} bg-dark-surface-container-low aspect-[3/4] flex flex-col justify-end p-6 dg-neon-frame hover:border-neon-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow`}
                       >
                         <img
                           src={image(program.imageKey)}
@@ -567,80 +566,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. COACHES SECTION */}
-        <section
-          id="coaches"
-          className="py-14 md:py-22 bg-dark-surface-container-low border-b border-dark-outline-variant scroll-mt-[68px]"
-        >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-10">
-            <div className="flex flex-col gap-3 mb-10">
-              <div className="flex items-center gap-3">
-                <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
-                <span className="font-label text-[12px] font-semibold text-dark-accent-text">
-                  تیم مربیان
-                </span>
-              </div>
-              <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-dark-on-surface">
-                همراهان <span className="text-dark-accent-text">مسیر شما.</span>
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-              {COACHES.map((coach) => {
-                const monogramColor =
-                  coach.tone === "yellow"
-                    ? "text-dark-accent-text"
-                    : "text-dark-orange-text";
-                const underlineHover =
-                  coach.tone === "yellow"
-                    ? "group-hover:border-neon-yellow"
-                    : "group-hover:border-primary";
-
-                return (
-                  <article
-                    key={coach.id}
-                    className="group bg-dark-surface border border-dark-outline-variant rounded-lg p-6 flex flex-col justify-between gap-6 hover:border-neon-amber/60 transition-colors duration-150"
-                  >
-                    <div className="flex flex-col gap-4">
-                      <div className="flex items-center justify-between">
-                        <span
-                          className={`inline-flex items-center justify-center w-12 h-12 rounded-md bg-dark-surface-container-high border border-neon-amber/40 font-headline text-[20px] font-bold ${monogramColor}`}
-                        >
-                          {coach.initials}
-                        </span>
-                        <span className="font-label text-[12px] font-semibold text-dark-on-surface-variant">
-                          {coach.shift}
-                        </span>
-                      </div>
-                      <div>
-                        <h3
-                          className={`font-headline text-[20px] font-bold text-dark-on-surface inline-block border-b border-transparent ${underlineHover} transition-colors duration-150`}
-                        >
-                          {coach.name}
-                        </h3>
-                        <p className="font-body text-[13px] md:text-[14px] leading-[1.7] text-dark-on-surface-variant mt-2 text-pretty">
-                          {coach.bio}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex flex-wrap gap-2 pt-3 border-t border-dark-outline-variant">
-                      {coach.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-[12px] font-semibold"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* 7. GALLERY MOSAIC */}
+        {/* 6. GALLERY MOSAIC */}
         <section
           id="gallery"
           className="py-14 md:py-22 bg-dark-surface border-b border-dark-outline-variant scroll-mt-[68px]"
@@ -684,10 +610,10 @@ export default function Home() {
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   aria-label={`بزرگ‌نمایی: ${item.alt}`}
-                  className={`group relative rounded-lg overflow-hidden border transition-colors duration-150 cursor-pointer ${
+                  className={`group relative rounded-lg overflow-hidden border border-neon-amber/60 dg-neon-frame hover:border-neon-yellow cursor-pointer ${
                     item.featured
-                      ? "col-span-2 row-span-2 aspect-square md:aspect-auto border-neon-amber/50 hover:border-neon-yellow"
-                      : "aspect-square border-dark-outline-variant hover:border-neon-amber"
+                      ? "col-span-2 row-span-2 aspect-square md:aspect-auto"
+                      : "aspect-square"
                   }`}
                 >
                   <img

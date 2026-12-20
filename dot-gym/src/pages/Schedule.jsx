@@ -1,7 +1,15 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion as Motion, useReducedMotion } from "framer-motion";
-import { CalendarDays, Clock, LayoutGrid, List, RotateCcw } from "lucide-react";
+import {
+  CalendarDays,
+  LayoutGrid,
+  List,
+  Moon,
+  RotateCcw,
+  Sun,
+  Sunset,
+} from "lucide-react";
 import {
   COACHES,
   FULL_WEEKLY_DAYS,
@@ -28,29 +36,42 @@ import {
 
 const CATEGORY_META = {
   strength: {
+    bar: "bg-neon-yellow",
     border: "border-r-neon-yellow",
     dot: "bg-neon-yellow",
     label: "قدرتی",
     text: "text-dark-accent-text",
+    meterStyle: "neon",
   },
   hiit: {
+    bar: "bg-primary",
     border: "border-r-primary",
     dot: "bg-primary",
     label: "چربی‌سوزی",
     text: "text-dark-orange-text",
+    meterStyle: "primary",
   },
   core: {
+    bar: "bg-neon-lime",
     border: "border-r-neon-lime",
     dot: "bg-neon-lime",
-    label: "اصلاحی",
+    label: "اصلاحی و کُر",
     text: "text-neon-lime",
+    meterStyle: "lime",
   },
+};
+
+const SHIFT_ICONS = {
+  morning: Sun,
+  afternoon: Sunset,
+  evening: Moon,
 };
 
 export default function Schedule() {
   const reduce = useReducedMotion();
-  const [viewMode, setViewMode] = useState("matrix"); // "matrix" | "timeline"
+  const [viewMode, setViewMode] = useState("agenda"); // "agenda" | "timeline"
   const [selectedDay, setSelectedDay] = useState("sat");
+  const [agendaSwitched, setAgendaSwitched] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [coachFilter, setCoachFilter] = useState("all");
   const [shiftFilter, setShiftFilter] = useState("all");
@@ -146,15 +167,18 @@ export default function Schedule() {
                   >
                     <button
                       type="button"
-                      onClick={() => setViewMode("matrix")}
-                      aria-pressed={viewMode === "matrix"}
+                      onClick={() => {
+                        setAgendaSwitched(true);
+                        setViewMode("agenda");
+                      }}
+                      aria-pressed={viewMode === "agenda"}
                       className={`relative inline-flex items-center gap-1.5 px-3 py-2 rounded-sm font-label text-[12px] font-semibold transition-colors cursor-pointer ${
-                        viewMode === "matrix"
+                        viewMode === "agenda"
                           ? "text-on-primary"
                           : "text-dark-on-surface-variant hover:text-dark-on-surface"
                       }`}
                     >
-                      {viewMode === "matrix" ? (
+                      {viewMode === "agenda" ? (
                         <Motion.span
                           layoutId="schedule-view-switch"
                           transition={DG_SPRING_SNAPPY}
@@ -163,7 +187,7 @@ export default function Schedule() {
                         />
                       ) : null}
                       <LayoutGrid className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
-                      <span className="relative z-10">ماتریس هفتگی</span>
+                      <span className="relative z-10">برنامه شیفتی</span>
                     </button>
                     <button
                       type="button"
@@ -184,7 +208,7 @@ export default function Schedule() {
                         />
                       ) : null}
                       <List className="relative z-10 h-3.5 w-3.5" aria-hidden="true" />
-                      <span className="relative z-10">تایم‌لاین روزانه</span>
+                      <span className="relative z-10">تایم‌لاین خطی</span>
                     </button>
                   </div>
                 </div>
@@ -192,28 +216,37 @@ export default function Schedule() {
             </div>
           </section>
 
-          {/* 2. MULTI-FILTER TOOLBAR */}
-          <section className="bg-dark-surface-container-low border-b border-dark-outline-variant sticky top-[68px] z-30">
-            <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
+          {/* 2. CALM, COMPACT FILTER BAR (matching dot_gym (2)) */}
+          <section className="bg-dark-surface-container-low/95 backdrop-blur-md border-b border-dark-outline-variant sticky top-[68px] z-30">
+            <div className="max-w-[1160px] mx-auto px-4 md:px-10 py-3.5 flex flex-wrap items-center justify-between gap-4">
+              <div
+                role="tablist"
+                aria-label="فیلتر رشته"
+                className="inline-flex flex-wrap items-center gap-1 bg-dark-surface p-1 rounded-lg border border-dark-outline-variant"
+              >
                 {PROGRAM_FILTERS.map((f) => {
                   const active = categoryFilter === f.id;
                   return (
                     <button
                       key={f.id}
                       type="button"
-                      onClick={() => setCategoryFilter(f.id)}
-                      className={`relative min-h-[36px] px-3.5 rounded-full font-label text-[12px] font-semibold transition-colors cursor-pointer ${
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setAgendaSwitched(true);
+                        setCategoryFilter(f.id);
+                      }}
+                      className={`relative min-h-[38px] px-4 rounded-md font-label text-[12px] font-semibold transition-colors cursor-pointer ${
                         active
                           ? "text-on-primary"
-                          : "bg-dark-surface border border-dark-outline-variant text-dark-on-surface-variant hover:border-neon-amber/60 hover:text-dark-on-surface"
+                          : "text-dark-on-surface-variant hover:text-dark-on-surface"
                       }`}
                     >
                       {active ? (
                         <Motion.span
                           layoutId="schedule-category-pill"
                           transition={DG_SPRING_SNAPPY}
-                          className="absolute inset-0 rounded-full bg-neon-yellow"
+                          className="absolute inset-0 rounded-md bg-neon-yellow"
                           aria-hidden="true"
                         />
                       ) : null}
@@ -230,8 +263,11 @@ export default function Schedule() {
                 <select
                   id="schedule-coach-filter"
                   value={coachFilter}
-                  onChange={(e) => setCoachFilter(e.target.value)}
-                  className="dg-dark-input min-h-[36px] px-3 rounded-md font-label text-[12px] font-semibold cursor-pointer"
+                  onChange={(e) => {
+                    setAgendaSwitched(true);
+                    setCoachFilter(e.target.value);
+                  }}
+                  className="dg-dark-input min-h-[42px] px-3.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer"
                 >
                   <option value="all">همه مربیان</option>
                   {COACHES.map((coach) => (
@@ -247,10 +283,13 @@ export default function Schedule() {
                 <select
                   id="schedule-shift-filter"
                   value={shiftFilter}
-                  onChange={(e) => setShiftFilter(e.target.value)}
-                  className="dg-dark-input min-h-[36px] px-3 rounded-md font-label text-[12px] font-semibold cursor-pointer"
+                  onChange={(e) => {
+                    setAgendaSwitched(true);
+                    setShiftFilter(e.target.value);
+                  }}
+                  className="dg-dark-input min-h-[42px] px-3.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer"
                 >
-                  <option value="all">تمام ساعات</option>
+                  <option value="all">تمام نوبت‌ها</option>
                   {SHIFT_BANDS.map((band) => (
                     <option key={band.id} value={band.id}>
                       نوبت {band.label} ({band.range})
@@ -261,8 +300,11 @@ export default function Schedule() {
                 {hasFilters ? (
                   <button
                     type="button"
-                    onClick={resetFilters}
-                    className="inline-flex items-center gap-1 min-h-[36px] px-3 rounded-md font-label text-[12px] font-semibold text-dark-orange-text hover:text-dark-accent-text cursor-pointer"
+                    onClick={() => {
+                      setAgendaSwitched(true);
+                      resetFilters();
+                    }}
+                    className="inline-flex items-center gap-1 min-h-[42px] px-3 rounded-lg font-label text-[12px] font-semibold text-dark-orange-text hover:text-dark-accent-text transition-colors cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>پاک‌کردن فیلتر</span>
@@ -272,167 +314,256 @@ export default function Schedule() {
             </div>
           </section>
 
-          {/* 3. LEGEND */}
-          <section className="bg-dark-surface border-b border-dark-outline-variant/60">
-            <div className="max-w-[1280px] mx-auto px-4 md:px-10 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] font-label text-dark-on-surface-variant">
-              <span>راهنمای رنگ‌بندی:</span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-neon-yellow" aria-hidden="true" />
-                قدرتی و آمادگی جسمانی
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-primary" aria-hidden="true" />
-                چربی‌سوزی (HIIT)
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-neon-lime" aria-hidden="true" />
-                تقویت کُر و اصلاحی
-              </span>
-            </div>
-          </section>
+          {/* 3. MAIN BOARD: dot_gym (2) 7-DAY RIBBON + AIRY SHIFT-GROUPED AGENDA */}
+          <section className="py-12 md:py-16 bg-dark-surface border-b border-dark-outline-variant min-h-[520px]">
+            <div className="max-w-[1160px] mx-auto px-4 md:px-10 flex flex-col gap-10">
+              {/* Quiet 7-Day Selector Ribbon */}
+              <div
+                role="tablist"
+                aria-label="روزهای هفته"
+                className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3"
+              >
+                {FULL_WEEKLY_DAYS.map((day, dayIdx) => {
+                  const selected = selectedDay === day.id;
+                  const count = filteredSessions.filter((s) => s.day === day.id).length;
+                  return (
+                    <Motion.button
+                      key={day.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: reduce ? 0.16 : 0.48,
+                        delay: reduce ? 0 : asymmetricDelay(dayIdx, 0.055),
+                        ease: DG_EASE_SNAP,
+                      }}
+                      onClick={() => {
+                        setAgendaSwitched(true);
+                        setSelectedDay(day.id);
+                      }}
+                      className={`dg-lift-card relative flex flex-col items-start gap-1 p-4 rounded-lg text-right border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow ${
+                        selected
+                          ? "bg-dark-surface-container border-transparent"
+                          : "bg-dark-surface-container-low border-dark-outline-variant hover:border-dark-outline"
+                      }`}
+                    >
+                      {selected ? (
+                        <Motion.span
+                          layoutId="schedule-day-card-lock"
+                          transition={DG_SPRING_SNAPPY}
+                          className="pointer-events-none absolute inset-0 rounded-lg border border-neon-yellow dg-neon-frame"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                      <span
+                        className={`relative z-10 font-headline text-[16px] font-bold transition-colors ${
+                          selected ? "text-neon-yellow" : "text-dark-on-surface"
+                        }`}
+                      >
+                        {day.label}
+                      </span>
+                      <span className="relative z-10 font-body text-[12px] text-dark-on-surface-variant tabular-nums">
+                        {toPersianDigits(count)} سانس
+                      </span>
+                    </Motion.button>
+                  );
+                })}
+              </div>
 
-          {/* 4. MAIN BOARD: MATRIX OR TIMELINE */}
-          <section className="py-10 md:py-14 bg-dark-surface border-b border-dark-outline-variant min-h-[460px]">
-            <div className="max-w-[1280px] mx-auto px-4 md:px-10">
+              {/* Active View: Airy Shift-Grouped Agenda (dot_gym (2)) or Linear Timeline */}
               <AnimatePresence mode="wait">
-                {viewMode === "matrix" ? (
+                {viewMode === "agenda" ? (
                   <Motion.div
-                    key="matrix"
-                    initial={{ opacity: 0, y: 8 }}
+                    key={`agenda-${selectedDay}-${categoryFilter}-${coachFilter}-${shiftFilter}`}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-x-auto pb-2"
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                    transition={{ duration: reduce ? 0.16 : 0.28, ease: DG_EASE_OUT }}
+                    className="flex flex-col gap-10"
                   >
-                    <div className="min-w-[980px] border border-dark-outline-variant rounded-lg overflow-hidden bg-dark-surface-container-low/40">
-                      {/* Matrix Header Row */}
-                      <div className="grid grid-cols-8 border-b border-dark-outline-variant bg-dark-surface-container-low">
-                        <div className="p-3.5 border-l border-dark-outline-variant flex items-center gap-2 font-label text-[12px] font-semibold text-dark-on-surface-variant">
-                          <Clock className="h-3.5 w-3.5 text-dark-accent-text" aria-hidden="true" />
-                          <span>بازه</span>
-                        </div>
-                        {FULL_WEEKLY_DAYS.map((day) => (
-                          <div
-                            key={day.id}
-                            className="p-3.5 border-l last:border-l-0 border-dark-outline-variant text-center"
+                    {dayTimelineSessions.length === 0 ? (
+                      <div className="bg-dark-surface-container-low border border-dashed border-dark-outline-variant rounded-xl p-14 text-center flex flex-col items-center gap-3">
+                        <CalendarDays className="h-9 w-9 text-dark-outline" aria-hidden="true" />
+                        <p className="font-headline text-[19px] font-bold text-dark-on-surface">
+                          سانسی با این فیلتر در روز{" "}
+                          {FULL_WEEKLY_DAYS.find((d) => d.id === selectedDay)?.label || "شنبه"} وجود ندارد
+                        </p>
+                        <p className="font-body text-[14px] text-dark-on-surface-variant">
+                          فیلتر رشته یا مربی را تغییر دهید یا روز دیگری را انتخاب کنید.
+                        </p>
+                        {hasFilters ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAgendaSwitched(true);
+                              resetFilters();
+                            }}
+                            className="mt-2 inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-md border border-neon-amber/60 bg-dark-surface text-dark-accent-text font-label text-[13px] font-semibold hover:bg-primary hover:text-on-primary transition-colors cursor-pointer"
                           >
-                            <div className="font-headline text-[14px] font-bold text-dark-on-surface">
-                              {day.label}
-                            </div>
-                          </div>
-                        ))}
+                            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>نمایش همه سانس‌ها</span>
+                          </button>
+                        ) : null}
                       </div>
-
-                      {/* Shift Band Rows */}
-                      {SHIFT_BANDS.map((band, bandIdx) => {
+                    ) : (
+                      SHIFT_BANDS.map((band, bandIdx) => {
                         if (shiftFilter !== "all" && shiftFilter !== band.id) return null;
+                        const bandSessions = dayTimelineSessions.filter(
+                          (s) => s.shift === band.id,
+                        );
+                        if (bandSessions.length === 0) return null;
+
+                        const ShiftIcon = SHIFT_ICONS[band.id] || Sun;
+                        const activeDayLabel =
+                          FULL_WEEKLY_DAYS.find((d) => d.id === selectedDay)?.label || "شنبه";
+                        const shiftDelay = asymmetricDelay(bandIdx, 0.14);
+
                         return (
-                          <div
-                            key={band.id}
-                            className="grid grid-cols-8 border-b last:border-b-0 border-dark-outline-variant"
-                          >
-                            <div className="p-3.5 border-l border-dark-outline-variant bg-dark-surface-container-low/60 flex flex-col justify-center gap-1">
-                              <span className="font-headline text-[14px] font-bold text-dark-on-surface">
-                                نوبت {band.label}
-                              </span>
+                          <div key={band.id} className="flex flex-col gap-3.5">
+                            {/* Shift Group Header */}
+                            <div className="flex items-center justify-between gap-4 px-1">
+                              <div className="flex items-center gap-2.5">
+                                <ShiftIcon
+                                  className="h-4.5 w-4.5 text-dark-orange-text shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <h2 className="font-headline text-[20px] font-bold text-dark-on-surface">
+                                  نوبت {band.label}
+                                </h2>
+                                <span className="hidden sm:inline-block w-10">
+                                  <HairlineDraw
+                                    scrub={!agendaSwitched}
+                                    className="h-[2px] dg-neon-line"
+                                    delay={shiftDelay + 0.08}
+                                    duration={0.62}
+                                  />
+                                </span>
+                              </div>
                               <span
                                 dir="ltr"
-                                className="font-stat text-[11px] font-semibold text-dark-on-surface-variant tabular-nums text-right"
+                                className="font-stat text-[12px] font-semibold text-dark-on-surface-variant tabular-nums"
                               >
                                 {band.range}
                               </span>
                             </div>
 
-                            {FULL_WEEKLY_DAYS.map((day, dayIdx) => {
-                              const cellSessions = filteredSessions.filter(
-                                (s) => s.day === day.id && s.shift === band.id,
-                              );
-                              return (
-                                <div
-                                  key={`${band.id}-${day.id}`}
-                                  className="p-2 border-l last:border-l-0 border-dark-outline-variant min-h-[120px] flex flex-col gap-2"
-                                >
-                                  {cellSessions.length === 0 ? (
-                                    <div className="flex-1 flex items-center justify-center text-[11px] font-label text-dark-outline">
-                                      تمرین آزاد
+                            {/* Airy Shift Card Container */}
+                            <div className="bg-dark-surface-container-low border border-dark-outline-variant rounded-xl divide-y divide-dark-outline-variant overflow-hidden">
+                              {bandSessions.map((session, rowIdx) => {
+                                const meta =
+                                  CATEGORY_META[session.category] || CATEGORY_META.strength;
+                                const spotsLeft = Math.max(
+                                  0,
+                                  session.capacity - session.enrolled,
+                                );
+                                const statusTone =
+                                  spotsLeft <= 2
+                                    ? "amber"
+                                    : session.category === "core"
+                                      ? "lime"
+                                      : "yellow";
+                                const statusLabel =
+                                  spotsLeft <= 2
+                                    ? `${toPersianDigits(spotsLeft)} جای خالی`
+                                    : `${toPersianDigits(spotsLeft)} جای خالی`;
+                                const rowDelay = shiftDelay + asymmetricDelay(rowIdx, 0.12);
+                                const rowMotion = agendaSwitched
+                                  ? {
+                                      initial: reduce ? { opacity: 0 } : { opacity: 0, x: 24 },
+                                      animate: { opacity: 1, x: 0 },
+                                    }
+                                  : {
+                                      initial: reduce ? { opacity: 0 } : { opacity: 0, x: 28 },
+                                      whileInView: { opacity: 1, x: 0 },
+                                      viewport: DG_VIEWPORT_ROW,
+                                    };
+
+                                return (
+                                  <Motion.div
+                                    key={session.id}
+                                    {...rowMotion}
+                                    transition={{
+                                      duration: reduce ? 0.18 : 0.64,
+                                      delay: reduce ? 0 : rowDelay,
+                                      ease: DG_EASE_SNAP,
+                                    }}
+                                    className="dg-meter-row p-5 md:p-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-5 hover:bg-dark-surface-container/65 transition-colors"
+                                  >
+                                    {/* Vertical Accent Bar + Time */}
+                                    <div className="md:col-span-3 lg:col-span-2 flex items-center gap-3.5">
+                                      <span
+                                        className={`dg-row-time-dot inline-block w-1 h-9 rounded-full ${meta.bar} shrink-0`}
+                                        aria-hidden="true"
+                                      />
+                                      <span
+                                        dir="ltr"
+                                        className="font-headline text-[16px] md:text-[17px] font-bold text-dark-on-surface tabular-nums"
+                                      >
+                                        {session.time}
+                                      </span>
                                     </div>
-                                  ) : (
-                                    cellSessions.map((session) => {
-                                      const meta =
-                                        CATEGORY_META[session.category] || CATEGORY_META.strength;
-                                      const spotsLeft = Math.max(
-                                        0,
-                                        session.capacity - session.enrolled,
-                                      );
-                                      const urgent = spotsLeft <= 2;
-                                      return (
-                                        <Motion.button
-                                          key={session.id}
-                                          type="button"
-                                          initial={
-                                            reduce
-                                              ? { opacity: 0 }
-                                              : { opacity: 0, y: 8, scale: 0.96 }
-                                          }
-                                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                                          transition={{
-                                            duration: reduce ? 0.14 : 0.3,
-                                            delay: reduce
-                                              ? 0
-                                              : Math.min(0.32, bandIdx * 0.055 + dayIdx * 0.025),
-                                            ease: DG_EASE_SNAP,
-                                          }}
-                                          onClick={() =>
-                                            openBooking({
-                                              eyebrow: `رزرو ${day.label}`,
-                                              heading: session.title,
-                                              requestType: "class_booking",
-                                              programTitle: `${session.title} — مربی ${session.coach}`,
-                                              dayName: day.label,
-                                              timeSlot: session.time,
-                                            })
-                                          }
-                                          className={`dg-lift-card text-right w-full rounded-sm border border-dark-outline-variant border-r-2 ${meta.border} bg-dark-surface p-2.5 hover:bg-dark-surface-container hover:border-neon-amber/65 transition-colors cursor-pointer flex flex-col gap-1.5`}
-                                        >
-                                          <div
-                                            dir="ltr"
-                                            className="font-stat text-[11px] font-bold text-dark-on-surface tabular-nums text-right"
-                                          >
-                                            {session.time}
-                                          </div>
-                                          <div className="font-headline text-[12px] font-bold text-dark-on-surface leading-[1.35]">
-                                            {session.title}
-                                          </div>
-                                          <div className="flex items-center justify-between gap-1 pt-1 border-t border-dark-outline-variant/60 text-[10px] font-label text-dark-on-surface-variant">
-                                            <span className="truncate">{session.coach.split(" ")[0]}</span>
-                                            <span
-                                              className={`inline-flex items-center gap-1 tabular-nums font-semibold shrink-0 ${
-                                                urgent ? "text-dark-orange-text" : "text-neon-lime"
-                                              }`}
-                                            >
-                                              {urgent ? (
-                                                <span
-                                                  className="dg-live-marker h-1.5 w-1.5 rounded-full bg-neon-amber"
-                                                  aria-hidden="true"
-                                                />
-                                              ) : null}
-                                              {toPersianDigits(spotsLeft)} خالی
-                                            </span>
-                                          </div>
-                                        </Motion.button>
-                                      );
-                                    })
-                                  )}
-                                </div>
-                              );
-                            })}
+
+                                    {/* Title & Category */}
+                                    <div className="md:col-span-3 lg:col-span-3 flex flex-col gap-0.5">
+                                      <Link
+                                        to={`/program/${session.programSlug}`}
+                                        className="font-headline text-[17px] font-bold text-dark-on-surface hover:text-dark-accent-text transition-colors"
+                                      >
+                                        {session.title}
+                                      </Link>
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className={`font-label text-[12px] font-semibold ${meta.text}`}>
+                                          {meta.label}
+                                        </span>
+                                        <span className="text-dark-outline text-[11px]" aria-hidden="true">·</span>
+                                        <span className="font-body text-[12px] text-dark-on-surface-variant">
+                                          {session.coach}
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    {/* Alive Capacity Bar + Sonar Beacon Pill */}
+                                    <div className="md:col-span-4 lg:col-span-5">
+                                      <LiveCapacityMeter
+                                        enrolled={session.enrolled}
+                                        capacity={session.capacity}
+                                        statusLabel={statusLabel}
+                                        statusTone={statusTone}
+                                        barStyle={meta.meterStyle}
+                                        delay={rowDelay + 0.14}
+                                        playMode={agendaSwitched ? "mount" : "scroll"}
+                                      />
+                                    </div>
+
+                                    {/* Action Button */}
+                                    <div className="md:col-span-2 flex md:justify-end">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          openBooking({
+                                            eyebrow: `رزرو ${activeDayLabel}`,
+                                            heading: session.title,
+                                            requestType: "class_booking",
+                                            programTitle: `${session.title} — مربی ${session.coach}`,
+                                            dayName: activeDayLabel,
+                                            timeSlot: session.time,
+                                          })
+                                        }
+                                        className="dg-row-cta dg-sheen-btn inline-flex items-center justify-center min-h-[44px] px-4 bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant rounded-md font-label text-[13px] font-semibold hover:border-neon-yellow hover:text-neon-yellow active:scale-[0.97] transition-[border-color,color,transform] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neon-yellow whitespace-nowrap"
+                                      >
+                                        رزرو سانس
+                                      </button>
+                                    </div>
+                                  </Motion.div>
+                                );
+                              })}
+                            </div>
                           </div>
                         );
-                      })}
-                    </div>
-                    <p className="mt-3 font-body text-[12px] text-dark-on-surface-variant">
-                      روی هر سانس کلیک کنید تا پنجره رزرو آن ساعت باز شود. در موبایل، جدول به‌صورت افقی قابل پیمایش است.
-                    </p>
+                      })
+                    )}
                   </Motion.div>
                 ) : (
                   <Motion.div
@@ -440,45 +571,8 @@ export default function Schedule() {
                     initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.24 }}
                   >
-                    {/* Day Strip */}
-                    <div
-                      role="tablist"
-                      aria-label="انتخاب روز"
-                      className="flex flex-wrap items-center gap-2 mb-8 pb-5 border-b border-dark-outline-variant"
-                    >
-                      {FULL_WEEKLY_DAYS.map((day) => {
-                        const selected = selectedDay === day.id;
-                        const count = filteredSessions.filter((s) => s.day === day.id).length;
-                        return (
-                          <button
-                            key={day.id}
-                            type="button"
-                            role="tab"
-                            aria-selected={selected}
-                            onClick={() => setSelectedDay(day.id)}
-                            className={`inline-flex items-center gap-2 min-h-[42px] px-4 rounded-md border font-label text-[13px] font-semibold transition-colors cursor-pointer ${
-                              selected
-                                ? "bg-primary text-on-primary border-primary"
-                                : "bg-dark-surface-container-low border-dark-outline-variant text-dark-on-surface-variant hover:border-neon-amber/60 hover:text-dark-on-surface"
-                            }`}
-                          >
-                            <span>{day.label}</span>
-                            <span
-                              className={`text-[11px] tabular-nums px-1.5 py-0.5 rounded-full ${
-                                selected
-                                  ? "bg-on-primary/15 text-on-primary"
-                                  : "bg-dark-surface-container text-dark-on-surface-variant"
-                              }`}
-                            >
-                              {toPersianDigits(count)}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
                     {dayTimelineSessions.length === 0 ? (
                       <div className="py-16 text-center border border-dashed border-dark-outline-variant rounded-lg">
                         <CalendarDays className="h-8 w-8 text-dark-outline mx-auto mb-3" aria-hidden="true" />
@@ -701,6 +795,7 @@ export default function Schedule() {
                         <button
                           type="button"
                           onClick={() => {
+                            setAgendaSwitched(true);
                             setCoachFilter(isFiltered ? "all" : coach.id);
                             window.scrollTo({ top: 0, behavior: "smooth" });
                           }}

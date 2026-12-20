@@ -1,8 +1,9 @@
-# Māh Beauty Studio — English / فارسی
+# سالن زیبایی ماه — Persian RTL app
 
-Bilingual salon website built on the native J-T scaffold below. See
-[SITE_NOTES.md](SITE_NOTES.md) for site features, setup, appointment-request
-integration, demo-content replacement, and verification details.
+A full Persian, right-to-left beauty-salon app (six routed pages) built on the
+native J-T scaffold below. See [SITE_NOTES.md](SITE_NOTES.md) for site features,
+setup, appointment-request and contact-info integration, demo-content
+replacement, and verification details.
 
 ---
 

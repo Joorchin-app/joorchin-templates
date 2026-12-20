@@ -526,8 +526,116 @@ export default function Schedule() {
             </div>
           </section>
 
-          {/* 5. STUDIO RULES STRIP */}
-          <section className="py-12 md:py-16 bg-dark-surface-container-low">
+          {/* 5. COACHES ROSTER (merged from Home & wired to live schedule filter) */}
+          <section
+            id="coaches"
+            className="py-14 md:py-18 bg-dark-surface-container-low border-b border-dark-outline-variant scroll-mt-[68px]"
+          >
+            <div className="max-w-[1280px] mx-auto px-4 md:px-10">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="inline-block w-6 h-0.5 dg-neon-line" aria-hidden="true" />
+                    <span className="font-label text-[12px] font-semibold text-dark-accent-text">
+                      تیم مربیان
+                    </span>
+                  </div>
+                  <h2 className="font-headline text-[26px] md:text-[34px] leading-[1.28] font-bold text-dark-on-surface">
+                    همراهان <span className="text-dark-accent-text">مسیر شما.</span>
+                  </h2>
+                </div>
+                <p className="font-body text-[13px] md:text-[14px] text-dark-on-surface-variant max-w-md">
+                  روی دکمه «نمایش سانس‌ها» کنار نام هر مربی بزنید تا جدول بالا فوراً برای سانس‌های او فیلتر شود.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                {COACHES.map((coach) => {
+                  const isFiltered = coachFilter === coach.id;
+                  const coachSessionsCount = FULL_WEEKLY_SCHEDULE.filter(
+                    (s) => s.coachId === coach.id,
+                  ).length;
+                  const monogramColor =
+                    coach.tone === "yellow"
+                      ? "text-dark-accent-text"
+                      : "text-dark-orange-text";
+                  const sideAccent =
+                    coach.tone === "yellow"
+                      ? "border-r-neon-yellow"
+                      : "border-r-primary";
+
+                  return (
+                    <article
+                      key={coach.id}
+                      className={`group bg-dark-surface border border-r-2 ${sideAccent} rounded-lg p-6 flex flex-col justify-between gap-6 transition-colors duration-150 ${
+                        isFiltered
+                          ? "border-neon-yellow dg-neon-frame"
+                          : "border-dark-outline-variant hover:border-neon-amber/60"
+                      }`}
+                    >
+                      <div className="flex flex-col gap-4">
+                        <div className="flex items-center justify-between gap-3">
+                          <span
+                            className={`inline-flex items-center justify-center w-12 h-12 rounded-md bg-dark-surface-container-high border border-neon-amber/40 font-headline text-[20px] font-bold ${monogramColor}`}
+                          >
+                            {coach.initials}
+                          </span>
+                          <div className="text-left">
+                            <div className="font-label text-[12px] font-semibold text-dark-on-surface">
+                              {coach.shift}
+                            </div>
+                            <div className="font-stat text-[11px] font-bold text-dark-on-surface-variant tabular-nums">
+                              {toPersianDigits(coachSessionsCount)} سانس هفتگی
+                            </div>
+                          </div>
+                        </div>
+
+                        <div>
+                          <h3 className="font-headline text-[20px] font-bold text-dark-on-surface">
+                            {coach.name}
+                          </h3>
+                          <p className="font-body text-[13px] md:text-[14px] leading-[1.7] text-dark-on-surface-variant mt-2 text-pretty">
+                            {coach.bio}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-4 pt-4 border-t border-dark-outline-variant">
+                        <div className="flex flex-wrap gap-2">
+                          {coach.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant font-label text-[12px] font-semibold"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCoachFilter(isFiltered ? "all" : coach.id);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className={`w-full min-h-[42px] px-4 rounded-md font-label text-[13px] font-semibold transition-colors cursor-pointer ${
+                            isFiltered
+                              ? "bg-neon-yellow text-on-primary"
+                              : "bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-neon-amber"
+                          }`}
+                        >
+                          {isFiltered ? "نمایش همه مربیان" : `نمایش سانس‌های ${coach.name.split(" ")[0]}`}
+                        </button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* 6. STUDIO RULES STRIP */}
+          <section className="py-12 md:py-16 bg-dark-surface">
             <div className="max-w-[1280px] mx-auto px-4 md:px-10">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
                 {SCHEDULE_RULES.map((rule) => (

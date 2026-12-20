@@ -507,20 +507,13 @@ export function DotHero({ onStartMembership, onViewGallery }) {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* RIGHT COLUMN (RTL): Persian Copy, Headline, CTAs & Highlights */}
           <div className="lg:col-span-7 flex flex-col items-start text-right order-1">
-            <div className="dg-reveal-eyebrow inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-amber-400/20 backdrop-blur-md mb-6">
-              <span className="dg-amber-pulse-dot w-2 h-2 rounded-full bg-[#ff9f43]" aria-hidden="true" />
-              <span className="font-label text-[12px] sm:text-[13px] font-semibold text-amber-200/95 tracking-wide">
-                باشگاه تخصصی بانوان دات
-              </span>
-            </div>
-
             <h1 className="font-display text-[34px] sm:text-[46px] lg:text-[48px] xl:text-[56px] font-bold leading-[1.24] tracking-tight text-white mb-6">
               <span className="dg-headline-mask block">
-                <span className="dg-headline-line-1">قدرت و زیبایی،</span>
+                <span className="dg-headline-line-1">باشگاه دات</span>
               </span>
               <span className="dg-headline-mask block mt-1">
                 <span className="dg-headline-line-2 lg:whitespace-nowrap">
-                  در <span className="dg-amber-gradient-text">نقطه‌ای فراتر</span> از انتظار
+                  جایی برای <span className="dg-amber-gradient-text">آرامش جسم و روح</span>
                 </span>
               </span>
             </h1>

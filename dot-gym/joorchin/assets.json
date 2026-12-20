@@ -1,0 +1,29 @@
+{
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "dot-logo": {
+    "file": "public/images/dot-logo.jpg"
+  },
+  "hero-barbell": {
+    "file": "public/images/hero-barbell.png"
+  },
+  "program-strength": {
+    "file": "public/images/program-strength.png"
+  },
+  "program-hiit": {
+    "file": "public/images/program-hiit.png"
+  },
+  "program-core": {
+    "file": "public/images/program-core.png"
+  },
+  "program-conditioning": {
+    "file": "public/images/program-conditioning.png"
+  },
+  "gym-interior": {
+    "file": "public/images/gym-interior.png"
+  },
+  "gallery-dumbbells": {
+    "file": "public/images/gallery-dumbbells.png"
+  }
+}

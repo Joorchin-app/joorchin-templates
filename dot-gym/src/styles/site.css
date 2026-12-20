@@ -1,0 +1,220 @@
+/* ============================================================================
+   Dot Gym (باشگاه بانوان دات) — Design System & Editorial Styles
+   Palette: Obsidian Plum (#121013) · Crimson Rose (#C81D4E) · Champagne (#E6C9B8)
+            Rose Ink (#FF6B8B) · Silk Ivory (#FAF6F4) · Warm Amber Glow (#E89B54)
+   Typography: Estedad (display/headline/stat) · Vazirmatn (body/label)
+               Cormorant Garamond (editorial English accents) — all self-hosted.
+   ============================================================================ */
+
+@theme {
+  /* Dot Gym brand colors */
+  --color-primary: #C81D4E;
+  --color-on-primary: #FFFFFF;
+  --color-champagne: #E6C9B8;
+  --color-rose-ink: #FF6B8B;
+  --color-gold-glow: #E89B54;
+  --color-success: #3BA55D;
+  --color-warning: #F5B301;
+
+  /* Dark editorial surfaces */
+  --color-surface: #121013;
+  --color-on-surface: #FAF6F4;
+  --color-surface-container-low: #1A161B;
+  --color-surface-container: #231E25;
+  --color-surface-container-high: #2D2730;
+  --color-on-surface-variant: #C5BAC0;
+  --color-outline: #8E8289;
+  --color-outline-variant: #352D38;
+
+  /* Silk Ivory high-contrast band */
+  --color-ivory-surface: #FAF6F4;
+  --color-ivory-on-surface: #121013;
+  --color-ivory-muted: #5B4F56;
+  --color-ivory-border: #E8DFDA;
+
+  /* Remap platform brand ramp to crimson-rose so shared primitives stay cohesive */
+  --color-brand-50: #FFF0F3;
+  --color-brand-100: #FFE0E7;
+  --color-brand-200: #FFC2D1;
+  --color-brand-300: #FF8AA8;
+  --color-brand-400: #FF6B8B;
+  --color-brand-500: #E12D5E;
+  --color-brand-600: #C81D4E;
+  --color-brand-700: #A5153F;
+  --color-brand-800: #871235;
+  --color-brand-900: #6F112E;
+  --color-brand-950: #3E0617;
+
+  --color-ink: #FAF6F4;
+  --color-muted: #C5BAC0;
+  --color-accent: #E6C9B8;
+  --color-secondary: #2D2730;
+  --color-on-brand: #FFFFFF;
+  --color-on-accent: #121013;
+  --color-on-secondary: #FAF6F4;
+
+  /* Typography */
+  --font-display: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-headline: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-body: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-label: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-stat: "Estedad", "Vazirmatn", system-ui, Tahoma, sans-serif;
+  --font-heading: var(--font-headline);
+
+  /* Spacing rhythm */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 52px;
+  --spacing-section: 88px;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #121013;
+  --foreground: #FAF6F4;
+  --card: #1A161B;
+  --card-foreground: #FAF6F4;
+  --popover: #1A161B;
+  --popover-foreground: #FAF6F4;
+  --primary: #C81D4E;
+  --primary-foreground: #FFFFFF;
+  --secondary-foreground: #FAF6F4;
+  --muted-foreground: #C5BAC0;
+  --accent-foreground: #121013;
+  --subtle: #231E25;
+  --subtle-foreground: #FAF6F4;
+  --destructive: #E53935;
+  --destructive-foreground: #FFFFFF;
+  --border: #352D38;
+  --input: #352D38;
+  --ring: #C81D4E;
+  --radius-control: 0.5rem;
+}
+
+html,
+body {
+  background-color: #121013;
+  color: #FAF6F4;
+  font-family: var(--font-body);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #C81D4E;
+  color: #FFFFFF;
+}
+
+/* Editorial dot matrix ornament */
+.dg-dot-matrix {
+  background-image: radial-gradient(rgba(230, 201, 184, 0.2) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+/* Signature editorial monochrome photography grading */
+.dg-photo-editorial {
+  filter: grayscale(68%) contrast(1.1) sepia(12%) brightness(0.9);
+}
+
+.dg-photo-editorial-bright {
+  filter: grayscale(35%) contrast(1.06) sepia(8%) brightness(0.96);
+}
+
+/* Hero directional scrim (RTL: blends seamlessly into the right copy column) */
+.dg-hero-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 16, 19, 0.14) 0%,
+    rgba(18, 16, 19, 0.72) 56%,
+    #121013 100%
+  );
+}
+
+@media (max-width: 1023px) {
+  .dg-hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(18, 16, 19, 0.2) 0%,
+      rgba(18, 16, 19, 0.82) 72%,
+      #121013 100%
+    );
+  }
+}
+
+/* Program card vertical scrim */
+.dg-editorial-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 16, 19, 0.12) 14%,
+    rgba(18, 16, 19, 0.86) 60%,
+    #121013 100%
+  );
+}
+
+/* Warm amber-framed neon logo badge matching desktop dot-logo.jpg */
+.dg-logo-badge {
+  background: #0e0c0f;
+  border: 1px solid rgba(230, 201, 184, 0.28);
+  box-shadow: 0 0 22px -10px rgba(232, 155, 84, 0.65);
+}
+
+.dg-logo-badge-img {
+  object-fit: cover;
+  object-position: center 42%;
+  filter: contrast(1.08) saturate(1.08);
+}
+
+/* Refined obsidian scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #121013;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #352D38;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5B4F56;
+}
+
+/* Ivory-band inputs keep dark text and crisp focus states */
+.dg-ivory-input {
+  background-color: #FAF6F4;
+  color: #121013;
+  border: 1px solid #E8DFDA;
+}
+
+.dg-ivory-input::placeholder {
+  color: #7D6F77;
+}
+
+.dg-ivory-input:focus-visible {
+  outline: none;
+  border-color: #C81D4E;
+  box-shadow: 0 0 0 3px rgba(200, 29, 78, 0.18);
+}
+
+.dg-dark-input {
+  background-color: #121013;
+  color: #FAF6F4;
+  border: 1px solid #352D38;
+}
+
+.dg-dark-input::placeholder {
+  color: #8E8289;
+}
+
+.dg-dark-input:focus-visible {
+  outline: none;
+  border-color: #C81D4E;
+  box-shadow: 0 0 0 3px rgba(200, 29, 78, 0.28);
+}

@@ -42,7 +42,10 @@ export function selectTarget(args, env, pin) {
     const { platformCommit, revision } = json(pin);
     return { label: "repository baseline " + platformCommit + " (deployment unconfirmed)", revision };
   }
-  throw new Error("No target release. Set JOORCHIN_NATIVE_REVISION or supply --manifest from the target platform release.");
+  throw new Error(
+    "No target release baseline found (standalone checkout has no ../../scripts/native-release.json). " +
+    "Set JOORCHIN_NATIVE_REVISION=<64-hex-sha256> or run: node scripts/preflight.mjs --manifest /path/to/trusted/native-scaffold.json"
+  );
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

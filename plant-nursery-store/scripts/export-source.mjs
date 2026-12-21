@@ -6,16 +6,28 @@ import { statSync } from "node:fs";
 import { resolve } from "node:path";
 import { validateRepositoryCompatibility } from "../joorchin/contracts/compatibility.mjs";
 import { readProject } from "./project-contract.mjs";
+import { lintSite } from "./site-lint.mjs";
+
+const args = process.argv.slice(2);
+const delivery = args.includes("--delivery");
+const positional = args.filter((arg) => arg !== "--delivery");
 
 readProject();
 const errors = validateRepositoryCompatibility(process.cwd(), { expectedRuntime: "native" });
 if (errors.length) throw new Error(errors.join("\n"));
+const lintErrors = lintSite(process.cwd(), { delivery });
+if (lintErrors.length) throw new Error(lintErrors.join("\n"));
+const pnpmCmd = process.platform === "win32" ? "pnpm.cmd" : "pnpm";
 for (const base of ["/", "/app/joorchin-compat/"]) {
-  execFileSync("pnpm", ["build"], { stdio: "inherit", env: { ...process.env, VITE_BASE: base } });
+  execFileSync(pnpmCmd, ["build"], {
+    stdio: "inherit",
+    shell: process.platform === "win32",
+    env: { ...process.env, VITE_BASE: base },
+  });
   const html = readFileSync("dist/index.html", "utf8");
   if (!html.includes(`src="${base}assets/`)) throw new Error(`Built entry does not respect ${base}`);
 }
-const out = resolve(process.argv[2] || "joorchin-source.tar.gz");
+const out = resolve(positional[0] || "joorchin-source.tar.gz");
 if (!out.endsWith(".tar.gz")) throw new Error("Output must end in .tar.gz");
 const skip = new Set(["node_modules", "dist", ".git", "coverage", ".DS_Store", "starters"]);
 const filter = (path) => !path.split("/").some((part) => skip.has(part) || /^\.env(?:\.|$)/.test(part)) && !path.endsWith(".tar.gz") && path.replace(/^\.\//, "") !== "joorchin/seed.mock.json";

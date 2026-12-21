@@ -22,7 +22,9 @@ async function parse(response) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function invokeFunction(name, data = {}) {
-  return parse(await fetch(`/api/v1/functions/${APP_ID}/${encodeURIComponent(name)}/invocations`, {
+  const appId = String(APP_ID || '').trim();
+  if (!appId) throw new Error('[joorchin] VITE_APP_ID is not set');
+  return parse(await fetch(`/api/v1/functions/${encodeURIComponent(appId)}/${encodeURIComponent(name)}/invocations`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(data),

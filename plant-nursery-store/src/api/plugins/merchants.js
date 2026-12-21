@@ -2,6 +2,18 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { APP_ID } from "@/api/joorchin";
 import { getUserAuthHeaders } from "./auth.js";
+
+function decodeSubKey(token) {
+  const part = typeof token === "string" ? token.split(".")[1] : "";
+  if (!part) return "anon";
+  try {
+    const padded = part.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(part.length / 4) * 4, "=");
+    const payload = JSON.parse(atob(padded));
+    return `${payload?.sub || ""}:${payload?.tokenKind || ""}`;
+  } catch {
+    return "anon";
+  }
+}
 import { requestPluginAction } from "@/api/joorchin";
 
 const PLUGIN_ID = "merchants";
@@ -49,7 +61,7 @@ export function listMyMerchantApplications() {
 export function withdrawMerchantApplication(applicationId) {
   return requestPluginAction(
     PLUGIN_ID,
-    `applications/${applicationId}/withdraw`,
+    `applications/${encodeURIComponent(applicationId)}/withdraw`,
     {
       method: "POST",
       data: {},
@@ -71,8 +83,10 @@ export function useMerchantDirectory({ limit = 20, skip = 0 } = {}) {
  * @returns {import('../hooks.js').QueryState<import('../joorchin.js').ApiResult>}
  */
 export function useMerchantApplications() {
+  const auth = getUserAuthHeaders().Authorization || "";
+  const sessionKey = auth ? decodeSubKey(auth.replace(/^Bearer\s+/i, "")) : "anon";
   return useQuery({
-    queryKey: ["joorchin", APP_ID, "merchants", "mine", getUserAuthHeaders()],
+    queryKey: ["joorchin", APP_ID, "merchants", "mine", sessionKey],
     queryFn: listMyMerchantApplications,
     retry: false,
   });

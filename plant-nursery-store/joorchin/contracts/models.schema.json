@@ -81,7 +81,8 @@
                 "type": "object",
                 "properties": {
                   "public": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "const": false
                   },
                   "authenticated": {
                     "type": "boolean"
@@ -112,7 +113,8 @@
                 "type": "object",
                 "properties": {
                   "public": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "const": false
                   },
                   "authenticated": {
                     "type": "boolean"
@@ -143,7 +145,8 @@
                 "type": "object",
                 "properties": {
                   "public": {
-                    "type": "boolean"
+                    "type": "boolean",
+                    "const": false
                   },
                   "authenticated": {
                     "type": "boolean"

@@ -16,7 +16,7 @@ export function listSupportTickets(/** @type {{status?: unknown, limit?: number,
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function getSupportTicket(ticketId, { limit = 500, skip = 0 } = {}) {
-  return requestPluginAction(PLUGIN_ID, `tickets/${ticketId}`, { query: { limit, skip } });
+  return requestPluginAction(PLUGIN_ID, `tickets/${encodeURIComponent(ticketId)}`, { query: { limit, skip } });
 }
 
 /**
@@ -33,7 +33,7 @@ export function createSupportTicket(data) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function replyToSupportTicket(ticketId, body) {
-  return requestPluginAction(PLUGIN_ID, `tickets/${ticketId}/replies`, {
+  return requestPluginAction(PLUGIN_ID, `tickets/${encodeURIComponent(ticketId)}/replies`, {
     method: 'POST',
     data: { body },
   });
@@ -44,7 +44,7 @@ export function replyToSupportTicket(ticketId, body) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function closeSupportTicket(ticketId) {
-  return requestPluginAction(PLUGIN_ID, `tickets/${ticketId}/close`, { method: 'POST', data: {} });
+  return requestPluginAction(PLUGIN_ID, `tickets/${encodeURIComponent(ticketId)}/close`, { method: 'POST', data: {} });
 }
 
 /**

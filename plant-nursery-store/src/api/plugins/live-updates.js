@@ -19,6 +19,17 @@ import { getAuthHeaders } from '../auth.js';
 
 const APP_ID = import.meta.env.VITE_APP_ID;
 
+function decodeJwtPayload(token) {
+  const part = typeof token === 'string' ? token.split('.')[1] : '';
+  if (!part) return null;
+  try {
+    const padded = part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=');
+    return JSON.parse(atob(padded));
+  } catch {
+    return null;
+  }
+}
+
 /** Fallback cadence. Slow on purpose: a disconnected client is the exception. */
 const DEFAULT_MIN_POLL_MS = 60000;
 const DEFAULT_MAX_POLL_MS = 300000;
@@ -28,13 +39,9 @@ const RECONNECT_MAX_MS = 30000;
 
 /** Signed-in user id, read from the JWT payload. Empty when signed out. */
 export function currentUserId() {
-  try {
-    const token = getAuthHeaders().Authorization?.replace(/^Bearer\s+/i, '') || '';
-    const payload = JSON.parse(atob(token.split('.')[1] || ''));
-    return String(payload.sub || '');
-  } catch {
-    return '';
-  }
+  const token = getAuthHeaders().Authorization?.replace(/^Bearer\s+/i, '') || '';
+  const payload = decodeJwtPayload(token);
+  return payload?.sub ? String(payload.sub) : '';
 }
 
 /**
@@ -122,11 +129,12 @@ export function createLiveChannel({
   }
 
   function connect() {
-    if (closed || !targetRoom) return;
+    const appId = String(APP_ID || '').trim();
+    if (closed || !targetRoom || !appId) return;
     try {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const token = getAuthHeaders().Authorization?.replace(/^Bearer\s+/i, '') || '';
-      const params = new URLSearchParams({ app_id: APP_ID });
+      const params = new URLSearchParams({ app_id: appId });
       if (token) params.set('token', token);
       const identity = sdkClientIdentity();
       if (identity) params.set('client', identity);

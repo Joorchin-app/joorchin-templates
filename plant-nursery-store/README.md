@@ -1,34 +1,13 @@
-# Sprout House / خانه جوانه
+# Joorchin boiler-plate
 
-Native bilingual EN/FA `plant-nursery-store` template, based on `Boiler-plate`.
+Starting point for sites that are built outside the Joorchin monorepo (by Arena or any
+external builder or developer) and deployed on Joorchin. The root is the native generated-site
+scaffold: platform entry points, page discovery, the visitor SDK (`src/api/*`), every plugin client
+(`src/api/plugins/*`), Tailwind primitives, fonts, SEO, PWA and the Mini App runtime. Site UI is vendored under
+`vendor/site-ui`; no private registry access is needed.
 
-## Run and validate
+**Start with [START_HERE.md](START_HERE.md).** It covers the target release check, native Website import, verification commands and handoff. [AGENTS.md](AGENTS.md) defines the authoring rules.
 
-```sh
-pnpm install --frozen-lockfile --ignore-scripts
-pnpm dev --host 0.0.0.0
-pnpm test
-pnpm build
-pnpm export:joorchin
-pnpm export:bundle
-```
+> **Important:** Native website apps use the bundled `@/api/*` clients — **do not install `@joorchin/client-sdk`** (that package is for BYF / custom frontends only). All API calls use relative `/api/v1/...` paths (same-origin on Joorchin hosting or proxied via Vite in local dev). Verify which plugins are actually enabled on the target app before picking `forms` vs `bookings`.
 
-## Integration and data boundaries
-
-Requires the Joorchin `ecommerce` plugin for live products and server-cart actions. No generic commerce models are declared. Checkout/payment is deliberately unavailable. Product records, variants and authentication require destination configuration.
-
-The demo bag is local to this browser and separate from the server cart. Sample prices use USD. Live product data never falls back to demo products on failure. The server owns commerce prices and totals; the client never submits them.
-
-All editorial cards, staff profiles, prices, dates and business details are clearly labeled demo content. Replace them with verified information in `src/site/config.json` before publishing. Illustrations are original procedural geometric artwork, not photos. Images are declared in `joorchin/assets.json` and accessed through `image()`.
-
-EN/FA dictionaries are site-owned, language selection persists per template, and document language/direction plus scoped RTL styles switch together. Demo amounts, counts and dates are localized. Visitor-authored live records are not machine-translated.
-
-## Acceptance checks
-
-- Toggle English/فارسی in both header and footer; reload, and inspect RTL at mobile widths.
-- Search and filter content; open available detail/profile routes directly and from cards.
-- Verify that no app identity means no API writes. Use a configured destination to exercise authorized persistence, denied permissions, expired sessions and network failures.
-- Verify real records in Joorchin after writes. Never infer successful server integration from a standalone preview.
-- Configure an authorized owner session through the destination platform before using private live data; this template does not provide an authentication screen.
-
-See the canonical `START_HERE.md`, `docs/REPOSITORY_CONTRACT.md` and this directory's `JOORCHIN_INTEGRATION.md`. Protected platform bytes and delivered SDKs are unchanged.
+Maintainers should follow [the release refresh procedure](docs/PLATFORM_CHANGES.md) and [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md). Keep generated platform files and site-specific changes separate. The platform controls the deployed revision.

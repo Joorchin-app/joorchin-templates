@@ -10,18 +10,50 @@ about it, and which files here are affected. Newest first.
 
 ## How to stay current
 
-1. Compare `joorchin/contracts/native-scaffold.json` (`sourceCommit`,
-   `generatedSiteVersion`) with the platform you deploy to. A mismatch means the
-   scaffold is behind.
-2. Read the entries below dated after your scaffold's refresh.
-3. Maintainers refresh the scaffold with
-   `bun scripts/export-native-starter.ts /path/to/Boiler-plate` from the Joorchin monorepo,
-   regenerate the public schemas, then install, test, build and export. The
-   plugin snapshot in `joorchin/contracts/plugin-catalog.json` is updated in the
-   same pass; the server stays authoritative.
-4. When a Joorchin change affects generated sites (new or changed plugin, SDK
-   surface, route, contract or required step), add an entry here in the same
-   change, so this repository does not drift.
+Run [preflight](../START_HERE.md) before generation and handoff. Compare the full scaffold revision. Package versions and source commits alone cannot establish compatibility.
+
+The repository workflow checks the committed baseline on pull requests, pushes to main and a weekly schedule. Set the GitHub Actions repository variable `JOORCHIN_NATIVE_REVISION` from the target platform's trusted manifest to detect release drift. A manual run can supply a specific revision. Without a target, CI reports the baseline result and warns that deployment compatibility is unknown.
+
+## Plugin-installed staff clients
+
+Joorchin installs some staff SDK files only after import. A clean checkout can pass
+validation even when a publish would fail. Test the native validator with both
+`src/api/backoffice/media.js` and `media.d.ts` from the target platform installed.
+
+For SDK updates, compare the platform's `BACKOFFICE_PLUGIN_SOURCES` and
+`BACKOFFICE_PLUGIN_DECLARATIONS` in `be/core/src/modules/plugins/shared/backoffice-sdk.generated.ts`.
+Each `BACKOFFICE_PAIRS` value in `joorchin/contracts/compatibility.mjs` is SHA-256
+of the official JavaScript, a single NUL byte, and its declaration, in UTF-8 with
+CRLF normalized to LF. Refresh the affected entries from reviewed platform files
+and test the installed pairs before copying the validator to native templates.
+Keep visitor pages on the visitor SDK. Do not edit the native scaffold manifest.
+
+## Maintainer refresh
+
+1. Confirm the destination release. Use its clean LF checkout and a fresh output directory outside this repository. From the platform monorepo run:
+
+   ```sh
+   bun scripts/export-native-starter.ts --check /tmp/native-release
+   bun scripts/export-repository-contract.ts /tmp/native-release/joorchin/contracts
+   ```
+
+2. Compare the export with the starter. Synchronize protected bytes, vendor files, runtime identity, SDKs, package requirements, workspace overrides, project declaration and public schemas. Verify plugin IDs and metadata against the release catalog. Preserve the external builder's checks, scripts, docs, examples and delivered plugin clients. Review changes in the platform validator and retain the extra local wiring checks.
+3. Use the exported native manifest unchanged for its release fields, protected files and scripts. Keep the starter-only `scaffoldFiles` inventory current for authored-source checks. Never compute replacement hashes from an application. Copy the official revision and release commit into the repository's `scripts/native-release.json`. The manifest's `sourceCommit` can precede the release commit.
+4. Update the lockfile with pnpm if dependencies changed. Verify a frozen install, run preflight against the independent export, then run all checks in START_HERE.md. Review the diff for unexpected application changes. Existing template copies require a separate migration.
+5. Record release changes below and update the target variable when the environment changes.
+
+## 2026-12-20 — `Boiler-plate-update` connectivity fixes (import-ready on baseline `fc9394d9…`)
+
+All 11 protected files remain at the official LF baseline so GitHub → Joorchin Studio import passes without monorepo changes. See [UPSTREAM_SYNC.md](../UPSTREAM_SYNC.md) for the upstream backlog of protected-file and backend fixes. Unprotected fixes active in this starter:
+
+- Hardened unprotected plugin clients (`forms.js` without preview-token leaks + encoded `formKey`; `contact-info.js` app-scoped cache + missing-`APP_ID` guard; `live-updates.js` and `passkeys.js` base64url JWT decoding; `media.js` tenant-scoped URLs; `merchants.js` safe query key; `academy.js`, `ai-video.js`, `notifications.js`, `payments.js`, `functions.js`, `realtime.js`, `reviews.js`, `support-desk.js` encoded IDs / missing-`APP_ID` guards).
+- Fixed `BookingFlow.jsx`, `dev-mock.mjs`, `mock-backend.mjs` (real base64url JWTs, customer auth/refresh, `contact-info`/`bookings` GET stubs, required-field validation, Windows support), and `examples/dashboard/ProjectsDashboard.jsx` (`error.status` check).
+- Tightened `site-lint.mjs`, `compatibility.mjs`, and `models.schema.json` (reject `permissions.create/update/delete.public: true`, enforce per-plugin usage, catch silent write `catch {}`, landlines, placement fallbacks, hardcoded `api.joorchin.ai`).
+- Added `.gitattributes` (LF enforcement) and `examples/contact-info/ContactLinks.jsx`.
+
+## 2026-12-15 — Native baseline 1.0.119
+
+The reviewed reference is platform commit `6958642ce`, revision `fc9394d9…`. It includes the license interval changes, updated push client and service worker, and a refreshed runtime identity. The starter now validates plugin IDs and requires declarations for direct plugin use. The deployed release must be confirmed separately.
 
 ## 2026-12: Local tooling and stricter site checks
 
@@ -38,7 +70,7 @@ data kept in `localStorage`, and plugin imports that could not resolve before im
 
 - **Every catalog plugin client** (`src/api/plugins/*.js` + `.d.ts`) is now shipped and typechecked
   here. Declare only what the brief needs in `joorchin/plugins.json`; importing an undeclared plugin fails.
-- **Validator (local and server):** rejects new files under `src/api/`, `/api/v1` literals and
+- **Local validator** checks for unexpected files under `src/api/`, `/api/v1` literals and
   `VITE_APP_ID` reads in authored code, `@joorchin/client-sdk` in native sites, and declared
   models/plugins that no authored page imports through `@/api/*`.
 - **Docs:** `AGENTS.md` is the single contract; `docs/SDK_GUIDE.md` has the patterns; `examples/` is typechecked by `pnpm test`.
@@ -60,9 +92,9 @@ disagree and the owner had to edit code to fix them.
   channels found in the brief text (social profile URLs, emails, Iranian phone
   numbers) are seeded on install. Imported sites still declare it in
   `joorchin/plugins.json`.
-- **Component:** install writes `src/components/ContactLinks.jsx`
-  (`<ContactLinks placement="footer" showLabels />`). Use and restyle it instead
-  of writing per-page link lists.
+- **Component:** copy [examples/contact-info/ContactLinks.jsx](../examples/contact-info/ContactLinks.jsx) to
+  `src/components/ContactLinks.jsx` (`<ContactLinks placement="footer" showLabels />`) so each place renders only
+  the channels assigned to `byPlacement[placement]` (never fall back to all `channels`).
 - **One source:** a single model holds every channel (Instagram, Telegram,
   WhatsApp, SMS, phone, email, address, postal code, map, hours, website, custom).
   All pages read it through `@/api/plugins/contact-info`
@@ -75,9 +107,8 @@ disagree and the owner had to edit code to fix them.
 - **Safe links:** `href` is built server-side from an allowlist of schemes. Use
   it as given; do not rebuild links from `value`.
 - **Docs:** see "Contact and social links" in `docs/REPOSITORY_CONTRACT.md`.
-- **Standalone dev:** the client file is written on plugin install, so it is not
-  in this scaffold. For local work, guard the import or stub the data; do not
-  commit a copy of the client.
+- **Standalone dev:** the `contact-info` client **is already bundled** at `src/api/plugins/contact-info.js`.
+  Do not stub or replace it; use `node scripts/dev-mock.mjs` (returns an empty bundle) or run `pnpm dev` without `VITE_APP_ID` for local image previews before first import.
 - **Availability:** this ships with the Joorchin platform change for issue 879.
   Until that is deployed to your target, the id is unknown to import and is
   rejected, so confirm the target first.

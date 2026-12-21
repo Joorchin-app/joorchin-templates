@@ -1,5 +1,7 @@
 # Porting an existing repository onto this scaffold
 
+Run [the release preflight](../START_HERE.md) before porting and again before handoff. Record the target and any missing hosted evidence in JOORCHIN_INTEGRATION.md.
+
 For any agent given a source repository (Next.js, Nuxt, CRA, Vite, Astro, Remix, plain HTML, anything with a server or database) and told to deliver it as a Joorchin site. You are not importing the repository. You are rebuilding its UI, content, routes and data model on this scaffold, then discarding its runtime.
 
 Work in this checkout. Treat the source repository as read-only reference material, in a separate directory. Never copy its `package.json`, config files, lockfile, server code or framework entries into this project.
@@ -46,7 +48,7 @@ Read the raw files, not the README. The README describes intent; the code is wha
 | Local images | `public/images/` + `joorchin/assets.json` + `image(key)` |
 | Custom server logic with no plugin equivalent | **gap**: stop, report, do not invent an endpoint |
 
-If a plugin is required, record it in `JOORCHIN_INTEGRATION.md`. Plugins, records and credentials are not provisioned by import; the Joorchin owner sets them up separately.
+If a plugin is required, declare it in `joorchin/plugins.json` and record any owner setup in `JOORCHIN_INTEGRATION.md`. Import installs declared catalog plugins, while initial records, plugin settings and credentials must be configured separately in Joorchin after import.
 
 ### 3. Map the data model
 
@@ -112,7 +114,7 @@ A passing `pnpm build` proves structure only. Case study: the Lotka storefront (
 **What the porting agent must also do and report (not only build):**
 
 - Declare every image the UI renders in `joorchin/assets.json`; call `image()` only for declared keys. Prefer calling it where a missing mapping degrades one section, not a whole page; never wrap it in a `catch` that substitutes `/images/...` paths.
-- State in `JOORCHIN_INTEGRATION.md` the plugins that need owner setup (for a shop: `ecommerce` products, payment method, delivery, tax/legal fields). Import does not provision plugins, seed rows or credentials, so a shop preview has an empty catalog until the owner adds products. Record seed products as a manual step with the exact fields.
+- State in `JOORCHIN_INTEGRATION.md` the plugins that need owner setup (for a shop: `ecommerce` products, payment method, delivery, tax/legal fields). Import installs declared plugins, but does not seed rows, plugin settings or credentials, so a shop preview has an empty catalog until the owner adds products. Record seed products as a manual step with the exact fields.
 - Keep `PORT_INVENTORY.md` and `PARITY.md` about the repository being delivered. The Lotka repository's copies still described a different source app ("tazeh": English/Arabic copy, UAE phone format, DM Sans) while the brief was a Persian RTL chicken/meat/fish shop. Re-derive both from the actual brief and code; a stale inventory hides missing Persian copy, phone/address formats and currency.
 - Verify what a build cannot: load the hosted preview after import, confirm no error boundary at `/` and at each route, confirm `src/joorchin-assets.generated.json` has the app ID and every declared key, and screenshot at mobile and desktop widths. Report any "needs action" items the Studio shows for the app.
 

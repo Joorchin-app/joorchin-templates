@@ -116,13 +116,21 @@ export function checkSdkWiring(root, files, pkg, errors, protectedFiles = truste
     const text = readFileSync(join(root, path), 'utf8');
     if (/(?:from\s*|import\s*(?:\(\s*)?)["'](?:@\/|(?:\.\.\/|\.\/)+)api\/(?:hooks|joorchin|plugins\/)/.test(text)) usesSdk = true;
     if (/@joorchin\/client-sdk/.test(text)) errors.push(`Native sites must not import @joorchin/client-sdk: ${path}`);
-    if (/\/api\/v1\b/.test(text)) errors.push(`Do not build backend URLs or call fetch on /api/v1; use the SDK: ${path}`);
+    if (/\/api\/v1\b|https?:\/\/api\.joorchin\.ai\b/i.test(text)) errors.push(`Do not build backend URLs or call fetch on /api/v1 or api.joorchin.ai; use the SDK: ${path}`);
     if (/VITE_(?:JOORCHIN_)?APP_ID/.test(text)) errors.push(`Do not read the app id directly; the SDK supplies it: ${path}`);
     const pluginImports = /(?:from\s*|import\s*(?:\(\s*)?)["'](?:@\/|(?:\.\.\/|\.\/)+)api\/plugins\/([a-z0-9-]+)(?:\.js)?["']/g;
     const pluginCalls = /\b(?:usePluginList|usePluginRecord|usePluginMutation)\s*\(\s*["']([a-z0-9:_-]+)["']/g;
     for (const pattern of [pluginImports, pluginCalls]) {
       for (const [, id] of text.matchAll(pattern)) {
         if (!declared.has(id)) errors.push('Imports plugin "' + id + '" without declaring it in joorchin/plugins.json: ' + path);
+      }
+    }
+  }
+  for (const model of models) {
+    const perms = model?.schemaDefinition?.permissions ?? {};
+    for (const action of ['create', 'update', 'delete']) {
+      if (perms[action]?.public === true) {
+        errors.push(`joorchin/models.json: ${model.name}.permissions.${action}.public is not supported — generic model writes require a signed-in session. Use forms or bookings for signed-out submissions`);
       }
     }
   }
@@ -133,8 +141,16 @@ export function checkSdkWiring(root, files, pkg, errors, protectedFiles = truste
 function checkNative(root, files, pkg, declaration, errors) {
   if (declaration.scaffoldRevision !== trusted.revision) errors.push('Native scaffold revision mismatch. Expected ' + trusted.revision + ', received ' + declaration.scaffoldRevision + '. Refresh the entire starter from the target release.');
   for (const [path, expected] of Object.entries(trusted.files)) {
-    if (!files.includes(path) || hash(readFileSync(join(root, path))) !== expected)
+    if (!files.includes(path)) {
       errors.push(`Protected scaffold file changed or missing: ${path}`);
+      continue;
+    }
+    const raw = readFileSync(join(root, path));
+    if (hash(raw) !== expected) {
+      const lf = Buffer.from(raw.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+      const hint = hash(lf) === expected ? ' (CRLF line endings detected; convert checkout to LF)' : '';
+      errors.push(`Protected scaffold file changed or missing: ${path}${hint}`);
+    }
   }
   if (pkg.dependencies?.['@joorchin/site-ui'] !== 'file:vendor/site-ui') errors.push('Native starter must retain the vendored site-ui dependency');
   if (!files.some((path) => /^src\/pages\/.+\.jsx$/.test(path))) errors.push('Native sites need a page under src/pages/*.jsx');

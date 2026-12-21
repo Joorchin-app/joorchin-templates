@@ -137,12 +137,29 @@ export async function deleteForm(id) {
 }
 
 
-import { getPluginAction, requestAppApi } from '@/api/joorchin';
+import { APP_ID, getPluginAction, joorchinFetch, parseJoorchinResponse } from '@/api/joorchin';
+
+function siteUserHeadersOnly() {
+  try {
+    const token = typeof localStorage !== 'undefined'
+      ? localStorage.getItem(`joorchin_user_token:${import.meta.env?.VITE_APP_ID}`)
+      : null;
+    if (!token) return {};
+    const part = token.split('.')[1];
+    if (!part) return {};
+    const payload = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=')));
+    const appId = String(APP_ID || '').trim();
+    return appId && payload?.appId === appId ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
 
 /**
- * Submit a contact message with the current site session when available. This is intentionally separate from
- * createMessage(): public callers may submit, but only managers may access the
- * generic message inbox or mutate its read/replied lifecycle.
+ * Submit a contact message with the current site session when available (never
+ * a Studio preview token). This is intentionally separate from createMessage():
+ * public callers may submit, but only managers may access the generic message
+ * inbox or mutate its read/replied lifecycle.
  * @param {Record<string,unknown>} data
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  * @example
@@ -153,9 +170,10 @@ export async function submitContactMessage(data) {
 }
 
 /**
- * Submit a form by key with the current site session when available. `contact` is the built-in inbox form;
- * other keys load the stored field spec. Do not POST generic plugin-data
- * submissions from a published page — that path is no longer anonymous.
+ * Submit a form by key with the current site session when available (never a
+ * Studio preview token). `contact` is the built-in inbox form; other keys load
+ * the stored field spec. Do not POST generic plugin-data submissions from a
+ * published page — that path is no longer anonymous.
  * @param {string} formKey
  * @param {Record<string,unknown>} data
  * @returns {Promise<import('../joorchin.js').ApiResult>}
@@ -168,12 +186,18 @@ export async function submitForm(formKey, data) {
  * @param {string} action
  * @param {Record<string,unknown>} data
  */
-function postForm(action, data) {
-  return requestAppApi(`plugins/forms/${action}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
+async function postForm(action, data) {
+  const appId = String(APP_ID || '').trim();
+  if (!appId) throw new Error('[joorchin] VITE_APP_ID is not set');
+  const path = action.split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  const url = `/api/v1/apps/${encodeURIComponent(appId)}/plugins/forms/${path}`;
+  return parseJoorchinResponse(
+    await joorchinFetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...siteUserHeadersOnly() },
+      body: JSON.stringify(data),
+    }),
+  );
 }
 
 /**
@@ -181,5 +205,5 @@ function postForm(action, data) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function getFormSchema(formKey) {
-  return getPluginAction('forms', `schemas/${formKey}`);
+  return getPluginAction('forms', `schemas/${encodeURIComponent(formKey)}`);
 }

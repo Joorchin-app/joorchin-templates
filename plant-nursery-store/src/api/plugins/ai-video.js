@@ -36,5 +36,5 @@ export async function generateVideo(/** @type {{prompt?: unknown, model?: unknow
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function getVideoJob(jobId) {
-  return parse(await fetch(`/api/v1/ai/video/jobs/${jobId}`, { headers: getAuthHeaders() }));
+  return parse(await fetch(`/api/v1/ai/video/jobs/${encodeURIComponent(jobId)}`, { headers: getAuthHeaders() }));
 }

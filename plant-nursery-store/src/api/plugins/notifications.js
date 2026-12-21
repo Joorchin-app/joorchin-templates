@@ -14,7 +14,12 @@ import { createLiveChannel } from './live-updates.js';
 import { joorchinResponseError } from '@/api/joorchin';
 
 const APP_ID = import.meta.env.VITE_APP_ID;
-const BASE = `/api/v1/apps/${APP_ID}/plugins/notifications`;
+
+function notificationsBase() {
+  const id = String(APP_ID || '').trim();
+  if (!id) throw new Error('[joorchin] VITE_APP_ID is not set');
+  return `/api/v1/apps/${encodeURIComponent(id)}/plugins/notifications`;
+}
 
 let listeners = [];
 let channel = null;
@@ -33,7 +38,7 @@ async function parse(response) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function listMyNotifications({ limit = 30, skip = 0 } = {}) {
-  const data = await parse(await fetch(`${BASE}/my?limit=${limit}&skip=${skip}`, {
+  const data = await parse(await fetch(`${notificationsBase()}/my?limit=${encodeURIComponent(String(limit))}&skip=${encodeURIComponent(String(skip))}`, {
     headers: getAuthHeaders(),
   }));
   return data;
@@ -44,7 +49,7 @@ export async function listMyNotifications({ limit = 30, skip = 0 } = {}) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function unreadCount() {
-  const data = await parse(await fetch(`${BASE}/unread-count`, {
+  const data = await parse(await fetch(`${notificationsBase()}/unread-count`, {
     headers: getAuthHeaders(),
   }));
   return Number(data?.count ?? 0);
@@ -56,7 +61,7 @@ export async function unreadCount() {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function markRead(ids) {
-  return parse(await fetch(`${BASE}/read`, {
+  return parse(await fetch(`${notificationsBase()}/read`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify(ids ? { ids } : { all: true }),

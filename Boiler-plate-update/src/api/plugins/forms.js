@@ -137,8 +137,23 @@ export async function deleteForm(id) {
 }
 
 
-import { getPluginAction, postPublicPluginAction } from '@/api/joorchin';
-import { getSiteSessionHeaders } from '../auth.js';
+import { APP_ID, getPluginAction, joorchinFetch, parseJoorchinResponse } from '@/api/joorchin';
+
+function siteUserHeadersOnly() {
+  try {
+    const token = typeof localStorage !== 'undefined'
+      ? localStorage.getItem(`joorchin_user_token:${import.meta.env?.VITE_APP_ID}`)
+      : null;
+    if (!token) return {};
+    const part = token.split('.')[1];
+    if (!part) return {};
+    const payload = JSON.parse(atob(part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=')));
+    const appId = String(APP_ID || '').trim();
+    return appId && payload?.appId === appId ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
 
 /**
  * Submit a contact message with the current site session when available (never
@@ -171,10 +186,18 @@ export async function submitForm(formKey, data) {
  * @param {string} action
  * @param {Record<string,unknown>} data
  */
-function postForm(action, data) {
-  return postPublicPluginAction('forms', action, data, {
-    headers: getSiteSessionHeaders(),
-  });
+async function postForm(action, data) {
+  const appId = String(APP_ID || '').trim();
+  if (!appId) throw new Error('[joorchin] VITE_APP_ID is not set');
+  const path = action.split('/').filter(Boolean).map(encodeURIComponent).join('/');
+  const url = `/api/v1/apps/${encodeURIComponent(appId)}/plugins/forms/${path}`;
+  return parseJoorchinResponse(
+    await joorchinFetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...siteUserHeadersOnly() },
+      body: JSON.stringify(data),
+    }),
+  );
 }
 
 /**

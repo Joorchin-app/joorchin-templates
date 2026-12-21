@@ -7,14 +7,16 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  */
 import { getAuthHeaders } from '../auth.js';
 import {
+  APP_ID,
   joorchinResponseError,
-  requireAppId,
 } from '@/api/joorchin';
 
 const PLUGIN_ID = 'academy';
 
 function academyBase() {
-  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/${PLUGIN_ID}`;
+  const id = String(APP_ID || '').trim();
+  if (!id) throw new Error('[joorchin] VITE_APP_ID is not set');
+  return `/api/v1/apps/${encodeURIComponent(id)}/plugins/${PLUGIN_ID}`;
 }
 
 function headers(json = false) {

@@ -4,12 +4,12 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  * Product, order, enrollment, membership, booking, invoice and SKU prices must
  * use their owning plugin checkout so the server resolves the amount.
  */
-import { getAuthHeaders, resolveAppId } from '../auth.js';
-import { joorchinResponseError, normalizeGatewayReturn, redirectToPayment, requireAppId } from '@/api/joorchin';
+import { getAuthHeaders } from '../auth.js';
+import { joorchinResponseError, normalizeGatewayReturn, redirectToPayment } from '@/api/joorchin';
 export { redirectToPayment };
 
 /** @type {string} */
-const APP_ID = resolveAppId();
+const APP_ID = import.meta.env.VITE_APP_ID;
 
 async function parse(response) {
   if (!response.ok) {
@@ -26,7 +26,9 @@ async function parse(response) {
  * @param {{amount: number, description?: string, callbackUrl?: string, metadata?: Record<string, unknown>}} input
  */
 export async function createPayment({ amount, description, callbackUrl, metadata }) {
-  return parse(await fetch(`/api/v1/payments/${encodeURIComponent(requireAppId())}`, {
+  const appId = String(APP_ID || '').trim();
+  if (!appId) throw new Error('[joorchin] VITE_APP_ID is not set');
+  return parse(await fetch(`/api/v1/payments/${encodeURIComponent(appId)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
     body: JSON.stringify({

@@ -15,9 +15,20 @@ import { sdkClientIdentity } from "../joorchin.js";
  */
 import { useEffect, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { decodeJwtPayload, getAuthHeaders, resolveAppId } from '../auth.js';
+import { getAuthHeaders } from '../auth.js';
 
-const APP_ID = resolveAppId();
+const APP_ID = import.meta.env.VITE_APP_ID;
+
+function decodeJwtPayload(token) {
+  const part = typeof token === 'string' ? token.split('.')[1] : '';
+  if (!part) return null;
+  try {
+    const padded = part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=');
+    return JSON.parse(atob(padded));
+  } catch {
+    return null;
+  }
+}
 
 /** Fallback cadence. Slow on purpose: a disconnected client is the exception. */
 const DEFAULT_MIN_POLL_MS = 60000;
@@ -118,7 +129,7 @@ export function createLiveChannel({
   }
 
   function connect() {
-    const appId = resolveAppId();
+    const appId = String(APP_ID || '').trim();
     if (closed || !targetRoom || !appId) return;
     try {
       const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';

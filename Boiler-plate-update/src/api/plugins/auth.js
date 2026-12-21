@@ -3,40 +3,28 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  * Auth plugin client — OTP/password login, recovery and profile.
  * Import from '@/api/plugins/auth'.
  */
-import {
-  clearUserTokens,
-  decodeJwtPayload,
-  getAuthHeaders,
-  getUserToken,
-  normalizeIranianMobile,
-  refreshAccessToken,
-  resolveAppId,
-  setUserRefreshToken,
-  setUserToken,
-  tokenMatchesApp,
-  toLatinDigits,
-} from '../auth.js';
+import { normalizeIranianMobile, toLatinDigits } from '../auth.js';
 import { useQuery } from '@tanstack/react-query';
-import { joorchinResponseError, requireAppId } from '@/api/joorchin';
+import { getAuthHeaders as getPreviewHeaders } from '../auth.js';
+import { joorchinResponseError } from '@/api/joorchin';
 
-const APP_ID = resolveAppId();
+const APP_ID = import.meta.env.VITE_APP_ID;
+const TOKEN_KEY = `joorchin_user_token:${import.meta.env?.VITE_APP_ID}`;
+const REFRESH_KEY = `joorchin_user_refresh:${import.meta.env?.VITE_APP_ID}`;
 // Built at runtime, never inlined as a literal: the generated-site security gate
 // blocks hardcoded /api/v1/apps/... URLs, and this client is the sanctioned seam.
 const APP_BASE = `/api/v1/apps/${APP_ID}`;
-
-function appBase() {
-  return `/api/v1/apps/${encodeURIComponent(requireAppId())}`;
-}
 
 /**
  * @param {string} token
  */
 export function setAuthToken(token) {
-  setUserToken(token);
+  localStorage.setItem(TOKEN_KEY, token);
 }
 
 export function clearAuthToken() {
-  clearUserTokens();
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(REFRESH_KEY);
 }
 
 /**
@@ -48,8 +36,8 @@ export function clearAuthToken() {
  * @returns {{token?: string, refreshToken?: string}}
  */
 export function storeSession(data) {
-  if (data?.token) setUserToken(data.token);
-  if (data?.refreshToken) setUserRefreshToken(data.refreshToken);
+  if (data?.token) setAuthToken(data.token);
+  if (data?.refreshToken) localStorage.setItem(REFRESH_KEY, data.refreshToken);
   return data;
 }
 
@@ -57,7 +45,18 @@ export function storeSession(data) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function refreshSession() {
-  return refreshAccessToken();
+  const refreshToken = localStorage.getItem(REFRESH_KEY);
+  if (!refreshToken) return null;
+  const response = await fetch('/api/v1/auth/refresh', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-app-id': APP_ID },
+    body: JSON.stringify({ refreshToken }),
+  });
+  if (!response.ok) {
+    clearAuthToken(); // the family was rotated away or revoked — sign out
+    return null;
+  }
+  return storeSession(await response.json());
 }
 
 /** Run a request, and retry it once through a refresh on a 401. */
@@ -69,11 +68,10 @@ async function withSession(run) {
 }
 
 /**
- * @returns {boolean}
+ * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function hasAuthToken() {
-  const token = getUserToken();
-  return Boolean(token && tokenMatchesApp(token));
+  return Boolean(localStorage.getItem(TOKEN_KEY));
 }
 
 /** Derived from auth's required page-file contract; safe for return redirects. */
@@ -83,12 +81,12 @@ export const AUTH_LOGIN_PATH = '/auth/login';
 export const SITE_ADMIN_LOGIN_PATH = '/admin/login';
 
 /**
- * Resolves the active auth headers using the shared app-scoped session validator
- * (checks token appId claim, Mini App runtime token, and preview fallback).
- * @returns {Record<string, string>}
+ * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export function getUserAuthHeaders() {
-  return getAuthHeaders();
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) return { Authorization: `Bearer ${token}` };
+  return getPreviewHeaders();
 }
 
 async function parse(response) {
@@ -106,10 +104,9 @@ async function parse(response) {
  * const session = await verifyOtp('09121234567', '12345'); // signs the customer in
  */
 export async function requestOtp(phoneNumber) {
-  const appId = requireAppId();
   return parse(await fetch('/api/v1/auth/initiate', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-app-id': appId },
+    headers: { 'Content-Type': 'application/json', 'x-app-id': APP_ID },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber) }),
   }));
 }
@@ -119,10 +116,9 @@ export async function requestOtp(phoneNumber) {
  * @param {string} otp  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function verifyOtp(phoneNumber, otp) {
-  const appId = requireAppId();
   const data = await parse(await fetch('/api/v1/auth/verify-otp', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-app-id': appId },
+    headers: { 'Content-Type': 'application/json', 'x-app-id': APP_ID },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber), otp }),
   }));
   return storeSession(data);
@@ -134,7 +130,7 @@ export async function verifyOtp(phoneNumber, otp) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function loginWithPassword(phoneNumber, password) {
-  const data = await parse(await fetch(appBase() + '/auth/login/password', {
+  const data = await parse(await fetch(APP_BASE + '/auth/login/password', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber), password }),
   }));
@@ -147,7 +143,7 @@ export async function loginWithPassword(phoneNumber, password) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function forgotPassword(phoneNumber) {
-  return parse(await fetch(appBase() + '/auth/forgot-password', {
+  return parse(await fetch(APP_BASE + '/auth/forgot-password', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber) }),
   }));
@@ -161,7 +157,7 @@ export async function forgotPassword(phoneNumber) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function resetPassword(phoneNumber, otp, newPassword) {
-  const result = await parse(await fetch(appBase() + '/auth/reset-password', {
+  const result = await parse(await fetch(APP_BASE + '/auth/reset-password', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber), otp, newPassword }),
   }));
@@ -173,7 +169,7 @@ export async function resetPassword(phoneNumber, otp, newPassword) {
  * @param {string} phoneNumber  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function requestAdminOtp(phoneNumber) {
-  return parse(await fetch(appBase() + '/auth/admin/initiate', {
+  return parse(await fetch(APP_BASE + '/auth/admin/initiate', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber) }),
   }));
@@ -184,7 +180,7 @@ export async function requestAdminOtp(phoneNumber) {
  * @param {string} otp  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function verifyAdminOtp(phoneNumber, otp) {
-  const data = await parse(await fetch(appBase() + '/auth/admin/verify-otp', {
+  const data = await parse(await fetch(APP_BASE + '/auth/admin/verify-otp', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber), otp }),
   }));
@@ -197,7 +193,7 @@ export async function verifyAdminOtp(phoneNumber, otp) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function loginAdminWithPassword(phoneNumber, password) {
-  const data = await parse(await fetch(appBase() + '/auth/admin/login/password', {
+  const data = await parse(await fetch(APP_BASE + '/auth/admin/login/password', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber), password }),
   }));
@@ -209,7 +205,7 @@ export async function loginAdminWithPassword(phoneNumber, password) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function forgotAdminPassword(phoneNumber) {
-  return parse(await fetch(appBase() + '/auth/admin/forgot-password', {
+  return parse(await fetch(APP_BASE + '/auth/admin/forgot-password', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber) }),
   }));
@@ -222,7 +218,7 @@ export async function forgotAdminPassword(phoneNumber) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function resetAdminPassword(phoneNumber, otp, newPassword) {
-  const result = await parse(await fetch(appBase() + '/auth/admin/reset-password', {
+  const result = await parse(await fetch(APP_BASE + '/auth/admin/reset-password', {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ phoneNumber: normalizeIranianMobile(phoneNumber) ?? toLatinDigits(phoneNumber), otp, newPassword }),
   }));
@@ -235,7 +231,7 @@ export async function resetAdminPassword(phoneNumber, otp, newPassword) {
  */
 export async function me() {
   return parse(await withSession(() =>
-    fetch(`${appBase()}/users/me`, { headers: getUserAuthHeaders() })));
+    fetch(`${APP_BASE}/users/me`, { headers: getUserAuthHeaders() })));
 }
 
 /**
@@ -243,7 +239,7 @@ export async function me() {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function updateMe(payload) {
-  return parse(await withSession(() => fetch(`${appBase()}/users/me`, {
+  return parse(await withSession(() => fetch(`${APP_BASE}/users/me`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json', ...getUserAuthHeaders() },
     body: JSON.stringify(payload),
@@ -254,11 +250,7 @@ export async function updateMe(payload) {
  * @returns {Promise<import('../joorchin.js').ApiResult>}
  */
 export async function logout() {
-  const appId = resolveAppId();
-  const headers = {
-    ...getUserAuthHeaders(),
-    ...(appId ? { 'x-app-id': appId } : {}),
-  };
+  const headers = getUserAuthHeaders();
   try {
     return await parse(await fetch('/api/v1/auth/logout', {
       method: 'POST',
@@ -276,12 +268,8 @@ export { APP_ID, APP_BASE };
  * @returns {{data: import('../joorchin.js').ApiResult|undefined, error: Error|null, isPending: boolean, refetch: Function}}
  */
 export function useCustomerProfile(options = {}) {
-  const appId = resolveAppId();
-  const auth = getUserAuthHeaders().Authorization || '';
-  const payload = auth ? decodeJwtPayload(auth.replace(/^Bearer\s+/i, '')) : null;
-  const sessionKey = payload ? `${payload.sub || ''}:${payload.tokenKind || ''}` : 'anon';
-  return useQuery({ queryKey: ['joorchin', appId, 'auth', 'me', sessionKey],
-    queryFn: me, enabled: (options.enabled ?? true) && Boolean(appId), retry: false });
+  return useQuery({ queryKey: ['joorchin', APP_ID, 'auth', 'me', getUserAuthHeaders()],
+    queryFn: me, enabled: options.enabled ?? true, retry: false });
 }
 
 /** Same-origin shopper return destination, with external/ambiguous paths rejected.

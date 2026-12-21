@@ -15,16 +15,6 @@ export default async function standaloneConfig(env) {
   config.optimizeDeps.include = config.optimizeDeps.include.filter((name) => name !== '@joorchin/site-ui');
   config.optimizeDeps.exclude = ['@joorchin/site-ui'];
   config.cacheDir = resolve(import.meta.dirname, 'node_modules/.vite');
-  if (process.env.JOORCHIN_DEV_LOCAL_IMAGES) {
-    config.define['import.meta.env.VITE_DEV_LOCAL_IMAGES'] = JSON.stringify(process.env.JOORCHIN_DEV_LOCAL_IMAGES);
-  }
-  if (process.env.JOORCHIN_LOCAL_API_URL) {
-    const target = process.env.JOORCHIN_LOCAL_API_URL;
-    config.server.proxy = {
-      '/api/v1': { target, changeOrigin: true, secure: true },
-      '/assets': { target, changeOrigin: true, secure: true },
-      '/ws-user-apps': { target, changeOrigin: true, secure: true, ws: true },
-    };
-  }
+  if (process.env.JOORCHIN_LOCAL_API_URL) config.server.proxy = { '/api/v1': process.env.JOORCHIN_LOCAL_API_URL };
   return config;
 }

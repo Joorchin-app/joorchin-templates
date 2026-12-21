@@ -9,14 +9,16 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  * listener leaves. All listeners share ONE socket and ONE timer — never add an
  * interval of your own on top of this.
  */
-import { getAuthHeaders, resolveAppId } from '../auth.js';
+import { getAuthHeaders } from '../auth.js';
 import { createLiveChannel } from './live-updates.js';
-import { joorchinResponseError, requireAppId } from '@/api/joorchin';
+import { joorchinResponseError } from '@/api/joorchin';
 
-const APP_ID = resolveAppId();
+const APP_ID = import.meta.env.VITE_APP_ID;
 
 function notificationsBase() {
-  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/notifications`;
+  const id = String(APP_ID || '').trim();
+  if (!id) throw new Error('[joorchin] VITE_APP_ID is not set');
+  return `/api/v1/apps/${encodeURIComponent(id)}/plugins/notifications`;
 }
 
 let listeners = [];

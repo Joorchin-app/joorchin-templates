@@ -17,7 +17,6 @@ import {
   parseJoorchinResponse,
   joorchinFetch,
   requestAppApi,
-  requireAppId,
   asRowList,
   APP_ID,
   appUrl,
@@ -34,31 +33,19 @@ export { formatPrice, formatMoney, DEFAULT_CURRENCY } from '@/lib/money';
 const PLUGIN_ID = 'ecommerce';
 /** Canonical visitor paths derived from the required page-file table. */
 export const SHOP_ROUTES = {"productList":"/shop/products","shopIndex":"/shop","productDetail":"/shop/product-detail/:id","cart":"/shop/cart","checkout":"/shop/checkout","orderSuccess":"/shop/order-success","cardToCard":"/shop/card-to-card/:authority","account":"/shop/account","orders":"/shop/account/orders","orderDetail":"/shop/account/orders/:id","addresses":"/shop/account/addresses","profile":"/shop/account/profile"};
-function ecommerceBase() {
-  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/${PLUGIN_ID}`;
-}
+const BASE = `/api/v1/apps/${APP_ID}/plugins/${PLUGIN_ID}`;
 const SESSION_KEY = 'joorchin_cart_session';
-let memoryCartSession = null;
 
 /** Stable per-browser id so guests keep a cart across reloads. */
 function cartSession() {
-  try {
-    let id = typeof localStorage !== 'undefined' ? localStorage.getItem(SESSION_KEY) : null;
-    if (!id) {
-      id =
-        (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' && crypto.randomUUID()) ||
-        'cs_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-      if (typeof localStorage !== 'undefined') localStorage.setItem(SESSION_KEY, id);
-    }
-    return id;
-  } catch {
-    if (!memoryCartSession) {
-      memoryCartSession =
-        (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function' && crypto.randomUUID()) ||
-        'cs_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-    }
-    return memoryCartSession;
+  let id = localStorage.getItem(SESSION_KEY);
+  if (!id) {
+    id =
+      (crypto.randomUUID && crypto.randomUUID()) ||
+      'cs_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem(SESSION_KEY, id);
   }
+  return id;
 }
 
 // Opt in only where the server consumes cart identity or payment surface.
@@ -277,7 +264,7 @@ export async function searchProducts(params = {}) {
       qs.set('attr.' + k, Array.isArray(v) ? v.join(',') : String(v));
     }
   }
-  return withoutUnapprovedRatings(asRowList(await parse(await joorchinFetch(`${ecommerceBase()}/products/search?${qs.toString()}`, { headers: headers() }))));
+  return withoutUnapprovedRatings(asRowList(await parse(await joorchinFetch(`${BASE}/products/search?${qs.toString()}`, { headers: headers() }))));
 }
 
 /**
@@ -288,7 +275,7 @@ export async function searchProducts(params = {}) {
 export async function getFacets(params = {}) {
   const qs = new URLSearchParams();
   if (params.categoryId) qs.set('categoryId', params.categoryId);
-  return parse(await joorchinFetch(`${ecommerceBase()}/products/facets?${qs.toString()}`, { headers: headers() }));
+  return parse(await joorchinFetch(`${BASE}/products/facets?${qs.toString()}`, { headers: headers() }));
 }
 
 /**
@@ -296,7 +283,7 @@ export async function getFacets(params = {}) {
  * @returns {Promise<import('./ecommerce-contracts.js').StoreSettingsResponse>}
  */
 export async function getStoreSettings() {
-  return parse(await joorchinFetch(`${ecommerceBase()}/store/settings`, { headers: headers() }));
+  return parse(await joorchinFetch(`${BASE}/store/settings`, { headers: headers() }));
 }
 
 /**
@@ -304,7 +291,7 @@ export async function getStoreSettings() {
  * @returns {Promise<import('./ecommerce-contracts.js').StorefrontResponse>}
  */
 export async function getStorefront() {
-  return parse(await joorchinFetch(`${ecommerceBase()}/storefront`, { headers: headers() }));
+  return parse(await joorchinFetch(`${BASE}/storefront`, { headers: headers() }));
 }
 
 /**
@@ -351,7 +338,7 @@ export async function getCollection(id) {
 /** @returns {Promise<import('./ecommerce-contracts.js').CartResponse>} */
 export async function getCart() {
   return parse(
-    await fetchAfterPreviewRouteSettles(`${ecommerceBase()}/cart`, {
+    await fetchAfterPreviewRouteSettles(`${BASE}/cart`, {
       headers: headers(false, { cart: true }),
     }),
   );
@@ -367,7 +354,7 @@ export async function getCart() {
  * cart.total;
  */
 export async function addToCart(productId, qty = 1, variantId) {
-  const cart = await parse(await joorchinFetch(`${ecommerceBase()}/cart/items`, {
+  const cart = await parse(await joorchinFetch(`${BASE}/cart/items`, {
     method: 'POST',
     headers: headers(true, { cart: true }),
     body: JSON.stringify({ productId, qty, ...(variantId ? { variantId } : {}) }),
@@ -382,7 +369,7 @@ export async function addToCart(productId, qty = 1, variantId) {
  * @returns {Promise<import('./ecommerce-contracts.js').CartResponse>}
  */
 export async function updateCartItem(lineId, qty) {
-  return parse(await joorchinFetch(`${ecommerceBase()}/cart/items/${encodeURIComponent(lineId)}`, {
+  return parse(await joorchinFetch(`${BASE}/cart/items/${encodeURIComponent(lineId)}`, {
     method: 'PUT',
     headers: headers(true, { cart: true }),
     body: JSON.stringify({ qty }),
@@ -394,7 +381,7 @@ export async function updateCartItem(lineId, qty) {
  * @returns {Promise<import('./ecommerce-contracts.js').CartResponse>}
  */
 export async function removeFromCart(lineId) {
-  return parse(await joorchinFetch(`${ecommerceBase()}/cart/items/${encodeURIComponent(lineId)}`, {
+  return parse(await joorchinFetch(`${BASE}/cart/items/${encodeURIComponent(lineId)}`, {
     method: 'DELETE',
     headers: headers(false, { cart: true }),
   }));
@@ -404,7 +391,7 @@ export async function removeFromCart(lineId) {
  * @returns {Promise<import('./ecommerce-contracts.js').CartResponse>}
  */
 export async function clearCart() {
-  return parse(await joorchinFetch(`${ecommerceBase()}/cart`, {
+  return parse(await joorchinFetch(`${BASE}/cart`, {
     method: 'DELETE',
     headers: headers(false, { cart: true }),
   }));
@@ -415,7 +402,7 @@ export async function clearCart() {
  * @returns {Promise<import('./ecommerce-contracts.js').CartResponse>}
  */
 export async function applyCoupon(code) {
-  return parse(await joorchinFetch(`${ecommerceBase()}/cart/coupon`, {
+  return parse(await joorchinFetch(`${BASE}/cart/coupon`, {
     method: 'POST',
     headers: headers(true, { cart: true }),
     body: JSON.stringify({ code }),
@@ -426,7 +413,7 @@ export async function applyCoupon(code) {
  * @returns {Promise<import('./ecommerce-contracts.js').CartResponse>}
  */
 export async function removeCoupon() {
-  return parse(await joorchinFetch(`${ecommerceBase()}/cart/coupon`, {
+  return parse(await joorchinFetch(`${BASE}/cart/coupon`, {
     method: 'DELETE',
     headers: headers(false, { cart: true }),
   }));
@@ -449,7 +436,7 @@ export async function getShippingMethods() {
  * @returns {Promise<import('./ecommerce-contracts.js').ShippingLocationsResponse>}
  */
 export async function getShippingLocations() {
-  return parse(await joorchinFetch(`${ecommerceBase()}/shipping/locations`, { headers: headers() }));
+  return parse(await joorchinFetch(`${BASE}/shipping/locations`, { headers: headers() }));
 }
 
 /**
@@ -470,7 +457,7 @@ export async function getPickupLocations() {
  * @returns {Promise<import('./ecommerce-contracts.js').CartResponse>}
  */
 export async function setShipping(methodId, address, { addressId, pickupLocationId } = {}) {
-  return parse(await joorchinFetch(`${ecommerceBase()}/cart/shipping`, {
+  return parse(await joorchinFetch(`${BASE}/cart/shipping`, {
     method: 'POST',
     headers: headers(true, { cart: true }),
     body: JSON.stringify({
@@ -489,7 +476,7 @@ export async function setShipping(methodId, address, { addressId, pickupLocation
  * @returns {Promise<import('./ecommerce-contracts.js').ShopperAddressListResponse>}
  */
 export async function listAddresses() {
-  return asRowList(await parse(await joorchinFetch(`${ecommerceBase()}/addresses`, { headers: headers() })));
+  return asRowList(await parse(await joorchinFetch(`${BASE}/addresses`, { headers: headers() })));
 }
 
 /**
@@ -500,7 +487,7 @@ export async function listAddresses() {
  * @returns {Promise<import('./ecommerce-contracts.js').ShopperAddressResponse>}
  */
 export async function createAddress(address) {
-  return parse(await joorchinFetch(`${ecommerceBase()}/addresses`, {
+  return parse(await joorchinFetch(`${BASE}/addresses`, {
     method: 'POST',
     headers: headers(true),
     body: JSON.stringify(address || {}),
@@ -514,7 +501,7 @@ export async function createAddress(address) {
  */
 export async function updateAddress(addressId, address) {
   if (!addressId) throw new Error('updateAddress requires an addressId');
-  return parse(await joorchinFetch(`${ecommerceBase()}/addresses/${encodeURIComponent(addressId)}`, {
+  return parse(await joorchinFetch(`${BASE}/addresses/${addressId}`, {
     method: 'PUT',
     headers: headers(true),
     body: JSON.stringify(address || {}),
@@ -527,7 +514,7 @@ export async function updateAddress(addressId, address) {
  */
 export async function deleteAddress(addressId) {
   if (!addressId) throw new Error('deleteAddress requires an addressId');
-  return parse(await joorchinFetch(`${ecommerceBase()}/addresses/${encodeURIComponent(addressId)}`, {
+  return parse(await joorchinFetch(`${BASE}/addresses/${addressId}`, {
     method: 'DELETE',
     headers: headers(),
   }));
@@ -540,7 +527,7 @@ export async function deleteAddress(addressId) {
  */
 export async function setDefaultAddress(addressId) {
   if (!addressId) throw new Error('setDefaultAddress requires an addressId');
-  return parse(await joorchinFetch(`${ecommerceBase()}/addresses/${encodeURIComponent(addressId)}/default`, {
+  return parse(await joorchinFetch(`${BASE}/addresses/${addressId}/default`, {
     method: 'POST',
     headers: headers(true),
     body: JSON.stringify({}),
@@ -660,7 +647,7 @@ function once(key, run) {
  */
 export async function getOrder(id) {
   if (!id) throw new Error('getOrder requires an orderId');
-  return parse(await joorchinFetch(`${ecommerceBase()}/orders/${encodeURIComponent(id)}`, { headers: headers(false, { cart: true }) }));
+  return parse(await joorchinFetch(`${BASE}/orders/${id}`, { headers: headers(false, { cart: true }) }));
 }
 
 /**
@@ -681,7 +668,7 @@ export async function getOrder(id) {
  */
 export async function checkout({ address, customer, addressId, pickupLocationId, shippingMethodId, paymentMethod, callbackUrl } = {}) {
   return await once('checkout', async () => {
-    const result = await parse(await joorchinFetch(`${ecommerceBase()}/checkout`, {
+    const result = await parse(await joorchinFetch(`${BASE}/checkout`, {
       method: 'POST',
       headers: headers(true, { cart: true, surface: true }),
       body: JSON.stringify({
@@ -705,7 +692,7 @@ export async function checkout({ address, customer, addressId, pickupLocationId,
  * @returns {Promise<import('./ecommerce-contracts.js').CheckoutPaymentMethodsResponse>}
  */
 export async function getCheckoutPaymentMethods() {
-  return parse(await joorchinFetch(`${ecommerceBase()}/checkout/payment-methods`, { headers: headers(false, { cart: true }) }));
+  return parse(await joorchinFetch(`${BASE}/checkout/payment-methods`, { headers: headers(false, { cart: true }) }));
 }
 
 /**
@@ -714,7 +701,7 @@ export async function getCheckoutPaymentMethods() {
  */
 export async function getManualPayment(authority) {
   if (!authority) throw new Error('getManualPayment requires an authority');
-  return parse(await joorchinFetch(`${ecommerceBase()}/manual-payments/${encodeURIComponent(authority)}`, { headers: headers(false, { cart: true }) }));
+  return parse(await joorchinFetch(`${BASE}/manual-payments/${encodeURIComponent(authority)}`, { headers: headers(false, { cart: true }) }));
 }
 
 function fileBase64(file) {
@@ -736,7 +723,7 @@ export async function submitManualPaymentReceipt(authority, file, trackingNumber
   if (!file || file.size < 1 || file.size > 4 * 1024 * 1024) throw new Error('حجم رسید باید حداکثر ۴ مگابایت باشد');
   const allowed = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
   if (!allowed.includes(file.type)) throw new Error('نوع فایل رسید پشتیبانی نمی‌شود');
-  return parse(await joorchinFetch(`${ecommerceBase()}/manual-payments/${encodeURIComponent(authority)}/receipt`, {
+  return parse(await joorchinFetch(`${BASE}/manual-payments/${encodeURIComponent(authority)}/receipt`, {
     method: 'POST',
     headers: headers(true, { cart: true }),
     body: JSON.stringify({ mimeType: file.type, fileName: file.name, dataBase64: await fileBase64(file), ...(trackingNumber ? { trackingNumber } : {}) }),
@@ -750,7 +737,7 @@ export async function submitManualPaymentReceipt(authority, file, trackingNumber
  */
 export async function trackOrder(orderId) {
   if (!orderId) throw new Error('trackOrder requires an orderId');
-  return parse(await joorchinFetch(`${ecommerceBase()}/orders/${encodeURIComponent(orderId)}/track`, { headers: headers(false, { cart: true }) }));
+  return parse(await joorchinFetch(`${BASE}/orders/${orderId}/track`, { headers: headers(false, { cart: true }) }));
 }
 
 /**
@@ -769,7 +756,7 @@ export async function startCheckout(orderId, { redirect = false } = {}) {
   return await once(`pay:${orderId}`, async () => {
     // Return route resolved under the app base — a hand-typed absolute shop URL
     // sent preview shoppers to a 404 after the gateway redirect.
-    const result = await parse(await joorchinFetch(`${ecommerceBase()}/orders/${encodeURIComponent(orderId)}/pay`, {
+    const result = await parse(await joorchinFetch(`${BASE}/orders/${orderId}/pay`, {
       method: 'POST',
       headers: headers(true, { surface: true }),
       body: JSON.stringify({ callbackUrl: shopReturnUrl(orderId) }),
@@ -793,7 +780,7 @@ export async function startCheckout(orderId, { redirect = false } = {}) {
 export async function confirmOrder(orderId, returned = {}) {
   if (!orderId) throw new Error('confirmOrder requires an orderId');
   const { authority, status, params } = normalizeGatewayReturn(returned);
-  return parse(await joorchinFetch(`${ecommerceBase()}/orders/${encodeURIComponent(orderId)}/confirm`, {
+  return parse(await joorchinFetch(`${BASE}/orders/${orderId}/confirm`, {
     method: 'POST',
     headers: headers(true),
     body: JSON.stringify({ ...params, authority, status }),
@@ -912,7 +899,7 @@ export async function listOrders(params = {}) {
       qs.set(key, String(value));
     }
   }
-  return asRowList(await parse(await joorchinFetch(`${ecommerceBase()}/orders?${qs.toString()}`, { headers: headers(false, { cart: true }) })));
+  return asRowList(await parse(await joorchinFetch(`${BASE}/orders?${qs.toString()}`, { headers: headers(false, { cart: true }) })));
 }
 
 export { APP_ID };

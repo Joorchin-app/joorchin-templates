@@ -7,6 +7,16 @@ import { createMockBackend, DEFAULT_MOCK_APP_ID, MOCK_OTP } from "./mock-backend
 
 const port = Number(process.env.MOCK_PORT || 4010);
 const appId = process.env.VITE_APP_ID || DEFAULT_MOCK_APP_ID;
+const assetsMap = existsSync("src/joorchin-assets.generated.json")
+  ? JSON.parse(readFileSync("src/joorchin-assets.generated.json", "utf8"))
+  : { appId: null, assets: {} };
+if (assetsMap.appId !== appId) {
+  console.warn(
+    `[dev-mock] NOTE: src/joorchin-assets.generated.json is not mapped for app ${appId}. ` +
+    "Because src/lib/images.js is kept at the official platform baseline, pages using image() " +
+    "will throw when VITE_APP_ID is set. Run without VITE_APP_ID for local images, or import into Joorchin first."
+  );
+}
 const models = JSON.parse(readFileSync("joorchin/models.json", "utf8"));
 const seed = existsSync("joorchin/seed.mock.json") ? JSON.parse(readFileSync("joorchin/seed.mock.json", "utf8")) : {};
 const { server } = createMockBackend({ models, seed, appId });
@@ -18,7 +28,6 @@ server.listen(port, () => {
     env: {
       ...process.env,
       VITE_APP_ID: appId,
-      JOORCHIN_DEV_LOCAL_IMAGES: process.env.JOORCHIN_DEV_LOCAL_IMAGES || "1",
       JOORCHIN_LOCAL_API_URL: `http://localhost:${port}`,
     },
   });

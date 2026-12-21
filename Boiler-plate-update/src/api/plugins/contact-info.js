@@ -6,7 +6,7 @@ import { joorchinFetch as fetch } from "../joorchin.js";
  * never hard-code these values. Import from '@/api/plugins/contact-info'.
  */
 import { useEffect, useState } from "react";
-import { joorchinResponseError, requireAppId } from "@/api/joorchin";
+import { APP_ID, joorchinResponseError } from "@/api/joorchin";
 
 /** @typedef {'header' | 'footer' | 'contact' | 'about' | 'floating'} ContactPlacement */
 /**
@@ -42,8 +42,20 @@ import { joorchinResponseError, requireAppId } from "@/api/joorchin";
  * @property {unknown} error
  */
 
+function activeAppId() {
+  const id = String(APP_ID || "").trim();
+  if (!id) {
+    const error = new Error("شناسه برنامه (VITE_APP_ID) تنظیم نشده است.");
+    error.name = "JoorchinApiError";
+    error.status = 0;
+    error.code = "missing_app_id";
+    throw error;
+  }
+  return id;
+}
+
 function contactInfoBase() {
-  return `/api/v1/apps/${encodeURIComponent(requireAppId())}/plugins/contact-info`;
+  return `/api/v1/apps/${encodeURIComponent(activeAppId())}/plugins/contact-info`;
 }
 /** The server revalidates by ETag; this only spares duplicate calls on one page. */
 const FRESH_MS = 60_000;
@@ -72,8 +84,8 @@ let inflightAppId = "";
  * @returns {Promise<ContactInfoBundle>}
  */
 export async function getContactInfo() {
+  const appId = activeAppId();
   const url = contactInfoBase();
-  const appId = requireAppId();
   if (cache && cachedAppId === appId && Date.now() - cachedAt < FRESH_MS) return cache;
   if (inflight && inflightAppId === appId) return inflight;
   inflightAppId = appId;

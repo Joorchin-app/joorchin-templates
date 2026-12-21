@@ -3,10 +3,18 @@
  * Import from '@/api/plugins/media'.
  */
 
-import { resolveAppId } from '../auth.js';
-
 /** @type {string} */
-const APP_ID = resolveAppId();
+const APP_ID = import.meta.env.VITE_APP_ID;
+
+function resolveAppId() {
+  const envId = String(APP_ID || '').trim();
+  if (envId && envId !== 'test-id') return envId;
+  if (typeof window !== 'undefined') {
+    const m = window.location.pathname.match(/\/app\/([a-f0-9]{24})/i);
+    if (m) return m[1];
+  }
+  return envId;
+}
 
 /**
  * Build a public asset URL (permalink has no file extension). Scoped under

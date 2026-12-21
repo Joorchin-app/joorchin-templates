@@ -1,15 +1,14 @@
-# Upstream Platform Sync Required (`Boiler-plate-update`)
-
-This folder contains fixes for the backend-connectivity bugs found during the audit of `Boiler-plate/` (baseline `fc9394d982e27b8c85be70519ef2f0ad2708d804fefeff7b93fbd0ed86adb0ab`).
+# Upstream Platform Backlog (`Boiler-plate-update`)
 
 > [!IMPORTANT]
-> `joorchin/contracts/native-scaffold.json` and `joorchin/project.json` were intentionally **not edited**.
-> Never forge scaffold hashes in a template copy. Before using `Boiler-plate-update/` for hosted
-> native imports, apply the **Protected files** below to the Joorchin platform monorepo, run
-> `bun scripts/export-native-starter.ts`, and replace `native-scaffold.json` / `scaffoldRevision`
-> with the official exported manifest.
+> **Status: Import-ready on official baseline `fc9394d982e27b8c85be70519ef2f0ad2708d804fefeff7b93fbd0ed86adb0ab`.**
+> All 11 protected files below have been **restored to their exact official LF bytes** so this
+> starter passes `validateRepositoryCompatibility()` and **GitHub → Joorchin Studio import today**
+> with zero Joorchin monorepo changes.
+>
+> This document remains as a bug-report backlog for the Joorchin platform monorepo maintainers.
 
-## Protected files modified (must be merged upstream & re-exported)
+## Protected files to fix upstream (currently at official baseline in this folder)
 
 | File | Fix |
 | --- | --- |

@@ -42,13 +42,11 @@ Keep visitor pages on the visitor SDK. Do not edit the native scaffold manifest.
 4. Update the lockfile with pnpm if dependencies changed. Verify a frozen install, run preflight against the independent export, then run all checks in START_HERE.md. Review the diff for unexpected application changes. Existing template copies require a separate migration.
 5. Record release changes below and update the target variable when the environment changes.
 
-## 2026-12-20 — `Boiler-plate-update` connectivity fixes (pending upstream re-export)
+## 2026-12-20 — `Boiler-plate-update` connectivity fixes (import-ready on baseline `fc9394d9…`)
 
-See [UPSTREAM_SYNC.md](../UPSTREAM_SYNC.md) for the exact split between protected files (to merge upstream and re-export with `native-scaffold.json`) and starter files:
+All 11 protected files remain at the official LF baseline so GitHub → Joorchin Studio import passes without monorepo changes. See [UPSTREAM_SYNC.md](../UPSTREAM_SYNC.md) for the upstream backlog of protected-file and backend fixes. Unprotected fixes active in this starter:
 
-- Fixed base64url JWT decoding (`decodeJwtPayload()`), `APP_ID` dynamic resolution (`resolveAppId()` / `requireAppId()`), consistent `getAuthHeaders()` across `plugins/auth.js` and `backoffice/client.js`, single-flight 401 refresh retry in `joorchinFetch`, and `x-app-id` on `logout()`.
-- Fixed `bookings.js` (`localStorage` + `crypto.randomUUID` fallback, null-guarded `.slots`/`.items`), `ecommerce.js` (`localStorage` fallback, dynamic base, encoded IDs), `forms.js` (`postPublicPluginAction` + `getSiteSessionHeaders()`), `contact-info.js` (dynamic base + app-scoped cache), `live-updates.js`, `media.js`, and unencoded path params across plugin clients.
-- Fixed `vite.standalone.config.js` proxy (`changeOrigin: true`, `secure: true`, `/assets`, `/ws-user-apps`), `vite.config.js` (`VITE_BASE` in PWA manifest/SW, no `"test-id"` baked on `build`), and `src/lib/images.js` (dev-only `VITE_DEV_LOCAL_IMAGES=1` fallback).
+- Hardened unprotected plugin clients (`forms.js` without preview-token leaks + encoded `formKey`; `contact-info.js` app-scoped cache + missing-`APP_ID` guard; `live-updates.js` and `passkeys.js` base64url JWT decoding; `media.js` tenant-scoped URLs; `merchants.js` safe query key; `academy.js`, `ai-video.js`, `notifications.js`, `payments.js`, `functions.js`, `realtime.js`, `reviews.js`, `support-desk.js` encoded IDs / missing-`APP_ID` guards).
 - Fixed `BookingFlow.jsx`, `dev-mock.mjs`, `mock-backend.mjs` (real base64url JWTs, customer auth/refresh, `contact-info`/`bookings` GET stubs, required-field validation, Windows support), and `examples/dashboard/ProjectsDashboard.jsx` (`error.status` check).
 - Tightened `site-lint.mjs`, `compatibility.mjs`, and `models.schema.json` (reject `permissions.create/update/delete.public: true`, enforce per-plugin usage, catch silent write `catch {}`, landlines, placement fallbacks, hardcoded `api.joorchin.ai`).
 - Added `.gitattributes` (LF enforcement) and `examples/contact-info/ContactLinks.jsx`.
@@ -110,8 +108,7 @@ disagree and the owner had to edit code to fix them.
   it as given; do not rebuild links from `value`.
 - **Docs:** see "Contact and social links" in `docs/REPOSITORY_CONTRACT.md`.
 - **Standalone dev:** the `contact-info` client **is already bundled** at `src/api/plugins/contact-info.js`.
-  Do not stub or replace it; use `node scripts/dev-mock.mjs` (returns an empty bundle) or a live proxy via
-  `JOORCHIN_LOCAL_API_URL` + `VITE_APP_ID` + `JOORCHIN_DEV_LOCAL_IMAGES=1`.
+  Do not stub or replace it; use `node scripts/dev-mock.mjs` (returns an empty bundle) or run `pnpm dev` without `VITE_APP_ID` for local image previews before first import.
 - **Availability:** this ships with the Joorchin platform change for issue 879.
   Until that is deployed to your target, the id is unknown to import and is
   rejected, so confirm the target first.

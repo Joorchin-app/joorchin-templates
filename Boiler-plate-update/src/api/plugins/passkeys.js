@@ -14,7 +14,6 @@ import {
   getUserAuthHeaders,
   storeSession,
 } from './auth';
-import { decodeJwtPayload } from '../auth.js';
 import { joorchinResponseError } from '@/api/joorchin';
 
 /** The server accepts enrollment and credential changes only this soon after login. */
@@ -151,13 +150,19 @@ export async function hasDevicePasskeySupport() {
  * @returns {boolean}
  */
 export function hasRecentLogin() {
-  const bearer = getUserAuthHeaders().Authorization ?? '';
-  const payload = decodeJwtPayload(bearer.replace(/^Bearer\s+/i, ''));
-  return Boolean(
-    payload &&
-    typeof payload.iat === 'number' &&
-    Date.now() / 1000 - payload.iat <= RECENT_LOGIN_SECONDS,
-  );
+  try {
+    const bearer = getUserAuthHeaders().Authorization ?? '';
+    const part = bearer.replace(/^Bearer\s+/i, '').split('.')[1];
+    if (!part) return false;
+    const padded = part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '=');
+    const payload = JSON.parse(atob(padded));
+    return (
+      typeof payload.iat === 'number' &&
+      Date.now() / 1000 - payload.iat <= RECENT_LOGIN_SECONDS
+    );
+  } catch {
+    return false;
+  }
 }
 
 /** @returns {void} */

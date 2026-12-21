@@ -1,1 +1,9 @@
-{"plugins":["ecommerce"]}
+{
+  "plugins": [
+    "ecommerce",
+    "delivery",
+    "payments",
+    "auth",
+    "contact-info"
+  ]
+}

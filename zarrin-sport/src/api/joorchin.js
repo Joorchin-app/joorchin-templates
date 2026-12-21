@@ -6,7 +6,7 @@
 import { getAuthHeaders } from "./auth.js";
 
 /** @template T @typedef {T[] & {items:T[],data:T[],results:T[],rows:T[],records:T[],list:T[],total:number} & Record<string,any>} RowList */
-/** @typedef {{filter?:Record<string,unknown>,sort?:string,limit?:number,skip?:number,envelope?:boolean}} EntityListOptions */
+/** @typedef {{filter?:Record<string,unknown>,search?:string,field?:string,sort?:string,limit?:number,skip?:number,envelope?:boolean}} EntityListOptions */
 
 /** @type {string} */
 const APP_ID = import.meta.env.VITE_APP_ID;
@@ -441,6 +441,8 @@ export async function listEntities(entity, params = {}) {
   const args = normalizeEntityArgs(entity, params);
   const search = new URLSearchParams();
   if (args.filter) search.set("filter", JSON.stringify(args.filter));
+  if (args.search) search.set("search", args.search);
+  if (args.field) search.set("field", args.field);
   if (args.sort) search.set("sort", args.sort);
   if (args.limit != null) search.set("limit", String(args.limit));
   if (args.skip != null) search.set("skip", String(args.skip));

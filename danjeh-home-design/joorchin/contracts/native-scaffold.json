@@ -1,6 +1,6 @@
 {
-  "revision": "858e15784f5538eb69d4dde3fbbe44de9855cf213196daa971786dcd890e51b8",
-  "sourceCommit": "f32fc718ef513600d8979cbba9322d0e3bd30a08",
+  "revision": "2db3c791dfd908bf146caa4c74e19122fc72ba32685b64f57cdc1ae8c12d50a5",
+  "sourceCommit": "524e4c1ae7d87befa0517467ce009cfa266924c4",
   "generatedSiteVersion": "1.0.119",
   "scripts": {
     "dev": "vite --config vite.standalone.config.js",
@@ -84,7 +84,7 @@
     "src/api/joorchin.js": "d2b27ff937ce6fa5b9ba974e7c13d36d7422736c900d178a37e989150fdd6d69",
     "src/api/plugin-models.d.ts": "9e49dcb9f8dc6ec8451c7ce95c37f9fc2af7dabc6dfc8fb80d631ca6bd720ca9",
     "src/api/plugin-rules.d.ts": "2de8f5bd3a5230271b4379de1b3c76f4feb54a2bbed4858cb6d8a03825699dfc",
-    "src/api/plugin-rules.js": "f3e702b5628bfeb290b505a92e19fc1e8e4b3dbb7b522e94a16db5ea3b40de6b",
+    "src/api/plugin-rules.js": "e1ec656a0c456554b6539d8bbdd17954cd0e3e34a2a97bb2a06f62c378a6dbd6",
     "src/api/plugins/auth.d.ts": "349f77dfc83d283a1300acbe35bab6b4a0bde8aba6cd6ea73711c70bd11740c8",
     "src/api/plugins/auth.js": "0309f342acace6e3771856781ba26e08c9386e7480a537b49c149fcfbcde4a32",
     "src/api/plugins/bookings.d.ts": "b6124b884bc3f27c8ddbb3c381a696d7ed8826f0247abb2c9056e4c418cea6b5",
@@ -130,7 +130,7 @@
     "src/platform/plugin-delivery.json": "0d5fd4d5a4476b27fc150bfdf4c19a7407394ed95d2b8e978e34bb80dc3b42d1",
     "src/platform/providers/cart-provider.jsx": "b9ab0a2f09556fd15ee9469bd6608eecbd216bfeb5c506a6031195b8cc39e145",
     "src/platform/providers/i18n-provider.jsx": "e22747275a30eb0ea6e6c034a4a551a1e883fddabd18e8da291f8085dd832525",
-    "src/platform/runtime-identity.json": "8c3a61684528cb760456b7d82919c834615ecdb62c79b96222e50a3ec1d413e3",
+    "src/platform/runtime-identity.json": "7507b1956a5abcd0723604076c517fbcda317a0a9c0141491617e449a5dd5c90",
     "src/pwa/PwaInstallBanner.jsx": "452494e64e2330c7475d4af97552dba6f3b2e950de788fda4148fe2df5c0d2d1",
     "src/seo/EnamadSeal.jsx": "08c61a929e9b6eaa24e724baf3ee42d7f4b43c36d90d97031c8194779ec84d3d",
     "src/seo/EntitySeo.jsx": "351530545bd95d8552b450e8d60da9ba2104bfcbbd64726b98e22b1877e18ccf",
@@ -152,7 +152,7 @@
     "vite-plugin/sitemap-plugin.js": "b4d5f5167ee400e3b9886b8d192975aaee8ecb743875faef1486c22ab849add9",
     "vite-plugin/utils.js": "ce5f1a6056ee0754d1546d2bf03a177210aa9d45cb09df026a379f39a6f567fc",
     "vite-plugin/visual-edit-plugin.js": "9de14785de7f540839a355db10bccba011099b90353cfbf1847bfc6522703ed7",
-    "vite.config.js": "b3aab2a80b262ae759d698529e2be46b3fe4723e143e31f61ac0eefa7bd7cd79",
+    "vite.config.js": "6e453f1bc3ffefdbad3a06b0369d529e84ae53c4edd44ce026411efa55774e55",
     "vite.standalone.config.js": "26a9899a8e4878d53538e555a61888c825be3ccdacca81da86370f6085180306"
   },
   "scaffoldFiles": [

@@ -1,6 +1,6 @@
 {
-  "revision": "2db3c791dfd908bf146caa4c74e19122fc72ba32685b64f57cdc1ae8c12d50a5",
-  "sourceCommit": "524e4c1ae7d87befa0517467ce009cfa266924c4",
+  "revision": "14a800ceb24b64e155f628169193022b53cee1112951f427b2a1e34346eda12c",
+  "sourceCommit": "cb16886733834c3b0e81daec93e263ab6d1ee498",
   "generatedSiteVersion": "1.0.119",
   "scripts": {
     "dev": "vite --config vite.standalone.config.js",
@@ -130,7 +130,7 @@
     "src/platform/plugin-delivery.json": "0d5fd4d5a4476b27fc150bfdf4c19a7407394ed95d2b8e978e34bb80dc3b42d1",
     "src/platform/providers/cart-provider.jsx": "b9ab0a2f09556fd15ee9469bd6608eecbd216bfeb5c506a6031195b8cc39e145",
     "src/platform/providers/i18n-provider.jsx": "e22747275a30eb0ea6e6c034a4a551a1e883fddabd18e8da291f8085dd832525",
-    "src/platform/runtime-identity.json": "7507b1956a5abcd0723604076c517fbcda317a0a9c0141491617e449a5dd5c90",
+    "src/platform/runtime-identity.json": "1ffbfe15b6a2863f79e5268620311045f8ef0f285f029fca1dd7ab613d3a6543",
     "src/pwa/PwaInstallBanner.jsx": "452494e64e2330c7475d4af97552dba6f3b2e950de788fda4148fe2df5c0d2d1",
     "src/seo/EnamadSeal.jsx": "08c61a929e9b6eaa24e724baf3ee42d7f4b43c36d90d97031c8194779ec84d3d",
     "src/seo/EntitySeo.jsx": "351530545bd95d8552b450e8d60da9ba2104bfcbbd64726b98e22b1877e18ccf",
@@ -152,7 +152,7 @@
     "vite-plugin/sitemap-plugin.js": "b4d5f5167ee400e3b9886b8d192975aaee8ecb743875faef1486c22ab849add9",
     "vite-plugin/utils.js": "ce5f1a6056ee0754d1546d2bf03a177210aa9d45cb09df026a379f39a6f567fc",
     "vite-plugin/visual-edit-plugin.js": "9de14785de7f540839a355db10bccba011099b90353cfbf1847bfc6522703ed7",
-    "vite.config.js": "6e453f1bc3ffefdbad3a06b0369d529e84ae53c4edd44ce026411efa55774e55",
+    "vite.config.js": "b3aab2a80b262ae759d698529e2be46b3fe4723e143e31f61ac0eefa7bd7cd79",
     "vite.standalone.config.js": "26a9899a8e4878d53538e555a61888c825be3ccdacca81da86370f6085180306"
   },
   "scaffoldFiles": [

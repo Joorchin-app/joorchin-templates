@@ -1,0 +1,62 @@
+{
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "hero": {
+    "file": "public/images/hero.webp"
+  },
+  "cat-shoes": {
+    "file": "public/images/cat-shoes.webp"
+  },
+  "cat-gymwear": {
+    "file": "public/images/cat-gymwear.webp"
+  },
+  "cat-strength": {
+    "file": "public/images/cat-strength.webp"
+  },
+  "cat-football": {
+    "file": "public/images/cat-football.webp"
+  },
+  "cat-volleyball": {
+    "file": "public/images/cat-volleyball.webp"
+  },
+  "cat-kits": {
+    "file": "public/images/cat-kits.webp"
+  },
+  "p-aero-run": {
+    "file": "public/images/p-aero-run.webp"
+  },
+  "p-flex-train": {
+    "file": "public/images/p-flex-train.webp"
+  },
+  "p-airflow-tee": {
+    "file": "public/images/p-airflow-tee.webp"
+  },
+  "p-motion-hoodie": {
+    "file": "public/images/p-motion-hoodie.webp"
+  },
+  "p-hex-dumbbell": {
+    "file": "public/images/p-hex-dumbbell.webp"
+  },
+  "p-cast-kettlebell": {
+    "file": "public/images/p-cast-kettlebell.webp"
+  },
+  "p-match-football": {
+    "file": "public/images/p-match-football.webp"
+  },
+  "p-pro-shinguards": {
+    "file": "public/images/p-pro-shinguards.webp"
+  },
+  "p-volley-match": {
+    "file": "public/images/p-volley-match.webp"
+  },
+  "p-knee-protect": {
+    "file": "public/images/p-knee-protect.webp"
+  },
+  "p-club-kit": {
+    "file": "public/images/p-club-kit.webp"
+  },
+  "p-keeper-kit": {
+    "file": "public/images/p-keeper-kit.webp"
+  }
+}

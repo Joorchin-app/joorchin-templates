@@ -348,5 +348,10 @@
     "path": "maison-corbeau",
     "framework": "react-vite",
     "joorchinAppId": null
+  },
+  {
+    "path": "zarrin-sport",
+    "framework": "react-vite",
+    "joorchinAppId": null
   }
 ]

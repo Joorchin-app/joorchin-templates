@@ -1,0 +1,635 @@
+/* ----------------------------------------------------------------------------
+   Zarrin Sport — storefront surfaces: catalogue grids, product detail,
+   cart and checkout. Composes the chrome primitives from template.css.
+---------------------------------------------------------------------------- */
+
+.template .collection {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+/* ---- Toolbar, chips, mode switch ---------------------------------------- */
+
+.template .toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.template .field {
+  display: grid;
+  gap: 6px;
+  min-width: 170px;
+}
+
+.template .field > span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted-text);
+}
+
+.template .field-grow {
+  flex: 1 1 260px;
+}
+
+.template .count {
+  font-size: 0.84rem;
+  color: var(--muted-text);
+  padding: 10px 4px;
+  white-space: nowrap;
+}
+
+.template .chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.template .chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.template a.chip:hover,
+.template button.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.template .chip.is-on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.template .chip.is-on:hover {
+  color: var(--paper);
+}
+
+.template .mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.template .mode-switch button {
+  border: none;
+  background: transparent;
+  padding: 9px 18px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted-text);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.template .mode-switch button.is-on {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---- Product cards ------------------------------------------------------ */
+
+.template .card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.template .card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.template .card:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+}
+
+.template .card-media {
+  position: relative;
+  display: block;
+  background: var(--paper);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.template .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.template .card:hover .card-media img {
+  transform: scale(1.03);
+}
+
+.template .card-media-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+}
+
+.template .card-badge {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.template .card-badge.sale {
+  background: var(--accent);
+  color: #fff;
+}
+
+.template .card-body {
+  display: grid;
+  gap: 8px;
+  padding: 16px 18px 18px;
+  align-content: start;
+  flex: 1;
+}
+
+.template .card-body .eyebrow {
+  justify-self: start;
+  font-size: 0.68rem;
+  padding: 3px 10px;
+}
+
+.template .card-title {
+  font-size: 1.05rem;
+}
+
+.template .card-title a:hover {
+  color: var(--accent);
+}
+
+.template .card-text {
+  color: var(--muted-text);
+  font-size: 0.87rem;
+  line-height: 1.65;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.template .card-price {
+  margin-top: auto;
+  font-size: 0.98rem;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.template .card-price del {
+  color: var(--muted-text);
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.template .sale-price {
+  color: var(--accent);
+}
+
+.template .card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+/* ---- Category tiles ----------------------------------------------------- */
+
+.template .category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.template .category-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.template .category-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  color: inherit;
+}
+
+.template .category-tile img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.template .category-body {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px 20px;
+}
+
+.template .category-body p {
+  color: var(--muted-text);
+  font-size: 0.88rem;
+}
+
+.template .category-banner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(20px, 4vw, 48px);
+  align-items: center;
+  padding: 28px max(4vw, 18px) 8px;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.template .category-banner figure {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.template .category-banner img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.template .category-banner > div {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+/* ---- Product detail ----------------------------------------------------- */
+
+.template .detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+  padding: 28px max(4vw, 18px) 20px;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.template .detail-media {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.template .detail-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.template .detail-copy {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.template .detail-copy h1 {
+  max-width: 24ch;
+}
+
+.template .detail-price {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.template .detail-price del {
+  color: var(--muted-text);
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.template .detail-text {
+  color: var(--ink-soft);
+  white-space: pre-line;
+  max-width: 58ch;
+}
+
+.template .size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.template .size-chip {
+  min-width: 52px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.template .size-chip:hover {
+  border-color: var(--accent);
+}
+
+.template .size-chip[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.template .buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.template .spec-list {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.template .spec-list > div {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr;
+  gap: 16px;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.template .spec-list > div:last-child {
+  border-bottom: none;
+}
+
+.template .spec-list dt {
+  color: var(--muted-text);
+  font-size: 0.85rem;
+}
+
+.template .spec-list dd {
+  font-weight: 500;
+}
+
+/* ---- Cart & checkout ---------------------------------------------------- */
+
+.template .checkout {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  gap: 26px;
+}
+
+.template .checkout-block {
+  display: grid;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.template .checkout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.template .checkout-lines {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.template .checkout-lines fieldset {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px 22px 24px;
+  display: grid;
+  gap: 14px;
+  background: var(--card);
+}
+
+.template .checkout-lines legend {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0 8px;
+}
+
+.template .is-fa .checkout-lines legend {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+.template .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.template .field-error {
+  color: var(--state-error-ink, #bb171c);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.template .choice-row {
+  display: grid;
+  gap: 10px;
+}
+
+.template .consent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.template .consent input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  accent-color: var(--accent);
+}
+
+.template .consent small {
+  color: var(--muted-text);
+}
+
+.template .checkout-totals {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 24px;
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 92px;
+}
+
+.template .checkout-totals h2 {
+  font-size: 1.15rem;
+}
+
+.template .checkout-totals dl {
+  display: grid;
+  gap: 9px;
+}
+
+.template .checkout-totals dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.template .checkout-totals dt {
+  color: var(--muted-text);
+}
+
+.template .checkout-totals .grand {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  font-weight: 700;
+  font-size: 1.02rem;
+}
+
+.template .bag-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+
+.template .bag-row > div {
+  flex: 1 1 220px;
+  display: grid;
+  gap: 3px;
+}
+
+.template .bag-row p {
+  color: var(--muted-text);
+  font-size: 0.86rem;
+}
+
+.template .bag-row label {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.template .bag-row input {
+  width: 84px;
+}
+
+.template .coupon-row {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+.template .coupon-row label {
+  flex: 1 1 220px;
+}
+
+.template .bag-total {
+  font-size: 1.02rem;
+}
+
+.template .sample-bag {
+  border-top: 1px solid var(--line);
+  padding-top: 26px;
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+
+@media (max-width: 1080px) {
+  .template .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 880px) {
+  .template .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .template .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .template .detail,
+  .template .category-banner {
+    grid-template-columns: 1fr;
+  }
+  .template .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+  .template .checkout-totals {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .template .card-grid,
+  .template .category-grid {
+    grid-template-columns: 1fr;
+  }
+  .template .form-row {
+    grid-template-columns: 1fr;
+  }
+  .template .toolbar {
+    padding: 13px;
+  }
+}

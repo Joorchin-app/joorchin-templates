@@ -2,12 +2,59 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="فروشگاه لوتکا در لاهیجان، ماهی تازهٔ خزر، مرغ محلی و گوشت روز با ارسال تا در خانه." />
-    <title>لوتکا | پیشخوان تازهٔ لاهیجان</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0f3b33" />
+    <meta
+      name="description"
+      content="فروشگاه لوتکا در لاهیجان، ماهی تازهٔ خزر، مرغ محلی و گوشت روز با ارسال تا در خانه."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="%BASE_URL%site.webmanifest" />
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="لوتکا" />
+    <meta property="og:title" content="لوتکا | پیشخوان تازهٔ لاهیجان" />
+    <meta
+      property="og:description"
+      content="ماهی تازهٔ خزر، مرغ محلی و گوشت روز؛ هر صبح بار تازه می‌رسد و سفارش همان روز با پیک اختصاصی تا درِ خانه می‌رسد."
+    />
+    <meta property="og:image" content="%BASE_URL%images/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="لوتکا | پیشخوان تازهٔ لاهیجان" />
+    <meta
+      name="twitter:description"
+      content="ماهی تازهٔ خزر، مرغ محلی و گوشت روز؛ ارسال با زنجیرهٔ سرد تا درِ خانه."
+    />
+    <meta name="twitter:image" content="%BASE_URL%images/hero.jpg" />
+    <!-- Critical fonts for the first paint (body + display headings). -->
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/vazirmatn-arabic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%BASE_URL%fonts/estedad-arabic-700.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Store/Product/FAQ structured data is rendered from live store data (src/lib/meta.ts). -->
   </head>
   <body class="min-h-screen bg-paper text-ink antialiased">
     <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;text-align:center;line-height:2">
+        برای مشاهدهٔ فروشگاه لوتکا، جاوااسکریپت مرورگر را فعال کنید.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

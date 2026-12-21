@@ -241,6 +241,7 @@ export default function ContentEditor() {
         <Field key={f.name} label={f.label} hint={f.hint}>
           <input
             type="number"
+            inputMode="decimal"
             value={typeof val === "number" ? val : 0}
             onChange={(e) => onChange(Number(e.target.value))}
             dir="ltr"
@@ -339,7 +340,7 @@ export default function ContentEditor() {
                     onClick={() =>
                       setValue((value as Record<string, unknown>[]).filter((_, j) => j !== i))
                     }
-                    className="absolute left-3 top-3 grid h-8 w-8 place-items-center border border-kraft-line text-danger hover:bg-danger hover:text-white"
+                    className="absolute left-3 top-3 grid h-11 w-11 place-items-center border border-kraft-line text-danger hover:bg-danger hover:text-white"
                   >
                     <Trash2 size={14} />
                   </button>

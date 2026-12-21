@@ -64,28 +64,6 @@
   src: url("/fonts/estedad-latin-700.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC;
 }
-@font-face {
-  font-family: "Sahel";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/sahel-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Sahel";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/sahel-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/fraunces-variable.woff2") format("woff2");
-}
-
 @theme {
   /* paper */
   --color-paper: #fbf7ef;
@@ -96,17 +74,18 @@
   /* shopfront */
   --color-pine: #0f3b33;
   --color-pine-soft: #17564a;
-  --color-sage: #8c9a8e;
+  --color-sage: #5a6e60;
   --color-sage-light: #cbd4c8;
 
   /* stamp */
-  --color-persimmon: #d9622b;
-  --color-persimmon-deep: #b04a1c;
+  --color-persimmon: #bc521f;
+  --color-persimmon-deep: #9c4419;
+  --color-persimmon-light: #f2996b;
 
   /* ink */
   --color-ink: #14201c;
   --color-ink-soft: #4d5b56;
-  --color-ink-faint: #7c8983;
+  --color-ink-faint: #5d6d66;
 
   --color-teal: #4c7a7a;
   --color-teal-deep: #336161;
@@ -115,7 +94,7 @@
 
   --font-display: "Estedad", "Vazirmatn", system-ui, sans-serif;
   --font-body: "Vazirmatn", system-ui, sans-serif;
-  --font-latin: "Fraunces", Georgia, serif;
+  --font-latin: Georgia, "Vazirmatn", system-ui, serif;
 
   --shadow-lift: 0 18px 40px -24px rgba(15, 59, 51, 0.55);
 }
@@ -126,10 +105,22 @@
   }
   html {
     scroll-behavior: smooth;
+    /* Light-only brand theme: declare it so native controls (selects,
+       scrollbars) render for light instead of falling back to dark. */
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
+    /* Guard against decorative absolutely-positioned elements (offset frames,
+       stamps) causing horizontal scroll on small screens. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
+    /* Intentional: no grey tap flash; press feedback comes from :active
+       transforms/backgrounds on the controls themselves. */
+    -webkit-tap-highlight-color: transparent;
     background-color: var(--color-paper);
+    overflow-x: hidden;
+    overflow-x: clip;
     color: var(--color-ink);
     font-family: var(--font-body);
     font-feature-settings: "ss01";
@@ -139,6 +130,22 @@
   ::selection {
     background: var(--color-persimmon);
     color: #fff;
+  }
+  /* Remove the 300ms double-tap zoom delay on controls (pinch zoom for
+     reading stays available on the page itself). */
+  button, a, input, select, textarea, summary {
+    touch-action: manipulation;
+  }
+  /* Fragment targets (#b2b services, …) must land below the sticky header.
+     The layout measures the real header height (it varies with viewport,
+     announcement wrapping and the local-preview banner) into this variable;
+     the fallback covers the pre-measurement first paint. */
+  [id] {
+    scroll-margin-top: var(--lotka-anchor-offset, 9rem);
+  }
+  /* Avoid one-word orphan lines in Persian headings. */
+  h1, h2, h3 {
+    text-wrap: balance;
   }
   :focus-visible {
     outline: 3px solid var(--color-persimmon);
@@ -164,6 +171,12 @@
 
 /* --- material ------------------------------------------------------------ */
 
+/* Custom classes live in the components layer, BELOW Tailwind's utilities
+   layer. Unlayered author CSS outranks layered utilities in the cascade,
+   which silently broke combinations like `paper-grain fixed` (the cart
+   drawer rendered in-flow at the bottom of the page instead of fixed),
+   `field pr-9` (icon padding lost) and `lg:sticky` on the admin sidebar. */
+@layer components {
 .paper-grain {
   position: relative;
 }
@@ -193,8 +206,7 @@
   font-family: var(--font-body);
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .num {
@@ -299,20 +311,27 @@ a:hover .price-tag {
   background: var(--color-pine);
   color: var(--color-kraft);
 }
+.btn-outline:active {
+  transform: scale(0.98);
+}
 
 .field {
   width: 100%;
   background: var(--color-paper);
   border: 1.5px solid var(--color-kraft-line);
   padding: 0.6rem 0.8rem;
-  font-size: 0.95rem;
+  min-height: 2.75rem;
+  font-size: 1rem;
   color: var(--color-ink);
-  transition: border-color 150ms ease, background 150ms ease;
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
 }
 .field:focus {
   outline: none;
   border-color: var(--color-pine);
   background: #fff;
+}
+.field:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-pine) 28%, transparent);
 }
 .field::placeholder {
   color: var(--color-ink-faint);
@@ -321,6 +340,34 @@ a:hover .price-tag {
 .hairline {
   border-top: 1.5px solid var(--color-kraft-line);
 }
+} /* end @layer components */
+
+/* Cart drawer motion. CSS animations (not class-flip transitions) are used
+   because the drawer mounts conditionally: a mount + state-flip in the same
+   React batch paints directly at the final position and no transition runs.
+   Animations start on first paint, so enter/exit always play. Users who
+   prefer reduced motion get an opacity crossfade instead of the slide
+   (see the reduced-motion block below). */
+@keyframes lotka-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes lotka-drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes lotka-scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lotka-scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.drawer-in { animation: lotka-drawer-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.drawer-out { animation: lotka-drawer-out 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.scrim-in { animation: lotka-scrim-in 240ms ease-out both; }
+.scrim-out { animation: lotka-scrim-out 240ms ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -333,4 +380,16 @@ a:hover .price-tag {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+  /* The drawer crossfades instead of sliding: comprehension aids (opacity)
+     stay, vestibular movement goes. */
+  @keyframes lotka-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes lotka-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  .drawer-in { animation: lotka-fade-in 180ms ease-out both !important; }
+  .drawer-out { animation: lotka-fade-out 180ms ease-out both !important; }
 }

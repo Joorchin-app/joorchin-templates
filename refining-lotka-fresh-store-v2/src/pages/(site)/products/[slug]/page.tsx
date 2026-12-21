@@ -7,14 +7,53 @@ import ProductCard from "@/components/site/ProductCard";
 import ProductGallery from "@/components/site/ProductGallery";
 import Reveal from "@/components/site/Reveal";
 import { useStore } from "@/lib/content";
-import { faThousands, stockLabel } from "@/lib/format";
+import { faNum, faThousands, stockLabel } from "@/lib/format";
+import { photo } from "@/lib/images";
+import { useJsonLd } from "@/lib/meta";
 
 export default function ProductPage() {
   const { slug } = useParams();
   const { categories, products, site } = useStore();
   const product = products.find(p => p.id === slug);
+  const category = categories.find(c => c.id === product?.categoryId);
+  const absolute = (path: string) => new URL(photo(path), window.location.origin).href;
+  const pageUrl = (path: string) => new URL(`${import.meta.env.BASE_URL}${path}`, window.location.origin).href;
+  // Structured data mirrors exactly what this page renders.
+  useJsonLd("product", product ? {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.description,
+    sku: product.id,
+    category: category?.name,
+    image: [product.image, ...product.gallery].filter((v, i, arr) => v && arr.indexOf(v) === i).map(absolute),
+    brand: { "@type": "Brand", name: site.name },
+    offers: {
+      "@type": "Offer",
+      url: pageUrl(`products/${product.id}`),
+      priceCurrency: "IRR",
+      price: String(Math.round(product.price * 10)),
+      availability: product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+    },
+    ...(product.reviewCount > 0 ? {
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: (product.rating / 10).toFixed(1),
+        reviewCount: String(product.reviewCount),
+      },
+    } : {}),
+  } : null);
+  useJsonLd("breadcrumb", product ? {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "خانه", item: pageUrl("") },
+      { "@type": "ListItem", position: 2, name: "محصولات", item: pageUrl("products") },
+      ...(category ? [{ "@type": "ListItem", position: 3, name: category.name, item: pageUrl(`products?cat=${category.id}`) }] : []),
+      { "@type": "ListItem", position: category ? 4 : 3, name: product.name, item: pageUrl(`products/${product.id}`) },
+    ],
+  } : null);
   if (!product) return <NotFound />;
-  const category = categories.find(c => c.id === product.categoryId);
   const related = products.filter(p => p !== product && p.categoryId === product.categoryId).slice(0, 4);
 
   const gallery = [product.image, ...product.gallery].filter(
@@ -25,20 +64,19 @@ export default function ProductPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-10 sm:py-14">
       <nav aria-label="مسیر" className="eyebrow mb-7 flex flex-wrap items-center gap-2 text-ink-faint">
-        <Link to="/" className="hover:text-persimmon-deep">
+        <Link to="/" className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 py-1 hover:text-persimmon-deep">
           خانه
         </Link>
         <span aria-hidden>/</span>
-        <Link to="/products" className="hover:text-persimmon-deep">
+        <Link to="/products" className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 py-1 hover:text-persimmon-deep">
           محصولات
         </Link>
         <span aria-hidden>/</span>
         {category && (
           <>
-      <title>{product.name} | لوتکا</title>
             <Link
               to={`/products?cat=${category.id}`}
-              className="hover:text-persimmon-deep"
+              className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 py-1 hover:text-persimmon-deep"
             >
               {category.name}
             </Link>
@@ -104,6 +142,7 @@ export default function ProductPage() {
               price={product.price}
               unit={product.unit}
               image={product.image}
+              max={product.stock}
             />
             {out && (
               <p className="mt-3 text-center text-sm text-danger">
@@ -146,7 +185,7 @@ export default function ProductPage() {
               <dd className="mt-2 flex items-baseline gap-2 font-bold text-pine">
                 <span className="num">{String(product.rating / 10).replace(".", "٫")}</span>
                 <span className="text-xs font-normal text-ink-faint">
-                  از ۵ · {product.reviewCount} نظر
+                  از ۵ · {faNum(product.reviewCount)} نظر
                 </span>
               </dd>
             </div>
@@ -180,7 +219,7 @@ export default function ProductPage() {
             </div>
             <Link
               to="/products"
-              className="group flex items-center gap-1.5 text-sm font-bold text-persimmon-deep hover:underline"
+              className="group inline-flex min-h-11 items-center gap-1.5 py-1 text-sm font-bold text-persimmon-deep hover:underline"
             >
               همهٔ محصولات
               <ArrowLeft size={15} className="transition-transform group-hover:-translate-x-1" />

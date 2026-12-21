@@ -1,0 +1,13 @@
+{
+  "name": "لوتکا | پیشخوان تازهٔ لاهیجان",
+  "short_name": "لوتکا",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#0f3b33",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

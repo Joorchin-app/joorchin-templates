@@ -7,8 +7,7 @@ export function faNum(value: number | string): string {
 
 /** 148000 → «۱۴۸٬۰۰۰» (Persian digits with the Arabic thousands separator) */
 export function faThousands(value: number): string {
-  const rounded = Math.round(value);
-  return faNum(rounded.toLocaleString("en-US")).replace(/,/g, "٬");
+  return new Intl.NumberFormat("fa-IR").format(Math.round(value));
 }
 
 export function priceLabel(value: number, currency = "تومان"): string {

@@ -55,6 +55,9 @@ export default function ContactPage() {
             <img
               src={photo("lotka:shop")}
               alt={`مغازهٔ لوتکا در ${site.city}`}
+              width={411}
+              height={398}
+              sizes="(min-width: 1024px) 42vw, 100vw"
               loading="lazy"
               decoding="async"
               className="aspect-[3/2] w-full object-cover"

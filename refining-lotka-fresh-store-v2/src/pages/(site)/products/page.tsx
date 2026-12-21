@@ -5,6 +5,7 @@ import CatalogControls from "@/components/site/CatalogControls";
 import ProductCard from "@/components/site/ProductCard";
 import Reveal from "@/components/site/Reveal";
 import { filterProducts, useStore } from "@/lib/content";
+import { faThousands } from "@/lib/format";
 
 type Search = { cat?: string; q?: string; sort?: string };
 
@@ -20,7 +21,7 @@ export default function ProductsPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-4 py-10 sm:py-14">
       <nav aria-label="مسیر" className="eyebrow mb-6 flex items-center gap-2 text-ink-faint">
-        <Link to="/" className="hover:text-persimmon-deep">
+        <Link to="/" className="inline-flex min-h-8 min-w-6 items-center justify-center px-1 py-1 hover:text-persimmon-deep">
           خانه
         </Link>
         <span aria-hidden>/</span>
@@ -47,7 +48,7 @@ export default function ProductsPage() {
             <p className="mt-3 text-[0.88rem] leading-7 text-ink-soft">
               سفارش تا ساعت ۱۴ همان روز ارسال می‌شود. بالای{" "}
               <span className="num font-bold text-persimmon-deep">
-                {site.freeShippingFrom.toLocaleString("en-US")}
+                {faThousands(site.freeShippingFrom)}
               </span>{" "}
               تومان ارسال رایگان است.
             </p>
@@ -66,7 +67,7 @@ export default function ProductsPage() {
               <li>
                 <Link
                   to="/products"
-                  className={`block border-r-4 px-3 py-2.5 text-[0.93rem] font-bold transition-colors ${
+                  className={`flex min-h-11 items-center border-r-4 px-3 py-2.5 text-[0.93rem] font-bold transition-colors ${
                     !sp.cat
                       ? "border-persimmon bg-kraft-deep text-pine"
                       : "border-transparent text-ink-soft hover:bg-kraft/60 hover:text-pine"
@@ -79,7 +80,7 @@ export default function ProductsPage() {
                 <li key={c.id}>
                   <Link
                     to={`/products?cat=${c.id}`}
-                    className={`block border-r-4 px-3 py-2.5 text-[0.93rem] font-bold transition-colors ${
+                    className={`flex min-h-11 items-center border-r-4 px-3 py-2.5 text-[0.93rem] font-bold transition-colors ${
                       sp.cat === c.id
                         ? "border-persimmon bg-kraft-deep text-pine"
                         : "border-transparent text-ink-soft hover:bg-kraft/60 hover:text-pine"
@@ -92,13 +93,13 @@ export default function ProductsPage() {
             </ul>
 
             <div className="mt-6 border border-kraft-line bg-pine p-5 text-kraft">
-              <span className="eyebrow text-persimmon">تماس مستقیم</span>
+              <span className="eyebrow text-persimmon-light">تماس مستقیم</span>
               <p className="mt-3 text-[0.88rem] leading-7 text-kraft/80">
                 چیزی نیست؟ زنگ بزنید، همان روز تهیه می‌کنیم.
               </p>
               <a
                 href={`tel:${site.phoneHref}`}
-                className="mt-3 block font-display text-lg text-white hover:text-persimmon"
+                className="mt-3 flex min-h-11 items-center font-display text-lg text-white hover:text-persimmon-light"
                 dir="ltr"
               >
                 {site.phone}

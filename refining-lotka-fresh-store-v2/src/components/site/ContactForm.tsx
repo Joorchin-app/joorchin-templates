@@ -21,8 +21,9 @@ export default function ContactForm() {
       setState("done");
       form.reset();
     } catch (err) {
+      console.error("Contact message submission failed", err);
       setState("error");
-      setError(err instanceof Error ? err.message : "ارسال ناموفق بود");
+      setError("پیام ارسال نشد؛ کمی بعد دوباره تلاش کنید");
     }
   };
 
@@ -46,13 +47,15 @@ export default function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="grid gap-1.5">
           <span className="eyebrow text-ink-faint">نام *</span>
-          <input name="name" required className="field" placeholder="نام و نام خانوادگی" />
+          <input name="name" required aria-required="true" autoComplete="name" className="field" placeholder="نام و نام خانوادگی" />
         </label>
         <label className="grid gap-1.5">
           <span className="eyebrow text-ink-faint">تلفن</span>
           <input
             name="phone"
-            className="field"
+            type="tel"
+            autoComplete="tel"
+            className="field text-left"
             placeholder="۰۹…"
             dir="ltr"
             inputMode="tel"
@@ -61,7 +64,7 @@ export default function ContactForm() {
       </div>
       <label className="grid gap-1.5">
         <span className="eyebrow text-ink-faint">ایمیل</span>
-        <input name="email" type="email" className="field" placeholder="اختیاری" dir="ltr" />
+        <input name="email" type="email" autoComplete="email" inputMode="email" className="field text-left" placeholder="اختیاری" dir="ltr" />
       </label>
       <label className="grid gap-1.5">
         <span className="eyebrow text-ink-faint">پیام *</span>
@@ -75,7 +78,7 @@ export default function ContactForm() {
       </label>
 
       {state === "error" && (
-        <p role="alert" className="border-r-4 border-danger bg-danger/10 px-3 py-2 text-sm text-danger">
+        <p id="contact-form-error" role="alert" className="border-r-4 border-danger bg-danger/10 px-3 py-2 text-sm text-danger">
           {error}
         </p>
       )}

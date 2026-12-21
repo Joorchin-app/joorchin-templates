@@ -42,8 +42,32 @@ export function CartProvider({ children }: { children: ReactNode }) {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as CartItem[];
-        if (Array.isArray(parsed)) setItems(parsed.filter((i) => i && i.id));
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          // Storage is user-editable: only trust rows with sane id/price/qty,
+          // otherwise totals can go NaN or negative.
+          const safe = parsed
+            .filter(
+              (i): i is CartItem =>
+                !!i &&
+                typeof i === "object" &&
+                typeof (i as CartItem).id === "string" &&
+                (i as CartItem).id.length > 0 &&
+                Number.isFinite((i as CartItem).price) &&
+                (i as CartItem).price >= 0 &&
+                Number.isFinite((i as CartItem).qty) &&
+                (i as CartItem).qty > 0,
+            )
+            .map((i) => ({
+              ...i,
+              name: String(i.name ?? ""),
+              unit: String(i.unit ?? ""),
+              image: String(i.image ?? ""),
+              price: Math.round(i.price),
+              qty: Math.min(Math.floor(i.qty), 999),
+            }));
+          setItems(safe);
+        }
       }
     } catch {
       /* corrupted payload → start empty */

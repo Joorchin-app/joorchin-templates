@@ -12,7 +12,8 @@ export async function listRows(model: string, sort?: string) {
   if (!configured) {
     const { default: seed } = await import("../../joorchin/seed.json");
     const samples: Record<string, Row[]> = seed;
-    const rows: Row[] = samples[model].map(row => ({
+    const source = samples[model] ?? [];
+    const rows: Row[] = source.map(row => ({
       ...row, id: `preview-${model}-${row.slug ?? row.key}`,
     }));
     if (sort === "sortOrder") rows.sort((a, b) => Number(a.sortOrder) - Number(b.sortOrder));
@@ -44,6 +45,11 @@ export async function sendMessage(input: Row) {
   const name = String(input.name ?? "").trim();
   const body = String(input.message ?? "").trim();
   if (!name || !body) throw new Error("نام و پیام الزامی است.");
+  const phone = String(input.phone ?? "").trim();
+  if (phone) {
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 8 || digits.length > 15) throw new Error("شمارهٔ تماس معتبر وارد کنید.");
+  }
   return getClient().site.plugin("forms").action("messages", {
     method: "POST",
     body: {

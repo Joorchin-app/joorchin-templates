@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import process from "node:process";
 import { createRequire } from "node:module";
-import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { VitePWA } from "vite-plugin-pwa";
 import joorchinVitePlugin from "./vite-plugin/index.js";
@@ -20,12 +19,9 @@ const optimizedDependencies = [
 ];
 
 export default defineConfig(async ({ command }) => {
-  const candidateSiteUi =
-    process.env.APP_ENV === "development"
-      ? process.env.JOORCHIN_SITE_UI_DIR || "/opt/joorchin-site-ui/src"
-      : null;
-  const localSiteUi =
-    candidateSiteUi && existsSync(candidateSiteUi) ? candidateSiteUi : null;
+  const localSiteUi = process.env.APP_ENV === "development"
+    ? "/opt/joorchin-site-ui/src"
+    : null;
   const base = process.env.VITE_BASE || "/";
   const appId =
     process.env.VITE_APP_ID || process.env.MODAL_SANDBOX_ID || "test-id";
@@ -70,69 +66,30 @@ export default defineConfig(async ({ command }) => {
     },
     resolve: {
       dedupe: ["react", "react-dom"],
-      alias: localSiteUi
-        ? {
-            "@joorchin/site-ui/telegram": resolve(localSiteUi, "telegram.jsx"),
-            "@joorchin/site-ui": resolve(localSiteUi, "index.jsx"),
-            "@": resolve(import.meta.dirname, "src"),
-          }
-        : { "@": resolve(import.meta.dirname, "src") },
+      alias: localSiteUi ? {
+        "@joorchin/site-ui/telegram": resolve(localSiteUi, "telegram.jsx"),
+        "@joorchin/site-ui": resolve(localSiteUi, "index.jsx"),
+        "@": resolve(import.meta.dirname, "src"),
+      } : { "@": resolve(import.meta.dirname, "src") },
     },
     server: {
       fs: {
-        ...(localSiteUi
-          ? { allow: [resolve(import.meta.dirname), localSiteUi] }
-          : {}),
-        deny: [
-          ".env",
-          ".env.*",
-          "*.{crt,pem}",
-          "**/.git/**",
-          "**/.joorchin/**",
-        ],
+        ...(localSiteUi ? { allow: [resolve(import.meta.dirname), localSiteUi] } : {}),
+        deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.joorchin/**"],
       },
       ...(localSiteUi ? { watch: { usePolling: true } } : {}),
     },
     plugins: [
-      ...(localSiteUi
-        ? [
-            {
-              name: "joorchin-site-ui-dev-tailwind-source",
-              enforce: "pre",
-              transform(code, id) {
-                const cleanId = id.split("?")[0];
-                if (!/\/src\/(?:miniapp\/)?index\.css$/.test(cleanId)) return;
-                if (!code.includes("@joorchin/site-ui/src")) return;
-                return {
-                  code: `${code}\n@source ${JSON.stringify(localSiteUi)};\n`,
-                  map: null,
-                };
-              },
-            },
-          ]
-        : []),
       react(),
       // Vite resolves dynamic imports before eliminating the PROD branch in
       // main.jsx. Disabled PWA deliberately provides no virtual module, so
       // preview and disabled-PWA builds need an explicit inert registration.
-      ...(command === "serve" || pwaConfig.enabled === false
-        ? [
-            {
-              name: "joorchin-pwa-registration-disabled",
-              enforce: "pre",
-              resolveId(id) {
-                return id === "virtual:pwa-register"
-                  ? "\0joorchin:pwa-disabled"
-                  : undefined;
-              },
-              load(id) {
-                return id === "\0joorchin:pwa-disabled"
-                  ? "export const registerSW = () => () => Promise.resolve();"
-                  : undefined;
-              },
-            },
-          ]
-        : []),
+      ...((command === "serve" || pwaConfig.enabled === false) ? [{
+        name: "joorchin-pwa-registration-disabled",
+        enforce: "pre",
+        resolveId(id) { return id === "virtual:pwa-register" ? "\0joorchin:pwa-disabled" : undefined; },
+        load(id) { return id === "\0joorchin:pwa-disabled" ? "export const registerSW = () => () => Promise.resolve();" : undefined; },
+      }] : []),
       // Vendored, base44-free plugin (see ./vite-plugin/index.js). The runtime
       // injection scripts are served from public/, so no path rewriting is needed.
       ...joorchinVitePlugin({

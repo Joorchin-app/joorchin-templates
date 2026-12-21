@@ -92,7 +92,10 @@ export default function Programs() {
   }
 
   return (
-    <DotPageShell>
+    <DotPageShell
+      title="برنامه‌های تمرینی | باشگاه بدنسازی دات"
+      description="مقایسه برنامه‌های تخصصی قدرتی، چربی‌سوزی (HIIT)، کُر و اصلاحی در باشگاه بدنسازی دات لاهیجان."
+    >
       {({ openBooking }) => (
         <>
           {/* 1. EDITORIAL MASTHEAD — Parallax watermark + staggered masked title */}

@@ -10,13 +10,13 @@ import {
   Sun,
   Truck,
 } from "lucide-react";
-import { SHOP_ROUTES, useCategories, useProducts } from "@/api/plugins/ecommerce";
+import { useCategories, useProducts } from "@/api/plugins/ecommerce";
 import ProductCard from "@/components/nursery/ProductCard";
 import { EmptyState, ErrorState } from "@/components/nursery/States";
 import { Button } from "@/components/ui/button";
 import { image } from "@/lib/images";
 import { SEASONAL_CALENDAR } from "@/lib/nursery-content";
-import { faNum, pluginPath } from "@/lib/nursery-ui";
+import { faNum } from "@/lib/nursery-ui";
 import { JsonLd, organizationJsonLd } from "@/seo/EntitySeo";
 import SeoHead from "@/seo/SeoHead";
 
@@ -77,13 +77,13 @@ function LiveProducts() {
               این بخش مستقیم از فروشگاه خوانده می‌شود؛ قیمت و موجودی هر گیاه همان چیزی است که سرور فروشگاه ثبت کرده است.
             </p>
           </div>
-          <a
-            href={pluginPath(SHOP_ROUTES.productList)}
+          <Link
+            to="/shop/products"
             className="inline-flex items-center gap-2 rounded-pill border border-input bg-background px-5 py-2.5 text-sm font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             مشاهده همه محصولات
             <ArrowLeft className="size-4" aria-hidden />
-          </a>
+          </Link>
         </div>
 
         <div className="pt-8">
@@ -194,13 +194,13 @@ export default function Home() {
               از نهال‌های باغچه و بالکن تا گیاهان آپارتمانی گوشه‌های روشن خانه؛ در جوانه‌زار هم گیاه سالم می‌خرید، هم دقیقاً می‌فهمید نور و آبش چقدر باشد. اگر انتخاب سختی است، گیاه‌یاب چند دقیقه‌ای راه را نشان می‌دهد.
             </p>
             <div className="flex flex-wrap gap-3 pt-7">
-              <a
-                href={pluginPath(SHOP_ROUTES.shopIndex)}
+              <Link
+                to="/shop"
                 className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground shadow-sm transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Sprout className="size-5" aria-hidden />
                 شروع خرید از فروشگاه
-              </a>
+              </Link>
               <Link
                 to="/plant-finder"
                 className="inline-flex items-center gap-2 rounded-pill border border-input bg-background px-6 py-3 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -403,13 +403,13 @@ export default function Home() {
               <p className="pt-4 leading-9 text-muted-foreground">
                 ریشه در خاک خفه یا همیشه خیس، هیچ نوری را تحمل نمی‌کند. گلدان با زهکش درست و خاک سبک با گردش هوا، پایه هر نگهداری موفقی است؛ انتخابشان را جدی بگیرید.
               </p>
-              <a
-                href={pluginPath(SHOP_ROUTES.shopIndex)}
+              <Link
+                to="/shop"
                 className="mt-7 inline-flex items-center gap-2 rounded-pill border border-input bg-background px-6 py-3 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 دیدن گلدان‌ها و خاک در فروشگاه
                 <ArrowLeft className="size-4" aria-hidden />
-              </a>
+              </Link>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-3">
               {[

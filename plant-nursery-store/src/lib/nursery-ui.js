@@ -22,3 +22,8 @@ export function pluginPath(path) {
 export function fillRoute(pattern, value) {
   return String(pattern || "").replace(/:[A-Za-z]+/g, encodeURIComponent(String(value ?? "")));
 }
+
+/** Replace Latin digits in an already-formatted string with Persian digits. */
+export function faDigitsText(value) {
+  return String(value ?? "").replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+}

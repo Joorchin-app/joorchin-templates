@@ -2,12 +2,11 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Leaf, Search } from "lucide-react";
-import { listCollections, SHOP_ROUTES, useCategories } from "@/api/plugins/ecommerce";
+import { listCollections, useCategories } from "@/api/plugins/ecommerce";
 import { EmptyState, ErrorState } from "@/components/nursery/States";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { image } from "@/lib/images";
-import { pluginPath } from "@/lib/nursery-ui";
 import { BreadcrumbSeo } from "@/seo/EntitySeo";
 import SeoHead from "@/seo/SeoHead";
 
@@ -121,8 +120,8 @@ export default function Collections() {
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredCategories.map((category, i) => (
                 <li key={category._id || category.slug || category.name}>
-                  <a
-                    href={pluginPath(SHOP_ROUTES.shopIndex)}
+                  <Link
+                    to={category._id || category.id ? `/shop?category=${encodeURIComponent(category._id || category.id)}` : "/shop"}
                     className="nur-lift flex h-full gap-4 rounded-surface border border-border bg-card p-5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <img
@@ -139,7 +138,7 @@ export default function Collections() {
                         {category.description || "گیاهان این دسته در فروشگاه؛ قیمت و موجودی زنده است."}
                       </span>
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -180,10 +179,10 @@ export default function Collections() {
                       <p className="pt-2 text-sm leading-8 text-muted-foreground">
                         {collection.description || "اعضای این مجموعه در فروشگاه با همان ترتیب چیده شده‌اند."}
                       </p>
-                      <a href={pluginPath(SHOP_ROUTES.shopIndex)} className="mt-4 inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline">
+                      <Link to="/shop" className="mt-4 inline-flex items-center gap-2 rounded-sm font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                         دیدن اعضای مجموعه در فروشگاه
                         <ArrowLeft className="size-4" aria-hidden />
-                      </a>
+                      </Link>
                     </div>
                   </li>
                 ))}
@@ -214,10 +213,10 @@ export default function Collections() {
           ))}
         </div>
         <div className="mt-10 flex flex-wrap gap-3">
-          <a href={pluginPath(SHOP_ROUTES.productList)} className="inline-flex h-control items-center gap-2 rounded-pill bg-primary px-6 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Link to="/shop/products" className="inline-flex h-control items-center gap-2 rounded-pill bg-primary px-6 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             مشاهده همه محصولات فروشگاه
             <ArrowLeft className="size-4" aria-hidden />
-          </a>
+          </Link>
           <Link to="/plant-finder">
             <Button type="button" variant="outline" size="lg">گیاه‌یاب؛ پیشنهاد بر اساس نور خانه</Button>
           </Link>

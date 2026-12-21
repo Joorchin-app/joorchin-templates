@@ -2,10 +2,9 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Droplets, Leaf, Sun } from "lucide-react";
 import ContactLinks from "@/components/ContactLinks";
 import { image } from "@/lib/images";
-import { faNum, pluginPath } from "@/lib/nursery-ui";
+import { faNum } from "@/lib/nursery-ui";
 import { BreadcrumbSeo } from "@/seo/EntitySeo";
 import SeoHead from "@/seo/SeoHead";
-import { SHOP_ROUTES } from "@/api/plugins/ecommerce";
 
 const PROCESS = [
   {
@@ -48,10 +47,10 @@ export default function About() {
             باور ما ساده است: بیشتر گیاه‌ها به مراقبت پیچیده نیاز ندارند؛ به نور درست، آب به‌اندازه و صاحب آگاه نیاز دارند. کار ما این است که این سه را از همان اول برایتان آسان کنیم.
           </p>
           <div className="flex flex-wrap gap-3 pt-7">
-            <a href={pluginPath(SHOP_ROUTES.shopIndex)} className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <Link to="/shop" className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               دیدن گیاهان فروشگاه
               <ArrowLeft className="size-4" aria-hidden />
-            </a>
+            </Link>
             <Link to="/plant-finder" className="inline-flex items-center gap-2 rounded-pill border border-input bg-background px-6 py-3 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               امتحان گیاه‌یاب
             </Link>

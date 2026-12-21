@@ -6,13 +6,15 @@ import {
   SITE_ADMIN_LOGIN_PATH,
   useCustomerProfile,
 } from "@/api/plugins/auth";
-import { SHOP_ROUTES } from "@/api/plugins/ecommerce";
+import { useQuery } from "@tanstack/react-query";
+import { APP_ID, getCart } from "@/api/plugins/ecommerce";
 import ContactLinks from "@/components/ContactLinks";
-import { pluginPath } from "@/lib/nursery-ui";
+import { faNum, pluginPath } from "@/lib/nursery-ui";
 import { cn } from "@/lib/utils";
 
 const NAV = [
   { to: "/", label: "خانه" },
+  { to: "/shop", label: "فروشگاه" },
   { to: "/collections", label: "دسته‌بندی گیاهان" },
   { to: "/plant-finder", label: "گیاه‌یاب" },
   { to: "/guides", label: "راهنمای نگهداری" },
@@ -41,6 +43,17 @@ export default function Layout({ children }) {
   const open = menu.open && menu.path === location.pathname;
   const profile = useCustomerProfile();
   const signedIn = Boolean(profile.data?.user || profile.data?.profile || profile.data?._id || profile.data?.id);
+  const cartQuery = useQuery({
+    queryKey: ["nursery-cart"],
+    queryFn: getCart,
+    enabled: Boolean(APP_ID),
+    retry: false,
+    staleTime: 30_000,
+  });
+  const cartCount = (Array.isArray(cartQuery.data?.items) ? cartQuery.data.items : []).reduce(
+    (sum, item) => sum + Math.max(0, Number(item.qty) || 0),
+    0,
+  );
 
   const navLinkClass = ({ isActive }) =>
     cn(
@@ -75,13 +88,25 @@ export default function Layout({ children }) {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <a
-              href={pluginPath(SHOP_ROUTES.shopIndex)}
+            <Link
+              to="/shop"
               className="hidden items-center gap-2 rounded-pill bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
             >
               <ShoppingBasket className="size-4" aria-hidden />
               ورود به فروشگاه
-            </a>
+            </Link>
+            <Link
+              to="/shop/cart"
+              aria-label={cartCount > 0 ? `سبد خرید، ${faNum(cartCount)} کالا` : "سبد خرید"}
+              className="relative grid size-10 place-items-center rounded-full border border-input transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ShoppingBasket className="size-5" aria-hidden />
+              {cartCount > 0 ? (
+                <span aria-hidden className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-primary px-1 py-0.5 text-[11px] font-bold leading-none text-primary-foreground">
+                  {faNum(cartCount)}
+                </span>
+              ) : null}
+            </Link>
             {profile.isPending ? (
               <span className="hidden rounded-pill border border-input px-4 py-2 text-sm text-muted-foreground sm:inline-block" aria-busy="true">
                 حساب…
@@ -95,13 +120,13 @@ export default function Layout({ children }) {
                 حساب من
               </a>
             ) : (
-              <a
-                href={pluginPath(AUTH_LOGIN_PATH)}
+              <Link
+                to={AUTH_LOGIN_PATH}
                 className="hidden items-center gap-2 rounded-pill border border-input px-4 py-2 text-sm font-medium transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
               >
                 <UserRound className="size-4" aria-hidden />
                 ورود مشتریان
-              </a>
+              </Link>
             )}
             <button
               type="button"
@@ -135,12 +160,21 @@ export default function Layout({ children }) {
                 </li>
               ))}
               <li className="flex flex-wrap gap-2 pt-2">
-                <a href={pluginPath(SHOP_ROUTES.shopIndex)} className="rounded-pill bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
+                <Link to="/shop" className="rounded-pill bg-primary px-4 py-2 text-sm font-bold text-primary-foreground">
                   ورود به فروشگاه
-                </a>
-                <a href={pluginPath(signedIn ? "/account" : AUTH_LOGIN_PATH)} className="rounded-pill border border-input px-4 py-2 text-sm font-medium">
-                  {signedIn ? "حساب من" : "ورود مشتریان"}
-                </a>
+                </Link>
+                <Link to="/shop/cart" className="rounded-pill border border-input px-4 py-2 text-sm font-medium">
+                  سبد خرید{cartCount > 0 ? ` (${faNum(cartCount)})` : ""}
+                </Link>
+                {signedIn ? (
+                  <a href={pluginPath("/account")} className="rounded-pill border border-input px-4 py-2 text-sm font-medium">
+                    حساب من
+                  </a>
+                ) : (
+                  <Link to={AUTH_LOGIN_PATH} className="rounded-pill border border-input px-4 py-2 text-sm font-medium">
+                    ورود مشتریان
+                  </Link>
+                )}
               </li>
             </ul>
           </nav>
@@ -189,11 +223,11 @@ export default function Layout({ children }) {
           <nav aria-label="خرید و حساب کاربری">
             <h2 className="font-heading text-base font-bold">خرید و حساب</h2>
             <ul className="grid gap-2 pt-4 text-sm">
-              <li><a className="underline-offset-4 hover:underline" href={pluginPath(SHOP_ROUTES.shopIndex)}>ورود به فروشگاه</a></li>
-              <li><a className="underline-offset-4 hover:underline" href={pluginPath(SHOP_ROUTES.productList)}>همه محصولات</a></li>
-              <li><a className="underline-offset-4 hover:underline" href={pluginPath(SHOP_ROUTES.cart)}>سبد خرید</a></li>
+              <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to="/shop">ورود به فروشگاه</Link></li>
+              <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to="/shop/products">همه محصولات</Link></li>
+              <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to="/shop/cart">سبد خرید</Link></li>
               <li><a className="underline-offset-4 hover:underline" href={pluginPath("/account")}>پیگیری سفارش و حساب من</a></li>
-              <li><a className="underline-offset-4 hover:underline" href={pluginPath(AUTH_LOGIN_PATH)}>ورود مشتریان</a></li>
+              <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to={AUTH_LOGIN_PATH}>ورود مشتریان</Link></li>
               <li><a className="underline-offset-4 hover:underline" href={pluginPath(SITE_ADMIN_LOGIN_PATH)}>ورود مدیریت فروشگاه</a></li>
             </ul>
           </nav>

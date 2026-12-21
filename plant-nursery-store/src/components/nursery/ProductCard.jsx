@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Check, ShoppingBasket } from "lucide-react";
-import { addToCart, SHOP_ROUTES } from "@/api/plugins/ecommerce";
+import { addToCart } from "@/api/plugins/ecommerce";
 import { Button } from "@/components/ui/button";
 import { image } from "@/lib/images";
 import { formatMoney, formatPrice } from "@/lib/money";
-import { faNum, fillRoute, pluginPath } from "@/lib/nursery-ui";
+import { faNum } from "@/lib/nursery-ui";
 
 const FALLBACKS = ["monstera-corner", "pots-shelf", "sapling-rows", "balcony-garden"];
 
@@ -13,7 +14,7 @@ const FALLBACKS = ["monstera-corner", "pots-shelf", "sapling-rows", "balcony-gar
  * server row; the cart write is confirmed by the SDK before any success
  * message appears, and failures surface the server message.
  */
-export default function ProductCard({ product, index = 0 }) {
+export default function ProductCard({ product, index = 0, demo = false }) {
   const [variantIndex, setVariantIndex] = useState(0);
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
@@ -27,10 +28,18 @@ export default function ProductCard({ product, index = 0 }) {
   const cover =
     Array.isArray(product?.images) && product.images[0]
       ? product.images[0]
-      : product?.image || image(FALLBACKS[index % FALLBACKS.length], { width: 800, format: "webp" });
-  const detailHref = pluginPath(fillRoute(SHOP_ROUTES.productDetail, product?._id || product?.id || ""));
+      : product?.image
+        ? product.image
+        : image(product?.imageKey || FALLBACKS[index % FALLBACKS.length], { width: 800, format: "webp" });
+  const productId = product?._id || product?.id || "";
+  const detailTo = `/shop/product-detail/${encodeURIComponent(productId)}`;
 
   async function handleAdd() {
+    if (demo) {
+      setStatus("demo");
+      setMessage("این محصول نمایشی است و هنوز در فروشگاه ثبت نشده است؛ پس از ثبت واقعی در پنل فروشگاه، خرید از همین‌جا انجام می‌شود.");
+      return;
+    }
     setStatus("pending");
     setMessage("");
     try {
@@ -60,21 +69,34 @@ export default function ProductCard({ product, index = 0 }) {
           loading="lazy"
           className="aspect-[4/3] w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
         />
-        {outOfStock ? (
-          <span className="absolute start-3 top-3 rounded-pill bg-card px-3 py-1 text-xs font-bold text-state-error-ink shadow-sm">
-            ناموجود
+        <span className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          {demo ? (
+            <span className="rounded-pill bg-brand-900 px-3 py-1 text-xs font-bold text-brand-50">
+              نمایشی
+            </span>
+          ) : (
+            <span />
+          )}
+          <span>
+            {outOfStock ? (
+              <span className="rounded-pill bg-card px-3 py-1 text-xs font-bold text-state-error-ink shadow-sm">
+                ناموجود
+              </span>
+            ) : lowStock ? (
+              <span className="rounded-pill bg-card px-3 py-1 text-xs font-bold text-state-warning-ink shadow-sm">
+                موجودی کم؛ فقط {faNum(stock)} عدد
+              </span>
+            ) : (
+              <span />
+            )}
           </span>
-        ) : lowStock ? (
-          <span className="absolute start-3 top-3 rounded-pill bg-card px-3 py-1 text-xs font-bold text-state-warning-ink shadow-sm">
-            موجودی کم؛ فقط {faNum(stock)} عدد
-          </span>
-        ) : null}
+        </span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <h3 className="font-heading text-lg font-bold leading-8">
-          <a href={detailHref} className="rounded-sm outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring">
+          <Link to={detailTo} className="rounded-sm outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring">
             {title}
-          </a>
+          </Link>
         </h3>
         {description ? (
           <p className="line-clamp-3 text-sm leading-7 text-muted-foreground">{description}</p>
@@ -111,10 +133,12 @@ export default function ProductCard({ product, index = 0 }) {
           <Button
             type="button"
             onClick={handleAdd}
-            disabled={status === "pending" || outOfStock}
+            disabled={status === "pending" || outOfStock || (demo && status === "demo")}
             className="flex-1"
           >
-            {status === "pending" ? (
+            {demo ? (
+              "به‌زودی در فروشگاه"
+            ) : status === "pending" ? (
               "در حال افزودن…"
             ) : status === "done" ? (
               <>
@@ -126,25 +150,24 @@ export default function ProductCard({ product, index = 0 }) {
               </>
             )}
           </Button>
-          <a
-            href={detailHref}
+          <Link to={detailTo}
             className="inline-flex h-control items-center rounded-control border border-input bg-background px-4 text-sm font-medium transition-colors hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             جزئیات
-          </a>
+          </Link>
         </div>
         {message ? (
           <p
             role={status === "error" ? "alert" : "status"}
-            className={`text-sm leading-7 ${status === "error" ? "text-state-error-ink" : "text-state-success-ink"}`}
+            className={`text-sm leading-7 ${status === "error" ? "text-state-error-ink" : status === "demo" ? "text-muted-foreground" : "text-state-success-ink"}`}
           >
             {message}
             {status === "done" ? (
               <>
                 {" "}
-                <a className="font-bold underline underline-offset-4" href={pluginPath(SHOP_ROUTES.cart)}>
+                <Link to="/shop/cart" className="font-bold underline underline-offset-4">
                   مشاهده سبد خرید
-                </a>
+                </Link>
               </>
             ) : null}
           </p>

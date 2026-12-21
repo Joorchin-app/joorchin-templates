@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Sprout } from "lucide-react";
-import { SHOP_ROUTES } from "@/api/plugins/ecommerce";
 import { Button } from "@/components/ui/button";
 import { image } from "@/lib/images";
-import { faNum, pluginPath } from "@/lib/nursery-ui";
+import { faNum } from "@/lib/nursery-ui";
 import { cn } from "@/lib/utils";
 import { BreadcrumbSeo } from "@/seo/EntitySeo";
 import SeoHead from "@/seo/SeoHead";
@@ -280,9 +279,9 @@ export default function PlantFinder() {
                     ))}
                   </ul>
                   <div className="mt-8 flex flex-wrap gap-3 border-t border-border pt-6">
-                    <a href={pluginPath(SHOP_ROUTES.shopIndex)} className="inline-flex h-control items-center rounded-pill bg-primary px-5 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <Link to="/shop" className="inline-flex h-control items-center rounded-pill bg-primary px-5 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                       دیدن موجودی و قیمت در فروشگاه
-                    </a>
+                    </Link>
                     <Link to={`/guides/${result.guide}`} className="inline-flex h-control items-center rounded-pill border border-input bg-background px-5 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                       {result.guideLabel}
                     </Link>

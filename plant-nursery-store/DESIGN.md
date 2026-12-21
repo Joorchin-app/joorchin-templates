@@ -104,11 +104,21 @@ never gray secondary text on colour.
 | `/delivery` | `src/pages/Delivery.jsx` | Live delivery methods + pickup points from the delivery plugin, packing guidance |
 | `/faq` | `src/pages/Faq.jsx` | Accessible accordion FAQ with FAQ JSON-LD |
 | `/contact` | `src/pages/Contact.jsx` | Contact channels (`contact` placement), SMS enquiry form, visit guidance |
+| `/shop` | `src/pages/Shop.jsx` | Live catalogue (shared `ShopCatalogue` component) with URL-driven search, category chips, in-stock switch, sort pills (newest / cheapest / priciest) and pagination |
+| `/shop/products` | `src/pages/Shop/Products.jsx` | Same catalogue as `/shop` with its own SEO title/breadcrumb |
+| `/shop/product-detail/:id` | `src/pages/Shop/ProductDetail/[id].jsx` | Product detail: gallery, variant + quantity pickers, server price/stock, Product + Breadcrumb JSON-LD, related products |
+| `/shop/cart` | `src/pages/Shop/Cart.jsx` | Server cart: quantity steppers, line removal, coupon apply/remove, server-computed totals |
+| `/shop/checkout` | `src/pages/Shop/Checkout.jsx` | Saved or new address (province/city from the shipping catalog), delivery-method / pickup choice, server payment-method flags, `checkout()` with gateway hand-off via `redirectToPayment()` |
+| `/shop/order-success` | `src/pages/Shop/OrderSuccess.jsx` | Gateway-return verification (`useOrderPaymentResult`), paid / pending / failed states, retry payment, card-to-card hand-off when the order carries an authority |
+| `/auth/login` | `src/pages/Auth/Login.jsx` | Customer sign-in: SMS one-time code with resend countdown, or password login + uniform forgot-password; honours a safe `?next=` return path |
 
-Plugin-provided routes are linked, never rebuilt: shop and product detail,
-cart and checkout (`SHOP_ROUTES` from `@/api/plugins/ecommerce`), customer
-account (`/account`), customer sign-in (`AUTH_LOGIN_PATH`) and staff sign-in
-(`SITE_ADMIN_LOGIN_PATH`).
+When no app id is configured (local image preview) or the owner has not
+registered any product yet, the catalogue shows clearly badged sample rows
+(`DEMO_PRODUCTS` in `src/lib/nursery-content.js`) that are never purchasable;
+real server products replace them automatically as soon as any exist.
+Remaining plugin-provided routes are linked, never rebuilt: customer account
+(`/account`), card-to-card receipt flow (`/shop/card-to-card/:authority`) and
+staff sign-in (`SITE_ADMIN_LOGIN_PATH = /admin/login`).
 
 ## Imagery
 

@@ -47,10 +47,27 @@ as `pnpm check:joorchin` requires):
     Collections, `listCollections` (react-query) on Collections.
   - `addToCart` from product cards (variant-aware; success shown only after
     the server cart resolves, failures show `error.message`).
-  - `SHOP_ROUTES` constants for clean links to the plugin-provided shop,
-    product list/detail, cart and checkout routes. Checkout itself is the
-    plugin’s page; this site never calls `payments.createPayment()` for
-    shop orders and never computes totals — the server prices everything.
+  - Authored storefront pages built on the SDK (this site never calls
+    `payments.createPayment()` for shop orders and never computes totals —
+    the server prices everything):
+    - `/shop` and `/shop/products` — `useProductSearch` catalogue with URL
+      params for `q`, `categoryId`, `sort` (`-created_at`, `price`, `-price`),
+      `inStock`, `limit`/`skip` pagination; `useCategories` chips. When no
+      app id is configured or the live catalogue is completely empty, badged
+      sample rows (`DEMO_PRODUCTS`) stand in and are not purchasable.
+    - `/shop/product-detail/:id` — `useProduct`, gallery, variant/qty pickers.
+    - `/shop/cart` — `getCart`, `updateCartItem`, `removeFromCart`,
+      `clearCart`, `applyCoupon`/`removeCoupon` (react-query mutations,
+      server totals only).
+    - `/shop/checkout` — `useAddresses` (saved addresses), new address with
+      the `useShippingLocations` province/city catalog, delivery methods and
+      pickup locations from the delivery plugin, `useCheckoutPaymentMethods`
+      flags, then `checkout()`; online orders hand off with
+      `redirectToPayment()` (never `startCheckout()` right after).
+    - `/shop/order-success` — `useOrderPaymentResult` verifies the gateway
+      return server-side and polls while pending; retry uses its `retry()`.
+  - `SHOP_ROUTES` constants remain for the plugin card-to-card route
+    (`/shop/card-to-card/:authority`) linked from the order-result page.
 - **delivery** — `@/api/plugins/delivery`
   - `listDeliveryMethods()` and `listPickupLocations()` on `/delivery`
     (react-query, with loading/error/empty states). Costs are displayed only
@@ -65,9 +82,17 @@ as `pnpm check:joorchin` requires):
     deliberately separate from shop checkout.
 - **auth** — `@/api/plugins/auth` (+ `normalizeIranianMobile` from
   `@/api/auth`)
+  - Authored customer sign-in at `/auth/login` (`AUTH_LOGIN_PATH`):
+    SMS one-time code (`requestOtp`/`verifyOtp` with `normalizeIranianMobile`
+    from `@/api/auth`, 60-second resend countdown), password login
+    (`loginWithPassword`) and uniform forgot-password (`forgotPassword`
+    never reveals whether an account exists). Success navigates to a
+    `safeReturnPath(?next, "/")` destination. Signed-in detection on this
+    page uses mount-gated `hasAuthToken()` (the SDK reads localStorage,
+    which does not exist during the server first-frame render).
   - `useCustomerProfile()` in the Layout header to switch between
-    «ورود مشتریان» and «حساب من»; links use `AUTH_LOGIN_PATH` and
-    `SITE_ADMIN_LOGIN_PATH`. No custom login screens were built.
+    «ورود مشتریان» and «حساب من»; staff sign-in remains the plugin page at
+    `SITE_ADMIN_LOGIN_PATH` (`/admin/login`).
   - `normalizeIranianMobile` validates/normalises Iranian mobile inputs in
     the enquiry forms before an SMS is composed.
 - **contact-info** — `@/api/plugins/contact-info`
@@ -158,7 +183,7 @@ pnpm 12.3.4 via corepack; the pinned typechecker ran fine):
   independent target manifest was supplied).
 - `pnpm check:joorchin` — PASS: “local native scaffold, declarations,
   assets, internal links and site wiring.”
-- `node scripts/check-routes.mjs` — `10/10 pages rendered a first frame`
+- `node scripts/check-routes.mjs` — `17/17 pages rendered a first frame`
   (Home, About, Collections, Contact, Delivery, Faq, Guides, Guides detail,
   PlantFinder, Wholesale) with `VITE_APP_ID` unset.
 - `pnpm test` — 40/40 tests pass.

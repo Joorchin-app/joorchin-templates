@@ -7,11 +7,11 @@
  */
 export const pwaConfig = {
   enabled: true,
-  name: 'My Site',
-  shortName: 'Site',
-  description: 'Built with Joorchin',
-  themeColor: '#99002e',
-  backgroundColor: '#ffffff',
+  name: 'جوانه‌زار | نهالستان و فروشگاه گیاه',
+  shortName: 'جوانه‌زار',
+  description: 'نهالستان و فروشگاه گیاه جوانه‌زار؛ گیاه سالم با راهنمای نگهداری نور و آبیاری.',
+  themeColor: '#38602a',
+  backgroundColor: '#f6f1e7',
   display: 'standalone',
   lang: 'fa',
   dir: 'rtl',

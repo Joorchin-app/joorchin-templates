@@ -3,15 +3,42 @@
     "file": "public/images/sample.png"
   },
   "hero": {
-    "file": "public/images/hero.png"
+    "file": "public/images/greenhouse-hero.jpg"
+  },
+  "greenhouse-hero": {
+    "file": "public/images/greenhouse-hero.jpg"
+  },
+  "monstera-corner": {
+    "file": "public/images/monstera-corner.jpg"
   },
   "card0": {
-    "file": "public/images/card0.png"
+    "file": "public/images/monstera-corner.jpg"
+  },
+  "repotting-hands": {
+    "file": "public/images/repotting-hands.jpg"
+  },
+  "pots-shelf": {
+    "file": "public/images/pots-shelf.jpg"
   },
   "card1": {
-    "file": "public/images/card1.png"
+    "file": "public/images/pots-shelf.jpg"
+  },
+  "sapling-rows": {
+    "file": "public/images/sapling-rows.jpg"
   },
   "card2": {
-    "file": "public/images/card2.png"
+    "file": "public/images/sapling-rows.jpg"
+  },
+  "balcony-garden": {
+    "file": "public/images/balcony-garden.jpg"
+  },
+  "wholesale-trays": {
+    "file": "public/images/wholesale-trays.jpg"
+  },
+  "watering-light": {
+    "file": "public/images/watering-light.jpg"
+  },
+  "consultation-corner": {
+    "file": "public/images/consultation-corner.jpg"
   }
 }

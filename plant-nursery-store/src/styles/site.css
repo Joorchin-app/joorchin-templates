@@ -1,16 +1,107 @@
+/* جوانه‌زار — nursery theme layer on top of platform tokens (tokens.css).
+   Brand ramp, surface and ink live in tokens.css @theme; this file carries
+   only the organic shapes, textures and motion the nursery world needs. */
+:root {
+  --nur-clay: #b85c38;
+  --nur-clay-soft: #f3e2d7;
+  --nur-leaf-wash: #eef3e6;
+  --nur-line: #d8d2bd;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f6f1e7;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #bdbdbd;
-  border-radius: 4px;
+  background: #b9c4a3;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94b47a;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #9e9e9e;
+::selection {
+  background: #bcd0a4;
+  color: #1a2e16;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* Arch-topped editorial image, echoing a greenhouse doorway. */
+.nur-arch {
+  border-radius: 999px 999px 28px 28px;
+}
+.nur-arch-sm {
+  border-radius: 999px 999px 20px 20px;
+}
+
+/* Soft dotted leaf wash for quiet sections — gradients only, no image URL. */
+.nur-dotwash {
+  background-image:
+    radial-gradient(circle, rgb(56 96 42 / 0.10) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.nur-bandwash {
+  background-image:
+    radial-gradient(ellipse 60% 90% at 85% 10%, rgb(188 208 164 / 0.28), transparent 60%),
+    radial-gradient(ellipse 50% 80% at 8% 95%, rgb(184 92 56 / 0.10), transparent 60%);
+}
+
+/* One authored entrance: the hero copy settles in once. Content is visible
+   by default (no hidden start state), and base.css collapses this under
+   prefers-reduced-motion. */
+@keyframes nur-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.nur-rise {
+  animation: nur-rise 620ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.nur-rise-late {
+  animation: nur-rise 620ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+}
+
+/* Gentle marquee for the service strip; static under reduced motion. */
+@keyframes nur-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(50%);
+  }
+}
+.nur-marquee-track {
+  animation: nur-drift 38s linear infinite;
+}
+[dir="rtl"] .nur-marquee-track {
+  animation-direction: reverse;
+}
+
+/* Card hover: slight lift, transform only. */
+.nur-lift {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nur-lift:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Persian prose measure for guides and long-form sections. */
+.nur-prose p {
+  line-height: 2;
+}
+.nur-prose li {
+  line-height: 1.9;
 }

@@ -3,8 +3,8 @@ import { pwaConfig } from '../config/pwa';
 
 /** Default SEO + OG tags for generated apps. Agent should customize title/description. */
 export function SeoHead({
-  title = 'My Site',
-  description = 'Built with Joorchin',
+  title = 'جوانه‌زار | نهالستان و فروشگاه گیاه',
+  description = 'نهالستان و فروشگاه گیاه جوانه‌زار؛ گیاه سالم با راهنمای نگهداری نور و آبیاری.',
   ogImage,
   canonical,
 }) {
@@ -17,7 +17,7 @@ export function SeoHead({
     canonical ||
     (typeof window !== 'undefined' ? window.location.href : '');
   const pwaOn = Boolean(pwaConfig?.enabled) && import.meta.env.PROD;
-  const themeColor = pwaConfig?.themeColor || '#99002e';
+  const themeColor = pwaConfig?.themeColor || '#38602a';
   const icon192 = '/icons/icon-192.png';
 
   return (

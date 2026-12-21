@@ -1,0 +1,543 @@
+{
+  "slug": "zarrin-sport",
+  "type": "shop",
+  "accent": "#D63C16",
+  "brand": {
+    "en": "Zarrin Sport",
+    "fa": "زرین اسپرت"
+  },
+  "tagline": {
+    "en": "Bright gear for every game",
+    "fa": "تجهیزات درخشان برای هر بازی"
+  },
+  "title": {
+    "en": "A bright start for every session",
+    "fa": "برای هر تمرین، یک شروع درخشان"
+  },
+  "intro": {
+    "en": "Shoes, gym wear, strength tools and full team kits for football, volleyball and the gym. Sample catalogue until the live store is connected.",
+    "fa": "کفش ورزشی، لباس باشگاه، وسایل بدنسازی و کیت‌های تیمی برای فوتبال، والیبال و باشگاه. کاتالوگ نمونه تا اتصال فروشگاه زنده."
+  },
+  "note": {
+    "en": "Sample catalogue with illustrative content and sample prices in Toman. Live products, prices and orders come from the server store.",
+    "fa": "کاتالوگ نمونه با محتوای تصویری و قیمت‌های نمونه به تومان. کالاها، قیمت‌ها و سفارش‌های واقعی از فروشگاه سرور می‌آیند."
+  },
+  "categories": [
+    {
+      "id": "shoes",
+      "image": "cat-shoes",
+      "title": {
+        "en": "Athletic shoes",
+        "fa": "کفش ورزشی"
+      },
+      "body": {
+        "en": "Running, training and court shoes — light, durable and ready for daily sessions.",
+        "fa": "کفش دویدن، تمرین و زمین بازی؛ سبک، مقاوم و آماده برای تمرین روزانه."
+      }
+    },
+    {
+      "id": "gymwear",
+      "image": "cat-gymwear",
+      "title": {
+        "en": "Gym wear",
+        "fa": "لباس باشگاه"
+      },
+      "body": {
+        "en": "Tees, hoodies and training sets that move with you through every set.",
+        "fa": "تی‌شرت، هودی و ست تمرینی که با شما در هر حرکت همراه می‌شوند."
+      }
+    },
+    {
+      "id": "strength",
+      "image": "cat-strength",
+      "title": {
+        "en": "Strength equipment",
+        "fa": "وسایل بدنسازی"
+      },
+      "body": {
+        "en": "Dumbbells, kettlebells and the essentials of a serious strength corner.",
+        "fa": "دمبل، کتل‌بل و ملزومات یک گوشه بدنسازی جدی."
+      }
+    },
+    {
+      "id": "football",
+      "image": "cat-football",
+      "title": {
+        "en": "Football",
+        "fa": "فوتبال"
+      },
+      "body": {
+        "en": "Match balls, guards and training gear for the pitch and the practice ground.",
+        "fa": "توپ مسابقه، ساق‌بند و تجهیزات تمرین برای زمین چمن و تمرین."
+      }
+    },
+    {
+      "id": "volleyball",
+      "image": "cat-volleyball",
+      "title": {
+        "en": "Volleyball",
+        "fa": "والیبال"
+      },
+      "body": {
+        "en": "Indoor volleyballs, knee pads and court gear for training and match day.",
+        "fa": "توپ والیبال سالنی، زانوبند و تجهیزات زمین برای تمرین و روز مسابقه."
+      }
+    },
+    {
+      "id": "kits",
+      "image": "cat-kits",
+      "title": {
+        "en": "Team kits",
+        "fa": "کیت‌های ورزشی"
+      },
+      "body": {
+        "en": "Complete team kits for football, volleyball and the gym — ready for the squad.",
+        "fa": "کیت کامل تیمی برای فوتبال، والیبال و باشگاه؛ آماده برای تیم شما."
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "aero-run",
+      "image": "p-aero-run",
+      "categoryId": "shoes",
+      "category": {
+        "en": "Athletic shoes",
+        "fa": "کفش ورزشی"
+      },
+      "title": {
+        "en": "Aero Run trainer",
+        "fa": "کفش دویدن آروا"
+      },
+      "body": {
+        "en": "A light daily running shoe with a breathable mesh upper and a soft rebound sole.",
+        "fa": "کفش سبک دویدن روزانه با رویه مش تنفس‌پذیر و زیره نرم برگشت‌پذیر."
+      },
+      "detail": {
+        "en": "Built for everyday mileage: a knit mesh upper keeps the foot cool, the moulded heel cup holds the stride in place and the foam midsole softens long road runs. A sample size run is shown below.",
+        "fa": "ساخته‌شده برای کیلومترهای روزانه: رویه بافت‌دار پا را خنک نگه می‌دارد، پاشنه قالبی گام را در جای خود ثابت می‌کند و میان‌زیره فومی دویدن‌های طولانی جاده را نرم می‌کند. رده سایز نمونه در پایین آمده است."
+      },
+      "price": 3250000,
+      "compareAt": 3650000,
+      "badge": {
+        "en": "Best seller",
+        "fa": "پرفروش"
+      },
+      "variants": [
+        { "en": "EU 40", "fa": "۴۰ اروپا" },
+        { "en": "EU 41", "fa": "۴۱ اروپا" },
+        { "en": "EU 42", "fa": "۴۲ اروپا" },
+        { "en": "EU 43", "fa": "۴۳ اروپا" },
+        { "en": "EU 44", "fa": "۴۴ اروپا" }
+      ],
+      "specs": [
+        { "key": { "en": "Upper", "fa": "رویه" }, "value": { "en": "Breathable mesh", "fa": "مش تنفس‌پذیر" } },
+        { "key": { "en": "Sole", "fa": "زیره" }, "value": { "en": "Rebound foam", "fa": "فوم برگشت‌پذیر" } },
+        { "key": { "en": "Use", "fa": "کاربرد" }, "value": { "en": "Daily running", "fa": "دویدن روزانه" } }
+      ]
+    },
+    {
+      "id": "flex-train",
+      "image": "p-flex-train",
+      "categoryId": "shoes",
+      "category": {
+        "en": "Athletic shoes",
+        "fa": "کفش ورزشی"
+      },
+      "title": {
+        "en": "Flex training shoe",
+        "fa": "کفش تمرینی فلکس"
+      },
+      "body": {
+        "en": "A stable cross-trainer with a flat grippy sole for lifting, circuits and studio work.",
+        "fa": "کросс‌ترینر پایدار با زیره صاف و چسبان برای وزنه، سیرکوت و تمرین سالنی."
+      },
+      "detail": {
+        "en": "A flat, wide base keeps you grounded under the bar while the flexible forefoot handles jumps and lateral drills. The durable upper wipes clean after the gym floor.",
+        "fa": "کفه پهن و صاف زیر هالتر شما را ثابت نگه می‌دارد و پنجه منعطف، پرش و حرکات جانبی را پاسخ می‌دهد. رویه مقاوم پس از تمرین سالنی به‌راحتی تمیز می‌شود."
+      },
+      "price": 2890000,
+      "variants": [
+        { "en": "EU 40", "fa": "۴۰ اروپا" },
+        { "en": "EU 41", "fa": "۴۱ اروپا" },
+        { "en": "EU 42", "fa": "۴۲ اروپا" },
+        { "en": "EU 43", "fa": "۴۳ اروپا" },
+        { "en": "EU 44", "fa": "۴۴ اروپا" }
+      ],
+      "specs": [
+        { "key": { "en": "Base", "fa": "کفه" }, "value": { "en": "Flat, wide", "fa": "صاف و پهن" } },
+        { "key": { "en": "Sole", "fa": "زیره" }, "value": { "en": "High-grip rubber", "fa": "لاستیک چسبان" } },
+        { "key": { "en": "Use", "fa": "کاربرد" }, "value": { "en": "Gym training", "fa": "تمرین باشگاهی" } }
+      ]
+    },
+    {
+      "id": "airflow-tee",
+      "image": "p-airflow-tee",
+      "categoryId": "gymwear",
+      "category": {
+        "en": "Gym wear",
+        "fa": "لباس باشگاه"
+      },
+      "title": {
+        "en": "Airflow training tee",
+        "fa": "تی‌شرت تنفسی ایرفلو"
+      },
+      "body": {
+        "en": "A quick-dry mesh tee that stays light from the first set to the last.",
+        "fa": "تی‌شرت مش خشک‌شونده سبک، از ست اول تا آخرین حرکت."
+      },
+      "detail": {
+        "en": "Open-knit panels at the back move heat away while the soft stretch fabric keeps its shape. Cut with a little extra room through the shoulder for full range overhead.",
+        "fa": "پنل‌های بافت‌باز پشت گرما را دور می‌کنند و پارچه کشسان نرم شکل خود را حفظ می‌کند. برش با کمی فضای بیشتر در شانه برای دامنه کامل حرکات بالای سر."
+      },
+      "price": 890000,
+      "variants": [
+        { "en": "S", "fa": "اسمال" },
+        { "en": "M", "fa": "مدیوم" },
+        { "en": "L", "fa": "لارج" },
+        { "en": "XL", "fa": "ایکس‌لارج" }
+      ],
+      "specs": [
+        { "key": { "en": "Fabric", "fa": "پارچه" }, "value": { "en": "Quick-dry mesh", "fa": "مش خشک‌شونده" } },
+        { "key": { "en": "Fit", "fa": "برش" }, "value": { "en": "Relaxed athletic", "fa": "ورزشی آزاد" } }
+      ]
+    },
+    {
+      "id": "motion-hoodie",
+      "image": "p-motion-hoodie",
+      "categoryId": "gymwear",
+      "category": {
+        "en": "Gym wear",
+        "fa": "لباس باشگاه"
+      },
+      "title": {
+        "en": "Motion gym hoodie",
+        "fa": "هودی تمرینی موشن"
+      },
+      "body": {
+        "en": "A mid-weight zip hoodie for warm-ups, cool-downs and the walk home.",
+        "fa": "هودی زیپدار وزن متوسط برای گرم‌کردن، سردکردن و مسیر بازگشت."
+      },
+      "detail": {
+        "en": "Brushed inside, smooth outside: warm enough for outdoor sessions without bulk in the gym bag. Zip pockets keep the small things safe.",
+        "fa": "درون کرکی، بیرون صاف: به‌اندازه کافی گرم برای تمرین بیرون و بدون حجم اضافه در کیف باشگاه. جیب‌های زیپدار وسایل کوچک را امن نگه می‌دارند."
+      },
+      "price": 1750000,
+      "compareAt": 1950000,
+      "variants": [
+        { "en": "M", "fa": "مدیوم" },
+        { "en": "L", "fa": "لارج" },
+        { "en": "XL", "fa": "ایکس‌لارج" }
+      ],
+      "specs": [
+        { "key": { "en": "Fabric", "fa": "پارچه" }, "value": { "en": "Brushed fleece", "fa": "فلیس کرکی" } },
+        { "key": { "en": "Closure", "fa": "بسته‌شدن" }, "value": { "en": "Full zip", "fa": "زیپ کامل" } }
+      ]
+    },
+    {
+      "id": "hex-dumbbell",
+      "image": "p-hex-dumbbell",
+      "categoryId": "strength",
+      "category": {
+        "en": "Strength equipment",
+        "fa": "وسایل بدنسازی"
+      },
+      "title": {
+        "en": "Hex dumbbell pair",
+        "fa": "جفت دمبل شش‌ضلعی هگز"
+      },
+      "body": {
+        "en": "Rubber-coated hex dumbbells that stay put between sets and spare the floor.",
+        "fa": "دمبل‌های شش‌ضلعی روکش‌دار که بین ست‌ها سر نمی‌خورند و به کف آسیب نمی‌زنند."
+      },
+      "detail": {
+        "en": "The hex head rolls nowhere and the knurled chrome handle stays grippy with chalk or sweat. Sold as a matched pair in the weight you pick below.",
+        "fa": "سر شش‌ضلعی تکان نمی‌خورد و دسته کرومی شیاردار با گچ یا عرق هم چسبندگی خود را حفظ می‌کند. به‌صورت جفت هماهنگ در وزن انتخابی شما عرضه می‌شود."
+      },
+      "price": 2450000,
+      "variants": [
+        { "en": "5 kg pair", "fa": "جفت ۵ کیلویی" },
+        { "en": "10 kg pair", "fa": "جفت ۱۰ کیلویی" },
+        { "en": "15 kg pair", "fa": "جفت ۱۵ کیلویی" }
+      ],
+      "specs": [
+        { "key": { "en": "Head", "fa": "سری" }, "value": { "en": "Rubber hex", "fa": "شش‌ضلعی لاستیکی" } },
+        { "key": { "en": "Handle", "fa": "دسته" }, "value": { "en": "Knurled chrome", "fa": "کرومی شیاردار" } }
+      ]
+    },
+    {
+      "id": "cast-kettlebell",
+      "image": "p-cast-kettlebell",
+      "categoryId": "strength",
+      "category": {
+        "en": "Strength equipment",
+        "fa": "وسایل بدنسازی"
+      },
+      "title": {
+        "en": "Cast kettlebell",
+        "fa": "کتل‌بل چدنی کست"
+      },
+      "body": {
+        "en": "A single-cast kettlebell with a smooth wide handle for swings, cleans and carries.",
+        "fa": "کتل‌بل یک‌تکه با دسته صاف و پهن برای سوئینگ، کلین و حمل."
+      },
+      "detail": {
+        "en": "Cast in one piece with no seam under the hand, and a flat base that stands steady for floor work. The painted ring marks the weight at a glance.",
+        "fa": "ریخته‌گری یک‌تکه بدون درز زیر دست، با کفه صاف و پایدار برای تمرین‌های زمینی. حلقه رنگی، وزن را در یک نگاه نشان می‌دهد."
+      },
+      "price": 1250000,
+      "variants": [
+        { "en": "8 kg", "fa": "۸ کیلو" },
+        { "en": "12 kg", "fa": "۱۲ کیلو" },
+        { "en": "16 kg", "fa": "۱۶ کیلو" }
+      ],
+      "specs": [
+        { "key": { "en": "Body", "fa": "بدنه" }, "value": { "en": "Single-cast iron", "fa": "چدن یک‌تکه" } },
+        { "key": { "en": "Base", "fa": "کفه" }, "value": { "en": "Flat, stable", "fa": "صاف و پایدار" } }
+      ]
+    },
+    {
+      "id": "match-football",
+      "image": "p-match-football",
+      "categoryId": "football",
+      "category": {
+        "en": "Football",
+        "fa": "فوتبال"
+      },
+      "title": {
+        "en": "Match football",
+        "fa": "توپ فوتبال مچ"
+      },
+      "body": {
+        "en": "A stitched match ball with a true flight and a soft touch for training and game day.",
+        "fa": "توپ مسابقه دوخت‌دار با پرواز مستقیم و لمس نرم، برای تمرین و روز بازی."
+      },
+      "detail": {
+        "en": "Machine-stitched panels hold their shape through wet grass and hard ground, while the textured cover keeps control in fast play. Choose the size below.",
+        "fa": "پنل‌های ماشین‌دوزی‌شده روی چمن خیس و زمین سفت شکل خود را حفظ می‌کنند و رویه بافت‌دار در بازی سریع، کنترل را نگه می‌دارد. سایز را در پایین انتخاب کنید."
+      },
+      "price": 1180000,
+      "badge": {
+        "en": "Match spec",
+        "fa": "استاندارد مسابقه"
+      },
+      "variants": [
+        { "en": "Size 4", "fa": "سایز ۴" },
+        { "en": "Size 5", "fa": "سایز ۵" }
+      ],
+      "specs": [
+        { "key": { "en": "Panels", "fa": "پنل" }, "value": { "en": "Machine-stitched", "fa": "ماشین‌دوزی" } },
+        { "key": { "en": "Cover", "fa": "رویه" }, "value": { "en": "Textured TPU", "fa": "تی‌پی‌یو بافت‌دار" } }
+      ]
+    },
+    {
+      "id": "pro-shinguards",
+      "image": "p-pro-shinguards",
+      "categoryId": "football",
+      "category": {
+        "en": "Football",
+        "fa": "فوتبال"
+      },
+      "title": {
+        "en": "Pro shin guards",
+        "fa": "ساق‌بند حرفه‌ای پرو"
+      },
+      "body": {
+        "en": "Slim hard-shell guards with a soft lining and secure straps for ninety minutes.",
+        "fa": "ساق‌بند باریک با پوسته سخت، آستر نرم و بند محکم برای نود دقیقه بازی."
+      },
+      "detail": {
+        "en": "A contoured shell spreads impact away from the shin while the padded ankle edge stops rubbing. Anatomical left and right shaping sits low under the sock.",
+        "fa": "پوسته فرم‌دار ضربه را از ساق دور می‌کند و لبه بالشتکی مچ، مالیدگی را از بین می‌برد. شکل‌دهی آناتومیک چپ و راست، پایین جوراب می‌نشیند."
+      },
+      "price": 640000,
+      "variants": [
+        { "en": "S", "fa": "اسمال" },
+        { "en": "M", "fa": "مدیوم" },
+        { "en": "L", "fa": "لارج" }
+      ],
+      "specs": [
+        { "key": { "en": "Shell", "fa": "پوسته" }, "value": { "en": "Contoured hard shell", "fa": "سخت فرم‌دار" } },
+        { "key": { "en": "Straps", "fa": "بند" }, "value": { "en": "Elastic, adjustable", "fa": "کشسان و قابل‌تنظیم" } }
+      ]
+    },
+    {
+      "id": "volley-match",
+      "image": "p-volley-match",
+      "categoryId": "volleyball",
+      "category": {
+        "en": "Volleyball",
+        "fa": "والیبال"
+      },
+      "title": {
+        "en": "Indoor match volleyball",
+        "fa": "توپ والیبال سالنی مچ"
+      },
+      "body": {
+        "en": "A soft-touch indoor ball with a consistent bounce for training and league play.",
+        "fa": "توپ سالنی با لمس نرم و پرش یکنواخت برای تمرین و مسابقات لیگ."
+      },
+      "detail": {
+        "en": "The laminated panel build keeps the flight true and the feel soft on the forearm — a reliable ball for clubs that train several times a week.",
+        "fa": "ساخت لایه‌ای پنل‌ها پرواز را مستقیم و لمس را روی ساعد نرم نگه می‌دارد؛ توپی مطمئن برای باشگاه‌هایی که هفته‌ای چند جلسه تمرین دارند."
+      },
+      "price": 980000,
+      "variants": [
+        { "en": "Size 4", "fa": "سایز ۴" },
+        { "en": "Size 5", "fa": "سایز ۵" }
+      ],
+      "specs": [
+        { "key": { "en": "Panels", "fa": "پنل" }, "value": { "en": "Laminated", "fa": "لمینت" } },
+        { "key": { "en": "Use", "fa": "کاربرد" }, "value": { "en": "Indoor play", "fa": "بازی سالنی" } }
+      ]
+    },
+    {
+      "id": "knee-protect",
+      "image": "p-knee-protect",
+      "categoryId": "volleyball",
+      "category": {
+        "en": "Volleyball",
+        "fa": "والیبال"
+      },
+      "title": {
+        "en": "Protect volleyball knee pads",
+        "fa": "زانوبند والیبال پروتکت"
+      },
+      "body": {
+        "en": "Cushioned knee pads that stay in place through dives, defence and long rallies.",
+        "fa": "زانوبند بالشتکی که در شیرجه، دفاع و رالی‌های طولانی سر نمی‌خورد."
+      },
+      "detail": {
+        "en": "High-density foam covers the kneecap without pinching, and the knit sleeve breathes through indoor heat. Sold as a pair.",
+        "fa": "فوم چگالی بالا کشکک را بدون فشار می‌پوشاند و آستین بافتنی در گرمای سالن تنفس می‌کند. به‌صورت جفت عرضه می‌شود."
+      },
+      "price": 520000,
+      "variants": [
+        { "en": "M", "fa": "مدیوم" },
+        { "en": "L", "fa": "لارج" },
+        { "en": "XL", "fa": "ایکس‌لارج" }
+      ],
+      "specs": [
+        { "key": { "en": "Padding", "fa": "بالشتک" }, "value": { "en": "High-density foam", "fa": "فوم چگالی بالا" } },
+        { "key": { "en": "Sleeve", "fa": "آستین" }, "value": { "en": "Breathable knit", "fa": "بافت تنفس‌پذیر" } }
+      ]
+    },
+    {
+      "id": "club-kit",
+      "image": "p-club-kit",
+      "categoryId": "kits",
+      "category": {
+        "en": "Team kits",
+        "fa": "کیت‌های ورزشی"
+      },
+      "title": {
+        "en": "Club team kit",
+        "fa": "کیت تیمی کلاب"
+      },
+      "body": {
+        "en": "A jersey-and-shorts set in club colours, ready for the squad photo and the pitch.",
+        "fa": "ست پیراهن و شورت در رنگ‌های باشگاهی، آماده برای عکس تیمی و زمین بازی."
+      },
+      "detail": {
+        "en": "Lightweight recycled knit with a clean crew neck and side vents, plus matching shorts with an elastic waist. Add your squad numbers after purchase.",
+        "fa": "بافت سبک بازیافتی با یقه گرد تمیز و شکاف‌های کناری، به‌همراه شورت هماهنگ با کمر کشی. شماره تیم خود را پس از خرید اضافه کنید."
+      },
+      "price": 1950000,
+      "badge": {
+        "en": "Team favourite",
+        "fa": "محبوب تیم‌ها"
+      },
+      "variants": [
+        { "en": "S", "fa": "اسمال" },
+        { "en": "M", "fa": "مدیوم" },
+        { "en": "L", "fa": "لارج" },
+        { "en": "XL", "fa": "ایکس‌لارج" }
+      ],
+      "specs": [
+        { "key": { "en": "Set", "fa": "ست" }, "value": { "en": "Jersey + shorts", "fa": "پیراهن + شورت" } },
+        { "key": { "en": "Fabric", "fa": "پارچه" }, "value": { "en": "Recycled knit", "fa": "بافت بازیافتی" } }
+      ]
+    },
+    {
+      "id": "keeper-kit",
+      "image": "p-keeper-kit",
+      "categoryId": "kits",
+      "category": {
+        "en": "Team kits",
+        "fa": "کیت‌های ورزشی"
+      },
+      "title": {
+        "en": "Keeper kit",
+        "fa": "کیت دروازه‌بانی گلر"
+      },
+      "body": {
+        "en": "A padded goalkeeper set — long-sleeve top and matching trousers for the man between the posts.",
+        "fa": "ست بالشتکی دروازه‌بانی؛ آستین‌بلند و شورت هماهنگ برای مرد میان دو تیرک."
+      },
+      "detail": {
+        "en": "Light foam padding at the elbows and hips takes the sting out of hard landings, while the smooth knit lets you move for the full ninety.",
+        "fa": "بالشتک فومی سبک در آرنج و ران، ضربه فرودهای سخت را می‌گیرد و بافت صاف برای حرکت در تمام نود دقیقه آزادی می‌دهد."
+      },
+      "price": 2150000,
+      "variants": [
+        { "en": "M", "fa": "مدیوم" },
+        { "en": "L", "fa": "لارج" },
+        { "en": "XL", "fa": "ایکس‌لارج" }
+      ],
+      "specs": [
+        { "key": { "en": "Padding", "fa": "بالشتک" }, "value": { "en": "Elbow + hip foam", "fa": "فوم آرنج و ران" } },
+        { "key": { "en": "Set", "fa": "ست" }, "value": { "en": "Top + trousers", "fa": "تاپ + شورت" } }
+      ]
+    }
+  ],
+  "promises": [
+    {
+      "id": "shipping",
+      "icon": "truck",
+      "title": {
+        "en": "Fast shipping",
+        "fa": "ارسال سریع"
+      },
+      "body": {
+        "en": "Orders leave the warehouse within a day, tracked to your door.",
+        "fa": "سفارش‌ها ظرف یک روز از انبار خارج می‌شوند و تا درِ خانه رهگیری می‌شوند."
+      }
+    },
+    {
+      "id": "payment",
+      "icon": "shield",
+      "title": {
+        "en": "Secure payment",
+        "fa": "پرداخت امن"
+      },
+      "body": {
+        "en": "Online payment, cash on delivery or card-to-card — you choose at checkout.",
+        "fa": "پرداخت آنلاین، پرداخت هنگام دریافت یا کارت به کارت؛ انتخاب با شماست."
+      }
+    },
+    {
+      "id": "returns",
+      "icon": "refresh",
+      "title": {
+        "en": "Easy returns",
+        "fa": "بازگشت آسان"
+      },
+      "body": {
+        "en": "Seven days to exchange or return anything unworn and complete.",
+        "fa": "هفت روز فرصت تعویض یا بازگشت هر کالای نپوشیده و کامل."
+      }
+    },
+    {
+      "id": "support",
+      "icon": "chat",
+      "title": {
+        "en": "Real support",
+        "fa": "پشتیبانی واقعی"
+      },
+      "body": {
+        "en": "A real person answers sizing and order questions every working day.",
+        "fa": "در هر روز کاری، یک فرد واقعی به پرسش‌های سایز و سفارش پاسخ می‌دهد."
+      }
+    }
+  ]
+}

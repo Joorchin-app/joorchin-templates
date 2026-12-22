@@ -17,7 +17,6 @@ import {
   Plus,
   ReceiptText,
   Star,
-  WifiOff,
   XCircle,
 } from "lucide-react";
 import { Mascot } from "@/components/brand/Mascot.jsx";
@@ -87,7 +86,7 @@ function DashboardSkeleton() {
 
 export default function Home() {
   usePageTitle("داشبورد");
-  const { data, isPending, isError, error, refetch } = useCheques();
+  const { data, isPending } = useCheques();
   const cheques = useMemo(() => data ?? [], [data]);
   const stats = useMemo(() => summarize(cheques), [cheques]);
   const dueDays = useMemo(() => groupPendingByDue(cheques, { days: 30 }), [cheques]);
@@ -113,27 +112,6 @@ export default function Home() {
   return (
     <div className="space-y-6">
       {isLocalMode() && !isPending ? <DemoNotice /> : null}
-
-      {isError ? (
-        <div className="flex flex-col items-start gap-3 rounded-[1.5rem] border border-state-error/30 bg-white p-5 shadow-sm">
-          <p className="flex items-center gap-2 text-sm font-bold text-state-error-ink">
-            <WifiOff aria-hidden="true" className="size-4" />
-            {error?.message || "دریافت چک‌ها انجام نشد"}
-          </p>
-          {error?.status === 401 ? (
-            <p className="text-sm text-muted-foreground">
-              برای دسترسی به چک‌ها{" "}
-              <Link to="/admin/login" className="font-bold text-brand-700 underline underline-offset-4">
-                وارد حساب مدیر
-              </Link>{" "}
-              شوید.
-            </p>
-          ) : null}
-          <Button variant="outline" size="sm" onClick={() => refetch()}>
-            تلاش دوباره
-          </Button>
-        </div>
-      ) : null}
 
       {isPending ? (
         <DashboardSkeleton />

@@ -34,7 +34,7 @@ reference a CSS variable that is not defined.
   Arabic subset with `dir="rtl"`.
 
 ## Layout and motion
-Shared header/footer chrome around stacked responsive sections; pages: `Admin/Login`, `Admin/index`, `Calendar`, `Cheques/index`, `Home`, `Notifications/Inbox`, `Welcome`.
+Shared header/footer chrome around stacked responsive sections; pages: `Admin/Login`, `Admin/index`, `Auth/Login`, `Calendar`, `Cheques/index`, `Home`, `Notifications/Inbox`, `Welcome`.
 Grids collapse to one column under `640px`, content capped near `1200px`. Motion is
 restrained CSS only: hover lift/opacity `150–200ms ease`, one entrance fade per section at
 most, and `prefers-reduced-motion: reduce` disables transforms. No animation library is

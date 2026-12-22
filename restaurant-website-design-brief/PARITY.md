@@ -7,6 +7,7 @@
 ## Changed
 - Source document language/direction and head metadata are restored by `src/components/PortSiteMetadata.jsx`, without editing protected `index.html`. Fonts formerly requested from Google CSS in the source head are self-hosted where applicable.
 - Moved the source runtime to canonical native React/Vite; see root `PARITY.md`.
+- The floating «Template setup / راه‌اندازی قالب» box added during the port is removed, along with any preview warning it carried. The gaps listed below still apply.
 
 ## Not ported / setup gaps
 - Source schedules/table times are not real plugin slot IDs. Reservation submission is unavailable instead of issuing fake confirmations or generic booking entities. Configure `bookings` resources, services, actual capacity/slots and map the selector to the delivered `bookSlot` API. No email/SMS/calendar invitation is sent.

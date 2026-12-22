@@ -25,7 +25,7 @@
 
 ## Not ported / needs owner work
 
-These are runtime ports, **not claims that every business flow is production-ready**. Setup notices and unavailable states are included in affected UIs. No app has been deployed or assigned a new identity.
+These are runtime ports, **not claims that every business flow is production-ready**. Unavailable states are included in affected UIs; the floating setup box added during the port has since been removed. No app has been deployed or assigned a new identity.
 
 ### car-parts-e-commerce-website
 

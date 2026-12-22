@@ -8,6 +8,7 @@
 ## Changed
 - Source document language/direction and head metadata are restored by `src/components/PortSiteMetadata.jsx`, without editing protected `index.html`. Fonts formerly requested from Google CSS in the source head are self-hosted where applicable.
 - Moved the source runtime to canonical native React/Vite; see root `PARITY.md`.
+- The floating «Template setup / راه‌اندازی قالب» box added during the port is removed, along with any preview warning it carried. The gaps listed below still apply.
 
 ## Not ported / setup gaps
 - Checkout/order creation/payment confirmation/tracking and product reviews are unavailable. Provision the `ecommerce` plugin, delivery/payment/tax/legal settings and real products/variants; map seed catalog identifiers to real plugin record IDs and replace the preview cart with plugin cart operations before enabling checkout. No seed price, discount, stock count or review is authoritative.

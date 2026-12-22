@@ -8,6 +8,7 @@
 ## Changed
 - Source document language/direction and head metadata are restored by `src/components/PortSiteMetadata.jsx`, without editing protected `index.html`. Fonts formerly requested from Google CSS in the source head are self-hosted where applicable.
 - Moved the source runtime to canonical native React/Vite; see root `PARITY.md`.
+- The floating «Template setup / راه‌اندازی قالب» box added during the port is removed, along with any preview warning it carried. The gaps listed below still apply.
 
 ## Not ported / setup gaps
 - Source fictitious gym/content SDK functions and silent local lead queue are removed. Membership prices and training plans remain marketing copy, not paid entitlements. No gym billing plugin or server-side queue/automation is supplied.

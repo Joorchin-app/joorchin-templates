@@ -6,10 +6,13 @@ import PortSetupNotice from "@/components/PortSetupNotice.jsx";
  * به‌عنوان Layout والد روت‌ها به‌صورت خودکار توسط App.jsx سوار می‌شود.
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { MotionConfig, motion } from "framer-motion";
-import { CalendarDays, LayoutDashboard, Plus, ReceiptText, Sparkles } from "lucide-react";
+import { CalendarDays, LayoutDashboard, Plus, ReceiptText, Sparkles, UserRound } from "lucide-react";
+import { APP_ID } from "@/api/joorchin";
+import { AUTH_LOGIN_PATH, me } from "@/api/plugins/auth";
 import { BrandLockup } from "@/components/brand/Logo.jsx";
 import { SplashScreen } from "@/components/brand/SplashScreen.jsx";
 import { Toaster } from "@/components/ui/sonner";
@@ -47,10 +50,25 @@ function useIsActive() {
   return (item) => (item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`));
 }
 
+// نشست مشتری از localStorage خوانده می‌شود که در رندر اول (SSR/فریم اول) وجود
+// ندارد؛ پس وضعیت حساب فقط پس از اجرا در مرورگر پرسوجو می‌شود.
+const emptySubscribe = () => () => {};
+const alwaysTrue = () => true;
+const alwaysFalse = () => false;
+
 function SiteLayout({ children }) {
   const location = useLocation();
   const scrolled = useScrolled();
   const isActive = useIsActive();
+
+  const mounted = useSyncExternalStore(emptySubscribe, alwaysTrue, alwaysFalse);
+  const profile = useQuery({
+    queryKey: ["joorchin", APP_ID, "auth", "me"],
+    queryFn: me,
+    enabled: mounted && Boolean(APP_ID?.trim()),
+    retry: false,
+  });
+  const signedIn = Boolean(profile.data && (profile.data.user || profile.data.id));
 
   // هر بار که صفحه عوض می‌شود به بالای صفحه برگرد (به جز تغییر فقط کوئری).
   useEffect(() => {
@@ -123,6 +141,15 @@ function SiteLayout({ children }) {
             </nav>
 
             <div className="ms-auto flex items-center gap-2 md:ms-0">
+              <Link
+                to={AUTH_LOGIN_PATH}
+                aria-label={signedIn ? "حساب من" : "ورود یا ثبت‌نام"}
+                title={signedIn ? "حساب من" : "ورود یا ثبت‌نام"}
+                className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-white px-2.5 py-2 text-sm font-bold text-foreground shadow-sm transition-[background-color,border-color] duration-200 hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-3.5"
+              >
+                <UserRound aria-hidden="true" className="size-4 text-brand-700" />
+                <span className="hidden sm:inline">{signedIn ? "حساب من" : "ورود"}</span>
+              </Link>
               <Link
                 to="/welcome"
                 className={cn(

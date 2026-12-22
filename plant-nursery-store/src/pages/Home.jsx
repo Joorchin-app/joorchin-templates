@@ -10,12 +10,12 @@ import {
   Sun,
   Truck,
 } from "lucide-react";
-import { useCategories, useProducts } from "@/api/plugins/ecommerce";
+import { APP_ID, useCategories, useProducts } from "@/api/plugins/ecommerce";
 import ProductCard from "@/components/nursery/ProductCard";
 import { EmptyState, ErrorState } from "@/components/nursery/States";
 import { Button } from "@/components/ui/button";
 import { image } from "@/lib/images";
-import { SEASONAL_CALENDAR } from "@/lib/nursery-content";
+import { DEMO_CATEGORIES, DEMO_PRODUCTS, SEASONAL_CALENDAR } from "@/lib/nursery-content";
 import { faNum } from "@/lib/nursery-ui";
 import { JsonLd, organizationJsonLd } from "@/seo/EntitySeo";
 import SeoHead from "@/seo/SeoHead";
@@ -62,8 +62,11 @@ const REPOTTING_STEPS = [
 ];
 
 function LiveProducts() {
-  const query = useProducts({ limit: 8 });
-  const products = Array.isArray(query.data) ? query.data : query.data?.items || [];
+  // Without an app id there is no server: show the same badged samples as /shop.
+  const demo = !APP_ID;
+  const query = useProducts({ limit: 8 }, { enabled: !demo });
+  const liveProducts = Array.isArray(query.data) ? query.data : query.data?.items || [];
+  const products = demo ? DEMO_PRODUCTS.slice(0, 4) : liveProducts;
 
   return (
     <section aria-labelledby="live-products-title" className="nur-bandwash">
@@ -116,7 +119,7 @@ function LiveProducts() {
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((product, i) => (
                 <li key={product._id || product.id || i}>
-                  <ProductCard product={product} index={i} />
+                  <ProductCard product={product} index={i} demo={demo} />
                 </li>
               ))}
             </ul>
@@ -128,8 +131,10 @@ function LiveProducts() {
 }
 
 function LiveCategories() {
-  const query = useCategories({ limit: 12 });
-  const categories = Array.isArray(query.data) ? query.data : query.data?.items || [];
+  const demo = !APP_ID;
+  const query = useCategories({ limit: 12 }, { enabled: !demo });
+  const liveCategories = Array.isArray(query.data) ? query.data : query.data?.items || [];
+  const categories = demo ? DEMO_CATEGORIES : liveCategories;
 
   return (
     <section aria-labelledby="home-categories-title" className="border-y border-border bg-card">
@@ -158,11 +163,12 @@ function LiveCategories() {
             {categories.map((category) => (
               <li key={category._id || category.slug || category.name}>
                 <Link
-                  to="/collections"
+                  to={category._id || category.id ? `/shop?category=${encodeURIComponent(category._id || category.id)}` : "/shop"}
                   className="inline-flex items-center gap-2 rounded-pill border border-border bg-background px-4 py-2 text-sm font-medium transition hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Leaf className="size-4 text-primary" aria-hidden />
                   {category.name}
+                  {demo ? <span className="text-xs text-muted-foreground">(نمایشی)</span> : null}
                 </Link>
               </li>
             ))}

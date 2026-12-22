@@ -1,6 +1,6 @@
-import { Link, useSearchParams } from "react-router-dom";
-import { AlertCircle, CheckCircle2, Clock3, Landmark, Loader2, PackageCheck } from "lucide-react";
-import { APP_ID, useOrderPaymentResult } from "@/api/plugins/ecommerce";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { AlertCircle, CheckCircle2, Clock3, Landmark, Loader2, PackageCheck, XCircle } from "lucide-react";
+import { APP_ID, SHOP_ROUTES, useOrderPaymentResult } from "@/api/plugins/ecommerce";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/money";
 import { faNum, pluginPath } from "@/lib/nursery-ui";
@@ -14,6 +14,8 @@ function orderTotal(order) {
 
 export default function OrderSuccess() {
   const [searchParams] = useSearchParams();
+  // Set by Checkout when an online order came back without a usable gateway URL.
+  const paymentNotStarted = Boolean(useLocation().state?.paymentNotStarted);
   const orderId = searchParams.get("orderId") || searchParams.get("order_id") || "";
   const result = useOrderPaymentResult({ orderId });
   const order = result.order;
@@ -38,6 +40,11 @@ export default function OrderSuccess() {
 
       <section className="container-max px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto max-w-2xl">
+          {paymentNotStarted && result.state !== "paid" ? (
+            <p role="alert" className="mb-6 rounded-2xl border border-border bg-card px-5 py-4 text-sm leading-7 text-state-warning-ink">
+              سفارش ثبت شد، اما نشانی درگاه پرداخت از فروشگاه دریافت نشد و پرداختی انجام نشده است. وضعیت سفارش را بررسی کنید و اگر دکمه پرداخت در دسترس نیست، با ما تماس بگیرید.
+            </p>
+          ) : null}
           {!APP_ID ? (
             <div className="rounded-surface border border-border bg-card px-6 py-10 text-center">
               <PackageCheck className="mx-auto size-10 text-primary" aria-hidden />
@@ -54,7 +61,7 @@ export default function OrderSuccess() {
                 اگر سفارشی ثبت کرده‌اید، چند دقیقه صبر کنید و سفارش‌های خود را از بخش حساب کاربری بررسی کنید؛ پیامک تأیید سفارش هم برایتان ارسال می‌شود.
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-6">
-                <a href={pluginPath("/account")} className="inline-flex items-center rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <a href={pluginPath(SHOP_ROUTES.account)} className="inline-flex items-center rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   مشاهده سفارش‌ها در حساب من
                 </a>
                 <Link to="/shop" className="inline-flex items-center rounded-pill border border-input bg-background px-6 py-3 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -96,12 +103,20 @@ export default function OrderSuccess() {
                     </p>
                   ) : null}
                 </div>
+              ) : result.state === "cancelled" ? (
+                <div className="text-center">
+                  <XCircle className="mx-auto size-12 text-state-warning-ink" aria-hidden />
+                  <h1 className="pt-4 font-heading text-2xl font-bold">پرداخت لغو شد</h1>
+                  <p className="pt-3 leading-8 text-muted-foreground">
+                    پرداخت این سفارش لغو شده و سفارش هنوز پرداخت نشده است. اگر مبلغی از حساب شما کسر شده، پیش از پرداخت مجدد با ما تماس بگیرید.
+                  </p>
+                </div>
               ) : (
                 <div className="text-center">
                   <AlertCircle className="mx-auto size-12 text-state-error-ink" aria-hidden />
                   <h1 className="pt-4 font-heading text-2xl font-bold">پرداخت این سفارش کامل نشد</h1>
                   <p className="pt-3 leading-8 text-muted-foreground">
-                    {result.message || "پرداخت در درگاه بانکی لغو یا ناموفق بوده است. سفارش هنوز قطعی نشده؛ می‌توانید دوباره پرداخت کنید یا مبلغ پرداخت قبلی را بررسی کنید."}
+                    {result.message || "پرداخت در درگاه بانکی ناموفق بوده است. سفارش هنوز قطعی نشده؛ می‌توانید دوباره پرداخت کنید یا مبلغ پرداخت قبلی را بررسی کنید."}
                   </p>
                 </div>
               )}
@@ -135,7 +150,7 @@ export default function OrderSuccess() {
                     </Button>
                     {isCardToCard ? (
                       <a
-                        href={pluginPath(`/shop/card-to-card/${encodeURIComponent(authority)}`)}
+                        href={pluginPath(SHOP_ROUTES.cardToCard.replace(":authority", encodeURIComponent(authority)))}
                         className="inline-flex items-center gap-2 rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <Landmark className="size-5" aria-hidden />
@@ -148,12 +163,12 @@ export default function OrderSuccess() {
                     )}
                   </>
                 ) : null}
-                {result.state === "failed" ? (
+                {result.state === "failed" || (result.state === "cancelled" && order?.status === "pending") ? (
                   <Button type="button" className="rounded-pill px-6" onClick={() => result.retry()}>
                     پرداخت دوباره سفارش
                   </Button>
                 ) : null}
-                <a href={pluginPath("/account")} className="inline-flex items-center rounded-pill border border-input bg-background px-6 py-3 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <a href={pluginPath(SHOP_ROUTES.account)} className="inline-flex items-center rounded-pill border border-input bg-background px-6 py-3 font-bold transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   پیگیری سفارش در حساب من
                 </a>
                 <Link to="/shop" className="inline-flex items-center rounded-pill px-2 py-3 text-sm font-bold text-primary underline underline-offset-4 hover:no-underline">

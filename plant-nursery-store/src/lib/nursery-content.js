@@ -204,7 +204,9 @@ export const SEASONAL_CALENDAR = [
  * the ecommerce plugin (or while the shop is previewed without an app id).
  * Every row is badged «نمایشی» in the UI and is never presented as a live
  * server product; the shop switches to real server rows automatically as
- * soon as the catalog has any. Prices are تومان (IRT) for display only.
+ * soon as the catalog has any. Prices are تومان (IRT) for display only, on
+ * purpose: live rows carry their own server currency (the store default is
+ * IRR / ریال), and these samples are never sent to the server.
  */
 export const DEMO_CATEGORIES = [
   { _id: "demo-indoor", name: "گیاهان آپارتمانی", description: "برای گوشه‌های روشن و نیم‌سایه خانه" },

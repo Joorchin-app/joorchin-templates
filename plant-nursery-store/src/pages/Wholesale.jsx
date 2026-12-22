@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, LoaderCircle, ShieldCheck } from "lucide-react";
 import { toLatinDigits } from "@/api/auth";
-import { createPayment, listGateways, redirectToPayment } from "@/api/plugins/payments";
+import { APP_ID, createPayment, listGateways, redirectToPayment } from "@/api/plugins/payments";
 import InquiryForm from "@/components/nursery/InquiryForm";
 import { ErrorState } from "@/components/nursery/States";
 import { Button } from "@/components/ui/button";
@@ -20,13 +20,14 @@ const WHOLESALE_STEPS = [
 ];
 
 function DepositBox() {
-  const [gateways, setGateways] = useState({ loading: true, error: null, rows: [] });
+  const [gateways, setGateways] = useState({ loading: Boolean(APP_ID), error: null, rows: [] });
   const [amountToman, setAmountToman] = useState("");
   const [note, setNote] = useState("");
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
+    if (!APP_ID) return undefined;
     let active = true;
     listGateways()
       .then((data) => {
@@ -92,7 +93,11 @@ function DepositBox() {
         اگر برای مشاوره حضوری یا رزرو سفارش عمده مبلغی توافق کرده‌اید، همان مبلغ را اینجا به تومان وارد کنید و پرداخت را از درگاه انجام دهید. این بخش فقط پرداخت مبلغی است که خودتان وارد می‌کنید و ربطی به قیمت محصولات فروشگاه ندارد.
       </p>
 
-      {gateways.loading ? (
+      {!APP_ID ? (
+        <p className="pt-5 text-sm leading-7 text-muted-foreground" role="status">
+          در حالت پیش‌نمایش، اتصال به درگاه برقرار نیست؛ پرداخت آنلاین پس از انتشار سایت و تنظیم درگاه توسط فروشگاه فعال می‌شود.
+        </p>
+      ) : gateways.loading ? (
         <p role="status" aria-busy="true" className="pt-5 text-sm text-muted-foreground">در حال بررسی فعال بودن درگاه پرداخت…</p>
       ) : gateways.error ? (
         <div className="pt-5">

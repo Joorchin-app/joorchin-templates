@@ -53,8 +53,6 @@ export default function GuideDetail() {
           title: guide.title,
           excerpt: guide.excerpt,
           coverImage: cover,
-          publishedAt: "2026-01-01",
-          updated_at: "2026-01-01",
         }}
         publisher="جوانه‌زار"
       />

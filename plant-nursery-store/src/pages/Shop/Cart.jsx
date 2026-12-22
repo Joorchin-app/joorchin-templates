@@ -16,11 +16,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { image } from "@/lib/images";
 import { formatMoney } from "@/lib/money";
-import { faNum } from "@/lib/nursery-ui";
+import { CART_QUERY_KEY, faNum } from "@/lib/nursery-ui";
 import { BreadcrumbSeo } from "@/seo/EntitySeo";
 import SeoHead from "@/seo/SeoHead";
-
-const CART_KEY = ["nursery-cart"];
 
 function SummaryRow({ label, value, strong = false }) {
   return (
@@ -37,13 +35,13 @@ export default function Cart() {
   const [notice, setNotice] = useState("");
 
   const cartQuery = useQuery({
-    queryKey: CART_KEY,
+    queryKey: CART_QUERY_KEY,
     queryFn: getCart,
     enabled: Boolean(APP_ID),
     retry: false,
   });
 
-  const invalidate = () => queryClient.invalidateQueries({ queryKey: CART_KEY });
+  const invalidate = () => queryClient.invalidateQueries({ queryKey: CART_QUERY_KEY });
 
   const updateQty = useMutation({
     mutationFn: ({ lineId, qty }) => updateCartItem(lineId, qty),
@@ -146,7 +144,7 @@ export default function Cart() {
                           width="300"
                           height="225"
                           loading="lazy"
-                          className="aspect-[4/3] w-24 shrink-0 rounded-card object-cover sm:w-32"
+                          className="aspect-[4/3] w-24 shrink-0 rounded-xl object-cover sm:w-32"
                         />
                         <div className="flex min-w-0 flex-1 flex-col gap-2">
                           <div className="flex items-start justify-between gap-3">
@@ -275,7 +273,7 @@ export default function Cart() {
                 </div>
 
                 {notice ? (
-                  <p role="status" className="rounded-2xl border border-border bg-surface-2 px-4 py-3 text-sm leading-7 text-muted-foreground">
+                  <p role="status" className="rounded-2xl border border-border bg-subtle px-4 py-3 text-sm leading-7 text-muted-foreground">
                     {notice}
                   </p>
                 ) : null}

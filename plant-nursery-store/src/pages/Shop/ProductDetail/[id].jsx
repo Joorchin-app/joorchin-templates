@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { Check, ChevronLeft, Minus, Plus, ShoppingBasket, Sprout, Sun, Truck } from "lucide-react";
 import { addToCart, APP_ID, useProduct, useProductSearch } from "@/api/plugins/ecommerce";
@@ -8,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { DEMO_PRODUCTS } from "@/lib/nursery-content";
 import { image } from "@/lib/images";
 import { formatMoney, formatPrice } from "@/lib/money";
-import { faNum } from "@/lib/nursery-ui";
+import { CART_QUERY_KEY, faNum } from "@/lib/nursery-ui";
 import { BreadcrumbSeo, ProductSeo } from "@/seo/EntitySeo";
 
 const FALLBACKS = ["monstera-corner", "pots-shelf", "sapling-rows", "balcony-garden"];
@@ -20,6 +21,12 @@ function rowsOf(data) {
 
 export default function ProductDetail() {
   const { id } = useParams();
+  // Remount per product so variant, quantity, image and status never carry over.
+  return <ProductDetailView key={id} id={id} />;
+}
+
+function ProductDetailView({ id }) {
+  const queryClient = useQueryClient();
   const [variantIndex, setVariantIndex] = useState(0);
   const [qty, setQty] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
@@ -112,6 +119,7 @@ export default function ProductDetail() {
       const variant = variants[variantIndex];
       const variantId = variant ? variant.sku || variant._id || variant.id : undefined;
       await addToCart(product._id || product.id, qty, variantId);
+      queryClient.invalidateQueries({ queryKey: CART_QUERY_KEY });
       setStatus("done");
       setMessage("به سبد خرید اضافه شد. مبلغ نهایی هنگام تسویه توسط سرور محاسبه می‌شود.");
     } catch (error) {
@@ -176,7 +184,7 @@ export default function ProductDetail() {
                     type="button"
                     onClick={() => setActiveImage(i)}
                     aria-pressed={activeImage === i}
-                    className="overflow-hidden rounded-card border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="overflow-hidden rounded-xl border border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <img src={src} alt="" width="120" height="90" className="aspect-[4/3] w-24 object-cover" loading="lazy" />
                   </button>
@@ -296,7 +304,7 @@ export default function ProductDetail() {
             </p>
 
             <ul className="grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
-              <li className="flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-4">
+              <li className="flex items-start gap-3 rounded-2xl bg-subtle px-4 py-4">
                 <Sun className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
                 <span>
                   <strong className="block text-sm">نور مناسب</strong>
@@ -305,7 +313,7 @@ export default function ProductDetail() {
                   </span>
                 </span>
               </li>
-              <li className="flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-4">
+              <li className="flex items-start gap-3 rounded-2xl bg-subtle px-4 py-4">
                 <Sprout className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
                 <span>
                   <strong className="block text-sm">آبیاری</strong>
@@ -314,7 +322,7 @@ export default function ProductDetail() {
                   </span>
                 </span>
               </li>
-              <li className="flex items-start gap-3 rounded-2xl bg-surface-2 px-4 py-4 sm:col-span-2">
+              <li className="flex items-start gap-3 rounded-2xl bg-subtle px-4 py-4 sm:col-span-2">
                 <Truck className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
                 <span>
                   <strong className="block text-sm">ارسال و تحویل</strong>

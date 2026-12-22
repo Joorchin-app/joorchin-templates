@@ -1,15 +1,16 @@
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Leaf, Menu, ShoppingBasket, UserRound, X } from "lucide-react";
 import {
   AUTH_LOGIN_PATH,
   SITE_ADMIN_LOGIN_PATH,
+  hasAuthToken,
   useCustomerProfile,
 } from "@/api/plugins/auth";
 import { useQuery } from "@tanstack/react-query";
-import { APP_ID, getCart } from "@/api/plugins/ecommerce";
+import { APP_ID, getCart, SHOP_ROUTES } from "@/api/plugins/ecommerce";
 import ContactLinks from "@/components/ContactLinks";
-import { faNum, pluginPath } from "@/lib/nursery-ui";
+import { CART_QUERY_KEY, faNum, pluginPath } from "@/lib/nursery-ui";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -22,6 +23,8 @@ const NAV = [
   { to: "/wholesale", label: "همکاران و مشاوره" },
   { to: "/contact", label: "تماس با ما" },
 ];
+
+const emptySubscribe = () => () => {};
 
 function Brand() {
   return (
@@ -41,10 +44,16 @@ export default function Layout({ children }) {
   const [menu, setMenu] = useState({ open: false, path: "" });
   const location = useLocation();
   const open = menu.open && menu.path === location.pathname;
-  const profile = useCustomerProfile();
-  const signedIn = Boolean(profile.data?.user || profile.data?.profile || profile.data?._id || profile.data?.id);
+  // hasAuthToken() reads localStorage, so it is only consulted after mount.
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const profileEnabled = mounted && Boolean(APP_ID) && hasAuthToken();
+  const profile = useCustomerProfile({ enabled: profileEnabled });
+  const signedIn =
+    profileEnabled &&
+    !profile.isError &&
+    Boolean(profile.data?.user || profile.data?.profile || profile.data?._id || profile.data?.id);
   const cartQuery = useQuery({
-    queryKey: ["nursery-cart"],
+    queryKey: CART_QUERY_KEY,
     queryFn: getCart,
     enabled: Boolean(APP_ID),
     retry: false,
@@ -57,7 +66,7 @@ export default function Layout({ children }) {
 
   const navLinkClass = ({ isActive }) =>
     cn(
-      "rounded-pill px-3.5 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      "whitespace-nowrap rounded-pill px-2.5 py-2 text-sm font-medium text-foreground/85 transition-colors hover:bg-subtle hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       isActive && "bg-brand-100 font-bold text-brand-900",
     );
 
@@ -80,7 +89,7 @@ export default function Layout({ children }) {
       <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="container-max flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <Brand />
-          <nav aria-label="ناوبری اصلی" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="ناوبری اصلی" className="hidden items-center gap-1 xl:flex">
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.to === "/"} className={navLinkClass}>
                 {item.label}
@@ -90,7 +99,7 @@ export default function Layout({ children }) {
           <div className="flex items-center gap-2">
             <Link
               to="/shop"
-              className="hidden items-center gap-2 rounded-pill bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+              className="hidden items-center gap-2 rounded-pill bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex xl:hidden"
             >
               <ShoppingBasket className="size-4" aria-hidden />
               ورود به فروشگاه
@@ -107,14 +116,14 @@ export default function Layout({ children }) {
                 </span>
               ) : null}
             </Link>
-            {profile.isPending ? (
-              <span className="hidden rounded-pill border border-input px-4 py-2 text-sm text-muted-foreground sm:inline-block" aria-busy="true">
+            {profile.isLoading ? (
+              <span className="hidden whitespace-nowrap rounded-pill border border-input px-4 py-2 text-sm text-muted-foreground sm:inline-block" aria-busy="true">
                 حساب…
               </span>
             ) : signedIn ? (
               <a
-                href={pluginPath("/account")}
-                className="hidden items-center gap-2 rounded-pill border border-input px-4 py-2 text-sm font-medium transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+                href={pluginPath(SHOP_ROUTES.account)}
+                className="hidden items-center gap-2 whitespace-nowrap rounded-pill border border-input px-4 py-2 text-sm font-medium transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
               >
                 <UserRound className="size-4" aria-hidden />
                 حساب من
@@ -122,7 +131,7 @@ export default function Layout({ children }) {
             ) : (
               <Link
                 to={AUTH_LOGIN_PATH}
-                className="hidden items-center gap-2 rounded-pill border border-input px-4 py-2 text-sm font-medium transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+                className="hidden items-center gap-2 whitespace-nowrap rounded-pill border border-input px-4 py-2 text-sm font-medium transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
               >
                 <UserRound className="size-4" aria-hidden />
                 ورود مشتریان
@@ -130,7 +139,7 @@ export default function Layout({ children }) {
             )}
             <button
               type="button"
-              className="grid size-10 place-items-center rounded-full border border-input transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              className="grid size-10 place-items-center rounded-full border border-input transition hover:bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:hidden"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "بستن منوی ناوبری" : "باز کردن منوی ناوبری"}
@@ -141,7 +150,7 @@ export default function Layout({ children }) {
           </div>
         </div>
         {open ? (
-          <nav id="mobile-nav" aria-label="ناوبری موبایل" className="border-t border-border px-4 py-3 lg:hidden">
+          <nav id="mobile-nav" aria-label="ناوبری موبایل" className="border-t border-border px-4 py-3 xl:hidden">
             <ul className="grid gap-1">
               {NAV.map((item) => (
                 <li key={item.to}>
@@ -167,7 +176,7 @@ export default function Layout({ children }) {
                   سبد خرید{cartCount > 0 ? ` (${faNum(cartCount)})` : ""}
                 </Link>
                 {signedIn ? (
-                  <a href={pluginPath("/account")} className="rounded-pill border border-input px-4 py-2 text-sm font-medium">
+                  <a href={pluginPath(SHOP_ROUTES.account)} className="rounded-pill border border-input px-4 py-2 text-sm font-medium">
                     حساب من
                   </a>
                 ) : (
@@ -226,7 +235,7 @@ export default function Layout({ children }) {
               <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to="/shop">ورود به فروشگاه</Link></li>
               <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to="/shop/products">همه محصولات</Link></li>
               <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to="/shop/cart">سبد خرید</Link></li>
-              <li><a className="underline-offset-4 hover:underline" href={pluginPath("/account")}>پیگیری سفارش و حساب من</a></li>
+              <li><a className="underline-offset-4 hover:underline" href={pluginPath(SHOP_ROUTES.account)}>پیگیری سفارش و حساب من</a></li>
               <li><Link className="rounded-sm underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300" to={AUTH_LOGIN_PATH}>ورود مشتریان</Link></li>
               <li><a className="underline-offset-4 hover:underline" href={pluginPath(SITE_ADMIN_LOGIN_PATH)}>ورود مدیریت فروشگاه</a></li>
             </ul>

@@ -9,11 +9,13 @@ import {
   loginWithPassword,
   logout,
   requestOtp,
+  resetPassword,
   safeReturnPath,
   verifyOtp,
 } from "@/api/plugins/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { SHOP_ROUTES } from "@/api/plugins/ecommerce";
 import { image } from "@/lib/images";
 import { faNum, pluginPath } from "@/lib/nursery-ui";
 import { cn } from "@/lib/utils";
@@ -43,11 +45,12 @@ export default function Login() {
   const signedIn = mounted && !loggedOut && hasAuthToken();
 
   const [mode, setMode] = useState("otp"); // otp | password
-  const [stage, setStage] = useState("phone"); // phone | code
+  const [stage, setStage] = useState("phone"); // phone | code | reset
   const [phone, setPhone] = useState("");
   const [canonicalPhone, setCanonicalPhone] = useState("");
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -62,6 +65,20 @@ export default function Login() {
   function finishLogin() {
     queryClient.invalidateQueries();
     navigate(nextPath, { replace: true });
+  }
+
+  function leaveReset() {
+    setStage("phone");
+    setCode("");
+    setNewPassword("");
+    setCountdown(0);
+  }
+
+  function switchMode(next) {
+    if (stage === "reset") leaveReset();
+    setMode(next);
+    setError("");
+    setNotice("");
   }
 
   function validatePhone() {
@@ -158,9 +175,57 @@ export default function Login() {
     setBusy(true);
     try {
       await forgotPassword(canonical);
-      setNotice("اگر حسابی با این شماره وجود داشته باشد، کد بازیابی رمز پیامک می‌شود. کد را با رمز جدید در صفحه بازیابی وارد کنید.");
+      setStage("reset");
+      setCode("");
+      setPassword("");
+      setNewPassword("");
+      setCountdown(RESEND_SECONDS);
+      setNotice("اگر حسابی با این شماره وجود داشته باشد، کد بازیابی رمز پیامک می‌شود. کد را همراه رمز جدید در کادرهای زیر وارد کنید.");
     } catch (err) {
       setError(err instanceof Error && err.message ? err.message : "ارسال کد بازیابی انجام نشد. دوباره تلاش کنید.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleResendReset() {
+    if (countdown > 0 || busy || !canonicalPhone) return;
+    setError("");
+    setBusy(true);
+    try {
+      await forgotPassword(canonicalPhone);
+      setCountdown(RESEND_SECONDS);
+      setNotice("اگر حسابی با این شماره وجود داشته باشد، کد بازیابی تازه پیامک می‌شود.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "ارسال دوباره کد بازیابی انجام نشد. کمی بعد دوباره تلاش کنید.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function handleReset(event) {
+    event.preventDefault();
+    setError("");
+    setNotice("");
+    const otp = digitsOnly(code);
+    if (!/^\d{4,8}$/.test(otp)) {
+      setError("کد پیامک‌شده را کامل وارد کنید.");
+      return;
+    }
+    if (!newPassword) {
+      setError("رمز عبور جدید را وارد کنید.");
+      return;
+    }
+    setBusy(true);
+    try {
+      // The SDK clears any local token; the visitor signs in again.
+      await resetPassword(canonicalPhone, otp, newPassword);
+      leaveReset();
+      setMode("password");
+      setPassword("");
+      setNotice("رمز عبور تغییر کرد. اکنون با شماره موبایل و رمز جدید وارد شوید.");
+    } catch (err) {
+      setError(err instanceof Error && err.message ? err.message : "تغییر رمز عبور انجام نشد. کد و رمز جدید را بررسی کنید.");
     } finally {
       setBusy(false);
     }
@@ -234,7 +299,7 @@ export default function Login() {
                   </p>
                   <div className="grid gap-3 pt-7">
                     <a
-                      href={pluginPath("/account")}
+                      href={pluginPath(SHOP_ROUTES.account)}
                       className="inline-flex h-13 items-center justify-center rounded-pill bg-primary px-6 py-3 font-bold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       مشاهده حساب و سفارش‌ها
@@ -263,7 +328,7 @@ export default function Login() {
                       type="button"
                       role="tab"
                       aria-selected={mode === "otp"}
-                      onClick={() => { setMode("otp"); setError(""); setNotice(""); }}
+                      onClick={() => switchMode("otp")}
                       className={cn(
                         "inline-flex items-center gap-2 rounded-pill border px-4 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         mode === "otp" ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background hover:bg-subtle",
@@ -276,7 +341,7 @@ export default function Login() {
                       type="button"
                       role="tab"
                       aria-selected={mode === "password"}
-                      onClick={() => { setMode("password"); setError(""); setNotice(""); }}
+                      onClick={() => switchMode("password")}
                       className={cn(
                         "inline-flex items-center gap-2 rounded-pill border px-4 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         mode === "password" ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background hover:bg-subtle",
@@ -293,7 +358,7 @@ export default function Login() {
                     </p>
                   ) : null}
                   {notice ? (
-                    <p role="status" className="mt-5 rounded-2xl border border-border bg-surface-2 px-4 py-3 text-sm leading-7 text-muted-foreground">
+                    <p role="status" className="mt-5 rounded-2xl border border-border bg-subtle px-4 py-3 text-sm leading-7 text-muted-foreground">
                       {notice}
                     </p>
                   ) : null}
@@ -372,7 +437,64 @@ export default function Login() {
                     </form>
                   ) : null}
 
-                  {mode === "password" ? (
+                  {mode === "password" && stage === "reset" ? (
+                    <form onSubmit={handleReset} className="grid gap-4 pt-6" noValidate>
+                      <p className="text-sm leading-7 text-muted-foreground">
+                        بازیابی رمز برای شماره <span dir="ltr" className="font-bold text-foreground">{canonicalPhone}</span>
+                      </p>
+                      <label className="grid gap-1.5 text-sm font-medium">
+                        کد بازیابی پیامکی
+                        <Input
+                          value={code}
+                          onChange={(event) => setCode(digitsOnly(event.target.value))}
+                          placeholder="•••••"
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          dir="ltr"
+                          maxLength={8}
+                          className={cn(fieldClass, "text-center text-xl tracking-[0.4em]")}
+                          autoFocus
+                        />
+                      </label>
+                      <label className="grid gap-1.5 text-sm font-medium">
+                        رمز عبور جدید
+                        <Input
+                          type="password"
+                          value={newPassword}
+                          onChange={(event) => setNewPassword(event.target.value)}
+                          autoComplete="new-password"
+                          dir="ltr"
+                          className={cn(fieldClass, "text-left")}
+                        />
+                      </label>
+                      <Button type="submit" disabled={busy || !code || !newPassword} className="h-13 rounded-pill py-3.5 text-base">
+                        {busy ? "در حال ثبت رمز جدید…" : "ثبت رمز عبور جدید"}
+                      </Button>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <button
+                          type="button"
+                          onClick={() => switchMode("password")}
+                          className="rounded-sm font-bold text-primary underline underline-offset-4 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        >
+                          بازگشت به ورود با رمز
+                        </button>
+                        {countdown > 0 ? (
+                          <span className="text-muted-foreground">ارسال دوباره کد تا {faNum(countdown)} ثانیه دیگر</span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={handleResendReset}
+                            disabled={busy}
+                            className="rounded-sm font-bold text-primary underline underline-offset-4 hover:no-underline disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            کد را دوباره پیامک کنید
+                          </button>
+                        )}
+                      </div>
+                    </form>
+                  ) : null}
+
+                  {mode === "password" && stage !== "reset" ? (
                     <form onSubmit={handlePasswordLogin} className="grid gap-4 pt-6" noValidate>
                       <label className="grid gap-1.5 text-sm font-medium">
                         شماره موبایل

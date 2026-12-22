@@ -149,7 +149,10 @@ export default function Contact() {
   }
 
   return (
-    <DotPageShell>
+    <DotPageShell
+      title="آدرس و تماس | باشگاه بدنسازی دات"
+      description="نشانی، نقشه دسترسی، ساعات کاری و فرم هماهنگی بازدید حضوری از باشگاه بدنسازی دات در لاهیجان."
+    >
       {() => (
         <>
           {/* 1. CONCIERGE HEADER & QUICK ACTIONS */}

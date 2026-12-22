@@ -134,7 +134,10 @@ export default function Gallery() {
   }
 
   return (
-    <DotPageShell>
+    <DotPageShell
+      title="گالری فضای باشگاه | باشگاه بدنسازی دات"
+      description="تصاویر اختصاصی فضای داخلی، آینه‌های قوسی نئون و تجهیزات باشگاه بدنسازی دات در لاهیجان."
+    >
       {({ openBooking }) => (
         <>
           {/* 1. DARKROOM EXHIBITION HEADER — Ambient dot drift + aperture title */}

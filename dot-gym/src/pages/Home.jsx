@@ -34,6 +34,7 @@ import BookingDialog from "@/components/dot/BookingDialog";
 import MemberPortalDialog from "@/components/dot/MemberPortalDialog";
 import GalleryLightbox from "@/components/dot/GalleryLightbox";
 import LiveCapacityMeter from "@/components/dot/LiveCapacityMeter";
+import SeoHead from "@/seo/SeoHead";
 import {
   CountUpText,
   CurtainReveal,
@@ -182,6 +183,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface" dir="rtl">
+      <SeoHead
+        title="باشگاه بدنسازی دات | DOT GYM — لاهیجان"
+        description="باشگاه بدنسازی دات در لاهیجان؛ سانس اختصاصی بانوان با برنامه‌های قدرتی، چربی‌سوزی (HIIT) و اصلاحی."
+        ogImage={image("dot-logo")}
+      />
       <ScrollProgressRail />
       <a
         href="#main-content"

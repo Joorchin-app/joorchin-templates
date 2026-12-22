@@ -4,6 +4,8 @@ import DotHeader from "./DotHeader";
 import DotFooter from "./DotFooter";
 import BookingDialog from "./BookingDialog";
 import MemberPortalDialog from "./MemberPortalDialog";
+import SeoHead from "@/seo/SeoHead";
+import { image } from "@/lib/images";
 import { ScrollProgressRail } from "./motion/pageMotions";
 
 /**
@@ -13,6 +15,8 @@ import { ScrollProgressRail } from "./motion/pageMotions";
  */
 export function DotPageShell({
   children,
+  title,
+  description,
   mainClassName = "flex-1",
   shellClassName = "bg-dark-surface text-dark-on-surface",
   bookingContext: externalBookingContext,
@@ -41,6 +45,11 @@ export function DotPageShell({
 
   return (
     <div className={`min-h-screen flex flex-col ${shellClassName}`} dir="rtl">
+      <SeoHead
+        title={title}
+        description={description}
+        ogImage={image("dot-logo")}
+      />
       <ScrollProgressRail />
       <a
         href="#main-content"

@@ -480,6 +480,53 @@ export function DotHero({ onStartMembership, onViewGallery }) {
     engineRef.current.nextEventTime = performance.now() + (next === "realistic" ? 2600 : 5200);
   }
 
+  const heroDetails = (
+    <>
+      <p className="dg-reveal-subtext font-body text-[15px] sm:text-[17px] leading-[1.85] text-[#d6d0c8] max-w-[480px] mb-9">
+        فضایی اختصاصی، آرام و مدرن برای بانوانی که به دنبال تمرین حرفه‌ای، انرژی مثبت و ساختن قوی‌ترین نسخه از خودشان هستند.
+      </p>
+
+      <div className="dg-reveal-cta flex flex-wrap items-center gap-3.5 sm:gap-4 w-full sm:w-auto mb-10">
+        <button
+          type="button"
+          onClick={onStartMembership}
+          className="dg-btn-primary-amber text-white font-label font-bold text-[14px] sm:text-[15px] px-7 sm:px-8 min-h-[52px] rounded-2xl inline-flex items-center justify-center gap-2.5 w-full sm:w-auto cursor-pointer"
+        >
+          <span>شروع عضویت</span>
+          <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={onViewGallery}
+          className="dg-btn-secondary-glass text-stone-100 font-label font-medium text-[14px] sm:text-[15px] px-6 sm:px-7 min-h-[52px] rounded-2xl inline-flex items-center justify-center gap-2.5 w-full sm:w-auto cursor-pointer"
+        >
+          <span className="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 inline-flex items-center justify-center text-amber-300">
+            <Play className="h-3.5 w-3.5 fill-amber-300/20" aria-hidden="true" />
+          </span>
+          <span>مشاهده فضای باشگاه</span>
+        </button>
+      </div>
+
+      <div className="dg-reveal-highlights w-full pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-y-3 gap-x-5 sm:gap-x-6 font-label text-[12px] sm:text-[13px] font-medium text-stone-300/90">
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#ff9f43]/90" aria-hidden="true" />
+          <span>۱۰۰٪ اختصاصی بانوان</span>
+        </div>
+        <span className="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true" />
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#ff9f43]/90" aria-hidden="true" />
+          <span>تجهیزات مدرن و استاندارد</span>
+        </div>
+        <span className="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true" />
+        <div className="flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#ff9f43]/90" aria-hidden="true" />
+          <span>مربیان حرفه‌ای و اختصاصی</span>
+        </div>
+      </div>
+    </>
+  );
+
   return (
     <section
       ref={sectionRef}
@@ -503,11 +550,11 @@ export function DotHero({ onStartMembership, onViewGallery }) {
       />
 
       {/* Main RTL Two-Column Hero Content (no z-index isolation so neon logo blends directly into wall) */}
-      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-20 lg:py-20 min-h-[calc(100vh-72px)] max-h-[920px] flex items-center">
+      <div className="relative max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-20 lg:py-20 min-h-[calc(100vh-72px)] lg:max-h-[920px] flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           {/* RIGHT COLUMN (RTL): Persian Copy, Headline, CTAs & Highlights */}
           <div className="lg:col-span-7 flex flex-col items-start text-right order-1">
-            <h1 className="font-display text-[34px] sm:text-[46px] lg:text-[48px] xl:text-[56px] font-bold leading-[1.24] tracking-tight text-white mb-6">
+            <h1 className="font-display text-[34px] sm:text-[46px] lg:text-[48px] xl:text-[56px] font-bold leading-[1.24] tracking-tight text-white lg:mb-6">
               <span className="dg-headline-mask block">
                 <span className="dg-headline-line-1">باشگاه دات</span>
               </span>
@@ -518,47 +565,8 @@ export function DotHero({ onStartMembership, onViewGallery }) {
               </span>
             </h1>
 
-            <p className="dg-reveal-subtext font-body text-[15px] sm:text-[17px] leading-[1.85] text-[#d6d0c8] max-w-[480px] mb-9">
-              فضایی اختصاصی، آرام و مدرن برای بانوانی که به دنبال تمرین حرفه‌ای، انرژی مثبت و ساختن قوی‌ترین نسخه از خودشان هستند.
-            </p>
-
-            <div className="dg-reveal-cta flex flex-wrap items-center gap-3.5 sm:gap-4 w-full sm:w-auto mb-10">
-              <button
-                type="button"
-                onClick={onStartMembership}
-                className="dg-btn-primary-amber text-white font-label font-bold text-[14px] sm:text-[15px] px-7 sm:px-8 min-h-[52px] rounded-2xl inline-flex items-center justify-center gap-2.5 w-full sm:w-auto cursor-pointer"
-              >
-                <span>شروع عضویت</span>
-                <ArrowLeft className="h-[18px] w-[18px]" aria-hidden="true" />
-              </button>
-
-              <button
-                type="button"
-                onClick={onViewGallery}
-                className="dg-btn-secondary-glass text-stone-100 font-label font-medium text-[14px] sm:text-[15px] px-6 sm:px-7 min-h-[52px] rounded-2xl inline-flex items-center justify-center gap-2.5 w-full sm:w-auto cursor-pointer"
-              >
-                <span className="w-7 h-7 rounded-full bg-amber-500/15 border border-amber-400/35 inline-flex items-center justify-center text-amber-300">
-                  <Play className="h-3.5 w-3.5 fill-amber-300/20" aria-hidden="true" />
-                </span>
-                <span>مشاهده فضای باشگاه</span>
-              </button>
-            </div>
-
-            <div className="dg-reveal-highlights w-full pt-6 border-t border-white/[0.08] flex flex-wrap items-center gap-y-3 gap-x-5 sm:gap-x-6 font-label text-[12px] sm:text-[13px] font-medium text-stone-300/90">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff9f43]/90" aria-hidden="true" />
-                <span>۱۰۰٪ اختصاصی بانوان</span>
-              </div>
-              <span className="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff9f43]/90" aria-hidden="true" />
-                <span>تجهیزات مدرن و استاندارد</span>
-              </div>
-              <span className="hidden sm:inline-block h-3.5 w-px bg-white/15" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff9f43]/90" aria-hidden="true" />
-                <span>مربیان حرفه‌ای و اختصاصی</span>
-              </div>
+            <div className="hidden lg:flex lg:flex-col lg:items-start lg:w-full">
+              {heroDetails}
             </div>
           </div>
 
@@ -578,6 +586,11 @@ export function DotHero({ onStartMembership, onViewGallery }) {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* MOBILE ONLY: Subtitle, CTAs & Highlights placed below the logo */}
+          <div className="lg:hidden order-3 flex flex-col items-start text-right w-full">
+            {heroDetails}
           </div>
         </div>
       </div>

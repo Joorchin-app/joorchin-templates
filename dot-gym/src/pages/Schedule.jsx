@@ -109,7 +109,10 @@ export default function Schedule() {
   }
 
   return (
-    <DotPageShell>
+    <DotPageShell
+      title="برنامه هفتگی سانس‌ها | باشگاه بدنسازی دات"
+      description="مشاهده برنامه هفتگی سانس‌های صبح، عصر و شب باشگاه بدنسازی دات با فیلتر رشته و مربی."
+    >
       {({ openBooking }) => (
         <>
           {/* 1. COMPACT DISPATCH CONTROL HEADER */}

@@ -18,6 +18,7 @@ import DotFooter from "@/components/dot/DotFooter";
 import BookingDialog from "@/components/dot/BookingDialog";
 import MemberPortalDialog from "@/components/dot/MemberPortalDialog";
 import LiveCapacityMeter from "@/components/dot/LiveCapacityMeter";
+import SeoHead from "@/seo/SeoHead";
 import {
   CurtainReveal,
   HairlineDraw,
@@ -83,6 +84,11 @@ export default function ProgramDetail() {
 
   return (
     <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface" dir="rtl">
+      <SeoHead
+        title={`${program.title} | باشگاه بدنسازی دات`}
+        description={program.shortDescription}
+        ogImage={image(program.imageKey)}
+      />
       <ScrollProgressRail />
       <DotHeader
         onOpenMemberPortal={() => setMemberPortalOpen(true)}

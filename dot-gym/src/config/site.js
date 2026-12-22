@@ -3,11 +3,11 @@
  *
  * Populated when a logo is generated for this app (be-core logo service →
  * `/assets/:permalink`). Favicon, header mark, and og:image all read from here
- * so they stay in sync. The agent overwrites `logoUrl` after generating a logo.
+ * so they stay in sync.
  */
 export const siteConfig = {
-  /** Public asset URL of the active logo SVG, e.g. "/assets/abc123". Empty = none. */
-  logoUrl: '',
+  /** Public asset URL of the active logo SVG. */
+  logoUrl: '/favicon.svg',
 };
 
 export default siteConfig;

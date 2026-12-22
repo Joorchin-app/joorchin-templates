@@ -1,24 +1,51 @@
+import { useEffect } from 'react';
 import { siteConfig } from '../config/site';
 import { pwaConfig } from '../config/pwa';
 
-/** Default SEO + OG tags for generated apps. Agent should customize title/description. */
+const DEFAULT_TITLE = 'باشگاه بدنسازی دات | DOT GYM — لاهیجان';
+const DEFAULT_DESCRIPTION =
+  'باشگاه بدنسازی دات در لاهیجان؛ سانس اختصاصی بانوان با برنامه‌های قدرتی، چربی‌سوزی (HIIT) و اصلاحی.';
+
+/** Default SEO + OG tags + runtime tab title/favicon sync for DOT GYM. */
 export function SeoHead({
-  title = 'My Site',
-  description = 'Built with Joorchin',
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
   ogImage,
   canonical,
 }) {
   const siteTitle = title;
   const siteDesc = description;
   // og:image + favicon default to the active logo (single source: siteConfig).
-  const logoUrl = siteConfig?.logoUrl || '';
+  const logoUrl = siteConfig?.logoUrl || '/favicon.svg';
   const ogImageUrl = ogImage || logoUrl || '/og-image.png';
   const canonicalUrl =
     canonical ||
     (typeof window !== 'undefined' ? window.location.href : '');
   const pwaOn = Boolean(pwaConfig?.enabled) && import.meta.env.PROD;
-  const themeColor = pwaConfig?.themeColor || '#99002e';
+  const themeColor = pwaConfig?.themeColor || '#0F0E0D';
   const icon192 = '/icons/icon-192.png';
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.title = siteTitle;
+
+    let iconLink = document.querySelector('link[rel="icon"]');
+    if (!iconLink) {
+      iconLink = document.createElement('link');
+      iconLink.setAttribute('rel', 'icon');
+      document.head.appendChild(iconLink);
+    }
+    iconLink.setAttribute('type', 'image/svg+xml');
+    iconLink.setAttribute('href', logoUrl);
+
+    let descMeta = document.querySelector('meta[name="description"]');
+    if (!descMeta) {
+      descMeta = document.createElement('meta');
+      descMeta.setAttribute('name', 'description');
+      document.head.appendChild(descMeta);
+    }
+    descMeta.setAttribute('content', siteDesc);
+  }, [siteTitle, siteDesc, logoUrl]);
 
   return (
     <>
@@ -28,7 +55,7 @@ export function SeoHead({
       <meta property="og:description" content={siteDesc} />
       <meta property="og:type" content="website" />
       <meta property="og:image" content={ogImageUrl} />
-      {logoUrl ? <link rel="icon" href={logoUrl} /> : null}
+      {logoUrl ? <link rel="icon" type="image/svg+xml" href={logoUrl} /> : null}
       {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
       {pwaOn ? (
         <>

@@ -67,6 +67,15 @@ export default function Home() {
   const reduce = useReducedMotion();
   const configured = Boolean(import.meta.env.VITE_APP_ID);
 
+  // Show 2 highlighted plans on the home page (entry + featured); full 3-plan comparison lives on /membership
+  const homePlans = useMemo(
+    () =>
+      MEMBERSHIP_PLANS.filter(
+        (plan) => plan.code === "open-gym" || plan.code === "private-vip",
+      ),
+    [],
+  );
+
   // Programs filter
   const [programFilter, setProgramFilter] = useState("all");
   const filteredPrograms = useMemo(
@@ -595,7 +604,163 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. WHY DOT — Counter-motion parallax + Arch curtain reveal */}
+        {/* 5. MEMBERSHIP & PLANS — Warm-ivory daylight band after weekly schedule */}
+        <section
+          id="membership"
+          className="py-14 md:py-22 bg-light-surface text-light-on-surface border-b border-light-outline-variant scroll-mt-[68px] overflow-hidden"
+        >
+          <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Member Area Preview — scroll-linked glide & radial ring draw */}
+            <ScrollGlide fromX={40} fromY={24} className="lg:col-span-5">
+              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <HairlineDraw className="w-6 h-0.5 bg-primary" />
+                  <span className="font-label text-[12px] font-semibold text-light-accent-text">
+                    حساب کاربری اعضا
+                  </span>
+                </div>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-light-on-surface text-balance">
+                  پیگیری جلسات و{" "}
+                  <span className="text-light-accent-text">پیشرفت هفتگی.</span>
+                </h2>
+                <p className="font-body text-[15px] leading-[1.75] text-light-on-surface-variant text-pretty">
+                  اعضای باشگاه دات می‌توانند زمان سانس بعدی، تعداد جلسات باقی‌مانده و روند تمرین هفتگی خود را ببینند.
+                </p>
+              </div>
+
+              <article className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5 dg-lift-card">
+                <header className="flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3.5">
+                  <div>
+                    <h3 className="font-headline text-[20px] font-bold text-light-on-surface">
+                      جلسه بعدی شما
+                    </h3>
+                    <p className="font-body text-[13px] text-light-on-surface-variant mt-0.5">
+                      سه‌شنبه · ۱۸:۳۰
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-[12px] font-semibold border border-light-outline-variant">
+                    <span className="dg-live-marker h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                    نمونه پنل
+                  </span>
+                </header>
+
+                <div className="grid grid-cols-2 gap-4 items-center">
+                  <div className="flex flex-col gap-1">
+                    <span className="font-label text-[12px] font-semibold text-light-on-surface-variant">
+                      جلسات باقی‌مانده
+                    </span>
+                    <div className="font-stat text-[30px] md:text-[34px] font-extrabold leading-[1.1] text-light-on-surface tabular-nums">
+                      <CountUpText value={8} duration={1150} /> از ۱۲
+                    </div>
+                  </div>
+                  <div className="flex justify-end">
+                    <ScrollProgressRing
+                      size={72}
+                      radius={30}
+                      trackColor="#E8D4B0"
+                      strokeColor="#FF8A00"
+                      targetRatio={8 / 12}
+                      strokeWidth={6}
+                      label="۸ جلسه از ۱۲ جلسه باقی‌مانده"
+                    />
+                  </div>
+                </div>
+              </article>
+              </div>
+            </ScrollGlide>
+
+            {/* Featured Membership Plans (2 plans on home, full list on /membership) */}
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <ScrollGlide fromX={-34} fromY={22} className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <HairlineDraw className="w-6 h-0.5 bg-primary" />
+                  <span className="font-label text-[12px] font-semibold text-light-accent-text">
+                    تعرفه عضویت
+                  </span>
+                </div>
+                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-light-on-surface">
+                  ثبت‌نام حضوری و{" "}
+                  <span className="text-light-accent-text">شفاف.</span>
+                </h2>
+              </ScrollGlide>
+
+              <div className="grid grid-cols-1 gap-4">
+                {homePlans.map((plan, idx) => (
+                  <Motion.div
+                    key={plan.code}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, x: -36 }}
+                    whileInView={reduce ? { opacity: 1 } : { opacity: 1, x: 0 }}
+                    viewport={DG_VIEWPORT}
+                    transition={{
+                      duration: reduce ? 0.22 : 0.74,
+                      delay: reduce ? 0 : asymmetricDelay(idx, 0.14),
+                      ease: DG_EASE_SNAP,
+                    }}
+                    className={`rounded-lg border p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 transition-colors duration-150 ${
+                      plan.featured
+                        ? "bg-light-surface-container border-primary/60"
+                        : "bg-light-surface-container-low border-light-outline-variant hover:bg-light-surface-container/50"
+                    }`}
+                  >
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-headline text-[20px] font-bold text-light-on-surface">
+                          {plan.title}
+                        </h3>
+                        {plan.featured ? (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-light-accent-text font-label text-[11px] font-bold border border-primary/35">
+                            پیشنهاد ویژه
+                          </span>
+                        ) : null}
+                      </div>
+                      <p className="font-body text-[13px] md:text-[14px] text-light-on-surface-variant leading-[1.65]">
+                        {plan.subtitle}
+                      </p>
+                      <div className="flex items-baseline gap-1.5 pt-1">
+                        <span
+                          dir="ltr"
+                          className="font-stat text-[24px] md:text-[26px] font-extrabold leading-none text-light-on-surface tabular-nums"
+                        >
+                          {plan.monthlyFormatted}
+                        </span>
+                        <span className="font-label text-[12px] font-semibold text-light-on-surface-variant">
+                          تومان / ماهانه
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => openPlanInquiry(plan)}
+                      className={`dg-sheen-btn inline-flex items-center justify-center min-h-[44px] px-5 rounded-md font-label text-[13px] font-semibold shrink-0 hover:opacity-92 active:scale-[0.97] transition-[opacity,transform] duration-150 cursor-pointer ${
+                        plan.featured
+                          ? "bg-primary text-on-primary"
+                          : "bg-light-secondary text-light-on-secondary"
+                      }`}
+                    >
+                      {plan.buttonLabel}
+                    </button>
+                  </Motion.div>
+                ))}
+              </div>
+
+              <div className="flex justify-end">
+                <Link
+                  to="/membership"
+                  className="group inline-flex items-center gap-2 font-label text-[13px] font-bold text-light-accent-text hover:opacity-80 transition-opacity"
+                >
+                  <span>مشاهده همه پلن‌ها، مقایسه و ثبت‌نام آنلاین</span>
+                  <ArrowLeft
+                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. WHY DOT — Counter-motion parallax + Arch curtain reveal */}
         <section
           id="why-dot"
           className="py-14 md:py-22 bg-dark-surface border-b border-dark-outline-variant scroll-mt-[68px] overflow-hidden"
@@ -668,7 +833,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 6. GALLERY MOSAIC — Asymmetric opposing aperture reveals */}
+        {/* 7. GALLERY MOSAIC — Asymmetric opposing aperture reveals */}
         <section
           id="gallery"
           className="py-14 md:py-22 bg-dark-surface border-b border-dark-outline-variant scroll-mt-[68px]"
@@ -754,141 +919,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 8. WARM-IVORY DAYLIGHT BAND: Self-drawing SVG ring + asymmetric plan slide */}
-        <section
-          id="membership"
-          className="py-14 md:py-22 bg-light-surface text-light-on-surface border-b border-light-outline-variant scroll-mt-[68px] overflow-hidden"
-        >
-          <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Member Area Preview — scroll-linked glide & radial ring draw */}
-            <ScrollGlide fromX={40} fromY={24} className="lg:col-span-5">
-              <div className="flex flex-col gap-6">
-              <div className="flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <HairlineDraw className="w-6 h-0.5 bg-primary" />
-                  <span className="font-label text-[12px] font-semibold text-light-accent-text">
-                    حساب کاربری اعضا
-                  </span>
-                </div>
-                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-light-on-surface text-balance">
-                  پیگیری جلسات و{" "}
-                  <span className="text-light-accent-text">پیشرفت هفتگی.</span>
-                </h2>
-                <p className="font-body text-[15px] leading-[1.75] text-light-on-surface-variant text-pretty">
-                  اعضای باشگاه دات می‌توانند زمان سانس بعدی، تعداد جلسات باقی‌مانده و روند تمرین هفتگی خود را ببینند.
-                </p>
-              </div>
-
-              <article className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-6 flex flex-col gap-5 dg-lift-card">
-                <header className="flex items-center justify-between gap-3 border-b border-light-outline-variant pb-3.5">
-                  <div>
-                    <h3 className="font-headline text-[20px] font-bold text-light-on-surface">
-                      جلسه بعدی شما
-                    </h3>
-                    <p className="font-body text-[13px] text-light-on-surface-variant mt-0.5">
-                      سه‌شنبه · ۱۸:۳۰
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-[12px] font-semibold border border-light-outline-variant">
-                    <span className="dg-live-marker h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                    نمونه پنل
-                  </span>
-                </header>
-
-                <div className="grid grid-cols-2 gap-4 items-center">
-                  <div className="flex flex-col gap-1">
-                    <span className="font-label text-[12px] font-semibold text-light-on-surface-variant">
-                      جلسات باقی‌مانده
-                    </span>
-                    <div className="font-stat text-[30px] md:text-[34px] font-extrabold leading-[1.1] text-light-on-surface tabular-nums">
-                      <CountUpText value={8} duration={1150} /> از ۱۲
-                    </div>
-                  </div>
-                  <div className="flex justify-end">
-                    <ScrollProgressRing
-                      size={72}
-                      radius={30}
-                      trackColor="#E8D4B0"
-                      strokeColor="#FF8A00"
-                      targetRatio={8 / 12}
-                      strokeWidth={6}
-                      label="۸ جلسه از ۱۲ جلسه باقی‌مانده"
-                    />
-                  </div>
-                </div>
-              </article>
-              </div>
-            </ScrollGlide>
-
-            {/* Membership Plans */}
-            <div className="lg:col-span-7 flex flex-col gap-6">
-              <ScrollGlide fromX={-34} fromY={22} className="flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <HairlineDraw className="w-6 h-0.5 bg-primary" />
-                  <span className="font-label text-[12px] font-semibold text-light-accent-text">
-                    تعرفه عضویت
-                  </span>
-                </div>
-                <h2 className="font-headline text-[26px] md:text-[36px] leading-[1.28] font-bold text-light-on-surface">
-                  ثبت‌نام حضوری و{" "}
-                  <span className="text-light-accent-text">شفاف.</span>
-                </h2>
-              </ScrollGlide>
-
-              <div className="bg-light-surface-container-low border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant overflow-hidden">
-                {MEMBERSHIP_PLANS.map((plan, idx) => (
-                  <Motion.div
-                    key={plan.code}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, x: -36 }}
-                    whileInView={reduce ? { opacity: 1 } : { opacity: 1, x: 0 }}
-                    viewport={DG_VIEWPORT}
-                    transition={{
-                      duration: reduce ? 0.22 : 0.74,
-                      delay: reduce ? 0 : asymmetricDelay(idx, 0.14),
-                      ease: DG_EASE_SNAP,
-                    }}
-                    className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors duration-150 hover:bg-light-surface-container/50"
-                  >
-                    <div>
-                      <h3 className="font-headline text-[20px] font-bold text-light-on-surface">
-                        {plan.title}
-                      </h3>
-                      <p className="font-body text-[13px] md:text-[14px] text-light-on-surface-variant mt-1 leading-[1.65]">
-                        {plan.subtitle}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => openPlanInquiry(plan)}
-                      className={`dg-sheen-btn inline-flex items-center justify-center min-h-[44px] px-5 rounded-md font-label text-[13px] font-semibold shrink-0 hover:opacity-92 active:scale-[0.97] transition-[opacity,transform] duration-150 cursor-pointer ${
-                        plan.featured
-                          ? "bg-primary text-on-primary"
-                          : "bg-light-secondary text-light-on-secondary"
-                      }`}
-                    >
-                      {plan.buttonLabel}
-                    </button>
-                  </Motion.div>
-                ))}
-              </div>
-
-              <div className="flex justify-end">
-                <Link
-                  to="/membership"
-                  className="group inline-flex items-center gap-2 font-label text-[13px] font-bold text-light-accent-text hover:opacity-80 transition-opacity"
-                >
-                  <span>مقایسه پلن‌ها و ثبت‌نام آنلاین</span>
-                  <ArrowLeft
-                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 9. LOCATION, HOURS & CONTACT — Directional split reveal */}
+        {/* 8. LOCATION, HOURS & CONTACT — Directional split reveal */}
         <section id="contact" className="py-14 md:py-22 bg-dark-surface scroll-mt-[68px] overflow-hidden">
           <div className="max-w-[1216px] mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <ScrollGlide fromX={42} fromY={22} className="lg:col-span-6">

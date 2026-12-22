@@ -36,9 +36,43 @@ for several (shop, bookings, account, auth, admin, support). Link to those route
 | Contact form, lead capture, any signed-out form | `forms` | `submitContactMessage`, `submitForm`, `getFormSchema` |
 | Products, cart, checkout, orders | `ecommerce` (+ `delivery`) | `listProducts`, `getProduct`, `addToCart`, `getCart`, ... |
 | Appointments, classes, events | `bookings` | `listServices`, `listAvailability`, `bookSlot`, `listEvents`, `bookEvent` |
-| Customer login / profile | `auth` | `requestOtp`, `verifyOtp`, `loginWithPassword`, `me`, `updateMe`, `logout` |
+| Customer login / profile | `auth` | `requestOtp`, `verifyOtp`, `loginWithPassword`, `forgotPassword`, `resetPassword`, `hasAuthToken`, `useCustomerProfile`, `me`, `updateMe`, `logout` |
 | Web push | `push` | see `src/api/plugins/push.d.ts` |
 | Phone, email, social links, address, hours | `contact-info` | `useContactInfo`, `getContactChannels` |
+
+### Canonical plugin routes (never guess paths!)
+
+Always import and use the exported route constants instead of hard-coding route strings (for example, the customer account page is **`/shop/account`**, **not** `/account`):
+
+```jsx
+import { SHOP_ROUTES } from "@/api/plugins/ecommerce";
+import { AUTH_LOGIN_PATH, SITE_ADMIN_LOGIN_PATH } from "@/api/plugins/auth";
+```
+
+| Constant | Value |
+| --- | --- |
+| `SHOP_ROUTES.shopIndex` | `/shop` |
+| `SHOP_ROUTES.productList` | `/shop/products` |
+| `SHOP_ROUTES.productDetail` | `/shop/product-detail/:id` |
+| `SHOP_ROUTES.cart` | `/shop/cart` |
+| `SHOP_ROUTES.checkout` | `/shop/checkout` |
+| `SHOP_ROUTES.orderSuccess` | `/shop/order-success` |
+| `SHOP_ROUTES.cardToCard` | `/shop/card-to-card/:authority` |
+| `SHOP_ROUTES.account` | `/shop/account` |
+| `SHOP_ROUTES.orders` | `/shop/account/orders` |
+| `SHOP_ROUTES.orderDetail` | `/shop/account/orders/:id` |
+| `SHOP_ROUTES.addresses` | `/shop/account/addresses` |
+| `SHOP_ROUTES.profile` | `/shop/account/profile` |
+| `AUTH_LOGIN_PATH` | `/auth/login` |
+| `SITE_ADMIN_LOGIN_PATH` | `/admin/login` |
+
+Known SDK pitfalls to watch for in this revision:
+- `useCheckoutPaymentMethods()` takes **no arguments** in `src/api/plugins/ecommerce.js`; passing `{ enabled }` is silently ignored.
+- When caching `getCart()` with React Query, **every** caller of `addToCart()` and `checkout()` must invalidate that same query key so header cart badges never go stale.
+- Always resolve saved address IDs as `row._id || row.id` consistently (never `row._id` alone in one place and `row._id || row.id` in another).
+- On dynamic detail pages (`[id].jsx` / `[slug].jsx`), reset local component state (`useEffect` on param change or inner component with `key={id}`) so navigating between related items never carries over stale state.
+- Gate `listGateways()` on `APP_ID` so standalone previews without `VITE_APP_ID` do not fire failing requests.
+- See `examples/ecommerce/README.md` and `examples/auth/README.md` for copy-safe patterns.
 
 The full id list and one-line descriptions: `joorchin/contracts/plugin-catalog.json`. Each id has a
 client at `src/api/plugins/<id>.js`. Plugin rows through hooks: `usePluginList(pluginId, entity)`,
@@ -50,6 +84,18 @@ Only when the brief needs visitor accounts or staff: declare `auth`, use `@/api/
 (`.joorchin/AUTH.md`). Customer helpers and staff helpers are different; a customer token never
 grants staff access. Never build login requests yourself. Staff dashboards use `@/api/backoffice/*`
 and are a separate surface; visitor pages must not import them.
+
+- In `Layout.jsx`, gate `useCustomerProfile()` with `{ enabled: Boolean(APP_ID) && hasAuthToken() }` (mount-gated since `hasAuthToken()` reads `localStorage`) so signed-out visitors do not trigger a failing `/users/me` request on every page load.
+- If you expose `forgotPassword()`, you **must** also build the code-entry stage or page calling `resetPassword(phone, otp, newPassword)`. Never tell visitors to visit a reset page that does not exist.
+
+## 3b. Tailwind theme tokens (do not invent classes!)
+
+Tailwind v4 silently ignores unknown utility classes with zero build warning. Use **only** tokens defined in `src/styles/tokens.css` and `src/styles/components.css`:
+
+- Surfaces / backgrounds: `bg-background`, `bg-card`, `bg-subtle`, `bg-brand-50`, `bg-brand-100`, `bg-brand-900`, `bg-brand-950`, `bg-primary`
+- Radii: `rounded-control`, `rounded-surface`, `rounded-pill`, `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-full`
+- State text inks (WCAG AA-safe): `text-state-error-ink`, `text-state-warning-ink`, `text-state-success-ink`, `text-state-info-ink`
+- **Do NOT use** invented classes such as `bg-surface-2` or `rounded-card` — they are not defined and emit zero CSS.
 
 ## 4. Images and static assets
 

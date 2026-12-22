@@ -33,12 +33,21 @@ Exercise the important journeys with [the quality checklist](docs/QUALITY.md). R
 pnpm check:joorchin
 pnpm test
 pnpm build
-pnpm check:delivery
+node scripts/check-compat.mjs --delivery
 pnpm export:joorchin
 pnpm export:bundle
 ```
 
-Run `check:delivery` for a finished application. It requires the design and integration documents, including the verification sections. The untouched starter intentionally contains placeholders so starter maintenance CI runs the local checks without this handoff step.
+Run `node scripts/check-compat.mjs --delivery` for a finished application (there is no `check:delivery` script in `package.json`). It requires the design and integration documents, including the verification sections. The untouched starter intentionally contains placeholders so starter maintenance CI runs the local checks without this handoff step.
+
+### Extra checklist when authoring custom shop or auth pages
+
+- Use `SHOP_ROUTES.*`, `AUTH_LOGIN_PATH`, and `SITE_ADMIN_LOGIN_PATH` — never hard-code `/account` (ecommerce account lives at `/shop/account`).
+- Pair `forgotPassword()` with an actual `resetPassword()` UI flow.
+- Confirm every `addToCart()` and `checkout()` invalidates the header cart query key, and dynamic detail pages (`[id].jsx`) reset local state when the route param changes.
+- Verify no unknown Tailwind utility classes (`bg-surface-2`, `rounded-card`, etc.) are missing from `dist/assets/*.css`.
+- Verify recommendation/quiz logic with a quick table test (especially safety-critical paths like households with children/pets) and check desktop header layout at `1024px`.
+- Verify `useCustomerProfile()` is gated so signed-out visitors do not fire unauthenticated `/users/me` calls on every route.
 
 The source exporter builds for both the site root and a preview prefix. Use `joorchin-source.tar.gz` for source import or connect Git at the selected application folder. Reserve `joorchin-app.tar.gz` for full bundle import. Repeat exports after changing any source or report.
 

@@ -77,3 +77,29 @@ test("every authored page renders its first frame", () => {
   const out = execFileSync(process.execPath, ["scripts/check-routes.mjs"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   assert.match(out, /pages rendered a first frame/);
 });
+
+test("catches undefined theme classes, incomplete auth recovery, stale cart writes, and SDK misuse", () => {
+  const out = lint({
+    "joorchin/plugins.json": '{"plugins":["ecommerce","auth","payments"]}',
+    "joorchin/models.json": "[]",
+    "src/styles/tokens.css": "@theme { --color-surface: #fff; --radius-surface: 20px; }",
+    "src/components/Layout.jsx": [
+      'import { useCustomerProfile } from "@/api/plugins/auth";',
+      'import { getCart } from "@/api/plugins/ecommerce";',
+      'export default () => { useCustomerProfile(); useQuery({ queryKey: ["cart"], queryFn: getCart }); return null; };',
+    ].join("\n"),
+    "src/pages/Auth/Login.jsx": 'import { forgotPassword } from "@/api/plugins/auth";\nforgotPassword("09120000000");\nconst c = "bg-surface-2 rounded-card";',
+    "src/pages/Shop/Checkout.jsx": 'import { useCheckoutPaymentMethods, checkout } from "@/api/plugins/ecommerce";\nuseCheckoutPaymentMethods({ enabled: true });\ncheckout({});',
+    "src/pages/Shop/ProductDetail/[id].jsx": 'import { useParams } from "react-router-dom";\nimport { useState } from "react";\nimport { addToCart } from "@/api/plugins/ecommerce";\nexport default () => { const { id } = useParams(); const [a] = useState(0); const [b] = useState(1); const [c] = useState(2); addToCart(id, 1); return a + b + c; };',
+    "src/pages/Wholesale.jsx": 'import { listGateways } from "@/api/plugins/payments";\nlistGateways();',
+  });
+  assert.match(out, /Tailwind utility "bg-surface-2" has no matching token/);
+  assert.match(out, /Tailwind utility "rounded-card" has no matching token/);
+  assert.match(out, /forgotPassword\(\) is called without resetPassword\(\)/);
+  assert.match(out, /useCustomerProfile\(\) runs unconditionally/);
+  assert.match(out, /useCheckoutPaymentMethods\(\) takes no parameters/);
+  assert.match(out, /addToCart\(\) is called while getCart\(\) is cached/);
+  assert.match(out, /checkout\(\) is called while getCart\(\) is cached/);
+  assert.match(out, /listGateways\(\) is called without guarding on APP_ID/);
+  assert.match(out, /dynamic detail page uses useParams\(\)/);
+});

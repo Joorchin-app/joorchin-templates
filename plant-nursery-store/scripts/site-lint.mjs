@@ -27,6 +27,16 @@ const PLUGIN_CALL = /\b(?:usePluginList|usePluginRecord|usePluginMutation)\s*\(\
 const IMPLICIT_PLUGINS = new Set(["auth", "seo", "i18n", "trust-seals"]);
 const SILENT_WRITE_CATCH = /(?:createEntity|updateEntity|deleteEntity|bookSlot|submitContactMessage|submitForm)\s*\([^)]*\)[\s\S]{0,400}\bcatch\s*\{/;
 const PLACEMENT_FALLBACK = /byPlacement\s*(?:\?\.|\.)(?:\w+|\s*\[[^\]]+\])\s*(?:\?\.|\.)\s*length\s*\?[^:]+:\s*channels\b/;
+const stripComments = (source) => source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+const TOKEN_COLOR_PREFIXES = new Set(["bg", "text", "border", "ring", "from", "via", "to", "fill", "stroke", "outline", "divide", "decoration"]);
+const BUILTIN_SEMANTIC_COLORS = new Set([
+  "background", "foreground", "card", "card-foreground", "popover", "popover-foreground",
+  "primary", "primary-foreground", "secondary", "secondary-foreground",
+  "muted", "muted-foreground", "accent", "accent-foreground",
+  "subtle", "subtle-foreground", "destructive", "destructive-foreground",
+  "border", "input", "ring", "white", "black", "transparent", "current", "inherit",
+]);
+const BUILTIN_TAILWIND_RADII = new Set(["none", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "full"]);
 
 export function lintSite(root = process.cwd(), { delivery = false } = {}) {
   const errors = [];
@@ -39,13 +49,40 @@ export function lintSite(root = process.cwd(), { delivery = false } = {}) {
   const declared = new Map(models.map((m) => [m.name.toLowerCase(), m]));
 
   const defined = new Set();
-  for (const file of files.filter((f) => f.endsWith(".css") && f.startsWith("src/"))) for (const m of read(file).matchAll(/(--[A-Za-z0-9_-]+)\s*:/g)) defined.add(m[1]);
+  const colorTokens = new Set(BUILTIN_SEMANTIC_COLORS);
+  const radiusTokens = new Set(BUILTIN_TAILWIND_RADII);
+  let hasThemeTokens = false;
+  for (const file of files.filter((f) => f.endsWith(".css") && f.startsWith("src/"))) {
+    const cssText = read(file);
+    if (/@theme\b/.test(cssText)) hasThemeTokens = true;
+    for (const m of cssText.matchAll(/(--[A-Za-z0-9_-]+)\s*:/g)) {
+      defined.add(m[1]);
+      if (m[1].startsWith("--color-")) colorTokens.add(m[1].slice("--color-".length));
+      if (m[1].startsWith("--radius-")) radiusTokens.add(m[1].slice("--radius-".length));
+    }
+  }
   for (const file of files.filter((f) => /^src\/.+\.(?:jsx?|tsx?)$/.test(f))) for (const m of read(file).matchAll(/["'`](--[A-Za-z0-9_-]+)["'`]\s*:/g)) defined.add(m[1]);
 
   const used = new Set();
   const usedPlugins = new Set();
+  let callsForgotPassword = false;
+  let callsResetPassword = false;
+  let cachesGetCart = false;
+  const cartWriteFiles = [];
+  for (const file of authored) {
+    const rawText = read(file);
+    if (/\.(?:jsx?|tsx?)$/.test(file)) {
+      const code = stripComments(rawText);
+      if (/\bforgotPassword\s*\(/.test(code)) callsForgotPassword = true;
+      if (/\bresetPassword\s*\(/.test(code)) callsResetPassword = true;
+      if (/\buseQuery\s*\([\s\S]{0,260}\bgetCart\b/.test(code)) cachesGetCart = true;
+      if (/\baddToCart\s*\(/.test(code)) cartWriteFiles.push({ file, fn: "addToCart", code });
+      if (/\bcheckout\s*\(/.test(code)) cartWriteFiles.push({ file, fn: "checkout", code });
+    }
+  }
   for (const file of authored) {
     const text = read(file);
+    const code = /\.(?:jsx?|tsx?)$/.test(file) ? stripComments(text) : text;
     for (const [pattern, what] of CONTACT) if (pattern.test(text)) errors.push(`${file}: hard-coded ${what}. Contact data comes from the contact-info plugin (@/api/plugins/contact-info), never source`);
     if (/\.(?:jsx?|tsx?)$/.test(file)) {
       for (const m of text.matchAll(ENTITY_CALL)) {
@@ -57,9 +94,46 @@ export function lintSite(root = process.cwd(), { delivery = false } = {}) {
       if (PLACEMENT_FALLBACK.test(text)) errors.push(`${file}: do not fall back from byPlacement[placement] to all channels; render only the channels assigned to that placement`);
       if (SILENT_WRITE_CATCH.test(text)) errors.push(`${file}: catch block around a backend write must capture and surface the error instead of ignoring it`);
       if (/from\s+["']@\/api\/backoffice\//.test(text) && !DASHBOARD.test(file)) errors.push(`${file}: back-office SDK imported outside the dashboard (src/pages/Dashboard/**, src/pages/Admin/**, src/components/dashboard/**)`);
+      if (/\buseCheckoutPaymentMethods\s*\(\s*[^)\s]/.test(code)) {
+        errors.push(`${file}: useCheckoutPaymentMethods() takes no parameters in this SDK revision; passed options (such as { enabled }) are silently ignored`);
+      }
+      if (/Layout\.jsx$/.test(file) && /\buseCustomerProfile\s*\(\s*\)/.test(code)) {
+        errors.push(`${file}: useCustomerProfile() runs unconditionally on every route when called without { enabled }; gate it on APP_ID and hasAuthToken()`);
+      }
+      if (/\blistGateways\s*\(/.test(code) && !/\bAPP_ID\b/.test(code)) {
+        errors.push(`${file}: listGateways() is called without guarding on APP_ID; guard it so standalone previews without VITE_APP_ID do not fire a failing request`);
+      }
+      if (/^src\/pages\/.+\/\[[^\]]+\]\.jsx$/.test(file) && /\buseParams\s*\(/.test(code) && (code.match(/\buseState\s*\(/g)?.length ?? 0) >= 3 && !/\buseEffect\s*\(/.test(code)) {
+        const hasParamKey = /\bkey=\{\s*(?:id|slug|productId|itemId)\s*\}/.test(code);
+        if (!hasParamKey) {
+          errors.push(`${file}: dynamic detail page uses useParams() and multiple useState() hooks with no useEffect() or key={param} reset; state will persist across related-item navigation`);
+        }
+      }
+      if (hasThemeTokens) {
+        const unknownTokens = new Set();
+        for (const m of code.matchAll(/\b(bg|text|border|ring|from|via|to|fill|stroke|outline|divide|decoration)-(surface-[A-Za-z0-9-]+)\b/g)) {
+          if (TOKEN_COLOR_PREFIXES.has(m[1]) && !colorTokens.has(m[2])) unknownTokens.add(`${m[1]}-${m[2]}`);
+        }
+        for (const m of code.matchAll(/\brounded-(card|surface|control|pill|button|panel|box|chip|badge|input|modal)\b/g)) {
+          if (!radiusTokens.has(m[1])) unknownTokens.add(`rounded-${m[1]}`);
+        }
+        for (const cls of unknownTokens) {
+          errors.push(`${file}: Tailwind utility "${cls}" has no matching token in src/styles/*.css — Tailwind v4 drops it silently`);
+        }
+      }
     }
     for (const m of text.matchAll(/var\(\s*(--[A-Za-z0-9_-]+)\s*(,)?/g))
       if (!m[2] && !defined.has(m[1]) && !/^--(?:radix|tw|vaul|sonner)-/.test(m[1])) errors.push(`${file}: CSS variable ${m[1]} is not defined anywhere, so the style resolves to nothing. Use a Tailwind token such as bg-background or text-foreground`);
+  }
+  if (callsForgotPassword && !callsResetPassword) {
+    errors.push("auth flow: forgotPassword() is called without resetPassword(); add a reset-password stage or page so visitors can complete password recovery");
+  }
+  if (cachesGetCart) {
+    for (const { file, fn, code } of cartWriteFiles) {
+      if (!/\binvalidateQueries\b|\buseCart\s*\(/.test(code)) {
+        errors.push(`${file}: ${fn}() is called while getCart() is cached via useQuery, without invalidating the cart query — the header cart badge will stay stale`);
+      }
+    }
   }
   for (const [name, model] of declared) {
     if (!used.has(name)) errors.push(`joorchin/models.json: model "${name}" is declared but no page or component reads or writes it`);

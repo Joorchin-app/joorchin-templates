@@ -47,3 +47,15 @@ test("supports the promoted root, legacy paths and opaque or external destinatio
     "platform.jsx": 'import { Link } from "react-router-dom"; <Link to="/installed-by-a-plugin" />;',
   }, { "src/platform.jsx": "protected" }), []);
 });
+
+test("validates literal pluginPath() targets against SHOP_ROUTES and auth path constants", () => {
+  const files = {
+    "api/plugins/ecommerce.js": 'export const SHOP_ROUTES = {"account":"/shop/account","cardToCard":"/shop/card-to-card/:authority"};',
+    "api/plugins/auth.js": 'export const AUTH_LOGIN_PATH = "/auth/login";\nexport const SITE_ADMIN_LOGIN_PATH = "/admin/login";',
+    "pages/Home.jsx": "",
+    "components/Header.jsx": '<><a href={pluginPath("/account")} /><a href={pluginPath("/shop/account")} /><a href={pluginPath(SHOP_ROUTES.account)} /><a href={pluginPath("/admin/login")} /><a href={pluginPath(`/shop/card-to-card/${auth}`)} /></>;',
+  };
+  assert.deepEqual(check(files), [
+    'src/components/Header.jsx:1: no native or plugin route matches pluginPath("/account") — use SHOP_ROUTES / AUTH_LOGIN_PATH / SITE_ADMIN_LOGIN_PATH constants',
+  ]);
+});

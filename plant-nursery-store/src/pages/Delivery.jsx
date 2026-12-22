@@ -45,23 +45,11 @@ function rowTitle(row) {
 }
 
 export default function Delivery() {
-  const query = useQuery({
-    queryKey: ["nursery-delivery-methods"],
-    queryFn: async () => {
-      const [methodsData, pickupsData] = await Promise.all([
-        listDeliveryMethods(),
-        listPickupLocations().catch(() => null),
-      ]);
-      return { methods: rowsOf(methodsData), pickups: rowsOf(pickupsData) };
-    },
-  });
-  const state = {
-    loading: query.isLoading,
-    error: query.error,
-    methods: query.data?.methods || [],
-    pickups: query.data?.pickups || [],
-  };
-  const load = () => query.refetch();
+  // Same keys and raw response shape as Checkout, which shares this cache.
+  const methodsQuery = useQuery({ queryKey: ["nursery-delivery-methods"], queryFn: listDeliveryMethods });
+  const pickupsQuery = useQuery({ queryKey: ["nursery-pickup-locations"], queryFn: listPickupLocations });
+  const methods = rowsOf(methodsQuery.data);
+  const pickups = rowsOf(pickupsQuery.data);
 
   return (
     <>
@@ -89,11 +77,11 @@ export default function Delivery() {
           روش‌های ارسال فعال
         </h2>
         <div className="pt-7">
-          {state.loading ? (
+          {methodsQuery.isLoading ? (
             <p role="status" aria-busy="true" className="text-muted-foreground">در حال دریافت روش‌های ارسال از سرور فروشگاه…</p>
-          ) : state.error ? (
-            <ErrorState error={state.error} onRetry={load} />
-          ) : state.methods.length === 0 ? (
+          ) : methodsQuery.error ? (
+            <ErrorState error={methodsQuery.error} onRetry={() => methodsQuery.refetch()} />
+          ) : methods.length === 0 ? (
             <EmptyState
               title="هنوز روش ارسالی در فروشگاه فعال نشده است"
               body="صاحب فروشگاه روش‌های ارسال و تحویل حضوری را در افزونه تحویل ثبت می‌کند. پس از فعال‌شدن، هزینه و زمان هر روش هنگام تسویه نمایش داده می‌شود."
@@ -101,7 +89,7 @@ export default function Delivery() {
             />
           ) : (
             <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {state.methods.map((method, i) => (
+              {methods.map((method, i) => (
                 <li key={method._id || method.id || i} className="rounded-surface border border-border bg-card p-6 shadow-sm">
                   <h3 className="font-heading text-xl font-bold">{rowTitle(method)}</h3>
                   <p className="pt-1 text-sm font-medium text-primary">
@@ -134,15 +122,17 @@ export default function Delivery() {
             نقاط تحویل حضوری
           </h2>
           <div className="pt-7">
-            {state.loading ? (
+            {pickupsQuery.isLoading ? (
               <p role="status" aria-busy="true" className="text-muted-foreground">در حال دریافت نقاط تحویل…</p>
-            ) : state.pickups.length === 0 ? (
+            ) : pickupsQuery.error ? (
+              <ErrorState error={pickupsQuery.error} onRetry={() => pickupsQuery.refetch()} />
+            ) : pickups.length === 0 ? (
               <p className="leading-8 text-muted-foreground">
                 نقطه تحویل حضوری ثبت‌شده‌ای در سرور نیست. اگر تحویل حضوری برایتان مهم است، پیش از خرید از صفحه تماس هماهنگ کنید تا موجودی و ساعت تحویل را تأیید کنیم.
               </p>
             ) : (
               <ul className="grid gap-4 md:grid-cols-2">
-                {state.pickups.map((point, i) => (
+                {pickups.map((point, i) => (
                   <li key={point._id || point.id || i} className="rounded-2xl border border-border bg-background p-5">
                     <h3 className="font-heading text-lg font-bold">{rowTitle(point)}</h3>
                     {[point.address, point.line1, point.city, point.province].filter(Boolean).length ? (

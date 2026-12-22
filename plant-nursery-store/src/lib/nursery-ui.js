@@ -11,6 +11,9 @@ export function faPercent(value) {
   return new Intl.NumberFormat("fa-IR", { style: "percent" }).format(Number(value) || 0);
 }
 
+/** One React Query key for getCart(); invalidate it after every cart write. */
+export const CART_QUERY_KEY = ["nursery-cart"];
+
 /** Path for a plugin-provided route, honouring the preview base. */
 export function pluginPath(path) {
   const base = String(import.meta.env.BASE_URL || "/").replace(/\/+$/, "");

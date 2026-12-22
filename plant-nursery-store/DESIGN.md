@@ -76,7 +76,8 @@ never gray secondary text on colour.
 ## Layout and motion
 
 - Shared chrome in `src/components/Layout.jsx`: top strip (contact-info
-  `header` placement only), sticky header with desktop nav, platform shop /
+  `header` placement only), sticky header with desktop nav from `xl` (1280px; a menu button below that, and
+  the shop button gives way to the «فروشگاه» nav link), platform shop /
   account actions, closing mobile menu, and a dark footer (contact-info
   `footer` placement, own-page links, plugin account/shop/admin links).
 - Content capped near `1280px` (`container-max`), sections padded
@@ -96,7 +97,7 @@ never gray secondary text on colour.
 | --- | --- | --- |
 | `/` | `src/pages/Home.jsx` | Rich landing: hero, trust strip, pathways, live products, live categories, finder band, care spotlight, repotting workshop, pots & soil, seasonal calendar, wholesale band |
 | `/collections` | `src/pages/Collections.jsx` | Live ecommerce categories + collections, in-page Persian search, editorial starting points |
-| `/plant-finder` | `src/pages/PlantFinder.jsx` | Four-step Persian quiz (light / space / care time / household) with a reasoned plant-family recommendation |
+| `/plant-finder` | `src/pages/PlantFinder.jsx` | Four-step Persian quiz (light / space / care time / household) with a reasoned plant-family recommendation; any "children/pets: yes" answer gets safety guidance only, never a named plant |
 | `/guides` | `src/pages/Guides.jsx` | Care-guide index with category filter and featured guide |
 | `/guides/:slug` | `src/pages/Guides/[slug].jsx` | Guide detail with Article + Breadcrumb JSON-LD and related guides |
 | `/about` | `src/pages/About.jsx` | Nursery story, principles, 4-step process, contact channels (`about` placement) |
@@ -109,15 +110,15 @@ never gray secondary text on colour.
 | `/shop/product-detail/:id` | `src/pages/Shop/ProductDetail/[id].jsx` | Product detail: gallery, variant + quantity pickers, server price/stock, Product + Breadcrumb JSON-LD, related products |
 | `/shop/cart` | `src/pages/Shop/Cart.jsx` | Server cart: quantity steppers, line removal, coupon apply/remove, server-computed totals |
 | `/shop/checkout` | `src/pages/Shop/Checkout.jsx` | Saved or new address (province/city from the shipping catalog), delivery-method / pickup choice, server payment-method flags, `checkout()` with gateway hand-off via `redirectToPayment()` |
-| `/shop/order-success` | `src/pages/Shop/OrderSuccess.jsx` | Gateway-return verification (`useOrderPaymentResult`), paid / pending / failed states, retry payment, card-to-card hand-off when the order carries an authority |
-| `/auth/login` | `src/pages/Auth/Login.jsx` | Customer sign-in: SMS one-time code with resend countdown, or password login + uniform forgot-password; honours a safe `?next=` return path |
+| `/shop/order-success` | `src/pages/Shop/OrderSuccess.jsx` | Gateway-return verification (`useOrderPaymentResult`), paid / pending / cancelled / failed states, retry payment, card-to-card hand-off when the order carries an authority |
+| `/auth/login` | `src/pages/Auth/Login.jsx` | Customer sign-in: SMS one-time code with resend countdown, or password login + uniform forgot-password with an in-page reset stage; honours a safe `?next=` return path |
 
 When no app id is configured (local image preview) or the owner has not
 registered any product yet, the catalogue shows clearly badged sample rows
 (`DEMO_PRODUCTS` in `src/lib/nursery-content.js`) that are never purchasable;
 real server products replace them automatically as soon as any exist.
 Remaining plugin-provided routes are linked, never rebuilt: customer account
-(`/account`), card-to-card receipt flow (`/shop/card-to-card/:authority`) and
+(`/shop/account`), card-to-card receipt flow (`/shop/card-to-card/:authority`) and
 staff sign-in (`SITE_ADMIN_LOGIN_PATH = /admin/login`).
 
 ## Imagery

@@ -179,7 +179,7 @@ export default function Collections() {
                       <p className="pt-2 text-sm leading-8 text-muted-foreground">
                         {collection.description || "اعضای این مجموعه در فروشگاه با همان ترتیب چیده شده‌اند."}
                       </p>
-                      <Link to="/shop" className="mt-4 inline-flex items-center gap-2 rounded-sm font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                      <Link to={collection._id || collection.id ? `/shop?collection=${encodeURIComponent(collection._id || collection.id)}` : "/shop"} className="mt-4 inline-flex items-center gap-2 rounded-sm font-bold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                         دیدن اعضای مجموعه در فروشگاه
                         <ArrowLeft className="size-4" aria-hidden />
                       </Link>

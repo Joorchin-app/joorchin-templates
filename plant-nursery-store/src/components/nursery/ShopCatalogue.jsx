@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ChevronLeft, ChevronRight, Info, Search, SlidersHorizontal, Sprout, Truck } from "lucide-react";
-import { APP_ID, useCategories, useProductSearch } from "@/api/plugins/ecommerce";
+import { ArrowLeft, ChevronLeft, ChevronRight, Info, Search, SlidersHorizontal, Sprout, Truck, X } from "lucide-react";
+import { APP_ID, listCollections, useCategories, useProductSearch } from "@/api/plugins/ecommerce";
 import ProductCard from "@/components/nursery/ProductCard";
 import { EmptyState, ErrorState, LoadingState } from "@/components/nursery/States";
 import { Button } from "@/components/ui/button";
@@ -41,18 +42,30 @@ export default function ShopCatalogue({ heading, intro }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const q = searchParams.get("q") || "";
   const category = searchParams.get("category") || "";
+  const collection = searchParams.get("collection") || "";
   const sort = searchParams.get("sort") || "";
   const onlyStock = searchParams.get("stock") === "1";
   const page = Math.max(1, Number(searchParams.get("page") || "1") || 1);
 
   const [term, setTerm] = useState(q);
+  const lastPushedQ = useRef(q);
+
+  useEffect(() => {
+    if (q !== lastPushedQ.current) {
+      lastPushedQ.current = q;
+      setTerm(q);
+    }
+  }, [q]);
+
   useEffect(() => {
     if (term === q) return undefined;
     const timer = setTimeout(() => {
+      const trimmed = term.trim();
+      lastPushedQ.current = trimmed;
       setSearchParams(
         (prev) => {
           const next = new URLSearchParams(prev);
-          if (term.trim()) next.set("q", term.trim());
+          if (trimmed) next.set("q", trimmed);
           else next.delete("q");
           next.delete("page");
           return next;
@@ -64,26 +77,39 @@ export default function ShopCatalogue({ heading, intro }) {
   }, [term, q, setSearchParams]);
 
   const hasAppId = Boolean(APP_ID);
-
-  // Probe once whether the live catalogue has anything at all; sample rows
-  // only ever stand in for a completely empty (or unconfigured) shelf.
-  const probe = useProductSearch({ limit: 1 }, { enabled: hasAppId });
-  const probeTotal = probe.isSuccess ? totalOf(probe.data, rowsOf(probe.data)) : null;
-  const demoMode = !hasAppId || probeTotal === 0;
+  const hasFilters = Boolean(q || category || collection || onlyStock || sort);
+  const isUnfilteredFirstPage = !hasFilters && page === 1;
 
   const liveParams = useMemo(
     () => ({
       q: q || undefined,
       categoryId: category || undefined,
+      collectionId: collection || undefined,
       sort: sort || undefined,
       inStock: onlyStock ? "true" : undefined,
       limit: PAGE_SIZE,
       skip: (page - 1) * PAGE_SIZE,
       facets: "true",
     }),
-    [q, category, sort, onlyStock, page],
+    [q, category, collection, sort, onlyStock, page],
   );
-  const liveQuery = useProductSearch(liveParams, { enabled: hasAppId && !demoMode });
+  const liveQuery = useProductSearch(liveParams, { enabled: hasAppId });
+  const liveEmpty =
+    liveQuery.isSuccess && !liveQuery.isPlaceholderData && totalOf(liveQuery.data, rowsOf(liveQuery.data)) === 0;
+
+  // Sample rows only ever stand in for a completely empty (or unconfigured)
+  // shelf. If the initial unfiltered first page is already empty, skip the
+  // redundant probe request.
+  const probe = useProductSearch({ limit: 1 }, { enabled: hasAppId && liveEmpty && !isUnfilteredFirstPage });
+  const probeTotal = probe.isSuccess ? totalOf(probe.data, rowsOf(probe.data)) : null;
+  const demoMode = !hasAppId || (liveEmpty && isUnfilteredFirstPage) || probeTotal === 0;
+  // Same key as the Collections page; only needed to name an active filter.
+  const collectionsQuery = useQuery({
+    queryKey: ["nursery-collections"],
+    queryFn: () => listCollections(),
+    enabled: hasAppId && Boolean(collection),
+  });
+  const collectionName = rowsOf(collectionsQuery.data).find((row) => (row._id || row.id) === collection)?.name;
   const categoriesQuery = useCategories({ limit: 50 }, { enabled: hasAppId && !demoMode });
 
   const categories = demoMode
@@ -96,6 +122,7 @@ export default function ShopCatalogue({ heading, intro }) {
   const demoRows = useMemo(() => {
     if (!demoMode) return [];
     let rows = DEMO_PRODUCTS.filter((row) => {
+      if (collection) return false; // samples belong to no collection
       if (category && row.categoryId !== category) return false;
       if (onlyStock && !(Number(row.stock) > 0)) return false;
       if (q) {
@@ -108,14 +135,13 @@ export default function ShopCatalogue({ heading, intro }) {
     else if (sort === "-price") rows = [...rows].sort((a, b) => b.price - a.price);
     else if (sort === "-created_at") rows = [...rows].reverse();
     return rows;
-  }, [demoMode, category, onlyStock, q, sort]);
+  }, [demoMode, category, collection, onlyStock, q, sort]);
 
   const liveRows = rowsOf(liveQuery.data);
   const rows = demoMode ? demoRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : liveRows;
   const total = demoMode ? demoRows.length : totalOf(liveQuery.data, liveRows);
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const isLoading = demoMode ? false : liveQuery.isLoading || probe.isLoading;
-  const hasFilters = Boolean(q || category || onlyStock || sort);
+  const isLoading = demoMode ? false : liveQuery.isLoading || (liveEmpty && !isUnfilteredFirstPage && probe.isLoading);
 
   function updateParams(patch) {
     setSearchParams(
@@ -133,6 +159,7 @@ export default function ShopCatalogue({ heading, intro }) {
   }
 
   function clearFilters() {
+    lastPushedQ.current = "";
     setTerm("");
     setSearchParams({}, { replace: true });
   }
@@ -161,8 +188,8 @@ export default function ShopCatalogue({ heading, intro }) {
       </section>
 
       <section aria-label="فهرست محصولات فروشگاه" className="container-max px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        {demoMode && !probe.isLoading ? (
-          <p role="status" className="mb-8 flex items-start gap-2 rounded-2xl border border-border bg-surface-2 px-5 py-4 text-sm leading-7 text-muted-foreground">
+        {demoMode ? (
+          <p role="status" className="mb-8 flex items-start gap-2 rounded-2xl border border-border bg-subtle px-5 py-4 text-sm leading-7 text-muted-foreground">
             <Info className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
             <span>
               این‌ها <strong className="text-foreground">نمونه‌های نمایشی</strong> هستند تا شکل فروشگاه را ببینید؛ خریدشان فعال نیست.
@@ -283,6 +310,18 @@ export default function ShopCatalogue({ heading, intro }) {
                 ))}
               </div>
             </div>
+
+            {collection ? (
+              <button
+                type="button"
+                onClick={() => updateParams({ collection: "" })}
+                className="mb-5 inline-flex items-center gap-2 rounded-pill border border-primary bg-brand-50 px-4 py-2 text-sm font-bold transition hover:bg-brand-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                مجموعه: {collectionName || "انتخاب‌شده"}
+                <X className="size-4" aria-hidden />
+                <span className="sr-only">حذف فیلتر مجموعه</span>
+              </button>
+            ) : null}
 
             {isLoading ? (
               <LoadingState label="در حال بارگذاری گیاهان از فروشگاه…" />

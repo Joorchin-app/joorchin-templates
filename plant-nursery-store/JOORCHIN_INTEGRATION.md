@@ -45,16 +45,23 @@ as `pnpm check:joorchin` requires):
   - `useProducts` on Home (live product grid with server prices via
     `formatPrice` and honest stock badges), `useCategories` on Home and
     Collections, `listCollections` (react-query) on Collections.
-  - `addToCart` from product cards (variant-aware; success shown only after
-    the server cart resolves, failures show `error.message`).
+  - `addToCart` from product cards and product detail (variant-aware; success
+    shown only after the server cart resolves, failures show `error.message`).
+    Every `addToCart()` and `checkout()` invalidates the shared
+    `CART_QUERY_KEY` (`src/lib/nursery-ui.js`) so the header badge is current.
   - Authored storefront pages built on the SDK (this site never calls
     `payments.createPayment()` for shop orders and never computes totals —
     the server prices everything):
     - `/shop` and `/shop/products` — `useProductSearch` catalogue with URL
       params for `q`, `categoryId`, `sort` (`-created_at`, `price`, `-price`),
-      `inStock`, `limit`/`skip` pagination; `useCategories` chips. When no
-      app id is configured or the live catalogue is completely empty, badged
-      sample rows (`DEMO_PRODUCTS`) stand in and are not purchasable.
+      `inStock`, `limit`/`skip` pagination; `useCategories` chips, plus a
+      `?collection=` deep link (`collectionId`) from the Collections page. One
+      search request per load; an unfiltered `limit: 1` probe follows only when
+      that search is empty. When no app id is configured or the live catalogue
+      is completely empty, badged sample rows (`DEMO_PRODUCTS`) stand in and
+      are not purchasable (Home does the same without an app id). Sample prices
+      are deliberately تومان (`IRT`); live rows keep the server currency
+      (store default `IRR`).
     - `/shop/product-detail/:id` — `useProduct`, gallery, variant/qty pickers.
     - `/shop/cart` — `getCart`, `updateCartItem`, `removeFromCart`,
       `clearCart`, `applyCoupon`/`removeCoupon` (react-query mutations,
@@ -63,11 +70,14 @@ as `pnpm check:joorchin` requires):
       the `useShippingLocations` province/city catalog, delivery methods and
       pickup locations from the delivery plugin, `useCheckoutPaymentMethods`
       flags, then `checkout()`; online orders hand off with
-      `redirectToPayment()` (never `startCheckout()` right after).
+      `redirectToPayment()` (never `startCheckout()` right after). If an online
+      order returns no usable gateway URL, the result page says that no payment
+      was made.
     - `/shop/order-success` — `useOrderPaymentResult` verifies the gateway
       return server-side and polls while pending; retry uses its `retry()`.
-  - `SHOP_ROUTES` constants remain for the plugin card-to-card route
-    (`/shop/card-to-card/:authority`) linked from the order-result page.
+      `cancelled` has its own copy, separate from `failed`.
+  - Plugin routes are linked through `SHOP_ROUTES`: account
+    (`/shop/account`) and card-to-card (`/shop/card-to-card/:authority`).
 - **delivery** — `@/api/plugins/delivery`
   - `listDeliveryMethods()` and `listPickupLocations()` on `/delivery`
     (react-query, with loading/error/empty states). Costs are displayed only
@@ -78,7 +88,8 @@ as `pnpm check:joorchin` requires):
     consultation-deposit box on `/wholesale`. The visitor types an amount in
     تومان, it is converted to ریال for the gateway call, `listGateways()`
     decides whether the box is enabled at all (fail-closed when no gateway
-    is configured), and `redirectToPayment()` hands off to the bank. This is
+    is configured, and it is not called without an app id), and
+    `redirectToPayment()` hands off to the bank. This is
     deliberately separate from shop checkout.
 - **auth** — `@/api/plugins/auth` (+ `normalizeIranianMobile` from
   `@/api/auth`)
@@ -86,11 +97,14 @@ as `pnpm check:joorchin` requires):
     SMS one-time code (`requestOtp`/`verifyOtp` with `normalizeIranianMobile`
     from `@/api/auth`, 60-second resend countdown), password login
     (`loginWithPassword`) and uniform forgot-password (`forgotPassword`
-    never reveals whether an account exists). Success navigates to a
+    never reveals whether an account exists), followed by a reset stage that
+    calls `resetPassword(phone, otp, newPassword)` and returns to password
+    login. Success navigates to a
     `safeReturnPath(?next, "/")` destination. Signed-in detection on this
     page uses mount-gated `hasAuthToken()` (the SDK reads localStorage,
     which does not exist during the server first-frame render).
-  - `useCustomerProfile()` in the Layout header to switch between
+  - `useCustomerProfile()` in the Layout header (enabled only after mount, with
+    an app id and a stored token) to switch between
     «ورود مشتریان» and «حساب من»; staff sign-in remains the plugin page at
     `SITE_ADMIN_LOGIN_PATH` (`/admin/login`).
   - `normalizeIranianMobile` validates/normalises Iranian mobile inputs in
@@ -175,27 +189,25 @@ the guide pages already isolate their content in
 
 ## Verification evidence
 
-Run locally in `plant-nursery-store/` (Linux, Node 22 in this sandbox,
-pnpm 12.3.4 via corepack; the pinned typechecker ran fine):
+Run locally in `plant-nursery-store/` on 2026-12-22 (Linux, Node 22.22.3,
+pnpm 12.3.4 via corepack):
 
 - `node scripts/preflight.mjs` — PASS (repository baseline
   `6958642c…` matches scaffold `fc9394d9…`; deployment unconfirmed — no
   independent target manifest was supplied).
-- `pnpm check:joorchin` — PASS: “local native scaffold, declarations,
-  assets, internal links and site wiring.”
-- `node scripts/check-routes.mjs` — `17/17 pages rendered a first frame`
-  (Home, About, Collections, Contact, Delivery, Faq, Guides, Guides detail,
-  PlantFinder, Wholesale) with `VITE_APP_ID` unset.
-- `pnpm test` — 40/40 tests pass.
-- `pnpm build` — PASS (`check:joorchin` + `tsrs` typecheck + Vite build;
-  the sitemap plugin notes `VITE_SITE_URL` is unset locally, as expected).
-- `pnpm lint` on all authored files — clean. (A full-repo `pnpm lint` still
-  reports pre-existing scaffold findings in untouched platform files such
-  as `src/sections/booking/*` and `src/seo/EnamadSeal.jsx`; none are in
-  files this app authored.)
-- `pnpm dev` without `VITE_APP_ID` was started for a local image preview
-  (Vite ready on port 5173); standalone calls without an app id fail by
-  design and the pages render their Persian error/empty states.
+- `pnpm check:joorchin` and `node scripts/check-compat.mjs --delivery` — PASS.
+- `pnpm test` — 55/55 (includes `scripts/plant-finder.test.mjs`, the
+  household-safety table).
+- `pnpm typecheck` and `pnpm build` — PASS; no `bg-surface-2` or
+  `rounded-card` in `src/` or `dist/assets/*.css`.
+- `node scripts/check-routes.mjs` — 17/17 pages rendered a first frame.
+- ESLint on the touched files — clean. (Full-repo `pnpm lint` findings in
+  untouched platform files are outside this app's authored code.)
+- Headless Chromium against a temporary copy of the app with a throwaway API
+  stub (not committed, not a Joorchin server): header at 390–1440px,
+  add-to-cart badge, related-product state reset, forgot → reset password,
+  `/shop/account` link target, checkout without a gateway URL, cancelled order.
+  These prove browser behaviour only, not server acceptance.
 
 Commands from the original handoff that differ in this template version:
 there is no `check:delivery` npm script; the equivalent delivery lint is
@@ -205,6 +217,14 @@ a delivery requirement because the handoff is a GitHub → Joorchin Studio
 import of this subdirectory, not an archive import.
 
 ## Not verified
+
+- **Deposit amount unit (`IRR` vs `IRT`).** `/wholesale` sends تومان × 10 (ریال)
+  to `createPayment()` with no `callbackUrl`. Make one small real payment on
+  app `6b28e346f672685242e99814` and confirm the amount shown by the bank.
+- **Plugin-provided routes.** `/shop/account`, `/shop/card-to-card/:authority`
+  and `/admin/login` have no page in this repository (locally they show
+  "not found"); confirm the hosted app serves them.
+- **Password reset** with a real SMS code and server password rules.
 
 Nothing below was verified against the hosted app
 `6b28e346f672685242e99814`; local checks cannot prove server acceptance.

@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Check, ShoppingBasket } from "lucide-react";
 import { addToCart } from "@/api/plugins/ecommerce";
 import { Button } from "@/components/ui/button";
 import { image } from "@/lib/images";
 import { formatMoney, formatPrice } from "@/lib/money";
-import { faNum } from "@/lib/nursery-ui";
+import { CART_QUERY_KEY, faNum } from "@/lib/nursery-ui";
 
 const FALLBACKS = ["monstera-corner", "pots-shelf", "sapling-rows", "balcony-garden"];
 
@@ -18,6 +19,7 @@ export default function ProductCard({ product, index = 0, demo = false }) {
   const [variantIndex, setVariantIndex] = useState(0);
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
+  const queryClient = useQueryClient();
 
   const title = product?.title || product?.name || "گیاه بدون عنوان";
   const description = product?.description || "";
@@ -46,6 +48,7 @@ export default function ProductCard({ product, index = 0, demo = false }) {
       const variant = variants[variantIndex];
       const variantId = variant ? variant.sku || variant._id || variant.id : undefined;
       await addToCart(product._id || product.id, 1, variantId);
+      queryClient.invalidateQueries({ queryKey: CART_QUERY_KEY });
       setStatus("done");
       setMessage("به سبد خرید اضافه شد. مبلغ نهایی هنگام تسویه توسط سرور محاسبه می‌شود.");
     } catch (error) {

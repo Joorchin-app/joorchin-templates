@@ -9,7 +9,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { MotionConfig, motion } from "framer-motion";
-import { CalendarDays, LayoutDashboard, Plus, ReceiptText, Sparkles, UserRound } from "lucide-react";
+import { CalendarDays, LayoutDashboard, Plus, ReceiptText, UserRound, Wallet } from "lucide-react";
 import { APP_ID } from "@/api/joorchin";
 import { AUTH_LOGIN_PATH, me } from "@/api/plugins/auth";
 import { BrandLockup } from "@/components/brand/Logo.jsx";
@@ -22,6 +22,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { to: "/", label: "داشبورد", icon: LayoutDashboard, end: true },
   { to: "/cheques", label: "چک‌ها", icon: ReceiptText },
+  { to: "/transactions", label: "دخل و خرج", icon: Wallet },
   { to: "/calendar", label: "تقویم", icon: CalendarDays },
 ];
 
@@ -30,7 +31,7 @@ const MOBILE_ITEMS = [
   NAV_ITEMS[1],
   null, // جای دکمهٔ شناور
   NAV_ITEMS[2],
-  { to: "/welcome", label: "معرفی", icon: Sparkles },
+  NAV_ITEMS[3],
 ];
 
 function useScrolled(threshold = 8) {

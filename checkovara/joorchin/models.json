@@ -120,5 +120,84 @@
         "dueDate"
       ]
     }
+  },
+  {
+    "name": "transaction",
+    "schemaDefinition": {
+      "label": "تراکنش‌ها",
+      "description": "درآمدها و هزینه‌های تکرارشونده و یک‌باره مالک برنامه",
+      "permissions": {
+        "create": {
+          "owner": true
+        },
+        "read": {
+          "owner": true
+        },
+        "update": {
+          "owner": true
+        },
+        "delete": {
+          "owner": true
+        }
+      },
+      "properties": {
+        "kind": {
+          "type": "string",
+          "label": "نوع تراکنش",
+          "description": "درآمد یا هزینه",
+          "enum": [
+            "income",
+            "expense"
+          ],
+          "enumLabels": {
+            "income": "درآمد",
+            "expense": "هزینه"
+          },
+          "maxLength": 2000
+        },
+        "amount": {
+          "type": "number",
+          "label": "مبلغ",
+          "description": "مبلغ تراکنش به تومان",
+          "min": 1
+        },
+        "recurrence": {
+          "type": "string",
+          "label": "تکرار",
+          "description": "یک‌باره یا تکرارشونده (هفتگی/ماهانه/سالانه)",
+          "enum": [
+            "one-time",
+            "weekly",
+            "monthly",
+            "yearly"
+          ],
+          "enumLabels": {
+            "one-time": "یک‌باره",
+            "weekly": "هفتگی",
+            "monthly": "ماهانه",
+            "yearly": "سالانه"
+          },
+          "maxLength": 2000
+        },
+        "date": {
+          "type": "string",
+          "label": "تاریخ",
+          "description": "تاریخ تراکنش (یک‌باره) یا تاریخ شروع دوره تکرار",
+          "maxLength": 2000
+        },
+        "note": {
+          "type": "string",
+          "label": "توضیحات",
+          "description": "شرح کوتاه تراکنش",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "kind",
+        "amount",
+        "recurrence",
+        "date"
+      ]
+    }
   }
 ]

@@ -9,6 +9,7 @@
 - Source document language/direction and head metadata are restored by `src/components/PortSiteMetadata.jsx`, without editing protected `index.html`. Fonts formerly requested from Google CSS in the source head are self-hosted where applicable.
 - Moved the source runtime to canonical native React/Vite; see root `PARITY.md`.
 - The dashboard's signed-out «برای ادامه وارد شوید / وارد حساب مدیر» panel is removed. Its place is taken by a «ورود» button in the header (icon-only under `640px`, labelled «حساب من» once a session exists) that opens the authored customer sign-in at `/auth/login`.
+- The floating «Template setup / راه‌اندازی قالب» box added during the port is removed. On mobile it covered the bottom navigation, including the new-cheque button. Saving a cheque in an unconfigured app still fails with the setup message from `src/lib/cheques.js`.
 
 ## Not ported / setup gaps
 - Local financial fallback/seed persistence is removed. `cheque` permissions are `{owner: true}` per action — `owner` means *the caller's own rows*, so each signed-in visitor gets a private ledger; this is not a shared workspace and not a verified multi-user policy. The original staging export app ID in the registry is provenance only, not an injected destination identity.

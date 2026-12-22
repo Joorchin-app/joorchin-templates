@@ -1,6 +1,7 @@
 /**
- * داشبورد چکوارا — خوش‌آمد با ماسکات، ماندهٔ خالص، آمار، سررسیدهای ۳۰ روز آینده،
- * نمودار جریان نقدی و نزدیک‌ترین چک‌ها.
+ * داشبورد چکوارا — خوش‌آمد با ماسکات، ماندهٔ خالص، موقعیت مالی کلی (درآمدها،
+ * هزینه‌ها و چک‌های در جریان)، آمار چک‌ها، سررسیدهای ۳۰ روز آینده، نمودار جریان
+ * نقدی و نزدیک‌ترین چک‌ها.
  */
 
 import { lazy, Suspense, useMemo, useState } from "react";
@@ -14,9 +15,12 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock,
+  Minus,
   Plus,
   ReceiptText,
   Star,
+  TrendingDown,
+  TrendingUp,
   XCircle,
 } from "lucide-react";
 import { Mascot } from "@/components/brand/Mascot.jsx";
@@ -42,6 +46,8 @@ import { useCheques } from "@/lib/cheque-hooks";
 import { formatCompact } from "@/lib/format";
 import { faNum, faInt } from "@/lib/fa-num";
 import { formatJalali, JALALI_MONTHS, persianWeekday, todayKey, toJalali, WEEKDAYS_LONG } from "@/lib/jalali";
+import { formatSignedAmount, netVerdict, overallNet } from "@/lib/transactions";
+import { useTransactions } from "@/lib/transaction-hooks";
 import { usePageTitle } from "@/lib/use-page-title";
 import { cn } from "@/lib/utils";
 
@@ -95,6 +101,15 @@ export default function Home() {
   const today = todayKey();
   const now = new Date();
   const jalaliToday = toJalali(now);
+
+  // موقعیت مالی کلی: ماه جاری (درآمد و هزینه) + چک‌های در جریان
+  const { data: txData } = useTransactions();
+  const transactions = useMemo(() => txData ?? [], [txData]);
+  const finance = useMemo(() => overallNet(transactions, stats, today), [transactions, stats, today]);
+  const financeVerdict = netVerdict(finance.net);
+  const financePositive = finance.net > 0;
+  const financeNegative = finance.net < 0;
+  const financeMonthly = finance.monthly;
 
   const upcoming = useMemo(() => {
     const pending = cheques
@@ -265,6 +280,104 @@ export default function Home() {
               </Link>
             </motion.div>
           ) : null}
+
+          {/* ───────────── موقعیت مالی ───────────── */}
+          <section aria-label="موقعیت مالی" className="grid gap-4 lg:grid-cols-[1.35fr_1fr_1fr]">
+            <div className="cv-navy-card relative overflow-hidden rounded-[1.5rem] p-5 text-white shadow-lg sm:p-6">
+              <div aria-hidden="true" className="cv-dots-light absolute inset-0 opacity-50" />
+              <span aria-hidden="true" className="absolute -end-8 -top-8 size-28 rounded-full bg-brand-400/20 blur-2xl" />
+              <div className="relative flex items-center justify-between gap-2">
+                <p className="text-sm font-semibold text-white/75">خالص کلی</p>
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold tabular-nums",
+                    financePositive
+                      ? "bg-brand-400/20 text-brand-100"
+                      : financeNegative
+                        ? "bg-[#ff7b72]/20 text-[#ffb4ae]"
+                        : "bg-white/10 text-white/80",
+                  )}
+                >
+                  {financePositive ? (
+                    <TrendingUp aria-hidden="true" className="size-3.5" />
+                  ) : financeNegative ? (
+                    <TrendingDown aria-hidden="true" className="size-3.5" />
+                  ) : (
+                    <Minus aria-hidden="true" className="size-3.5" />
+                  )}
+                  {financeVerdict.label}
+                </span>
+              </div>
+              <p className="relative mt-2 text-3xl font-black tracking-tight tabular-nums sm:text-4xl">
+                <AnimatedNumber value={finance.net} format={(n) => formatSignedAmount(n)} duration={1.3} />
+              </p>
+              <p className="relative mt-1 max-w-md text-xs leading-5 text-white/60">
+                {financePositive
+                  ? "درآمدها و چک‌های دریافتی بیشتر از خروجی‌هاست — وضعیت مثبت."
+                  : financeNegative
+                    ? "هزینه‌ها و چک‌های پرداختی از درآمدها و چک‌های دریافتی بیشتر است — وضعیت منفی."
+                    : "درآمدها و خروجی‌ها تقریباً برابرند — وضعیت متعادل."}
+              </p>
+              <div className="relative mt-5 grid grid-cols-3 gap-2">
+                <div className="rounded-2xl bg-white/[0.07] p-3 ring-1 ring-inset ring-white/10">
+                  <p className="flex items-center gap-1 text-[11px] font-semibold text-white/70">
+                    <ArrowDownLeft aria-hidden="true" className="size-3 text-brand-300" /> درآمد ماه
+                  </p>
+                  <p className="mt-1 text-sm font-black tabular-nums">{formatCompact(financeMonthly.income)}</p>
+                </div>
+                <div className="rounded-2xl bg-white/[0.07] p-3 ring-1 ring-inset ring-white/10">
+                  <p className="flex items-center gap-1 text-[11px] font-semibold text-white/70">
+                    <ArrowUpRight aria-hidden="true" className="size-3 text-[#ff9b94]" /> هزینهٔ ماه
+                  </p>
+                  <p className="mt-1 text-sm font-black tabular-nums">{formatCompact(financeMonthly.expense)}</p>
+                </div>
+                <div className="rounded-2xl bg-white/[0.07] p-3 ring-1 ring-inset ring-white/10">
+                  <p className="flex items-center gap-1 text-[11px] font-semibold text-white/70">
+                    <ReceiptText aria-hidden="true" className="size-3 text-brand-100" /> چک‌خالص
+                  </p>
+                  <p className="mt-1 text-sm font-black tabular-nums">
+                    {finance.chequeNet >= 0 ? "+ " : "− "}{formatCompact(Math.abs(finance.chequeNet))}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <Link
+              to="/transactions"
+              className="group flex flex-col justify-between rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-md"
+            >
+              <span aria-hidden="true" className="grid size-11 place-items-center rounded-2xl bg-brand-50 text-brand-700">
+                <ArrowDownLeft className="size-5" strokeWidth={2.4} />
+              </span>
+              <div className="mt-4">
+                <p className="text-sm font-semibold text-muted-foreground">درآمد ماه جاری</p>
+                <p className="mt-1 text-2xl font-black tabular-nums text-state-success-ink">
+                  <AnimatedNumber value={financeMonthly.income} format={formatCompact} duration={1.1} />
+                </p>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {faNum(financeMonthly.incomeCount)} تراکنش · {formatCompact(financeMonthly.recurringIncome)} تکرارشونده
+              </p>
+            </Link>
+
+            <Link
+              to="/transactions"
+              className="group flex flex-col justify-between rounded-[1.5rem] border border-border/70 bg-card p-5 shadow-sm transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-md"
+            >
+              <span aria-hidden="true" className="grid size-11 place-items-center rounded-2xl bg-neutral-100 text-navy-900">
+                <ArrowUpRight className="size-5" strokeWidth={2.4} />
+              </span>
+              <div className="mt-4">
+                <p className="text-sm font-semibold text-muted-foreground">هزینهٔ ماه جاری</p>
+                <p className="mt-1 text-2xl font-black tabular-nums text-navy-900">
+                  <AnimatedNumber value={financeMonthly.expense} format={formatCompact} duration={1.1} />
+                </p>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {faNum(financeMonthly.expenseCount)} تراکنش · {formatCompact(financeMonthly.recurringExpense)} تکرارشونده
+              </p>
+            </Link>
+          </section>
 
           {/* ───────────── آمار ───────────── */}
           <Reveal className="grid grid-cols-2 gap-3 lg:grid-cols-4 [&>*]:min-w-0">

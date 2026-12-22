@@ -155,7 +155,7 @@ const TONES = {
 };
 
 /** کارت آمار داشبورد با شمارندهٔ متحرک و پیوند اختیاری. */
-export function StatCard({ icon, label, count = 0, sum = 0, emptyHint, tone = "default", to, className }) {
+export function StatCard({ icon, label, count = 0, sum = 0, emptyHint, unit = "چک", tone = "default", to, className }) {
   const Icon = icon;
   const t = TONES[tone] ?? TONES.default;
   const body = (
@@ -175,7 +175,7 @@ export function StatCard({ icon, label, count = 0, sum = 0, emptyHint, tone = "d
       <p className="mt-4 text-sm font-semibold text-muted-foreground">{label}</p>
       <p className="mt-1 text-2xl font-black tabular-nums tracking-tight">
         <AnimatedNumber value={count} format={(n) => faNum(Math.round(n))} />
-        <span className="ms-1 text-sm font-bold text-muted-foreground">چک</span>
+        <span className="ms-1 text-sm font-bold text-muted-foreground">{unit}</span>
       </p>
       <p className="mt-1 text-xs font-medium text-muted-foreground tabular-nums">
         {count ? formatCompact(sum) : emptyHint}

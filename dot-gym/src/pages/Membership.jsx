@@ -119,7 +119,10 @@ export default function Membership() {
   }
 
   return (
-    <DotPageShell>
+    <DotPageShell
+      title="تعرفه عضویت و ثبت‌نام | باشگاه بدنسازی دات"
+      description="مقایسه پلن‌های عضویت ماهانه و سه‌ماهه و ثبت‌نام آنلاین در باشگاه بدنسازی دات."
+    >
       {() => (
         <>
           {/* 1. UNIFIED DARK STUDIO MEMBERSHIP HERO */}

@@ -134,7 +134,7 @@ function ProductDetailView({ id }) {
 
   return (
     <>
-      <ProductSeo product={product} brand="جوانه‌زار" />
+      {!demo ? <ProductSeo product={product} brand="جوانه‌زار" /> : null}
       <BreadcrumbSeo
         trail={[
           { name: "خانه", url: "/" },

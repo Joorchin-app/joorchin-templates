@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ChevronLeft, ChevronRight, Info, Search, SlidersHorizontal, Sprout, Truck, X } from "lucide-react";
@@ -48,13 +48,24 @@ export default function ShopCatalogue({ heading, intro }) {
   const page = Math.max(1, Number(searchParams.get("page") || "1") || 1);
 
   const [term, setTerm] = useState(q);
+  const lastPushedQ = useRef(q);
+
+  useEffect(() => {
+    if (q !== lastPushedQ.current) {
+      lastPushedQ.current = q;
+      setTerm(q);
+    }
+  }, [q]);
+
   useEffect(() => {
     if (term === q) return undefined;
     const timer = setTimeout(() => {
+      const trimmed = term.trim();
+      lastPushedQ.current = trimmed;
       setSearchParams(
         (prev) => {
           const next = new URLSearchParams(prev);
-          if (term.trim()) next.set("q", term.trim());
+          if (trimmed) next.set("q", trimmed);
           else next.delete("q");
           next.delete("page");
           return next;
@@ -66,6 +77,8 @@ export default function ShopCatalogue({ heading, intro }) {
   }, [term, q, setSearchParams]);
 
   const hasAppId = Boolean(APP_ID);
+  const hasFilters = Boolean(q || category || collection || onlyStock || sort);
+  const isUnfilteredFirstPage = !hasFilters && page === 1;
 
   const liveParams = useMemo(
     () => ({
@@ -85,11 +98,11 @@ export default function ShopCatalogue({ heading, intro }) {
     liveQuery.isSuccess && !liveQuery.isPlaceholderData && totalOf(liveQuery.data, rowsOf(liveQuery.data)) === 0;
 
   // Sample rows only ever stand in for a completely empty (or unconfigured)
-  // shelf. The unfiltered probe runs only after a search came back empty, so a
-  // stocked shop makes a single search request.
-  const probe = useProductSearch({ limit: 1 }, { enabled: hasAppId && liveEmpty });
+  // shelf. If the initial unfiltered first page is already empty, skip the
+  // redundant probe request.
+  const probe = useProductSearch({ limit: 1 }, { enabled: hasAppId && liveEmpty && !isUnfilteredFirstPage });
   const probeTotal = probe.isSuccess ? totalOf(probe.data, rowsOf(probe.data)) : null;
-  const demoMode = !hasAppId || probeTotal === 0;
+  const demoMode = !hasAppId || (liveEmpty && isUnfilteredFirstPage) || probeTotal === 0;
   // Same key as the Collections page; only needed to name an active filter.
   const collectionsQuery = useQuery({
     queryKey: ["nursery-collections"],
@@ -128,8 +141,7 @@ export default function ShopCatalogue({ heading, intro }) {
   const rows = demoMode ? demoRows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : liveRows;
   const total = demoMode ? demoRows.length : totalOf(liveQuery.data, liveRows);
   const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const isLoading = demoMode ? false : liveQuery.isLoading || (liveEmpty && probe.isLoading);
-  const hasFilters = Boolean(q || category || collection || onlyStock || sort);
+  const isLoading = demoMode ? false : liveQuery.isLoading || (liveEmpty && !isUnfilteredFirstPage && probe.isLoading);
 
   function updateParams(patch) {
     setSearchParams(
@@ -147,6 +159,7 @@ export default function ShopCatalogue({ heading, intro }) {
   }
 
   function clearFilters() {
+    lastPushedQ.current = "";
     setTerm("");
     setSearchParams({}, { replace: true });
   }

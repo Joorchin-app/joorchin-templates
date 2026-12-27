@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import {
   AnimatePresence,
   MotionConfig,
@@ -102,6 +103,7 @@ function ApexLogo() {
 
 export default function Home() {
   const configured = Boolean(APP_ID);
+  const location = useLocation();
 
   // Original catalog state
   const [activeCategory, setActiveCategory] = useState('همه');
@@ -151,7 +153,10 @@ export default function Home() {
   const [appliedYear, setAppliedYear] = useState('');
 
   // Interior Catalog state
-  const [interiorCat, setInteriorCat] = useState('همه');
+  const [interiorCat, setInteriorCat] = useState(() => {
+    const catParam = new URLSearchParams(location.search).get('cat');
+    return catParam && interiorCategories.includes(catParam) ? catParam : 'همه';
+  });
   const [interiorSort, setInteriorSort] = useState('featured');
   const [wishlistOnly, setWishlistOnly] = useState(false);
 
@@ -178,6 +183,15 @@ export default function Home() {
     document.documentElement.dir = 'rtl';
     document.title = 'اپکس موتور | فروشگاه تخصصی قطعات پرفورمنس و اکسسوری‌های داخلی خودرو';
   }, []);
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+  }, [location.hash]);
 
   useEffect(() => {
     try {
@@ -466,6 +480,7 @@ export default function Home() {
 
             <nav className="hidden lg:flex items-center gap-8 text-sm font-medium apex-text-muted">
               <a href="#catalog" onClick={() => filterByCategory('همه')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">فروشگاه</a>
+              <Link to="/categories" className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">دسته‌بندی‌ها</Link>
               <a href="#catalog" onClick={() => filterByCategory('اگزوز و موتور')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">قطعات پرفورمنس</a>
               <a href="#catalog" onClick={() => filterByCategory('رینگ و تایر')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">رینگ و تایر</a>
               <a href="#catalog" onClick={() => filterByCategory('بدنه و کربن')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">آیرودینامیک</a>
@@ -540,6 +555,7 @@ export default function Home() {
             >
               <div className="px-4 py-4 space-y-2">
                 <a href="#catalog" onClick={() => { filterByCategory('همه'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">فروشگاه</a>
+                <Link to="/categories" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">دسته‌بندی‌ها</Link>
                 <a href="#catalog" onClick={() => { filterByCategory('اگزوز و موتور'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">قطعات پرفورمنس</a>
                 <a href="#catalog" onClick={() => { filterByCategory('رینگ و تایر'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">رینگ و تایر</a>
                 <a href="#catalog" onClick={() => { filterByCategory('بدنه و کربن'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">آیرودینامیک</a>
@@ -868,10 +884,10 @@ export default function Home() {
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-white">تمام جزئیات فضای داخلی خودرو</h2>
           </div>
-          <a href="#interior-catalog" onClick={() => setInteriorCat('همه')} className="inline-flex items-center gap-2 text-sm font-bold text-electric hover:text-electric-light transition-colors shrink-0">
-            <span>مشاهده همه اکسسوری‌های داخلی</span>
+          <Link to="/categories" className="inline-flex items-center gap-2 text-sm font-bold text-electric hover:text-electric-light transition-colors shrink-0">
+            <span>مشاهده همه دسته‌بندی‌های تخصصی</span>
             <ArrowLeft className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">

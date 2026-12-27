@@ -67,5 +67,23 @@
   },
   "cabinBuild": {
     "file": "public/images/cabin-build.jpg"
+  },
+  "cat3dSteering": {
+    "file": "public/images/cat-3d-steering-wheel.jpg"
+  },
+  "cat3dSeats": {
+    "file": "public/images/cat-3d-sport-seats.jpg"
+  },
+  "cat3dAmbient": {
+    "file": "public/images/cat-3d-ambient-lighting.jpg"
+  },
+  "cat3dCarbon": {
+    "file": "public/images/cat-3d-carbon-console.jpg"
+  },
+  "cat3dMats": {
+    "file": "public/images/cat-3d-floor-mats.jpg"
+  },
+  "cat3dGadgets": {
+    "file": "public/images/cat-3d-cockpit-gadgets.jpg"
   }
 }

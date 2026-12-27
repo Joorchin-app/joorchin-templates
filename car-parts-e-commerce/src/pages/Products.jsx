@@ -1303,7 +1303,7 @@ export default function Products() {
                       </span>
                     </div>
                     <Link
-                      to="/payment-flow"
+                      to="/cart"
                       onClick={() => {
                         try {
                           const synced = cartEntries.map(({ product, qty }) => ({

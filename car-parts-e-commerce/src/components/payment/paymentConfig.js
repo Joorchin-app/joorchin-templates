@@ -1,6 +1,21 @@
 import { Truck, Wrench, Zap } from "lucide-react";
 
 export const CART_STORAGE_KEY = "apex_motor_cart_v1";
+export const PROMO_STORAGE_KEY = "apex_motor_promo_v1";
+
+export function readStoredPromo() {
+  try {
+    const raw = localStorage.getItem(PROMO_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.code && Number(parsed.percent) > 0) {
+      return { code: String(parsed.code), percent: Number(parsed.percent) };
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 export const INITIAL_CART = [
   {

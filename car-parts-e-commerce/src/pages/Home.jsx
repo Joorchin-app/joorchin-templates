@@ -1860,8 +1860,8 @@ export default function Home() {
             </div>
           ) : (
             <div className="space-y-2.5">
-              <Link to="/payment-flow" onClick={() => setCartOpen(false)} className={`w-full py-4 rounded-xl apex-btn-electric text-white font-bold text-sm shadow-[0_0_25px_rgba(255,77,0,0.35)] hover:shadow-[0_0_35px_rgba(255,77,0,0.6)] transition-all flex items-center justify-center ${cart.length === 0 ? 'pointer-events-none opacity-40' : ''}`}>
-                تکمیل خرید و پرداخت
+              <Link to="/cart" onClick={() => setCartOpen(false)} className={`w-full py-4 rounded-xl apex-btn-electric text-white font-bold text-sm shadow-[0_0_25px_rgba(255,77,0,0.35)] hover:shadow-[0_0_35px_rgba(255,77,0,0.6)] transition-all flex items-center justify-center ${cart.length === 0 ? 'pointer-events-none opacity-40' : ''}`}>
+                مشاهده سبد خرید و پرداخت
               </Link>
               <button type="button" disabled={cart.length === 0} onClick={() => setCheckoutOpen(true)} className="w-full py-2.5 rounded-xl apex-glass-chip text-white/85 hover:text-white text-xs font-semibold transition-all disabled:opacity-40 disabled:cursor-not-allowed">
                 ثبت سریع درخواست سفارش

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { APP_ID } from "@/api/joorchin";
 import PaymentHeader from "@/components/payment/PaymentHeader";
-import CartStep from "@/components/payment/CartStep";
 import CheckoutStep from "@/components/payment/CheckoutStep";
 import GatewayBridgeStep from "@/components/payment/GatewayBridgeStep";
 import PaymentResultStep from "@/components/payment/PaymentResultStep";
@@ -12,32 +11,30 @@ import {
   DELIVERY_METHODS,
   INITIAL_CART,
   readStoredCart,
+  readStoredPromo,
 } from "@/components/payment/paymentConfig";
 import "@/styles/apex.css";
 
 export default function PaymentFlow() {
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialStepParam = searchParams.get("step");
   const initialStatusParam = searchParams.get("status");
   const configured = Boolean(APP_ID);
 
-  // Flow step: 'cart' | 'checkout' | 'processing' | 'result'
+  // Flow step: 'checkout' | 'processing' | 'result'
   const [step, setStep] = useState(() =>
-    initialStepParam === "checkout" ||
-    initialStepParam === "processing" ||
-    initialStepParam === "result"
+    initialStepParam === "processing" || initialStepParam === "result"
       ? initialStepParam
-      : "cart"
+      : "checkout"
   );
   const [paymentStatus, setPaymentStatus] = useState(() =>
     initialStatusParam === "failed" ? "failed" : "success"
   );
 
-  // Cart State — prefer items added in storefront, fall back to sample Apex Motor items
-  const [cart, setCart] = useState(() => readStoredCart() || INITIAL_CART);
-  const [promoInput, setPromoInput] = useState("");
-  const [appliedPromo, setAppliedPromo] = useState(null);
-  const [promoError, setPromoError] = useState("");
+  // Cart & Promo State — synced from /cart
+  const [cart] = useState(() => readStoredCart() || INITIAL_CART);
+  const [appliedPromo] = useState(() => readStoredPromo());
 
   // Checkout State
   const [shipping, setShipping] = useState({
@@ -58,7 +55,7 @@ export default function PaymentFlow() {
     date: "۱۴۰۵/۱۰/۰۶",
   });
 
-  // Sync cart changes back to localStorage so the header badge & other pages stay accurate
+  // Ensure cart persists across reloads on /payment-flow
   useEffect(() => {
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
@@ -66,35 +63,6 @@ export default function PaymentFlow() {
       // Ignore storage quota or private browsing errors
     }
   }, [cart]);
-
-  // Cart Actions
-  const updateQty = (id, delta) => {
-    setCart((prev) =>
-      prev
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: Math.max(0, item.quantity + delta) }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
-    );
-  };
-
-  const removeItem = (id) => {
-    setCart((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleApplyPromo = (e) => {
-    e.preventDefault();
-    setPromoError("");
-    const code = promoInput.trim().toUpperCase();
-    if (code === "APEX10") {
-      setAppliedPromo({ code: "APEX10", percent: 10 });
-      setPromoInput("");
-    } else {
-      setPromoError("کد تخفیف نامعتبر است. (برای تست از APEX10 استفاده کنید)");
-    }
-  };
 
   const handleShippingChange = (field, value) => {
     setShipping((prev) => ({ ...prev, [field]: value }));
@@ -138,8 +106,7 @@ export default function PaymentFlow() {
     setStep("result");
   };
 
-  const currentStepIndex =
-    step === "cart" ? 0 : step === "checkout" || step === "processing" ? 1 : 2;
+  const currentStepIndex = step === "result" ? 2 : 1;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -152,23 +119,6 @@ export default function PaymentFlow() {
 
         <main className="max-w-7xl mx-auto px-5 sm:px-8 pt-10">
           <AnimatePresence mode="wait">
-            {step === "cart" && (
-              <CartStep
-                cart={cart}
-                totals={totals}
-                promoInput={promoInput}
-                appliedPromo={appliedPromo}
-                promoError={promoError}
-                onPromoInputChange={setPromoInput}
-                onApplyPromo={handleApplyPromo}
-                onRemovePromo={() => setAppliedPromo(null)}
-                onUpdateQty={updateQty}
-                onRemoveItem={removeItem}
-                onRestoreSampleCart={() => setCart(INITIAL_CART)}
-                onContinue={() => setStep("checkout")}
-              />
-            )}
-
             {step === "checkout" && (
               <CheckoutStep
                 cart={cart}
@@ -179,7 +129,7 @@ export default function PaymentFlow() {
                 onShippingChange={handleShippingChange}
                 onDeliveryChange={setDeliveryMethod}
                 onPaymentMethodChange={setPaymentMethod}
-                onBack={() => setStep("cart")}
+                onBack={() => navigate("/cart")}
                 onSubmit={handleProceedToGateway}
               />
             )}

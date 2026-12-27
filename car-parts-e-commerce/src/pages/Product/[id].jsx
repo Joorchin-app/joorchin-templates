@@ -1227,13 +1227,13 @@ export default function ProductPage() {
             ) : (
               <div className="space-y-2.5">
                 <Link
-                  to="/payment-flow"
+                  to="/cart"
                   onClick={() => setCartOpen(false)}
                   className={`w-full py-4 rounded-xl apex-btn-electric text-white font-bold text-sm shadow-[0_0_25px_rgba(255,77,0,0.35)] hover:shadow-[0_0_35px_rgba(255,77,0,0.6)] transition-all flex items-center justify-center ${
                     cart.length === 0 ? 'pointer-events-none opacity-40' : ''
                   }`}
                 >
-                  تکمیل خرید و پرداخت
+                  مشاهده سبد خرید و پرداخت
                 </Link>
                 <button
                   type="button"

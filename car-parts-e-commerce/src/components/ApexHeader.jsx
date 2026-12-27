@@ -164,7 +164,7 @@ export default function ApexHeader({
       onCartClick();
       return;
     }
-    navigate('/payment-flow');
+    navigate('/cart');
   };
 
   const posClass = position === 'fixed' ? 'fixed top-0 inset-x-0' : 'sticky top-0';

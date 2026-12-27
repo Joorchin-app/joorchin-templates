@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "contractVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "runtime": {
+      "type": "string",
+      "enum": [
+        "native",
+        "byf"
+      ]
+    },
+    "scaffoldRevision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "contractVersion"
+  ],
+  "additionalProperties": false
+}

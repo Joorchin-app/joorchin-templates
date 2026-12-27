@@ -1,0 +1,267 @@
+/* Apex Motor — Dark Luxury Automotive Interior & Performance Theme */
+/* Preserves exact obsidian / graphite / electric orange palette & Vazirmatn typography */
+
+:root {
+  --apex-obsidian: #08090B;
+  --apex-graphite: #121418;
+  --apex-graphite-light: #1A1D24;
+  --apex-border: rgba(255, 255, 255, 0.08);
+  --apex-electric: #FF4D00;
+  --apex-electric-light: #FF6A00;
+  --apex-electric-glow: rgba(255, 77, 0, 0.35);
+  --apex-ink: #F8FAFC;
+  --apex-muted: #94A3B8;
+  --apex-footer: #060709;
+  --apex-band: rgba(11, 13, 17, 0.72);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--apex-obsidian);
+}
+
+body {
+  background-color: var(--apex-obsidian);
+  color: var(--apex-ink);
+  font-family: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  overflow-x: hidden;
+}
+
+.apex-app {
+  background-color: var(--apex-obsidian);
+  color: var(--apex-ink);
+  font-family: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.apex-app ::selection {
+  background-color: var(--apex-electric);
+  color: #ffffff;
+}
+
+/* Custom dark luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--apex-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--apex-graphite-light);
+  border-radius: 9999px;
+  border: 1px solid var(--apex-border);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--apex-electric);
+}
+
+/* Utility classes for exact Tailwind palette parity */
+.bg-obsidian { background-color: var(--apex-obsidian); }
+.bg-obsidian\/60 { background-color: rgba(8, 9, 11, 0.60); }
+.bg-obsidian\/70 { background-color: rgba(8, 9, 11, 0.70); }
+.bg-obsidian\/75 { background-color: rgba(8, 9, 11, 0.75); }
+.bg-obsidian\/80 { background-color: rgba(8, 9, 11, 0.80); }
+.bg-obsidian\/85 { background-color: rgba(8, 9, 11, 0.85); }
+.bg-obsidian\/90 { background-color: rgba(8, 9, 11, 0.90); }
+.from-obsidian { --tw-gradient-from: #08090B var(--tw-gradient-from-position, 0%); --tw-gradient-to: rgba(8,9,11,0) var(--tw-gradient-to-position, 100%); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via, rgba(8,9,11,0)), var(--tw-gradient-to); }
+.via-obsidian\/80 { --tw-gradient-via: rgba(8,9,11,0.8) var(--tw-gradient-via-position, 50%); }
+.via-obsidian\/55 { --tw-gradient-via: rgba(8,9,11,0.55) var(--tw-gradient-via-position, 50%); }
+.to-obsidian { --tw-gradient-to: #08090B var(--tw-gradient-to-position, 100%); }
+.to-obsidian\/60 { --tw-gradient-to: rgba(8,9,11,0.6) var(--tw-gradient-to-position, 100%); }
+.to-obsidian\/30 { --tw-gradient-to: rgba(8,9,11,0.3) var(--tw-gradient-to-position, 100%); }
+.to-obsidian\/20 { --tw-gradient-to: rgba(8,9,11,0.2) var(--tw-gradient-to-position, 100%); }
+.to-obsidian\/15 { --tw-gradient-to: rgba(8,9,11,0.15) var(--tw-gradient-to-position, 100%); }
+.text-obsidian { color: var(--apex-obsidian); }
+
+.bg-graphite { background-color: var(--apex-graphite); }
+.bg-graphite\/80 { background-color: rgba(18, 20, 24, 0.80); }
+.bg-graphite-light\/80 { background-color: rgba(26, 29, 36, 0.80); }
+.bg-graphite-light\/95 { background-color: rgba(26, 29, 36, 0.95); }
+.from-graphite { --tw-gradient-from: #121418 var(--tw-gradient-from-position, 0%); --tw-gradient-to: rgba(18,20,24,0) var(--tw-gradient-to-position, 100%); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via, rgba(18,20,24,0)), var(--tw-gradient-to); }
+.via-graphite\/20 { --tw-gradient-via: rgba(18,20,24,0.2) var(--tw-gradient-via-position, 50%); }
+.to-graphite { --tw-gradient-to: #121418 var(--tw-gradient-to-position, 100%); }
+
+.bg-electric { background-color: var(--apex-electric); }
+.bg-electric\/10 { background-color: rgba(255, 77, 0, 0.10); }
+.bg-electric\/15 { background-color: rgba(255, 77, 0, 0.15); }
+.bg-electric\/20 { background-color: rgba(255, 77, 0, 0.20); }
+.bg-electric\/50 { background-color: rgba(255, 77, 0, 0.50); }
+.bg-electric\/80 { background-color: rgba(255, 77, 0, 0.80); }
+.hover\:bg-electric:hover { background-color: var(--apex-electric); }
+.hover\:bg-electric-light:hover { background-color: var(--apex-electric-light); }
+.text-electric { color: var(--apex-electric); }
+.fill-electric { fill: var(--apex-electric); }
+.hover\:text-electric:hover { color: var(--apex-electric); }
+.hover\:text-electric-light:hover { color: var(--apex-electric-light); }
+.border-electric { border-color: var(--apex-electric); }
+.border-electric\/25 { border-color: rgba(255, 77, 0, 0.25); }
+.border-electric\/30 { border-color: rgba(255, 77, 0, 0.30); }
+.border-electric\/40 { border-color: rgba(255, 77, 0, 0.40); }
+.border-electric\/60 { border-color: rgba(255, 77, 0, 0.60); }
+.focus\:border-electric:focus { border-color: var(--apex-electric); }
+.hover\:border-electric:hover { border-color: var(--apex-electric); }
+.hover\:border-electric\/40:hover { border-color: rgba(255, 77, 0, 0.40); }
+.hover\:border-electric\/50:hover { border-color: rgba(255, 77, 0, 0.50); }
+.hover\:border-electric\/60:hover { border-color: rgba(255, 77, 0, 0.60); }
+.from-electric { --tw-gradient-from: #FF4D00 var(--tw-gradient-from-position, 0%); --tw-gradient-to: rgba(255,77,0,0) var(--tw-gradient-to-position, 100%); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+.to-electric-light { --tw-gradient-to: #FF6A00 var(--tw-gradient-to-position, 100%); }
+.after\:bg-electric::after { background-color: var(--apex-electric); }
+
+.apex-band {
+  background-color: var(--apex-band);
+  border-block: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.apex-footer {
+  background-color: var(--apex-footer);
+  border-top: 1px solid var(--apex-border);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Fixed header anchor offset */
+.apex-app section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Deterministic luxury gradients & overlays (Tailwind v4 safe) */
+.apex-btn-electric {
+  background-image: linear-gradient(to left, #FF4D00, #FF6A00);
+}
+.apex-text-electric-grad {
+  background-image: linear-gradient(to left, #FF4D00, #FF6A00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.apex-hero-fade-l {
+  background-image: linear-gradient(to left, #08090B, rgba(8, 9, 11, 0.80), rgba(8, 9, 11, 0.30));
+}
+.apex-hero-fade-t {
+  background-image: linear-gradient(to top, #08090B, transparent, rgba(8, 9, 11, 0.60));
+}
+.apex-card-fade {
+  background-image: linear-gradient(to top, #121418, transparent, rgba(0, 0, 0, 0.30));
+}
+.apex-bento-fade {
+  background-image: linear-gradient(to top, #08090B, rgba(8, 9, 11, 0.55), rgba(8, 9, 11, 0.15));
+}
+.apex-showcase-fade-lg {
+  background-image: linear-gradient(to left, #121418, rgba(18, 20, 24, 0.20), transparent);
+}
+.apex-showcase-fade-sm {
+  background-image: linear-gradient(to top, #121418, transparent, transparent);
+}
+.apex-flash-bg {
+  background-image: linear-gradient(to left, #121418, #15181F, #08090B);
+}
+.apex-bar-electric {
+  background-image: linear-gradient(to left, #FF4D00, #FF6A00);
+}
+.apex-bundle-top-bar {
+  background-image: linear-gradient(to left, #FF4D00, #FF6A00);
+}
+.apex-border-subtle {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.apex-border-hair {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.apex-glass-chip {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.apex-surface-soft {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+.apex-surface-soft:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+.apex-text-muted {
+  color: #94A3B8;
+}
+.apex-text-ink {
+  color: #F8FAFC;
+}
+
+/* Interactive cockpit hotspot ping */
+@keyframes apexPing {
+  0% { transform: scale(1); opacity: 0.75; }
+  75%, 100% { transform: scale(2.15); opacity: 0; }
+}
+.hotspot-ping {
+  animation: apexPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Smooth FAQ accordion */
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.faq-item[data-open="true"] .faq-body {
+  grid-template-rows: 1fr;
+}
+.faq-inner {
+  overflow: hidden;
+}
+.faq-item[data-open="true"] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth metric bar transition */
+.material-bar-fill {
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle luxury card sheen on hover (compositor transform only) */
+.apex-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.apex-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 70%
+  );
+  transform: translateX(120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.apex-sheen:hover::after {
+  transform: translateX(-120%);
+}
+
+/* Soft electric ambient breathing glow on hero */
+@keyframes apexGlowFloat {
+  0%, 100% { opacity: 0.20; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 0.32; transform: translate3d(-18px, -14px, 0) scale(1.08); }
+}
+.apex-ambient-orb {
+  animation: apexGlowFloat 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Countdown digit flip container */
+.deal-digit-slot {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 2ch;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-ping,
+  .apex-ambient-orb { animation: none; }
+  .apex-sheen::after { display: none; }
+  .faq-body, .material-bar-fill { transition: none; }
+}

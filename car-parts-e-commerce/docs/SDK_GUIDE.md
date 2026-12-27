@@ -1,0 +1,90 @@
+# SDK guide: connecting every screen to Joorchin
+
+The SDK is already in this repository as files you import with `@/api/...`. Types sit beside each
+file (`*.d.ts`); read them for exact signatures. All calls use the signed-in session (or none, for
+public reads) and the app id that Joorchin injects. You never write a URL, a token or a server.
+
+## 1. Own data: a model per thing the owner edits
+
+Declare it in `joorchin/models.json` (shape, permissions, labels: see `docs/REPOSITORY_CONTRACT.md`
+and `examples/projects/models.json`). Then read and write it with the hooks:
+
+```jsx
+import { useEntityList, useEntity, useEntityMutation } from "@/api/hooks";
+
+const { data: rows, isLoading, error, refetch } = useEntityList("project", { sort: "sortOrder", limit: 20 });
+const { data: row } = useEntity("project", id);               // disabled until id is set
+const rowsBySlug = useEntityList("project", { filter: { slug }, limit: 1 }); // detail by slug
+const projects = useEntityMutation("project");
+projects.mutate({ action: "create", data: { title, slug } }, { onSuccess, onError });
+```
+
+Always render all four states: loading, error (with the message and a retry), empty, data. Model
+names are lowercase in calls. Rows have `_id`, `created_at`, `updated_at`. Outside React use
+`listEntities`, `getEntity`, `createEntity`, `updateEntity`, `deleteEntity` from `@/api/joorchin`.
+
+Generic writes need a signed-in session, so signed-out visitors submit through a plugin (forms),
+never through `createEntity` on a public model.
+
+## 2. Capabilities: plugins, not hand-built features
+
+Declare ids in `joorchin/plugins.json`; Joorchin installs them on import and writes ready-made pages
+for several (shop, bookings, account, auth, admin, support). Link to those routes instead of rebuilding.
+
+| Brief says | Plugin id | Client |
+| --- | --- | --- |
+| Contact form, lead capture, any signed-out form | `forms` | `submitContactMessage`, `submitForm`, `getFormSchema` |
+| Products, cart, checkout, orders | `ecommerce` (+ `delivery`) | `listProducts`, `getProduct`, `addToCart`, `getCart`, ... |
+| Appointments, classes, events | `bookings` | `listServices`, `listAvailability`, `bookSlot`, `listEvents`, `bookEvent` |
+| Customer login / profile | `auth` | `requestOtp`, `verifyOtp`, `loginWithPassword`, `me`, `updateMe`, `logout` |
+| Web push | `push` | see `src/api/plugins/push.d.ts` |
+| Phone, email, social links, address, hours | `contact-info` | `useContactInfo`, `getContactChannels` |
+
+The full id list and one-line descriptions: `joorchin/contracts/plugin-catalog.json`. Each id has a
+client at `src/api/plugins/<id>.js`. Plugin rows through hooks: `usePluginList(pluginId, entity)`,
+`usePluginRecord`, `usePluginMutation`.
+
+## 3. Sign-in
+
+Only when the brief needs visitor accounts or staff: declare `auth`, use `@/api/plugins/auth`
+(`.joorchin/AUTH.md`). Customer helpers and staff helpers are different; a customer token never
+grants staff access. Never build login requests yourself. Staff dashboards use `@/api/backoffice/*`
+and are a separate surface; visitor pages must not import them.
+
+## 4. Images and static assets
+
+`public/images/x.webp` + `joorchin/assets.json` `{ "x": { "file": "public/images/x.webp" } }` +
+`image("x", { width: 960, format: "webp" })`. No direct `/images/...` paths, no hotlinked URLs for
+declared content, no image bytes in JS.
+
+## 5. Errors, empty states and honesty
+
+- A failed read shows `error.message` and a retry. A failed write shows the error; success appears only
+  after the SDK call resolves.
+- No fixtures after failure, no `localStorage` or in-memory arrays as the database, no optimistic
+  "saved" for a record the server did not accept. `localStorage` is only for UI preferences.
+- Standalone `pnpm dev` has no app id, so calls fail by design; the page must still render its
+  loading/empty/error state. Real data is verified on the Joorchin preview after import.
+
+## 5b. Owner dashboard
+
+Plugins bring their own admin. For custom models follow `examples/dashboard/`: staff sign in through the `auth` plugin's
+`/admin/login`, then the same hooks read and write. Never build a login or call back-office modules outside the dashboard.
+
+## 6. Self-check before you deliver
+
+Search your own code. Every hit needs a reason (`localStorage` only for UI preferences such as theme):
+
+```sh
+rg -n "fetch\(|axios|XMLHttpRequest|/api/v1|VITE_APP_ID|localStorage" src --glob '!src/api/**' --glob '!src/platform/**'
+```
+
+Every model in `joorchin/models.json` and every id in `joorchin/plugins.json` must be used by at least
+one page. `pnpm build` fails if declared data is never used, if an undeclared plugin is imported, or
+if a hand-written client appears in `src/api/`.
+
+## 7. Verify like the platform does
+
+After import, on the hosted preview: open a list and follow a link to a detail page, reload it, create
+or edit one record as the owner, submit the contact form signed out, and confirm the submission in
+the authorized inbox. Record results in `JOORCHIN_INTEGRATION.md`.

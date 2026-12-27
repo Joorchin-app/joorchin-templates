@@ -44,6 +44,7 @@ const NAV_ITEMS = [
   { key: 'categories', label: 'دسته‌بندی‌ها', to: '/categories' },
   { key: 'performance', label: 'قطعات پرفورمنس', to: '/#catalog', hash: '#catalog' },
   { key: 'tuning', label: 'مشاوره تیونینگ', to: '/#showcase', hash: '#showcase' },
+  { key: 'about', label: 'درباره ما و تماس', to: '/about' },
 ];
 
 export default function ApexHeader({
@@ -92,6 +93,7 @@ export default function ApexHeader({
       return pathname === '/products' || pathname.startsWith('/product/');
     }
     if (item.key === 'categories') return pathname === '/categories';
+    if (item.key === 'about') return pathname === '/about';
     return false;
   };
 

@@ -2,9 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion as M } from "framer-motion";
 import {
+  ArrowDownNarrowWide,
   ArrowUpDown,
+  ArrowUpWideNarrow,
   Check,
   ChevronLeft,
+  Flame,
   Heart,
   LayoutGrid,
   List,
@@ -21,6 +24,13 @@ import {
   X,
 } from "lucide-react";
 import ApexHeader from "@/components/ApexHeader";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { image } from "@/lib/images";
 import "@/styles/apex.css";
 
@@ -236,11 +246,11 @@ const MATERIALS = [
 const INSTALL_TYPES = ["نصب فابریک", "نصب تخصصی"];
 
 const SORT_OPTIONS = [
-  { value: "featured", label: "پرفروش‌ترین و منتخب" },
-  { value: "newest", label: "جدیدترین محصولات" },
-  { value: "popular", label: "محبوب‌ترین (امتیاز)" },
-  { value: "price-asc", label: "ارزان‌ترین" },
-  { value: "price-desc", label: "گران‌ترین" },
+  { value: "featured", label: "پرفروش‌ترین و منتخب", icon: Flame },
+  { value: "newest", label: "جدیدترین محصولات", icon: Sparkles },
+  { value: "popular", label: "محبوب‌ترین (امتیاز)", icon: Star },
+  { value: "price-asc", label: "ارزان‌ترین", icon: ArrowDownNarrowWide },
+  { value: "price-desc", label: "گران‌ترین", icon: ArrowUpWideNarrow },
 ];
 
 const MAX_CATALOG_PRICE = 140000000;
@@ -740,28 +750,49 @@ export default function Products() {
                   )}
                 </button>
 
-                {/* Sort Dropdown */}
-                <div className="flex items-center gap-2">
-                  <ArrowUpDown className="w-4 h-4 text-zinc-400 hidden sm:block" />
-                  <span className="text-xs text-zinc-400 hidden sm:inline">
+                {/* Sort Dropdown (Radix UI Select) */}
+                <div className="flex items-center gap-2.5">
+                  <ArrowUpDown className="w-4 h-4 text-[#FF5A1F] hidden sm:block shrink-0" />
+                  <span className="text-xs font-medium text-zinc-400 hidden sm:inline whitespace-nowrap">
                     مرتب‌سازی:
                   </span>
-                  <select
-                    value={sortBy}
-                    onChange={(e) => setSortBy(e.target.value)}
-                    className="bg-[#070709] border border-white/10 rounded-xl px-3 py-2 text-xs font-medium text-white focus:border-[#FF5A1F] focus:outline-none cursor-pointer"
-                  >
-                    {SORT_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
+                  <Select dir="rtl" value={sortBy} onValueChange={setSortBy}>
+                    <SelectTrigger
+                      aria-label="مرتب‌سازی محصولات"
+                      className="h-10 min-w-[188px] sm:min-w-[208px] rounded-xl bg-[#070709] border-white/10 px-3.5 text-xs font-semibold text-white hover:border-white/25 focus:border-[#FF5A1F] focus:ring-2 focus:ring-[#FF5A1F]/20 data-[state=open]:border-[#FF5A1F] data-[state=open]:ring-2 data-[state=open]:ring-[#FF5A1F]/20 transition-all [&>svg]:text-zinc-400 data-[state=open]:[&>svg]:text-[#FF5A1F] cursor-pointer"
+                    >
+                      <SelectValue placeholder="انتخاب ترتیب نمایش" />
+                    </SelectTrigger>
+                    <SelectContent
+                      dir="rtl"
+                      position="popper"
+                      sideOffset={8}
+                      align="start"
+                      className="min-w-[220px] rounded-2xl bg-[#111114]/95 backdrop-blur-xl border border-white/[0.1] p-1.5 text-white shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+                      style={{ fontFamily: "'Vazirmatn', system-ui, sans-serif" }}
+                    >
+                      {SORT_OPTIONS.map((opt) => {
+                        const OptIcon = opt.icon;
+                        return (
+                          <SelectItem
+                            key={opt.value}
+                            value={opt.value}
+                            className="rounded-xl py-2.5 ps-3 pe-9 text-xs font-medium text-zinc-300 transition-colors focus:bg-white/[0.06] focus:text-white data-[highlighted]:bg-white/[0.06] data-[highlighted]:text-white data-[state=checked]:bg-[#FF5A1F]/12 data-[state=checked]:text-[#FF7A45] data-[state=checked]:font-semibold [&>span:first-child]:text-[#FF5A1F]"
+                          >
+                            <span className="inline-flex items-center gap-2">
+                              <OptIcon className="w-3.5 h-3.5 shrink-0 opacity-80" />
+                              <span>{opt.label}</span>
+                            </span>
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
-              {/* Grid / List View Switcher */}
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#070709] border border-white/[0.08]">
+              {/* Grid / List View Switcher (Desktop only; mobile uses fixed horizontal card layout) */}
+              <div className="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-[#070709] border border-white/[0.08]">
                 <button
                   type="button"
                   aria-label="نمای شبکه‌ای"
@@ -887,8 +918,8 @@ export default function Products() {
                 layout
                 className={
                   viewMode === "grid"
-                    ? "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"
-                    : "flex flex-col gap-5"
+                    ? "flex flex-col gap-3.5 sm:grid sm:grid-cols-2 xl:grid-cols-3 sm:gap-6"
+                    : "flex flex-col gap-3.5 sm:gap-5"
                 }
               >
                 <AnimatePresence mode="popLayout">
@@ -904,19 +935,17 @@ export default function Products() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.95 }}
                         transition={{ duration: 0.3 }}
-                        className={`group rounded-3xl bg-[#111114] border border-white/[0.08] hover:border-[#FF5A1F]/40 overflow-hidden transition-all duration-300 shadow-[0_12px_40px_rgba(0,0,0,0.45)] ${
-                          viewMode === "list"
-                            ? "flex flex-col sm:flex-row"
-                            : "flex flex-col"
+                        className={`group rounded-2xl sm:rounded-3xl bg-[#111114] border border-white/[0.08] hover:border-[#FF5A1F]/40 overflow-hidden transition-all duration-300 shadow-[0_12px_40px_rgba(0,0,0,0.45)] flex flex-row ${
+                          viewMode === "list" ? "sm:flex-row" : "sm:flex-col"
                         }`}
                       >
                         {/* Product Image */}
                         <Link
                           to={`/product/${product.id}`}
-                          className={`relative block overflow-hidden bg-black ${
+                          className={`relative block overflow-hidden bg-black w-[36%] min-w-[116px] max-w-[156px] shrink-0 self-stretch ${
                             viewMode === "list"
-                              ? "sm:w-64 shrink-0 aspect-[4/3] sm:aspect-auto"
-                              : "aspect-[4/3]"
+                              ? "sm:w-64 sm:max-w-none sm:aspect-auto"
+                              : "sm:w-full sm:max-w-none sm:aspect-[4/3]"
                           }`}
                         >
                           <img
@@ -926,17 +955,17 @@ export default function Products() {
                               !product.inStock ? "opacity-50 grayscale" : ""
                             }`}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-transparent to-black/30" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#111114]/80 via-transparent to-black/30 sm:from-[#111114]" />
 
                           {/* Top Badges */}
-                          <div className="absolute top-3.5 right-3.5 flex flex-wrap gap-1.5">
+                          <div className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 flex flex-wrap gap-1.5">
                             {product.isNew && (
-                              <span className="px-2.5 py-1 rounded-full bg-[#FF5A1F] text-white text-[10px] font-bold">
+                              <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#FF5A1F] text-white text-[9px] sm:text-[10px] font-bold">
                                 جدید
                               </span>
                             )}
                             {!product.inStock && (
-                              <span className="px-2.5 py-1 rounded-full bg-zinc-900/90 border border-white/15 text-zinc-300 text-[10px] font-semibold">
+                              <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-zinc-900/90 border border-white/15 text-zinc-300 text-[9px] sm:text-[10px] font-semibold">
                                 ناموجود
                               </span>
                             )}
@@ -951,7 +980,7 @@ export default function Products() {
                               e.stopPropagation();
                               toggleWishlist(product.id);
                             }}
-                            className={`absolute top-3.5 left-3.5 w-8 h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-colors cursor-pointer ${
+                            className={`absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 w-7 h-7 sm:w-8 sm:h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-colors cursor-pointer ${
                               isWishlisted
                                 ? "bg-[#FF5A1F] border-[#FF5A1F] text-white"
                                 : "bg-black/50 border-white/15 text-zinc-300 hover:text-white"
@@ -966,14 +995,14 @@ export default function Products() {
                         </Link>
 
                         {/* Product Details */}
-                        <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div className="p-3.5 sm:p-5 flex-1 min-w-0 flex flex-col justify-between">
                           <div>
-                            <div className="flex items-center justify-between gap-2 text-[11px] text-zinc-400 mb-2">
-                              <span className="text-[#FF7A45] font-semibold">
+                            <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-zinc-400 mb-1.5 sm:mb-2">
+                              <span className="text-[#FF7A45] font-semibold truncate">
                                 {product.brand}
                               </span>
-                              <span className="inline-flex items-center gap-1 text-zinc-300">
-                                <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                              <span className="inline-flex items-center gap-1 text-zinc-300 shrink-0">
+                                <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 fill-amber-400" />
                                 {faNum(product.rating)}
                                 <span className="text-zinc-500">
                                   ({faNum(product.reviews)})
@@ -982,31 +1011,31 @@ export default function Products() {
                             </div>
 
                             <Link to={`/product/${product.id}`}>
-                              <h2 className="text-sm sm:text-[15px] font-bold text-white leading-snug mb-3 group-hover:text-[#FF7A45] transition-colors">
+                              <h2 className="text-[13px] sm:text-[15px] font-bold text-white leading-snug mb-2.5 sm:mb-3 line-clamp-2 group-hover:text-[#FF7A45] transition-colors">
                                 {product.title}
                               </h2>
                             </Link>
 
                             {/* Attribute Pills */}
-                            <div className="flex flex-wrap gap-1.5 mb-5">
-                              <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06] text-[11px] text-zinc-300">
+                            <div className="flex flex-wrap gap-1.5 mb-3 sm:mb-5">
+                              <span className="px-2.5 py-0.5 sm:py-1 rounded-full sm:rounded-lg bg-white/[0.04] border border-white/[0.08] text-[10px] sm:text-[11px] text-zinc-300">
                                 {product.material}
                               </span>
-                              <span className="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.06] text-[11px] text-zinc-400">
+                              <span className="px-2.5 py-0.5 sm:py-1 rounded-full sm:rounded-lg bg-white/[0.04] border border-white/[0.08] text-[10px] sm:text-[11px] text-zinc-400">
                                 {product.installType}
                               </span>
                             </div>
                           </div>
 
                           {/* Price & Add to Cart */}
-                          <div className="pt-4 border-t border-white/[0.06] flex items-end justify-between gap-3">
-                            <div>
+                          <div className="pt-3 sm:pt-4 border-t border-white/[0.06] flex items-center sm:items-end justify-between gap-2 sm:gap-3">
+                            <div className="min-w-0">
                               {product.originalPrice && (
-                                <div className="text-[11px] text-zinc-500 line-through">
+                                <div className="text-[10px] sm:text-[11px] text-zinc-500 line-through truncate">
                                   {formatPrice(product.originalPrice)}
                                 </div>
                               )}
-                              <div className="text-sm sm:text-base font-extrabold text-white">
+                              <div className="text-[13px] sm:text-base font-extrabold text-white whitespace-nowrap">
                                 {formatPrice(product.price)}
                               </div>
                             </div>
@@ -1015,7 +1044,7 @@ export default function Products() {
                               type="button"
                               disabled={!product.inStock}
                               onClick={() => handleAddToCart(product.id)}
-                              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                              className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all shrink-0 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                                 isAdded
                                   ? "bg-emerald-500 text-white"
                                   : "bg-[#FF5A1F] hover:bg-[#ff6d38] text-white shadow-[0_6px_20px_rgba(255,90,31,0.28)]"

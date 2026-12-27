@@ -81,6 +81,31 @@ const CART_STORAGE_KEY = 'apex_motor_cart_v1';
 const WISHLIST_STORAGE_KEY = 'apex_motor_wishlist_v1';
 const PARTNER_BRANDS = ['ALCANTARA', 'RECARO', 'SPARCO', 'MOMO', 'BREMBO', 'OHLINS', 'EVENTURI', 'DRYCARBON'];
 
+// Duration each close-up hero clip stays active before crossfading (in ms)
+const HERO_SLIDE_DURATION_MS = 5500;
+
+// Drop matching MP4 clips in public/videos/ — poster images are declared in joorchin/assets.json
+const HERO_VIDEO_SLIDES = [
+  {
+    id: 'steering-wheel',
+    label: 'نمای نزدیک فرمان اسپرت فیبرکربن و آلکانترا',
+    src: `${import.meta.env.BASE_URL}videos/hero-steering-wheel.mp4`,
+    posterKey: 'steeringWheel',
+  },
+  {
+    id: 'headlights',
+    label: 'نمای نزدیک چراغ‌های جلو LED خودروی اسپرت',
+    src: `${import.meta.env.BASE_URL}videos/hero-headlights.mp4`,
+    posterKey: 'heroCar',
+  },
+  {
+    id: 'wheel-rim',
+    label: 'نمای نزدیک رینگ فورج‌شده اسپرت',
+    src: `${import.meta.env.BASE_URL}videos/hero-wheel-rim.mp4`,
+    posterKey: 'prodWheel',
+  },
+];
+
 function readStorage(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -161,6 +186,7 @@ export default function Home() {
   const [wishlistOnly, setWishlistOnly] = useState(false);
 
   // Interactive sections state
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
   const [dealSeconds, setDealSeconds] = useState(8 * 3600 + 42 * 60 + 19);
   const [hotspotIdx, setHotspotIdx] = useState(0);
   const [materialIdx, setMaterialIdx] = useState(0);
@@ -208,6 +234,13 @@ export default function Home() {
       /* optional storage */
     }
   }, [wishlistIds]);
+
+  useEffect(() => {
+    const heroTimer = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % HERO_VIDEO_SLIDES.length);
+    }, HERO_SLIDE_DURATION_MS);
+    return () => window.clearInterval(heroTimer);
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -567,22 +600,51 @@ export default function Home() {
         <ScrollProgressBar />
       </header>
 
-      {/* 2. CINEMATIC HERO SECTION */}
+      {/* 2. CINEMATIC HERO SECTION — SEAMLESS AUTO-CROSSFADING VIDEO SLIDESHOW */}
       <section ref={heroSectionRef} id="top" className="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-8 overflow-hidden">
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <M.img
-            src={image('heroCar')}
-            alt="خودروی سوپراسپرت مشکی مات اپکس موتور"
-            style={{ y: heroBgY, scale: heroBgScale }}
-            initial={{ opacity: 0, scale: 1.12 }}
-            animate={{ opacity: 0.75, scale: 1.05 }}
-            transition={{ duration: 1.1, ease: APEX_EASE }}
-            className="w-full h-full object-cover object-center will-change-transform"
-          />
-          <div className="absolute inset-0 apex-hero-fade-l" />
-          <div className="absolute inset-0 apex-hero-fade-t" />
-          <div className="apex-ambient-orb absolute -bottom-24 -right-24 w-96 h-96 bg-electric/20 rounded-full blur-[120px] pointer-events-none" />
-        </div>
+        <M.div
+          style={{ y: heroBgY, scale: heroBgScale }}
+          className="absolute inset-0 z-0 overflow-hidden pointer-events-none will-change-transform"
+        >
+          {HERO_VIDEO_SLIDES.map((slide, index) => {
+            const isActive = index === heroSlideIdx;
+            const posterUrl = image(slide.posterKey);
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-opacity duration-[1400ms] ease-in-out ${
+                  isActive ? 'opacity-80 z-[1]' : 'opacity-0 z-0'
+                }`}
+              >
+                {/* Poster fallback with subtle Ken Burns motion while clip loads or is not yet supplied */}
+                <img
+                  src={posterUrl}
+                  alt={slide.label}
+                  className={`absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[5800ms] ease-out ${
+                    isActive ? 'scale-105' : 'scale-100'
+                  }`}
+                />
+                <video
+                  src={slide.src}
+                  poster={posterUrl}
+                  aria-label={slide.label}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className={`relative w-full h-full object-cover object-center transition-transform duration-[5800ms] ease-out ${
+                    isActive ? 'scale-105' : 'scale-100'
+                  }`}
+                />
+              </div>
+            );
+          })}
+          <div className="absolute inset-0 z-[2] apex-hero-fade-l" />
+          <div className="absolute inset-0 z-[2] apex-hero-fade-t" />
+          <div className="apex-ambient-orb z-[2] absolute -bottom-24 -right-24 w-96 h-96 bg-electric/20 rounded-full blur-[120px] pointer-events-none" />
+        </M.div>
 
         <M.div
           style={{ y: heroCopyY, opacity: heroCopyOpacity }}

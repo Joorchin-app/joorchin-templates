@@ -1344,7 +1344,14 @@ export default function Home() {
             <span className="w-6 h-0.5 bg-electric rounded-full" />
           </div>
           <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">ارتقای هماهنگ و اقتصادی فضای داخلی</h2>
-          <p className="text-sm apex-text-muted">پکیج‌های مهندسی‌شده اپکس با هارمونی کامل متریال و رنگ دوخت، تا ۱۸٪ اقتصادی‌تر از خرید تکی قطعات.</p>
+          <p className="text-sm apex-text-muted mb-5">پکیج‌های مهندسی‌شده اپکس با هارمونی کامل متریال و رنگ دوخت، تا ۱۸٪ اقتصادی‌تر از خرید تکی قطعات.</p>
+          <Link
+            to="/tuning-packages"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-electric hover:text-white transition-colors"
+          >
+            <span>مقایسه کامل پکیج‌ها و انتخاب رنگ دوخت</span>
+            <ArrowLeft className="w-4 h-4" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">

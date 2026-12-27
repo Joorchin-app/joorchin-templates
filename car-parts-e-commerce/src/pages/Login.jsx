@@ -266,8 +266,15 @@ export default function Login() {
                 </p>
                 <div className="space-y-3">
                   <Link
-                    to="/products"
+                    to="/profile"
                     className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-[#FF5A1F] hover:bg-[#ff6d38] text-white text-sm font-bold transition-colors"
+                  >
+                    <span>ورود به پروفایل کاربری</span>
+                    <ArrowLeft className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    to="/products"
+                    className="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-white text-sm font-bold transition-colors"
                   >
                     <span>مشاهده فروشگاه قطعات</span>
                     <ArrowLeft className="w-4 h-4" />

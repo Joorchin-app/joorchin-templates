@@ -1303,11 +1303,27 @@ export default function Products() {
                       </span>
                     </div>
                     <Link
-                      to="/#vip-booking"
-                      onClick={() => setCartOpen(false)}
+                      to="/payment-flow"
+                      onClick={() => {
+                        try {
+                          const synced = cartEntries.map(({ product, qty }) => ({
+                            id: product.id,
+                            title: product.title,
+                            brand: product.brand,
+                            variant: product.shortSpec || product.category,
+                            price: product.price,
+                            quantity: qty,
+                            imageKey: product.imageKey,
+                          }));
+                          localStorage.setItem('apex_motor_cart_v1', JSON.stringify(synced));
+                        } catch {
+                          // Ignore storage errors
+                        }
+                        setCartOpen(false);
+                      }}
                       className="w-full py-3 rounded-xl bg-[#FF5A1F] hover:bg-[#ff6d38] text-white text-xs font-bold flex items-center justify-center transition-colors shadow-[0_8px_24px_rgba(255,90,31,0.3)]"
                     >
-                      ادامه و ثبت درخواست سفارش
+                      ادامه و تکمیل خرید
                     </Link>
                   </div>
                 )}

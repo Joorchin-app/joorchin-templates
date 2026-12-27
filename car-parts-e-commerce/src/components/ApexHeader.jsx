@@ -1,9 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion as M } from 'framer-motion';
-import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { ArrowLeft, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { ScrollProgressBar } from '@/components/ApexMotion';
-import { APEX_EASE, APEX_SPRING, toPersianDigits } from '@/data/apexData';
+import { image } from '@/lib/images';
+import {
+  APEX_EASE,
+  APEX_SPRING,
+  formatPrice,
+  interiorProducts,
+  originalProducts,
+  toPersianDigits,
+} from '@/data/apexData';
+
+const ALL_SEARCH_PRODUCTS = [...originalProducts, ...interiorProducts];
 
 const CART_STORAGE_KEY = 'apex_motor_cart_v1';
 
@@ -67,7 +77,27 @@ export default function ApexHeader({
 
   const isInlineSearch = typeof onSearchChange === 'function';
   const activeQuery = isInlineSearch ? (searchQuery ?? '') : localSearch;
+  const trimmedQuery = activeQuery.trim();
   const displayCartCount = typeof cartCount === 'number' ? cartCount : storedCartCount;
+
+  const dropdownResults = useMemo(() => {
+    if (isInlineSearch || !trimmedQuery) return [];
+    const q = trimmedQuery.toLowerCase();
+    return ALL_SEARCH_PRODUCTS.filter((p) => {
+      return (
+        p.title?.toLowerCase().includes(q) ||
+        p.brand?.toLowerCase().includes(q) ||
+        p.category?.toLowerCase().includes(q) ||
+        p.shortSpec?.toLowerCase().includes(q) ||
+        p.compatibility?.toLowerCase().includes(q)
+      );
+    }).slice(0, 3);
+  }, [isInlineSearch, trimmedQuery]);
+
+  const closeSearchDropdown = () => {
+    setSearchOpen(false);
+    setLocalSearch('');
+  };
 
   useEffect(() => {
     if (typeof cartCount === 'number') return undefined;
@@ -264,7 +294,7 @@ export default function ApexHeader({
                     placeholder={searchPlaceholder}
                     className="w-full bg-graphite border border-white/10 focus:border-electric rounded-xl py-3 pr-12 pl-12 text-sm text-white placeholder-[#94A3B8] outline-none focus:shadow-[0_0_20px_rgba(255,77,0,0.18)] transition-all"
                   />
-                  {activeQuery.trim() && (
+                  {trimmedQuery && (
                     <button
                       type="button"
                       onClick={() => handleSearchInput('')}
@@ -275,6 +305,56 @@ export default function ApexHeader({
                     </button>
                   )}
                 </div>
+
+                {/* Dropdown Preview (3 products + link to products listing) */}
+                {!isInlineSearch && trimmedQuery && (
+                  <div className="mt-2 rounded-2xl bg-graphite border apex-border-subtle shadow-[0_18px_48px_rgba(0,0,0,0.55)] overflow-hidden">
+                    {dropdownResults.length > 0 ? (
+                      <div className="divide-y divide-white/[0.06]">
+                        {dropdownResults.map((product) => (
+                          <Link
+                            key={product.id}
+                            to={`/product/${product.id}`}
+                            onClick={closeSearchDropdown}
+                            className="flex items-center gap-3.5 px-4 py-3 hover:bg-white/[0.04] transition-colors group"
+                          >
+                            <div className="w-12 h-12 rounded-xl overflow-hidden bg-obsidian border apex-border-hair shrink-0">
+                              <img
+                                src={image(product.imageKey)}
+                                alt={product.title}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                              />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-sm font-bold text-white truncate group-hover:text-electric transition-colors">
+                                {product.title}
+                              </div>
+                              <div className="text-xs apex-text-muted mt-0.5 truncate">
+                                {product.brand} · {product.category}
+                              </div>
+                            </div>
+                            <div className="text-xs font-bold text-electric whitespace-nowrap shrink-0">
+                              {formatPrice(product.price)}
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="px-4 py-5 text-center text-xs apex-text-muted">
+                        محصولی با عبارت «{trimmedQuery}» پیدا نشد.
+                      </div>
+                    )}
+
+                    <Link
+                      to={`/products?q=${encodeURIComponent(trimmedQuery)}`}
+                      onClick={closeSearchDropdown}
+                      className="flex items-center justify-center gap-2 px-4 py-3 bg-obsidian/60 border-t apex-border-hair text-xs font-bold text-electric hover:bg-electric/10 transition-colors"
+                    >
+                      <span>مشاهده همه محصولات</span>
+                      <ArrowLeft className="w-4 h-4" />
+                    </Link>
+                  </div>
+                )}
               </form>
             </M.div>
           )}

@@ -483,8 +483,6 @@ export default function Home() {
         position="fixed"
         cartCount={totalItems}
         onCartClick={() => { setCheckoutOpen(false); setCartOpen(true); }}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
         onPerformanceClick={() => filterByCategory('اگزوز و موتور')}
         searchPlaceholder="جستجوی قطعات، برندها (مثلاً: Akrapovic، رینگ BBS، برمبو، کربن...)"
       />

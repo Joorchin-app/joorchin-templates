@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   AnimatePresence,
   MotionConfig,
@@ -14,8 +14,8 @@ import {
   ScrollDepthPanel,
   ScrollParallaxImage,
   ScrollParallaxOffset,
-  ScrollProgressBar,
 } from '@/components/ApexMotion';
+import ApexHeader, { ApexLogo } from '@/components/ApexHeader';
 import {
   ArrowLeft,
   Award,
@@ -115,27 +115,14 @@ function readStorage(key, fallback) {
   }
 }
 
-function ApexLogo() {
-  return (
-    <div className="w-10 h-10 rounded-xl flex items-center justify-center apex-btn-electric shadow-[0_0_20px_rgba(255,77,0,0.4)] group-hover:shadow-[0_0_28px_rgba(255,77,0,0.65)] transition-all duration-300 shrink-0">
-      <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <polygon points="12 2 22 19 17 19 12 10 7 19 2 19 12 2" />
-        <line x1="9" y1="19" x2="15" y2="19" />
-      </svg>
-    </div>
-  );
-}
-
 export default function Home() {
   const configured = Boolean(APP_ID);
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Original catalog state
   const [activeCategory, setActiveCategory] = useState('همه');
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const searchInputRef = useRef(null);
   const toastSeqRef = useRef(0);
   const heroSectionRef = useRef(null);
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -165,7 +152,6 @@ export default function Home() {
   });
 
   // Modals & Toasts
-  const [quickViewId, setQuickViewId] = useState(null);
   const [activeArticleId, setActiveArticleId] = useState(null);
   const [toasts, setToasts] = useState([]);
 
@@ -250,7 +236,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (cartOpen || quickViewId !== null || activeArticleId !== null) {
+    if (cartOpen || activeArticleId !== null) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -258,13 +244,7 @@ export default function Home() {
     return () => {
       document.body.style.overflow = '';
     };
-  }, [cartOpen, quickViewId, activeArticleId]);
-
-  useEffect(() => {
-    if (searchOpen && searchInputRef.current) {
-      searchInputRef.current.focus();
-    }
-  }, [searchOpen]);
+  }, [cartOpen, activeArticleId]);
 
   function showToast(message) {
     toastSeqRef.current += 1;
@@ -487,7 +467,6 @@ export default function Home() {
 
   const activeHotspot = cockpitHotspots[hotspotIdx];
   const activeMaterial = materialsData[materialIdx];
-  const quickViewProduct = quickViewId !== null ? findItem(quickViewId) : null;
   const activeArticle = activeArticleId !== null ? journalArticles.find((a) => a.id === activeArticleId) : null;
 
   const badgeClass = (badge) => {
@@ -499,106 +478,16 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
     <div className="apex-app" dir="rtl">
-      {/* 1. STICKY GLASSMORPHIC HEADER */}
-      <header className="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-obsidian/75 backdrop-blur-xl border-b apex-border-subtle">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4">
-            <a href="#top" className="flex items-center gap-3 group shrink-0">
-              <ApexLogo />
-              <div className="flex flex-col">
-                <span className="text-xl font-black tracking-tight text-white leading-none">اپکس موتور</span>
-                <span className="text-[10px] font-bold tracking-[0.22em] text-electric uppercase mt-1">APEX MOTOR</span>
-              </div>
-            </a>
-
-            <nav className="hidden lg:flex items-center gap-8 text-sm font-medium apex-text-muted">
-              <Link to="/products" className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">فروشگاه</Link>
-              <Link to="/categories" className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">دسته‌بندی‌ها</Link>
-              <a href="#catalog" onClick={() => filterByCategory('اگزوز و موتور')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">قطعات پرفورمنس</a>
-              <a href="#catalog" onClick={() => filterByCategory('رینگ و تایر')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">رینگ و تایر</a>
-              <a href="#catalog" onClick={() => filterByCategory('بدنه و کربن')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">آیرودینامیک</a>
-              <a href="#showcase" className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">مشاوره تیونینگ</a>
-            </nav>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <button type="button" onClick={() => setSearchOpen((v) => !v)} aria-label="جستجو" className="p-2.5 rounded-xl bg-graphite-light/80 border apex-border-subtle apex-text-muted hover:text-white hover:border-electric/50 transition-all">
-                <Search className="w-5 h-5" />
-              </button>
-
-              <button type="button" onClick={() => { setCheckoutOpen(false); setCartOpen(true); }} aria-label="سبد خرید" className="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-graphite-light/80 border apex-border-subtle text-white hover:border-electric/60 hover:shadow-[0_0_20px_rgba(255,77,0,0.2)] transition-all">
-                <ShoppingBag className="w-5 h-5 text-electric" />
-                <span className="hidden sm:inline text-sm font-semibold">سبد خرید</span>
-                <M.span
-                  key={totalItems}
-                  initial={{ scale: 0.7 }}
-                  animate={{ scale: 1 }}
-                  transition={APEX_SPRING}
-                  className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-electric text-white text-xs font-bold flex items-center justify-center shadow-[0_0_12px_rgba(255,77,0,0.6)]"
-                >
-                  {toPersianDigits(totalItems)}
-                </M.span>
-              </button>
-
-              <button type="button" onClick={() => setMobileMenuOpen((v) => !v)} aria-label="منو" className="lg:hidden p-2.5 rounded-xl bg-graphite-light/80 border apex-border-subtle apex-text-muted hover:text-white transition-all">
-                <Menu className="w-5 h-5" />
-              </button>
-            </div>
-          </div>
-
-          <AnimatePresence>
-            {searchOpen && (
-              <M.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.24, ease: APEX_EASE }}
-                className="overflow-hidden"
-              >
-                <div className="pb-4">
-                  <div className="relative flex items-center">
-                    <Search className="w-5 h-5 apex-text-muted absolute right-4 pointer-events-none" />
-                    <input
-                      ref={searchInputRef}
-                      type="text"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="جستجوی قطعات، برندها (مثلاً: Akrapovic، رینگ BBS، برمبو، کربن...)"
-                      className="w-full bg-graphite border border-white/10 focus:border-electric rounded-xl py-3 pr-12 pl-12 text-sm text-white placeholder-[#94A3B8] outline-none focus:shadow-[0_0_20px_rgba(255,77,0,0.18)] transition-all"
-                    />
-                    {searchQuery.trim() && (
-                      <button type="button" onClick={() => setSearchQuery('')} aria-label="پاک کردن جستجو" className="absolute left-3 p-1.5 rounded-lg apex-text-muted hover:text-white apex-surface-soft">
-                        <X className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </M.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <M.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: APEX_EASE }}
-              className="lg:hidden bg-graphite border-t apex-border-subtle overflow-hidden"
-            >
-              <div className="px-4 py-4 space-y-2">
-                <Link to="/products" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">فروشگاه</Link>
-                <Link to="/categories" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">دسته‌بندی‌ها</Link>
-                <a href="#catalog" onClick={() => { filterByCategory('اگزوز و موتور'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">قطعات پرفورمنس</a>
-                <a href="#catalog" onClick={() => { filterByCategory('رینگ و تایر'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">رینگ و تایر</a>
-                <a href="#catalog" onClick={() => { filterByCategory('بدنه و کربن'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">آیرودینامیک</a>
-                <a href="#showcase" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">مشاوره تیونینگ</a>
-              </div>
-            </M.div>
-          )}
-        </AnimatePresence>
-        <ScrollProgressBar />
-      </header>
+      {/* 1. SHARED STICKY GLASSMORPHIC HEADER */}
+      <ApexHeader
+        position="fixed"
+        cartCount={totalItems}
+        onCartClick={() => { setCheckoutOpen(false); setCartOpen(true); }}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        onPerformanceClick={() => filterByCategory('اگزوز و موتور')}
+        searchPlaceholder="جستجوی قطعات، برندها (مثلاً: Akrapovic، رینگ BBS، برمبو، کربن...)"
+      />
 
       {/* 2. CINEMATIC HERO SECTION — SEAMLESS AUTO-CROSSFADING VIDEO SLIDESHOW */}
       <section ref={heroSectionRef} id="top" className="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-8 overflow-hidden">
@@ -815,20 +704,20 @@ export default function Home() {
                 transition={{ duration: 0.45, delay: Math.min(idx * 0.045, 0.25), ease: APEX_EASE }}
                 className="apex-sheen group bg-graphite rounded-2xl border apex-border-subtle overflow-hidden flex flex-col hover:-translate-y-1.5 hover:border-electric/50 hover:shadow-[0_12px_40px_rgba(255,77,0,0.12)] transition-all duration-300"
               >
-                <div className="relative aspect-[16/11] overflow-hidden bg-obsidian cursor-pointer" onClick={() => setQuickViewId(product.id)}>
+                <div className="relative aspect-[16/11] overflow-hidden bg-obsidian cursor-pointer" onClick={() => navigate(`/product/${product.id}`)}>
                   <img src={image(product.imageKey)} alt={product.title} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 apex-card-fade" />
                   <span className={`absolute top-3.5 right-3.5 px-3 py-1 rounded-lg text-xs font-bold ${badgeClass(product.badge)} backdrop-blur-md`}>{product.badge}</span>
                   <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg bg-obsidian/75 backdrop-blur-md border border-white/10 text-[11px] font-bold tracking-wider apex-text-ink">{product.brand}</span>
-                  <button type="button" onClick={(e) => { e.stopPropagation(); setQuickViewId(product.id); }} className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-electric text-white text-xs font-semibold backdrop-blur-md border border-white/10 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
+                  <Link to={`/product/${product.id}`} onClick={(e) => e.stopPropagation()} className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-electric text-white text-xs font-semibold backdrop-blur-md border border-white/10 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
                     <Eye className="w-3.5 h-3.5" />
-                    <span>مشاهده سریع</span>
-                  </button>
+                    <span>مشاهده محصول</span>
+                  </Link>
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="text-xs text-electric font-medium mb-1.5">{product.category}</div>
-                    <h3 onClick={() => setQuickViewId(product.id)} className="text-base sm:text-lg font-bold text-white group-hover:text-electric transition-colors cursor-pointer leading-snug mb-2">{product.title}</h3>
+                    <h3 onClick={() => navigate(`/product/${product.id}`)} className="text-base sm:text-lg font-bold text-white group-hover:text-electric transition-colors cursor-pointer leading-snug mb-2">{product.title}</h3>
                     <p className="text-xs apex-text-muted leading-relaxed mb-5">{product.shortSpec}</p>
                   </div>
                   <div className="pt-4 border-t apex-border-hair flex items-center justify-between gap-3">
@@ -1046,7 +935,7 @@ export default function Home() {
                 const isWished = wishlistIds.includes(p.id);
                 return (
                   <article key={p.id} className="group bg-graphite rounded-2xl border apex-border-subtle overflow-hidden flex flex-col hover:-translate-y-1.5 hover:border-electric/50 hover:shadow-[0_12px_40px_rgba(255,77,0,0.12)] transition-all duration-300">
-                    <div className="relative aspect-[16/11] overflow-hidden bg-obsidian cursor-pointer" onClick={() => setQuickViewId(p.id)}>
+                    <div className="relative aspect-[16/11] overflow-hidden bg-obsidian cursor-pointer" onClick={() => navigate(`/product/${p.id}`)}>
                       <img src={image(p.imageKey)} alt={p.title} className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" />
                       <div className="absolute inset-0 apex-card-fade" />
                       <span className={`absolute top-3.5 right-3.5 px-3 py-1 rounded-lg text-xs font-bold ${badgeClass(p.badge)} backdrop-blur-md`}>{p.badge}</span>
@@ -1059,10 +948,10 @@ export default function Home() {
                           سازگار با {appliedBrand}
                         </span>
                       )}
-                      <button type="button" onClick={(e) => { e.stopPropagation(); setQuickViewId(p.id); }} className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-electric text-white text-xs font-semibold backdrop-blur-md border border-white/10 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
+                      <Link to={`/product/${p.id}`} onClick={(e) => e.stopPropagation()} className="absolute bottom-3 left-3 px-3 py-1.5 rounded-lg bg-obsidian/85 hover:bg-electric text-white text-xs font-semibold backdrop-blur-md border border-white/10 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
                         <Eye className="w-3.5 h-3.5" />
-                        <span>مشاهده سریع</span>
-                      </button>
+                        <span>مشاهده محصول</span>
+                      </Link>
                     </div>
                     <div className="p-5 flex-1 flex flex-col justify-between">
                       <div>
@@ -1074,7 +963,7 @@ export default function Home() {
                             <span>({toPersianDigits(p.reviews)})</span>
                           </span>
                         </div>
-                        <h3 onClick={() => setQuickViewId(p.id)} className="text-base sm:text-lg font-bold text-white group-hover:text-electric transition-colors cursor-pointer leading-snug mb-2">{p.title}</h3>
+                        <h3 onClick={() => navigate(`/product/${p.id}`)} className="text-base sm:text-lg font-bold text-white group-hover:text-electric transition-colors cursor-pointer leading-snug mb-2">{p.title}</h3>
                         <p className="text-xs apex-text-muted leading-relaxed mb-3">{p.shortSpec}</p>
                         <div className="text-[11px] apex-text-muted bg-obsidian/60 border apex-border-hair rounded-lg px-2.5 py-1.5 inline-flex items-center gap-1.5 mb-4">
                           <Layers className="w-3 h-3 text-electric" />
@@ -1293,10 +1182,10 @@ export default function Home() {
                       <Plus className="w-4 h-4" />
                       <span>افزودن به سبد</span>
                     </M.button>
-                    <M.button whileTap={{ scale: 0.96 }} type="button" onClick={() => setQuickViewId(activeHotspot.productId)} className="py-3 px-4 rounded-xl apex-glass-chip hover:bg-white/10 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                    <Link to={`/product/${activeHotspot.productId}`} className="py-3 px-4 rounded-xl apex-glass-chip hover:bg-white/10 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
                       <Eye className="w-4 h-4" />
                       <span>جزئیات فنی</span>
-                    </M.button>
+                    </Link>
                   </div>
                 </div>
               </M.div>
@@ -1596,10 +1485,10 @@ export default function Home() {
                 </div>
               </div>
               <div className="px-5 pb-5">
-                <button type="button" onClick={() => setQuickViewId(b.productId)} className="w-full py-2.5 px-4 rounded-xl apex-surface-soft hover:bg-electric border apex-border-subtle hover:border-electric text-white text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                <Link to={`/product/${b.productId}`} className="w-full py-2.5 px-4 rounded-xl apex-surface-soft hover:bg-electric border apex-border-subtle hover:border-electric text-white text-xs font-bold flex items-center justify-center gap-2 transition-all">
                   <span>مشاهده قطعه شاخص این پروژه</span>
                   <ArrowLeft className="w-4 h-4" />
-                </button>
+                </Link>
               </div>
             </article>
           ))}
@@ -1844,84 +1733,7 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* 6. QUICK-VIEW MODAL */}
-      <AnimatePresence>
-        {quickViewProduct && (
-          <M.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
-            onClick={() => setQuickViewId(null)}
-          >
-            <M.div
-              initial={{ opacity: 0, scale: 0.94, y: 18 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 10 }}
-              transition={APEX_SPRING}
-              className="relative w-full max-w-3xl bg-graphite border border-white/10 rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button type="button" onClick={() => setQuickViewId(null)} aria-label="بستن" className="absolute top-4 left-4 z-20 p-2.5 rounded-xl bg-obsidian/80 border border-white/10 apex-text-muted hover:text-white hover:border-electric transition-all">
-                <X className="w-5 h-5" />
-              </button>
-              <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="relative min-h-[260px] md:min-h-full bg-obsidian">
-                  <img src={image(quickViewProduct.imageKey)} alt={quickViewProduct.title} className="w-full h-full object-cover object-center" />
-                  <span className="absolute top-4 right-4 px-3 py-1 rounded-lg bg-electric text-white text-xs font-bold">{quickViewProduct.badge}</span>
-                </div>
-                <div className="p-6 sm:p-8 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 text-xs font-bold text-electric mb-2">
-                      <span>{quickViewProduct.brand}</span>
-                      <span className="text-white/20">•</span>
-                      <span className="apex-text-muted">{quickViewProduct.category}</span>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-black text-white leading-snug mb-3">{quickViewProduct.title}</h3>
-                    {quickViewProduct.finish && (
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg apex-glass-chip text-xs apex-text-ink mb-4">
-                        <Layers className="w-3.5 h-3.5 text-electric" />
-                        <span>متریال: {quickViewProduct.finish}</span>
-                      </div>
-                    )}
-                    <div className="p-3.5 rounded-xl bg-obsidian/80 border apex-border-hair mb-5">
-                      <div className="text-xs apex-text-muted mb-1 flex items-center gap-1.5">
-                        <Car className="w-4 h-4 text-electric" />
-                        <span>سازگاری خودروها:</span>
-                      </div>
-                      <div className="text-sm font-semibold text-white">{quickViewProduct.compatibility}</div>
-                    </div>
-                    <div className="mb-6">
-                      <h4 className="text-xs font-bold apex-text-muted uppercase mb-3">مشخصات فنی کلیدی</h4>
-                      <ul className="space-y-2.5">
-                        {quickViewProduct.specs.map((spec) => (
-                          <li key={spec} className="flex items-start gap-2.5 text-sm apex-text-ink">
-                            <CheckCircle2 className="w-4 h-4 text-electric shrink-0 mt-0.5" />
-                            <span>{spec}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="pt-5 border-t apex-border-subtle flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                      <span className="text-xs apex-text-muted block">قیمت نهایی</span>
-                      <span className="text-2xl font-black text-white">{formatPrice(quickViewProduct.price)}</span>
-                    </div>
-                    <M.button whileTap={{ scale: 0.96 }} type="button" onClick={() => { addToCart(quickViewProduct.id); setQuickViewId(null); }} className="apex-sheen w-full sm:w-auto px-6 py-3.5 rounded-xl apex-btn-electric text-white font-bold text-sm shadow-[0_0_25px_rgba(255,77,0,0.4)] flex items-center justify-center gap-2 transition-shadow">
-                      <ShoppingBag className="w-4 h-4" />
-                      <span>افزودن به سبد خرید</span>
-                    </M.button>
-                  </div>
-                </div>
-              </div>
-            </M.div>
-          </M.div>
-        )}
-      </AnimatePresence>
-
-      {/* JOURNAL ARTICLE READER MODAL */}
+      {/* 6. JOURNAL ARTICLE READER MODAL */}
       <AnimatePresence>
         {activeArticle && (
           <M.div

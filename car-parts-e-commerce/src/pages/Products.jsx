@@ -20,6 +20,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
+import ApexHeader from "@/components/ApexHeader";
 import { image } from "@/lib/images";
 import "@/styles/apex.css";
 
@@ -254,7 +255,7 @@ export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // Search & Sort State
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
   const [sortBy, setSortBy] = useState("featured");
   const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'list'
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
@@ -650,59 +651,15 @@ export default function Products() {
         className="min-h-screen bg-[#070709] text-white selection:bg-[#FF5A1F]/30"
         style={{ fontFamily: "'Vazirmatn', system-ui, sans-serif" }}
       >
-        {/* TOP STICKY HEADER */}
-        <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#070709]/85 backdrop-blur-xl">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-            <Link to="/" className="flex items-center gap-3 shrink-0">
-              <div className="w-9 h-9 rounded-full bg-[#FF5A1F] flex items-center justify-center shadow-[0_0_20px_rgba(255,90,31,0.4)]">
-                <Sparkles className="w-4 h-4 text-white" />
-              </div>
-              <div className="leading-tight">
-                <div className="text-sm sm:text-base font-extrabold text-white">
-                  اپکس موتور
-                </div>
-                <div className="text-[10px] tracking-[0.2em] text-[#FF5A1F] font-semibold">
-                  APEX MOTOR
-                </div>
-              </div>
-            </Link>
-
-            {/* Search Bar */}
-            <div className="flex-1 max-w-xl relative">
-              <Search className="w-4 h-4 text-zinc-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="جستجوی قطعه، برند، متریال یا خودرو (مثلاً کربن، BMW، فرمان)..."
-                className="w-full h-11 pr-11 pl-10 rounded-full bg-[#111114] border border-white/[0.09] focus:border-[#FF5A1F] focus:outline-none text-sm text-white placeholder:text-zinc-500 transition-colors"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  aria-label="پاک کردن جستجو"
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
-            {/* Cart Pill */}
-            <button
-              type="button"
-              onClick={() => setCartOpen(true)}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#111114] hover:bg-white/[0.08] border border-white/10 text-xs font-semibold transition-colors shrink-0 cursor-pointer"
-            >
-              <ShoppingBag className="w-4 h-4 text-zinc-300" />
-              <span className="hidden sm:inline">سبد خرید</span>
-              <span className="w-5 h-5 rounded-full bg-[#FF5A1F] text-white text-[11px] font-bold flex items-center justify-center">
-                {faNum(totalCartCount)}
-              </span>
-            </button>
-          </div>
-        </header>
+        {/* SHARED STICKY HEADER */}
+        <ApexHeader
+          position="sticky"
+          cartCount={totalCartCount}
+          onCartClick={() => setCartOpen(true)}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          searchPlaceholder="جستجوی قطعه، برند، متریال یا خودرو (مثلاً کربن، BMW، فرمان)..."
+        />
 
         {/* PAGE TITLE & BREADCRUMB */}
         <section className="relative border-b border-white/[0.06] py-10 overflow-hidden">
@@ -954,8 +911,9 @@ export default function Products() {
                         }`}
                       >
                         {/* Product Image */}
-                        <div
-                          className={`relative overflow-hidden bg-black ${
+                        <Link
+                          to={`/product/${product.id}`}
+                          className={`relative block overflow-hidden bg-black ${
                             viewMode === "list"
                               ? "sm:w-64 shrink-0 aspect-[4/3] sm:aspect-auto"
                               : "aspect-[4/3]"
@@ -988,7 +946,11 @@ export default function Products() {
                           <button
                             type="button"
                             aria-label="افزودن به علاقه‌مندی‌ها"
-                            onClick={() => toggleWishlist(product.id)}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              toggleWishlist(product.id);
+                            }}
                             className={`absolute top-3.5 left-3.5 w-8 h-8 rounded-full backdrop-blur-md border flex items-center justify-center transition-colors cursor-pointer ${
                               isWishlisted
                                 ? "bg-[#FF5A1F] border-[#FF5A1F] text-white"
@@ -1001,7 +963,7 @@ export default function Products() {
                               }`}
                             />
                           </button>
-                        </div>
+                        </Link>
 
                         {/* Product Details */}
                         <div className="p-5 flex-1 flex flex-col justify-between">
@@ -1019,9 +981,11 @@ export default function Products() {
                               </span>
                             </div>
 
-                            <h2 className="text-sm sm:text-[15px] font-bold text-white leading-snug mb-3 group-hover:text-[#FF7A45] transition-colors">
-                              {product.title}
-                            </h2>
+                            <Link to={`/product/${product.id}`}>
+                              <h2 className="text-sm sm:text-[15px] font-bold text-white leading-snug mb-3 group-hover:text-[#FF7A45] transition-colors">
+                                {product.title}
+                              </h2>
+                            </Link>
 
                             {/* Attribute Pills */}
                             <div className="flex flex-wrap gap-1.5 mb-5">

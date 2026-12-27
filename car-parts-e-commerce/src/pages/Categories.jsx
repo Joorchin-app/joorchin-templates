@@ -19,6 +19,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import ApexHeader, { ApexLogo } from '@/components/ApexHeader';
 import { image } from '@/lib/images';
 import { toPersianDigits } from '@/data/apexData';
 import '@/styles/apex.css';
@@ -130,25 +131,6 @@ const CATEGORIES = [
     floatDelay: 0.5,
   },
 ];
-
-function ApexLogo() {
-  return (
-    <div className="w-10 h-10 rounded-xl flex items-center justify-center apex-btn-electric shadow-[0_0_20px_rgba(255,77,0,0.4)] group-hover:shadow-[0_0_28px_rgba(255,77,0,0.65)] transition-all duration-300 shrink-0">
-      <svg
-        className="w-6 h-6 text-white"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polygon points="12 2 22 19 17 19 12 10 7 19 2 19 12 2" />
-        <line x1="9" y1="19" x2="15" y2="19" />
-      </svg>
-    </div>
-  );
-}
 
 /**
  * Interactive frameless 3D product stage:
@@ -461,14 +443,6 @@ function CategoryRow({ category, rowIndex }) {
 
 export default function Categories() {
   const [activeFilter, setActiveFilter] = useState('all');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     document.documentElement.lang = 'fa';
@@ -492,118 +466,8 @@ export default function Categories() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="apex-app" dir="rtl">
-        {/* Top Scroll Progress Bar */}
-        <M.div
-          style={{ scaleX }}
-          className="fixed top-0 left-0 right-0 h-[3px] apex-bar-electric origin-right z-50 pointer-events-none"
-        />
-
-        {/* Sticky Glassmorphic Header */}
-        <header className="fixed top-0 inset-x-0 z-40 bg-obsidian/80 backdrop-blur-xl border-b apex-border-subtle">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between h-20 gap-4">
-              <Link to="/" className="flex items-center gap-3 group shrink-0">
-                <ApexLogo />
-                <div className="flex flex-col">
-                  <span className="text-xl font-black tracking-tight text-white leading-none">
-                    اپکس موتور
-                  </span>
-                  <span className="text-[10px] font-bold tracking-[0.22em] text-electric uppercase mt-1">
-                    APEX MOTOR
-                  </span>
-                </div>
-              </Link>
-
-              <nav className="hidden lg:flex items-center gap-8 text-sm font-medium apex-text-muted">
-                <Link
-                  to="/"
-                  className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all"
-                >
-                  صفحه اصلی
-                </Link>
-                <Link
-                  to="/categories"
-                  className="text-white font-semibold relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-full after:h-0.5 after:bg-electric"
-                >
-                  دسته‌بندی‌ها
-                </Link>
-                <Link
-                  to="/#interior-catalog"
-                  className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all"
-                >
-                  کاتالوگ کابین
-                </Link>
-                <Link
-                  to="/#showcase"
-                  className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all"
-                >
-                  مشاوره تیونینگ
-                </Link>
-              </nav>
-
-              <div className="flex items-center gap-2 sm:gap-3">
-                <Link
-                  to="/products"
-                  className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-graphite-light/80 border apex-border-subtle text-xs sm:text-sm font-semibold text-white hover:border-electric/60 transition-all"
-                >
-                  <span>مشاهده فروشگاه</span>
-                  <ArrowLeft className="w-4 h-4 text-electric" />
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen((v) => !v)}
-                  aria-label="منو"
-                  className="lg:hidden p-2.5 rounded-xl bg-graphite-light/80 border apex-border-subtle apex-text-muted hover:text-white transition-all"
-                >
-                  {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <AnimatePresence>
-            {mobileMenuOpen && (
-              <M.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.24, ease: APEX_EASE_SAFE }}
-                className="lg:hidden bg-graphite border-t apex-border-subtle overflow-hidden"
-              >
-                <div className="px-4 py-4 space-y-2">
-                  <Link
-                    to="/"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft"
-                  >
-                    صفحه اصلی
-                  </Link>
-                  <Link
-                    to="/categories"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl text-sm font-bold text-electric bg-electric/10 border border-electric/30"
-                  >
-                    دسته‌بندی‌های تخصصی
-                  </Link>
-                  <Link
-                    to="/#interior-catalog"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft"
-                  >
-                    کاتالوگ کابین
-                  </Link>
-                  <Link
-                    to="/#showcase"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft"
-                  >
-                    مشاوره تیونینگ
-                  </Link>
-                </div>
-              </M.div>
-            )}
-          </AnimatePresence>
-        </header>
+        {/* Shared Sticky Glassmorphic Header */}
+        <ApexHeader position="fixed" />
 
         {/* Page Hero Header */}
         <section className="relative pt-28 sm:pt-32 pb-12 sm:pb-16 border-b apex-border-hair overflow-hidden">

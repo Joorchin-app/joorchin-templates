@@ -258,40 +258,62 @@ const MAX_CATALOG_PRICE = 140000000;
 const faNum = (num) => new Intl.NumberFormat("fa-IR").format(num);
 const formatPrice = (num) => faNum(num) + " تومان";
 
+const VALID_SORT_VALUES = new Set(SORT_OPTIONS.map((opt) => opt.value));
+
+function parseListParam(searchParams, keys, mapFn) {
+  const seen = new Set();
+  const result = [];
+  for (const key of keys) {
+    for (const raw of searchParams.getAll(key)) {
+      for (const part of raw.split(",")) {
+        const trimmed = part.trim();
+        if (!trimmed) continue;
+        const val = mapFn ? mapFn(trimmed) : trimmed;
+        if (val && !seen.has(val)) {
+          seen.add(val);
+          result.push(val);
+        }
+      }
+    }
+  }
+  return result;
+}
+
 // ==========================================
 // MAIN COMPONENT
 // ==========================================
 export default function Products() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Search & Sort State
-  const [searchQuery, setSearchQuery] = useState(() => searchParams.get("q") || "");
-  const [sortBy, setSortBy] = useState("featured");
+  // Derive Search, Sort & Filter State directly from URL query params
+  const searchQuery = searchParams.get("q") || "";
+  const rawSort = searchParams.get("sort") || "featured";
+  const sortBy = VALID_SORT_VALUES.has(rawSort) ? rawSort : "featured";
+  const selectedCategories = useMemo(
+    () => parseListParam(searchParams, ["category", "cat"], (v) => CATEGORY_PARAM_MAP[v]),
+    [searchParams]
+  );
+  const selectedBrands = useMemo(
+    () => parseListParam(searchParams, ["brand"], (v) => (BRANDS.includes(v) ? v : null)),
+    [searchParams]
+  );
+  const selectedMaterials = useMemo(
+    () => parseListParam(searchParams, ["material"], (v) => (MATERIALS.includes(v) ? v : null)),
+    [searchParams]
+  );
+  const rawInstall = searchParams.get("install") || "all";
+  const selectedInstall = INSTALL_TYPES.includes(rawInstall) ? rawInstall : "all";
+  const rawMaxPrice = Number(searchParams.get("maxPrice"));
+  const maxPrice =
+    searchParams.has("maxPrice") && Number.isFinite(rawMaxPrice) && rawMaxPrice >= 0
+      ? Math.min(rawMaxPrice, MAX_CATALOG_PRICE)
+      : MAX_CATALOG_PRICE;
+  const inStockParam = searchParams.get("inStock");
+  const inStockOnly = inStockParam === "1" || inStockParam === "true";
+
   const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'list'
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-
-  // Filter State
-  const categoryParam = searchParams.get("category") || searchParams.get("cat") || "";
-  const [prevCategoryParam, setPrevCategoryParam] = useState(categoryParam);
-  const [selectedCategories, setSelectedCategories] = useState(() => {
-    const mapped = CATEGORY_PARAM_MAP[categoryParam];
-    return mapped ? [mapped] : [];
-  });
-
-  // Sync deep-link query param when navigating to a new category URL
-  if (categoryParam !== prevCategoryParam) {
-    setPrevCategoryParam(categoryParam);
-    const mapped = CATEGORY_PARAM_MAP[categoryParam];
-    if (mapped) {
-      setSelectedCategories([mapped]);
-    }
-  }
-  const [selectedBrands, setSelectedBrands] = useState([]);
-  const [selectedMaterials, setSelectedMaterials] = useState([]);
-  const [selectedInstall, setSelectedInstall] = useState("all");
-  const [maxPrice, setMaxPrice] = useState(MAX_CATALOG_PRICE);
-  const [inStockOnly, setInStockOnly] = useState(false);
 
   // Interactive UI State
   const [wishlist, setWishlist] = useState([]);
@@ -306,27 +328,89 @@ export default function Products() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
-  const toggleArrayItem = (setter, value) => {
-    setter((prev) =>
-      prev.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+  const updateParams = (mutator) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        mutator(next);
+        return next;
+      },
+      { replace: true }
     );
   };
 
+  const setSearchQuery = (value) => {
+    updateParams((next) => {
+      if (value) next.set("q", value);
+      else next.delete("q");
+    });
+  };
+
+  const setSortBy = (value) => {
+    updateParams((next) => {
+      if (value && value !== "featured") next.set("sort", value);
+      else next.delete("sort");
+    });
+  };
+
+  const setListParam = (key, values, extraKeysToClear = []) => {
+    updateParams((next) => {
+      for (const k of extraKeysToClear) next.delete(k);
+      if (values.length > 0) next.set(key, values.join(","));
+      else next.delete(key);
+    });
+  };
+
+  const toggleCategory = (value) => {
+    const nextValues = selectedCategories.includes(value)
+      ? selectedCategories.filter((item) => item !== value)
+      : [...selectedCategories, value];
+    setListParam("category", nextValues, ["cat"]);
+  };
+
+  const toggleBrand = (value) => {
+    const nextValues = selectedBrands.includes(value)
+      ? selectedBrands.filter((item) => item !== value)
+      : [...selectedBrands, value];
+    setListParam("brand", nextValues);
+  };
+
+  const toggleMaterial = (value) => {
+    const nextValues = selectedMaterials.includes(value)
+      ? selectedMaterials.filter((item) => item !== value)
+      : [...selectedMaterials, value];
+    setListParam("material", nextValues);
+  };
+
+  const setSelectedInstall = (value) => {
+    updateParams((next) => {
+      if (value && value !== "all") next.set("install", value);
+      else next.delete("install");
+    });
+  };
+
+  const setMaxPrice = (value) => {
+    updateParams((next) => {
+      const num = Number(value);
+      if (Number.isFinite(num) && num < MAX_CATALOG_PRICE) {
+        next.set("maxPrice", String(num));
+      } else {
+        next.delete("maxPrice");
+      }
+    });
+  };
+
+  const setInStockOnly = (valueOrUpdater) => {
+    const nextValue =
+      typeof valueOrUpdater === "function" ? valueOrUpdater(inStockOnly) : valueOrUpdater;
+    updateParams((next) => {
+      if (nextValue) next.set("inStock", "1");
+      else next.delete("inStock");
+    });
+  };
+
   const resetAllFilters = () => {
-    setSearchQuery("");
-    setSelectedCategories([]);
-    setSelectedBrands([]);
-    setSelectedMaterials([]);
-    setSelectedInstall("all");
-    setMaxPrice(MAX_CATALOG_PRICE);
-    setInStockOnly(false);
-    setSortBy("featured");
-    if (searchParams.has("category") || searchParams.has("cat")) {
-      const next = new URLSearchParams(searchParams);
-      next.delete("category");
-      next.delete("cat");
-      setSearchParams(next, { replace: true });
-    }
+    setSearchParams(new URLSearchParams(), { replace: true });
   };
 
   const handleAddToCart = (productId) => {
@@ -537,7 +621,7 @@ export default function Products() {
                   <input
                     type="checkbox"
                     checked={checked}
-                    onChange={() => toggleArrayItem(setSelectedCategories, cat)}
+                    onChange={() => toggleCategory(cat)}
                     className="sr-only"
                   />
                   <span
@@ -578,7 +662,7 @@ export default function Products() {
               <button
                 key={brand}
                 type="button"
-                onClick={() => toggleArrayItem(setSelectedBrands, brand)}
+                onClick={() => toggleBrand(brand)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                   active
                     ? "bg-[#FF5A1F]/15 border-[#FF5A1F] text-[#FF7A45]"
@@ -602,7 +686,7 @@ export default function Products() {
               <button
                 key={mat}
                 type="button"
-                onClick={() => toggleArrayItem(setSelectedMaterials, mat)}
+                onClick={() => toggleMaterial(mat)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                   active
                     ? "bg-[#FF5A1F] border-[#FF5A1F] text-white"
@@ -827,7 +911,7 @@ export default function Products() {
                   <button
                     key={cat}
                     type="button"
-                    onClick={() => toggleArrayItem(setSelectedCategories, cat)}
+                    onClick={() => toggleCategory(cat)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF5A1F]/15 border border-[#FF5A1F]/30 text-xs text-[#FF8A5C] hover:bg-[#FF5A1F]/25 cursor-pointer"
                   >
                     <span>{cat}</span>
@@ -838,7 +922,7 @@ export default function Products() {
                   <button
                     key={brand}
                     type="button"
-                    onClick={() => toggleArrayItem(setSelectedBrands, brand)}
+                    onClick={() => toggleBrand(brand)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-xs text-zinc-200 hover:bg-white/10 cursor-pointer"
                   >
                     <span>برند: {brand}</span>
@@ -849,7 +933,7 @@ export default function Products() {
                   <button
                     key={mat}
                     type="button"
-                    onClick={() => toggleArrayItem(setSelectedMaterials, mat)}
+                    onClick={() => toggleMaterial(mat)}
                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-xs text-zinc-200 hover:bg-white/10 cursor-pointer"
                   >
                     <span>{mat}</span>

@@ -512,7 +512,7 @@ export default function Home() {
             </a>
 
             <nav className="hidden lg:flex items-center gap-8 text-sm font-medium apex-text-muted">
-              <a href="#catalog" onClick={() => filterByCategory('همه')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">فروشگاه</a>
+              <Link to="/products" className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">فروشگاه</Link>
               <Link to="/categories" className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">دسته‌بندی‌ها</Link>
               <a href="#catalog" onClick={() => filterByCategory('اگزوز و موتور')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">قطعات پرفورمنس</a>
               <a href="#catalog" onClick={() => filterByCategory('رینگ و تایر')} className="hover:text-white transition-colors relative py-2 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-0.5 after:bg-electric hover:after:w-full after:transition-all">رینگ و تایر</a>
@@ -587,7 +587,7 @@ export default function Home() {
               className="lg:hidden bg-graphite border-t apex-border-subtle overflow-hidden"
             >
               <div className="px-4 py-4 space-y-2">
-                <a href="#catalog" onClick={() => { filterByCategory('همه'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">فروشگاه</a>
+                <Link to="/products" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">فروشگاه</Link>
                 <Link to="/categories" onClick={() => setMobileMenuOpen(false)} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">دسته‌بندی‌ها</Link>
                 <a href="#catalog" onClick={() => { filterByCategory('اگزوز و موتور'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">قطعات پرفورمنس</a>
                 <a href="#catalog" onClick={() => { filterByCategory('رینگ و تایر'); setMobileMenuOpen(false); }} className="block px-4 py-3 rounded-xl text-sm font-medium apex-text-muted hover:text-white apex-surface-soft">رینگ و تایر</a>

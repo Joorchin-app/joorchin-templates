@@ -446,7 +446,7 @@ function CategoryRow({ category, rowIndex }) {
           {/* CTA Button */}
           <M.div variants={textItemVariants}>
             <Link
-              to={`/?cat=${encodeURIComponent(category.catalogCat)}#interior-catalog`}
+              to={`/products?category=${encodeURIComponent(category.id)}`}
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl apex-btn-electric text-white text-sm font-bold transition-all duration-300 shadow-[0_10px_30px_rgba(255,77,0,0.28)] hover:shadow-[0_14px_38px_rgba(255,77,0,0.48)]"
             >
               <span>مشاهده محصولات این دسته</span>
@@ -543,7 +543,7 @@ export default function Categories() {
 
               <div className="flex items-center gap-2 sm:gap-3">
                 <Link
-                  to="/#interior-catalog"
+                  to="/products"
                   className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-graphite-light/80 border apex-border-subtle text-xs sm:text-sm font-semibold text-white hover:border-electric/60 transition-all"
                 >
                   <span>مشاهده فروشگاه</span>
@@ -737,7 +737,7 @@ export default function Categories() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
-                to="/#interior-catalog"
+                to="/products"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl apex-btn-electric text-white text-sm font-bold shadow-[0_10px_30px_rgba(255,77,0,0.3)] hover:shadow-[0_14px_38px_rgba(255,77,0,0.5)] transition-all"
               >
                 <span>ورود به کاتالوگ کامل کابین</span>

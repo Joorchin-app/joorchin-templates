@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion as M } from 'framer-motion';
-import { Menu, Search, ShoppingBag, X } from 'lucide-react';
+import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { ScrollProgressBar } from '@/components/ApexMotion';
 import { APEX_EASE, APEX_SPRING, toPersianDigits } from '@/data/apexData';
 
@@ -199,6 +199,19 @@ export default function ApexHeader({
               {searchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
             </button>
 
+            <Link
+              to="/login"
+              aria-label="ورود به حساب کاربری"
+              className={`hidden sm:inline-flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all ${
+                pathname === '/login'
+                  ? 'bg-electric/15 border-electric/50 text-electric'
+                  : 'bg-graphite-light/80 apex-border-subtle apex-text-muted hover:text-white hover:border-electric/50'
+              }`}
+            >
+              <User className="w-5 h-5" />
+              <span className="hidden md:inline text-sm font-medium">ورود</span>
+            </Link>
+
             <button
               type="button"
               onClick={handleCartTrigger}
@@ -296,6 +309,18 @@ export default function ApexHeader({
                   </Link>
                 );
               })}
+              <Link
+                to="/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-2 px-4 py-3 rounded-xl text-sm transition-colors ${
+                  pathname === '/login'
+                    ? 'font-bold text-electric bg-electric/10 border border-electric/30'
+                    : 'font-medium apex-text-muted hover:text-white apex-surface-soft'
+                }`}
+              >
+                <User className="w-4 h-4" />
+                <span>ورود به حساب کاربری</span>
+              </Link>
             </div>
           </M.div>
         )}

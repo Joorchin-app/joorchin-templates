@@ -1,0 +1,124 @@
+[
+  {
+    "name": "orderrequest",
+    "schemaDefinition": {
+      "label": "سفارش‌های ثبت‌شده اپکس موتور",
+      "description": "درخواست ثبت سفارش قطعات پرفورمنس و اکسسوری‌های داخلی خودرو. اطلاعات تماس خصوصی است و تا تأیید تیم اپکس، فاکتور نهایی محسوب نمی‌شود.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "label": "نام و نام خانوادگی",
+          "description": "نام خریدار"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "label": "شماره تماس",
+          "description": "شماره تماس جهت هماهنگی ارسال و پرداخت"
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "label": "شهر",
+          "description": "شهر مقصد ارسال"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "label": "خلاصه اقلام سبد",
+          "description": "لیست محصولات، تعداد و قیمت هر ردیف"
+        },
+        "totalToman": {
+          "type": "number",
+          "min": 0,
+          "label": "مبلغ کل (تومان)",
+          "description": "جمع کل سفارش به تومان"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "توضیحات خودرو",
+          "description": "مدل خودرو، رنگ دوخت دلخواه یا یادداشت ارسال"
+        }
+      },
+      "required": ["customerName", "phone", "city", "itemsSummary", "totalToman"]
+    }
+  },
+  {
+    "name": "consultationrequest",
+    "schemaDefinition": {
+      "label": "درخواست‌های مشاوره تیونینگ و کابین",
+      "description": "درخواست تماس تخصصی برای بررسی سازگاری قطعات، رنگ دوخت و رزرو نصب حضوری در مرکز اپکس موتور.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "carModel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "label": "مدل و سال خودرو",
+          "description": "نام، نسل و سال ساخت خودرو"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "label": "شماره تماس",
+          "description": "شماره تماس بازدیدکننده برای مشاوره"
+        },
+        "requestType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "label": "نوع مشاوره",
+          "description": "کابین و تریم داخلی یا پکیج تیونینگ استیج ۲"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 1000,
+          "label": "یادداشت",
+          "description": "توضیحات اختیاری درباره قطعات موردنظر"
+        }
+      },
+      "required": ["carModel", "phone", "requestType"]
+    }
+  },
+  {
+    "name": "newslettersubscriber",
+    "schemaDefinition": {
+      "label": "اعضای باشگاه مشتریان اپکس",
+      "description": "ایمیل‌های ثبت‌شده برای دریافت اطلاعیه قطعات جدید، تخفیف‌ها و رویدادهای پیست.",
+      "permissions": {
+        "create": { "public": true },
+        "read": {},
+        "update": {},
+        "delete": {}
+      },
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 180,
+          "label": "ایمیل",
+          "description": "نشانی ایمیل عضو باشگاه مشتریان"
+        }
+      },
+      "required": ["email"]
+    }
+  }
+]

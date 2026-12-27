@@ -1,0 +1,71 @@
+{
+  "sample": {
+    "file": "public/images/sample.png"
+  },
+  "heroCar": {
+    "file": "public/images/hero-car.jpg"
+  },
+  "showcaseCar": {
+    "file": "public/images/showcase-car.jpg"
+  },
+  "prodExhaust": {
+    "file": "public/images/prod-exhaust.jpg"
+  },
+  "prodWheel": {
+    "file": "public/images/prod-wheel.jpg"
+  },
+  "prodBrake": {
+    "file": "public/images/prod-brake.jpg"
+  },
+  "prodSpoiler": {
+    "file": "public/images/prod-spoiler.jpg"
+  },
+  "prodCoilover": {
+    "file": "public/images/prod-coilover.jpg"
+  },
+  "prodSteer": {
+    "file": "public/images/prod-steer.jpg"
+  },
+  "prodIntake": {
+    "file": "public/images/prod-intake.jpg"
+  },
+  "prodTaillight": {
+    "file": "public/images/prod-taillight.jpg"
+  },
+  "cockpitHotspot": {
+    "file": "public/images/cockpit-hotspot.jpg"
+  },
+  "steeringWheel": {
+    "file": "public/images/steering-wheel.jpg"
+  },
+  "sportSeats": {
+    "file": "public/images/sport-seats.jpg"
+  },
+  "carbonConsole": {
+    "file": "public/images/carbon-console.jpg"
+  },
+  "floorMats": {
+    "file": "public/images/floor-mats.jpg"
+  },
+  "gearShifter": {
+    "file": "public/images/gear-shifter.jpg"
+  },
+  "paddlesPedals": {
+    "file": "public/images/paddles-pedals.jpg"
+  },
+  "magsafeHud": {
+    "file": "public/images/magsafe-hud.jpg"
+  },
+  "trunkOrganizer": {
+    "file": "public/images/trunk-organizer.jpg"
+  },
+  "doorAmbient": {
+    "file": "public/images/door-ambient.jpg"
+  },
+  "materialSwatches": {
+    "file": "public/images/material-swatches.jpg"
+  },
+  "cabinBuild": {
+    "file": "public/images/cabin-build.jpg"
+  }
+}

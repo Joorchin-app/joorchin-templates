@@ -1,0 +1,156 @@
+/* Apex Motor — Global pre-chunk styles & dark luxury loading skeleton */
+/* Loaded immediately in the main CSS bundle so there is ZERO light flash */
+/* while lazy route chunks load, without modifying protected PageSkeleton.jsx. */
+
+html,
+body {
+  margin: 0;
+  background-color: #08090B;
+  color: #F8FAFC;
+  font-family: "Vazirmatn", system-ui, Tahoma, sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #08090B;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A1D24;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF4D00;
+}
+
+/* Dark-luxury shimmer animation matching Apex Motor */
+@keyframes apexSkeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes apexSkeletonPulseLine {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* Restyle protected PageSkeleton.jsx to match Apex Motor's obsidian layout */
+[data-testid="loading-state"] {
+  position: relative;
+  min-height: 100vh;
+  max-width: 80rem !important; /* max-w-7xl matching main layout */
+  margin-inline: auto;
+  padding: 7.5rem 1.5rem 4rem !important;
+  background-color: #08090B;
+  animation: none !important; /* replace harsh Tailwind pulse with sleek shimmer */
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Top glassmorphic header bar placeholder */
+[data-testid="loading-state"]::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 5rem;
+  z-index: 40;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 9, 11, 0.88) 0%,
+    rgba(18, 20, 24, 0.92) 50%,
+    rgba(8, 9, 11, 0.88) 100%
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 -2px 0 rgba(255, 77, 0, 0.35);
+  backdrop-filter: blur(18px);
+  pointer-events: none;
+}
+
+/* Soft ambient electric-orange glow matching hero bottom-right */
+[data-testid="loading-state"]::after {
+  content: "";
+  position: fixed;
+  top: 8rem;
+  right: -6rem;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 77, 0, 0.16) 0%, rgba(255, 77, 0, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: apexSkeletonPulseLine 3.2s ease-in-out infinite;
+}
+
+/* Override neutral-200 bars with obsidian/graphite metallic shimmer */
+[data-testid="loading-state"] > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-testid="loading-state"] .bg-neutral-200 {
+  background: linear-gradient(
+    110deg,
+    #121418 22%,
+    #1B1F27 42%,
+    rgba(255, 77, 0, 0.08) 50%,
+    #1B1F27 58%,
+    #121418 78%
+  ) !important;
+  background-size: 220% 100% !important;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  animation: apexSkeletonShimmer 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Hero title bar */
+[data-testid="loading-state"] > div:first-child {
+  height: 3.25rem !important;
+  width: min(440px, 68%) !important;
+  border-radius: 0.9rem !important;
+  border-right: 3px solid rgba(255, 77, 0, 0.75) !important;
+}
+
+/* Hero copy lines */
+[data-testid="loading-state"] > div:nth-child(2) {
+  max-width: 36rem;
+  margin-top: -0.5rem;
+}
+
+[data-testid="loading-state"] > div:nth-child(2) > div {
+  height: 0.875rem !important;
+  border-radius: 9999px !important;
+}
+
+/* 3-column catalog card skeletons matching Apex Motor cards */
+[data-testid="loading-state"] > div:nth-child(3) {
+  margin-top: 1.5rem;
+  gap: 1.5rem !important;
+}
+
+[data-testid="loading-state"] > div:nth-child(3) > div {
+  height: 17rem !important;
+  border-radius: 1rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 640px) {
+  [data-testid="loading-state"] {
+    padding: 6.5rem 1rem 3rem !important;
+  }
+  [data-testid="loading-state"] > div:nth-child(3) > div {
+    height: 13.5rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="loading-state"] .bg-neutral-200,
+  [data-testid="loading-state"]::after {
+    animation: none !important;
+  }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -16,7 +16,7 @@ import {
   Truck,
   Zap,
 } from "lucide-react";
-import heroCameras from "@/assets/hero-cameras.jpg";
+import heroCameras from "@/assets/hero-cameras.webp";
 import { cn } from "@/utils/cn";
 import { toFa } from "@/lib/format";
 import { useScramble } from "@/lib/motion";
@@ -26,6 +26,7 @@ import { ARTICLES, CASE_STUDIES } from "@/data/editorial";
 import { CATEGORY_GLYPHS } from "@/components/glyphs";
 import CompareSlider from "@/components/CompareSlider";
 import SystemFinder from "@/components/SystemFinder";
+import UkSelect from "@/components/UkSelect";
 import { PackageGrid, ProductCard } from "@/components/Cards";
 import { ActionLink, Chip, CounterStat, CornerMarks, Img, MaskedHeading, Reveal, SectionKicker } from "@/components/ui";
 import { useShop } from "@/store/shop";
@@ -36,23 +37,6 @@ import { isPersianPhone } from "@/lib/format";
 function Hero() {
   const navigate = useNavigate();
   const scrambled = useScramble("AI-SURVEILLANCE / COLORVU 4K / IP67", true, 28);
-  const [clock, setClock] = useState("");
-
-  useEffect(() => {
-    const tick = () =>
-      setClock(
-        new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
-      );
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const callouts = [
-    { x: 322, y: 126, lx: "64.5%", ly: "17%", label: "[کیفیت 4K UHD]", anchor: "right" as const },
-    { x: 366, y: 348, lx: "71%", ly: "79%", label: "[تشخیص هوش مصنوعی AI]", anchor: "right" as const },
-    { x: 210, y: 368, lx: "2%", ly: "85%", label: "[دید در شب ۱۰۰ متری]", anchor: "left" as const },
-  ];
 
   return (
     <section id={HOME_SECTIONS.top} className="bg-arch-grid relative overflow-hidden pt-12 pb-28 text-white lg:pt-16 lg:pb-36">
@@ -117,7 +101,7 @@ function Hero() {
             </div>
           </Reveal>
 
-          {/* studio image + blueprint callouts */}
+          {/* studio image */}
           <Reveal delay={180} className="relative lg:col-span-6">
             <div className="relative flex aspect-[4/3] w-full items-center justify-center">
               <img
@@ -125,55 +109,14 @@ function Hero() {
                 alt="دوربین مداربسته اسپیددام و بالت صنعتی ایمن صنعت"
                 className="h-full w-full select-none object-contain"
                 style={{
-                  WebkitMaskImage: "radial-gradient(ellipse 84% 82% at 50% 50%, #000 62%, transparent 100%)",
-                  maskImage: "radial-gradient(ellipse 84% 82% at 50% 50%, #000 62%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%)",
+                  WebkitMaskComposite: "source-in",
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%)",
+                  maskComposite: "intersect",
                 }}
               />
-              <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at center, transparent 58%, #20252B 100%)" }} />
-
-              <svg className="pointer-events-none absolute inset-0 z-10 h-full w-full" viewBox="0 0 600 450" fill="none">
-                <line x1="20" y1="36" x2="580" y2="36" stroke="#697681" strokeOpacity="0.16" />
-                <line x1="20" y1="414" x2="580" y2="414" stroke="#697681" strokeOpacity="0.16" />
-                <path d="M52 28v16M44 36h16" stroke="#697681" strokeOpacity="0.45" strokeWidth="1.2" />
-                <path d="M52 406v16M44 414h16" stroke="#697681" strokeOpacity="0.45" strokeWidth="1.2" />
-                {[
-                  "322,126 356,92 384,92",
-                  "366,348 402,388 424,388",
-                  "210,368 176,406 146,406",
-                ].map((pts, i) => (
-                  <polyline
-                    key={pts}
-                    points={pts}
-                    stroke="#9CA3AF"
-                    strokeOpacity="0.85"
-                    strokeWidth="1.25"
-                    className="draw-line"
-                    style={{ ["--dash-len" as string]: "220", animationDelay: `${700 + i * 220}ms` }}
-                  />
-                ))}
-                {callouts.map((c) => (
-                  <circle key={c.label} cx={c.x} cy={c.y} r="3.5" fill="#20252B" stroke="#F2C230" strokeWidth="1.8" />
-                ))}
-              </svg>
-
-              {callouts.map((c) => (
-                <span
-                  key={c.label}
-                  dir="ltr"
-                  className={cn(
-                    "absolute z-20 text-[11px] font-semibold whitespace-nowrap text-gray-200 drop-shadow sm:text-xs",
-                    c.anchor === "left" ? "text-left" : "text-right",
-                  )}
-                  style={{ left: c.lx, top: c.ly }}
-                >
-                  {c.label}
-                </span>
-              ))}
-
-              <div className="absolute top-4 left-4 z-20 flex items-center gap-2 rounded-lg border border-white/10 bg-brand-graphite/80 px-2.5 py-1.5 font-mono text-[10px] text-gray-300 backdrop-blur" dir="ltr">
-                <span className="rec-blink h-2 w-2 rounded-full bg-red-500" />
-                REC {clock || "--:--:--"}
-              </div>
             </div>
           </Reveal>
         </div>
@@ -608,16 +551,19 @@ export function ConsultationForm({ compact = false }: { compact?: boolean }) {
         placeholder="0912 345 6789"
         className="w-full rounded-xl border border-white/15 bg-brand-surface px-4 py-3 text-sm text-white placeholder:text-gray-400 focus:border-brand-yellow focus:outline-none"
       />
-      <select
+      <UkSelect
         value={type}
-        onChange={(e) => setType(e.target.value)}
-        className="w-full rounded-xl border border-white/15 bg-brand-surface px-4 py-3 text-sm text-white focus:border-brand-yellow focus:outline-none"
-      >
-        <option value="مسکونی">نوع پروژه: مسکونی / ویلا</option>
-        <option value="تجاری">نوع پروژه: مغازه / تجاری</option>
-        <option value="اداری">نوع پروژه: شرکت / اداری</option>
-        <option value="صنعتی">نوع پروژه: کارخانه / سوله صنعتی</option>
-      </select>
+        onChange={setType}
+        ariaLabel="نوع پروژه"
+        prefix="نوع پروژه:"
+        triggerClassName="px-4 py-3"
+        options={[
+          { value: "مسکونی", label: "مسکونی / ویلا" },
+          { value: "تجاری", label: "مغازه / تجاری" },
+          { value: "اداری", label: "شرکت / اداری" },
+          { value: "صنعتی", label: "کارخانه / سوله صنعتی" },
+        ]}
+      />
       <button
         type="submit"
         disabled={busy}
@@ -642,9 +588,11 @@ export function ConsultationForm({ compact = false }: { compact?: boolean }) {
 function ConsultationBanner() {
   return (
     <section id={HOME_SECTIONS.consultation} className="bg-white px-4 py-10 sm:px-6 lg:px-8">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-2xl border-r-4 border-brand-yellow bg-brand-graphite p-6 shadow-2xl sm:p-10">
-        <div className="bg-arch-fine pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -bottom-16 -left-10 h-56 w-56 rounded-full bg-brand-yellow/10 blur-3xl" />
+      <div className="relative mx-auto max-w-7xl rounded-2xl border-r-4 border-brand-yellow bg-brand-graphite p-6 shadow-2xl sm:p-10">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
+          <div className="bg-arch-fine absolute inset-0 opacity-60" />
+          <div className="absolute -bottom-16 -left-10 h-56 w-56 rounded-full bg-brand-yellow/10 blur-3xl" />
+        </div>
         <div className="relative z-10">
           <div className="mb-6 max-w-2xl">
             <h2 className="text-xl font-black text-white sm:text-2xl">نیاز به مشاوره تخصصی و بازدید رایگان از محل دارید؟</h2>

@@ -133,6 +133,9 @@ importers:
       tailwind-merge:
         specifier: 3.4.0
         version: 3.4.0
+      uikit:
+        specifier: ^3.25.34
+        version: 3.25.34
     devDependencies:
       '@eslint/js':
         specifier: ^9.39.1
@@ -1436,6 +1439,9 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  uikit@3.25.34:
+    resolution: {integrity: sha512-cn23a6avyJ31lOYkx+QrzE4WfnOkvfUr68bGRjGE1+kmTDExtuWqQHI2lMsxn1FkQXJRkrLeM9d1NpzfY1ViPQ==}
+
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
@@ -2641,6 +2647,8 @@ snapshots:
       - tsrs
 
   typescript@5.9.3: {}
+
+  uikit@3.25.34: {}
 
   undici-types@6.21.0: {}
 

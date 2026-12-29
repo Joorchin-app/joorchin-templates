@@ -1,0 +1,322 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
+
+  --color-brand-yellow: #f2c230;
+  --color-brand-yellow-hover: #e0b020;
+  --color-brand-graphite: #20252b;
+  --color-brand-surface: #2a3038;
+  --color-brand-steel: #697681;
+  --color-brand-light: #f2f4f5;
+  --color-brand-ink: #151a1f;
+  --color-brand-mist: #dfe4e8;
+
+  --shadow-industrial: 0 10px 30px -10px rgb(32 37 43 / 0.12);
+  --shadow-yellow-glow: 0 8px 24px -4px rgb(242 194 48 / 0.35);
+  --shadow-deep: 0 24px 60px -18px rgb(21 26 31 / 0.45);
+}
+
+/* ---------------- Base ---------------- */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: var(--color-brand-graphite);
+  font-feature-settings: "tnum" on, "lnum" on;
+  overflow-x: hidden;
+}
+::selection {
+  background: var(--color-brand-yellow);
+  color: var(--color-brand-graphite);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f4f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #697681;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #20252b;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-yellow);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ---------------- Architectural grids ---------------- */
+.bg-arch-grid {
+  background-color: #20252b;
+  background-image: linear-gradient(to right, rgb(105 118 129 / 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(105 118 129 / 0.1) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+.bg-arch-grid-light {
+  background-image: linear-gradient(to right, rgb(32 37 43 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(32 37 43 / 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.bg-arch-fine {
+  background-image: linear-gradient(to right, rgb(105 118 129 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(105 118 129 / 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* film-grain noise overlay */
+.noise-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---------------- Technical callout dot ---------------- */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.callout-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: var(--color-brand-yellow);
+  animation: pulse-ring 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* ---------------- Blueprint line draw ---------------- */
+@keyframes dash-draw {
+  from {
+    stroke-dashoffset: var(--dash-len, 300);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-line {
+  stroke-dasharray: var(--dash-len, 300);
+  animation: dash-draw 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------------- Day / night comparison slider ---------------- */
+.compare-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.compare-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: width;
+}
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--color-brand-yellow);
+  z-index: 20;
+}
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background-color: var(--color-brand-yellow);
+  color: var(--color-brand-graphite);
+  border: 3px solid var(--color-brand-graphite);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.45);
+  transition: transform 0.15s ease;
+}
+.compare-handle:active .compare-knob {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* ---------------- Scroll reveal ---------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal-mask {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-mask.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ---------------- Line-mask heading reveal ---------------- */
+.line-mask > span {
+  display: block;
+  overflow: hidden;
+}
+.line-mask > span > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.line-mask.is-visible > span > span {
+  transform: none;
+}
+
+/* ---------------- Ken Burns ---------------- */
+@keyframes ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.2%, -1.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+.ken-burns {
+  animation: ken-burns 22s ease-in-out infinite;
+}
+
+/* ---------------- Marquee ticker ---------------- */
+@keyframes ticker-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker-x 26s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------------- Scanner sweep (signal line) ---------------- */
+@keyframes scan-sweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1000%);
+    opacity: 0;
+  }
+}
+.scan-sweep {
+  animation: scan-sweep 4.2s linear infinite;
+}
+
+/* ---------------- REC blink ---------------- */
+@keyframes rec-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.15;
+  }
+}
+.rec-blink {
+  animation: rec-blink 1.6s steps(1, end) infinite;
+}
+
+/* ---------------- Package highlight pulse ---------------- */
+@keyframes pkg-highlight {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(242 194 48 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(242 194 48 / 0.55);
+  }
+}
+.highlight-pulse {
+  animation: pkg-highlight 1.2s ease-in-out 2;
+}
+
+/* ---------------- Misc ---------------- */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.hairline-label {
+  letter-spacing: 0.02em;
+}
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover {
+  background-size: 100% 1.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal,
+  .line-mask > span > span {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .reveal-mask {
+    clip-path: none !important;
+  }
+}

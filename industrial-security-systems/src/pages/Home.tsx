@@ -38,6 +38,24 @@ function Hero() {
   const navigate = useNavigate();
   const scrambled = useScramble("AI-SURVEILLANCE / COLORVU 4K / IP67", true, 28);
 
+  const heroImage = (
+    <div className="relative flex aspect-[4/3] w-full items-center justify-center">
+      <img
+        src={heroCameras}
+        alt="دوربین مداربسته اسپیددام و بالت صنعتی ایمن صنعت"
+        className="h-full w-full select-none object-contain"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%)",
+          WebkitMaskComposite: "source-in",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%)",
+          maskComposite: "intersect",
+        }}
+      />
+    </div>
+  );
+
   return (
     <section id={HOME_SECTIONS.top} className="bg-arch-grid relative overflow-hidden pt-12 pb-28 text-white lg:pt-16 lg:pb-36">
       <div className="pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-brand-yellow/10 blur-3xl" />
@@ -62,6 +80,8 @@ function Hero() {
               lines={["نظارت مهندسی،", <span key="a" className="text-brand-yellow">امنیت بی‌وقفه</span>]}
               className="text-4xl leading-[1.2] font-black tracking-tight text-white sm:text-5xl lg:text-[54px]"
             />
+
+            <div className="lg:hidden">{heroImage}</div>
 
             <h3 className="text-lg leading-relaxed font-semibold text-gray-200 sm:text-xl">
               طراحی و اجرای جامع‌ترین سیستم‌های دوربین مداربسته صنعتی و تجاری
@@ -101,23 +121,9 @@ function Hero() {
             </div>
           </Reveal>
 
-          {/* studio image */}
-          <Reveal delay={180} className="relative lg:col-span-6">
-            <div className="relative flex aspect-[4/3] w-full items-center justify-center">
-              <img
-                src={heroCameras}
-                alt="دوربین مداربسته اسپیددام و بالت صنعتی ایمن صنعت"
-                className="h-full w-full select-none object-contain"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%)",
-                  WebkitMaskComposite: "source-in",
-                  maskImage:
-                    "linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 7%, #000 94%, transparent 100%)",
-                  maskComposite: "intersect",
-                }}
-              />
-            </div>
+          {/* studio image (desktop) */}
+          <Reveal delay={180} className="relative hidden lg:col-span-6 lg:block">
+            {heroImage}
           </Reveal>
         </div>
       </div>

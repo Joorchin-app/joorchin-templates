@@ -157,23 +157,43 @@ export default function Solutions() {
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                      <span className="flex items-center gap-2 text-xs text-brand-steel">
-                        <Wallet className="h-4 w-4 text-brand-yellow" />
-                        بودجه پیشنهادی از <strong className="tnum text-sm text-brand-graphite">{toman(s.budgetFrom)}</strong> — پکیج مرتبط: {pkg.name}
-                      </span>
-                      <div className="flex flex-wrap gap-2">
+                    <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 md:flex-row md:items-center md:justify-between lg:flex-col lg:items-stretch xl:flex-row xl:items-center xl:justify-between">
+                      <div className="flex min-w-0 items-start gap-3 sm:items-center">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-yellow/15">
+                          <Wallet aria-hidden="true" className="h-5 w-5 text-brand-yellow-hover" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                            <span className="text-xs font-medium text-brand-steel">بودجه پیشنهادی از</span>
+                            <strong className="tnum whitespace-nowrap text-base font-black text-brand-graphite sm:text-lg">
+                              {toman(s.budgetFrom)}
+                            </strong>
+                          </div>
+                          <p className="mt-0.5 text-xs leading-6 text-brand-steel">
+                            پکیج مرتبط:{" "}
+                            <span className="font-bold text-brand-graphite">{pkg.name}</span>
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex w-full flex-col gap-2 min-[360px]:flex-row md:w-auto md:shrink-0 md:items-center lg:w-full xl:w-auto xl:shrink-0">
                         <button
+                          type="button"
                           onClick={() => {
                             addToCart({ id: pkg.id, title: pkg.name, price: pkg.price, kind: "package", meta: s.title });
                             pushToast(`«${pkg.name}» برای ${s.title} به سبد اضافه شد.`, "success");
                             pickPackage({ pkgId: pkg.id, cat: pkg.cat });
                           }}
-                          className="inline-flex items-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-xs font-extrabold text-brand-graphite transition hover:bg-brand-yellow-hover"
+                          className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-xs font-extrabold whitespace-nowrap text-brand-graphite shadow-sm transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] md:flex-initial lg:flex-1 xl:flex-initial xl:text-sm"
                         >
-                          <ShoppingCart className="h-4 w-4" /> افزودن پکیج به سبد
+                          <ShoppingCart aria-hidden="true" className="h-4 w-4 shrink-0" />
+                          <span>افزودن پکیج به سبد</span>
                         </button>
-                        <ActionLink variant="outline" onClick={() => navigate(ROUTES.packages)}>
+                        <ActionLink
+                          variant="outline"
+                          onClick={() => navigate(ROUTES.packages)}
+                          className="min-h-[44px] flex-1 px-4 py-2.5 text-xs whitespace-nowrap sm:min-h-[44px] md:flex-initial lg:flex-1 xl:flex-initial xl:text-sm"
+                        >
                           جزئیات پکیج
                         </ActionLink>
                       </div>

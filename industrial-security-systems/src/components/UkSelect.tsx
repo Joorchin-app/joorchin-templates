@@ -18,6 +18,7 @@ interface UkSelectProps {
   triggerClassName?: string;
   prefix?: string;
   icon?: React.ReactNode;
+  tone?: "dark" | "light";
 }
 
 /** UIkit-powered dropdown select styled with the industrial graphite & yellow design system. */
@@ -31,7 +32,9 @@ export default function UkSelect({
   triggerClassName,
   prefix,
   icon,
+  tone = "dark",
 }: UkSelectProps) {
+  const isLight = tone === "light";
   const id = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
@@ -51,7 +54,7 @@ export default function UkSelect({
       offset: 6,
       flip: true,
       animation: "uk-animation-slide-top-small",
-      duration: 180,
+      duration: 160,
       container: false,
       toggle: triggerEl,
     });
@@ -124,24 +127,30 @@ export default function UkSelect({
         aria-label={ariaLabel}
         onKeyDown={handleTriggerKeyDown}
         className={cn(
-          "flex w-full items-center justify-between gap-2.5 rounded-xl border bg-brand-surface px-3.5 py-3 text-right text-sm text-white transition-all duration-150 focus:outline-none",
-          open
-            ? "border-brand-yellow ring-2 ring-brand-yellow/25"
-            : "border-white/15 hover:border-white/30 focus-visible:border-brand-yellow focus-visible:ring-2 focus-visible:ring-brand-yellow/25",
+          "flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2.5 rounded-xl border px-3.5 py-2.5 text-right text-sm transition-[transform,border-color,background-color,box-shadow] duration-150 ease-out focus:outline-none active:scale-[0.985] sm:min-h-[40px]",
+          isLight
+            ? open
+              ? "border-brand-yellow bg-white text-brand-graphite ring-2 ring-brand-yellow/25"
+              : "border-gray-200 bg-brand-light text-brand-graphite hover:border-gray-300 focus-visible:border-brand-yellow focus-visible:ring-2 focus-visible:ring-brand-yellow/25"
+            : open
+              ? "border-brand-yellow bg-brand-surface text-white ring-2 ring-brand-yellow/25"
+              : "border-white/15 bg-brand-surface text-white hover:border-white/30 focus-visible:border-brand-yellow focus-visible:ring-2 focus-visible:ring-brand-yellow/25",
           triggerClassName,
         )}
       >
         <span className="flex min-w-0 items-center gap-2 truncate">
-          {icon && <span className="shrink-0 text-brand-yellow/90">{icon}</span>}
-          {prefix && <span className="shrink-0 text-gray-400">{prefix}</span>}
-          <span className={cn("truncate font-medium", !selected && "text-gray-400")}>
+          {icon && <span className={cn("shrink-0", isLight ? "text-brand-graphite" : "text-brand-yellow/90")}>{icon}</span>}
+          {prefix && <span className={cn("shrink-0", isLight ? "text-brand-steel" : "text-gray-400")}>{prefix}</span>}
+          <span className={cn("truncate font-semibold", !selected && (isLight ? "text-brand-steel" : "text-gray-400"))}>
             {selected ? selected.label : placeholder}
           </span>
         </span>
         <ChevronDown
+          aria-hidden="true"
           className={cn(
-            "h-4 w-4 shrink-0 text-gray-400 transition-transform duration-200",
-            open && "rotate-180 text-brand-yellow",
+            "h-4 w-4 shrink-0 transition-transform duration-200 ease-out",
+            isLight ? "text-brand-steel" : "text-gray-400",
+            open && (isLight ? "rotate-180 text-brand-graphite" : "rotate-180 text-brand-yellow"),
           )}
         />
       </button>
@@ -152,7 +161,7 @@ export default function UkSelect({
         role="listbox"
         aria-labelledby={`${id}-trigger`}
         dir="rtl"
-        className="uk-dropdown uk-select-dropdown"
+        className={cn("uk-dropdown uk-select-dropdown", isLight && "uk-select-dropdown-light")}
       >
         <ul className="uk-nav uk-dropdown-nav">
           {options.map((option, idx) => {
@@ -168,7 +177,13 @@ export default function UkSelect({
                   className="uk-select-option"
                 >
                   <span className="truncate">{option.label}</span>
-                  {isSelected && <Check className="h-4 w-4 shrink-0 text-brand-yellow" strokeWidth={2.5} />}
+                  {isSelected && (
+                    <Check
+                      aria-hidden="true"
+                      className={cn("h-4 w-4 shrink-0", isLight ? "text-brand-graphite" : "text-brand-yellow")}
+                      strokeWidth={2.5}
+                    />
+                  )}
                 </button>
               </li>
             );

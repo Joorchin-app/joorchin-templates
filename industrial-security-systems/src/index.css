@@ -36,6 +36,17 @@ body {
   font-feature-settings: "tnum" on, "lnum" on;
   overflow-x: hidden;
 }
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: inherit;
+  }
+}
+
 /* Override UIkit font declarations so every element uses Vazirmatn */
 h1,
 h2,
@@ -115,6 +126,7 @@ h3 {
   box-shadow: 0 24px 60px -18px rgb(21 26 31 / 0.72), 0 0 0 1px rgb(242 194 48 / 0.08);
   z-index: 60;
   backdrop-filter: blur(12px);
+  transform-origin: top center;
 }
 .uk-select-dropdown .uk-dropdown-nav {
   margin: 0;
@@ -140,18 +152,118 @@ h3 {
   line-height: 1.4;
   text-align: right;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 160ms var(--ease-out-ui), color 160ms var(--ease-out-ui);
 }
-.uk-select-dropdown .uk-select-option:hover,
 .uk-select-dropdown .uk-select-option:focus-visible {
   background-color: #2a3038;
   color: #ffffff;
   outline: none;
 }
+@media (hover: hover) and (pointer: fine) {
+  .uk-select-dropdown .uk-select-option:hover {
+    background-color: #2a3038;
+    color: #ffffff;
+  }
+}
 .uk-select-dropdown .uk-select-option[aria-selected="true"] {
   background-color: rgb(242 194 48 / 0.14);
   color: #f2c230;
   font-weight: 700;
+}
+
+.uk-drop.uk-select-dropdown.uk-select-dropdown-light {
+  border-color: #e5e7eb;
+  background-color: #ffffff;
+  color: #20252b;
+  box-shadow: 0 20px 44px -16px rgb(32 37 43 / 0.22), 0 0 0 1px rgb(32 37 43 / 0.04);
+}
+.uk-select-dropdown-light .uk-select-option {
+  color: #20252b;
+}
+.uk-select-dropdown-light .uk-select-option:focus-visible {
+  background-color: #f2f4f5;
+  color: #151a1f;
+}
+@media (hover: hover) and (pointer: fine) {
+  .uk-select-dropdown-light .uk-select-option:hover {
+    background-color: #f2f4f5;
+    color: #151a1f;
+  }
+}
+.uk-select-dropdown-light .uk-select-option[aria-selected="true"] {
+  background-color: rgb(242 194 48 / 0.22);
+  color: #151a1f;
+  font-weight: 800;
+}
+
+/* ---------------- Range slider (RTL-aware industrial track) ---------------- */
+.range-industrial {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to left,
+    var(--color-brand-yellow) 0%,
+    var(--color-brand-yellow) var(--range-pct, 100%),
+    var(--color-brand-mist) var(--range-pct, 100%),
+    var(--color-brand-mist) 100%
+  );
+  cursor: pointer;
+}
+.range-industrial::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-brand-yellow);
+  border: 3px solid var(--color-brand-graphite);
+  box-shadow: 0 2px 8px rgb(32 37 43 / 0.25);
+  transition: transform 140ms var(--ease-out-ui);
+}
+.range-industrial:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.range-industrial::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-brand-yellow);
+  border: 3px solid var(--color-brand-graphite);
+  box-shadow: 0 2px 8px rgb(32 37 43 / 0.25);
+  transition: transform 140ms var(--ease-out-ui);
+}
+.range-industrial:active::-moz-range-thumb {
+  transform: scale(1.12);
+}
+
+/* ---------------- Pointer-fine hover guards ---------------- */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-brand-yellow);
+    box-shadow: var(--shadow-industrial);
+  }
+  .group:hover .card-img-zoom {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------------- Compare tray offsets ---------------- */
+body[data-compare-open="true"] [data-floating-tools] {
+  bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+}
+body[data-compare-open="true"] [data-toaster] {
+  bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 640px) {
+  body[data-compare-open="true"] [data-floating-tools] {
+    bottom: 5.25rem;
+  }
+  body[data-compare-open="true"] [data-toaster] {
+    bottom: 5.25rem;
+  }
 }
 
 /* ---------------- Architectural grids ---------------- */
@@ -321,8 +433,10 @@ h3 {
 .ticker-track {
   animation: ticker-x 26s linear infinite;
 }
-.ticker-track:hover {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
 }
 
 /* ---------------- Scanner sweep (signal line) ---------------- */
@@ -389,8 +503,10 @@ h3 {
   background-position: right bottom;
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.link-underline:hover {
-  background-size: 100% 1.5px;
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

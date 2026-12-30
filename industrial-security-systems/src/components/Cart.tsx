@@ -27,7 +27,7 @@ export function CartDrawer() {
       <aside
         aria-hidden={!cartOpen}
         className={cn(
-          "fixed top-0 left-0 z-50 flex h-full w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-300",
+          "fixed top-0 left-0 z-50 flex h-dvh w-full max-w-md flex-col bg-white shadow-2xl transition-transform duration-250 ease-out",
           cartOpen ? "translate-x-0" : "-translate-x-full",
         )}
       >
@@ -46,7 +46,7 @@ export function CartDrawer() {
           </button>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+        <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-5">
           {cart.length === 0 ? (
             <div className="py-16 text-center text-sm text-brand-steel">
               <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-light">
@@ -146,7 +146,10 @@ const ICONS = { success: CheckCircle2, info: Info, warn: AlertCircle };
 export function Toaster() {
   const { toasts, dismissToast } = useShop();
   return (
-    <div className="fixed bottom-5 right-5 z-[60] w-[min(92vw,26rem)] space-y-2">
+    <div
+      data-toaster
+      className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-[60] w-[min(92vw,26rem)] space-y-2 transition-[bottom] duration-200 ease-out sm:right-5 sm:bottom-5"
+    >
       {toasts.map((t) => {
         const Icon = ICONS[t.tone];
         return (

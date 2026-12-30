@@ -32,3 +32,10 @@ export function isPersianPhone(raw: string) {
     .replace(/[\s-]/g, "");
   return /^0\d{9,10}$/.test(digits);
 }
+
+const PERSIAN_LETTERS_RE = /[\u0621-\u064A\u067E\u0686\u0698\u06AF\u06A9\u06CC]/;
+
+/** Returns true for Latin/technical tokens without Persian letters (e.g., Starlight+, H.265+, Wi-Fi, 25x Zoom). */
+export function isLtrTechnical(value: string) {
+  return /[A-Za-z]/.test(value) && !PERSIAN_LETTERS_RE.test(value);
+}

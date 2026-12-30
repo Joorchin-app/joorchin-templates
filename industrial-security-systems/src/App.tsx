@@ -43,20 +43,27 @@ function FloatingTools() {
   }, []);
 
   return (
-    <div className={cn("fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 z-40 flex flex-col items-center gap-2.5 transition-[transform,opacity] duration-300 ease-out sm:bottom-5 sm:left-5 sm:gap-3", show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0")}>
+    <div
+      data-floating-tools
+      className={cn(
+        "fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-4 z-40 flex flex-col items-center gap-2.5 transition-[transform,opacity,bottom] duration-200 ease-out sm:bottom-5 sm:left-5 sm:gap-3",
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
+      )}
+    >
       <Link
         to={ROUTES.consultation}
-        className="group flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-yellow text-brand-graphite shadow-yellow-glow transition-[transform,background-color] duration-200 hover:bg-brand-yellow-hover active:scale-[0.95] sm:h-12 sm:w-12"
+        className="group flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl bg-brand-yellow text-brand-graphite shadow-yellow-glow transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.95] sm:h-12 sm:w-12"
         aria-label="مشاوره تلفنی"
       >
-        <PhoneCall className="h-5 w-5 transition-transform group-hover:scale-110" />
+        <PhoneCall aria-hidden="true" className="h-5 w-5 transition-transform group-hover:scale-110" />
       </Link>
       <button
+        type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
         aria-label="بازگشت به بالا"
-        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-2xl border border-gray-200 bg-white text-brand-graphite shadow-industrial transition-[transform,border-color,background-color] duration-200 hover:border-brand-yellow hover:bg-brand-light active:scale-[0.95] sm:h-11 sm:w-11"
+        className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl border border-gray-200 bg-white text-brand-graphite shadow-industrial transition-[transform,border-color,background-color] duration-150 ease-out hover:border-brand-yellow hover:bg-brand-light active:scale-[0.95]"
       >
-        <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
+        <ArrowUp aria-hidden="true" className="h-5 w-5" />
       </button>
     </div>
   );

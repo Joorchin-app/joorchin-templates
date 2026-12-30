@@ -72,16 +72,17 @@ export default function Footer() {
               <input
                 name="news"
                 type="email"
+                aria-label="ایمیل برای عضویت در خبرنامه"
                 dir="ltr"
                 placeholder="your@email.com"
-                className="w-full bg-transparent px-2.5 py-1.5 text-sm text-white placeholder:text-gray-500 focus:outline-none"
+                className="min-h-[44px] w-full bg-transparent px-2.5 py-1.5 text-left text-base text-white placeholder:text-gray-400 focus:outline-none sm:min-h-[36px] sm:text-sm"
               />
               <button
                 type="submit"
                 aria-label="عضویت در خبرنامه"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-yellow text-brand-graphite transition hover:bg-brand-yellow-hover"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-brand-yellow text-brand-graphite transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.95] sm:h-9 sm:w-9"
               >
-                <Send className="h-4 w-4" />
+                <Send aria-hidden="true" className="h-4 w-4" />
               </button>
             </form>
           </div>
@@ -138,7 +139,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 px-4 pt-4 pb-20 text-center text-xs text-gray-400 sm:pb-4">
+      <div className="border-t border-white/10 px-4 pt-4 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] text-center text-xs text-gray-400 sm:pb-4">
         © ۱۴۰۵ تمامی حقوق مادی و معنوی برای <strong className="text-white">ایمن صنعت</strong> محفوظ است.
       </div>
     </footer>

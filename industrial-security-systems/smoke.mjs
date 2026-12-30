@@ -1,7 +1,7 @@
 import { JSDOM } from "jsdom";
 
 const html = `<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"></head><body><div id="app"></div></body></html>`;
-const dom = new JSDOM(html, { url: "http://localhost/#/", pretendToBeVisual: true });
+const dom = new JSDOM(html, { url: "http://localhost/", pretendToBeVisual: true });
 const g = globalThis;
 
 g.window = dom.window;
@@ -56,24 +56,25 @@ document.body.appendChild(host);
 mount(host);
 await wait(900);
 
-async function goto(hash) {
-  dom.window.location.hash = hash;
+async function goto(path) {
+  dom.window.history.pushState({}, "", path);
+  dom.window.dispatchEvent(new dom.window.PopStateEvent("popstate"));
   await wait(600);
   return (host.textContent || "").replace(/\s+/g, " ");
 }
 
 const suites = {
-  "#/": ["نظارت مهندسی", "سیستم‌یاب سریع", "دسته‌بندی تخصصی تجهیزات", "پکیج‌های دوربین مداربسته", "پرفروش‌ترین محصولات", "مراحل اجرای پروژه", "پروژه‌های اجرا شده", "ثبت درخواست مشاوره", "راهنمای خرید و دانستنی"],
-  "#/products": ["فیلترهای مهندسی", "دوربین بالت تحت شبکه", "مرتب‌سازی", "افزودن به مقایسه", "کاتالوگ"],
-  "#/packages": ["پکیج اقتصادی منزل", "صرفه‌جویی", "مقایسه روزهای ضبط", "گارانتی", "سوالات"],
-  "#/solutions": ["ریسک‌های رایج", "ترکیب تجهیزات پیشنهادی", "مقایسه سریع هفت محیط", "افزودن پکیج به سبد"],
-  "#/technology": ["محاسبه‌گر فضای هارد", "ColorVu", "نمودار راداری", "IP یا آنالوگ", "حجم روزانه"],
-  "#/process": ["استاندارد فنی ایمن صنعت", "ساختار شفاف قیمت", "خروجی این مرحله", "چهار مرحله"],
-  "#/blog": ["مجله ایمن", "مقاله ویژه", "خبرنامه فنی", "آموزش نصب"],
-  "#/blog/garden-guide": ["خلاصه در سه نکته", "مقالات مرتبط", "راهنمای جامع خرید دوربین"],
-  "#/consultation": ["فرم درخواست مشاوره", "سوالات متداول", "تماس مستقیم با میز فنی", "ثبت درخواست تماس"],
-  "#/search": ["جستجوهای پرتکرار", "پکیج‌های پیشنهادی", "لیست تجهیزات"],
-  "#/typo-404": ["این صفحه در دسترس نیست"],
+  "/": ["نظارت مهندسی", "سیستم‌یاب سریع", "دسته‌بندی تخصصی تجهیزات", "پکیج‌های دوربین مداربسته", "پرفروش‌ترین محصولات", "مراحل اجرای پروژه", "پروژه‌های اجرا شده", "ثبت درخواست مشاوره", "راهنمای خرید و دانستنی"],
+  "/products": ["فیلترهای مهندسی", "دوربین بالت تحت شبکه", "مرتب‌سازی", "افزودن به مقایسه", "کاتالوگ"],
+  "/packages": ["پکیج اقتصادی منزل", "صرفه‌جویی", "مقایسه روزهای ضبط", "گارانتی", "سوالات"],
+  "/solutions": ["ریسک‌های رایج", "ترکیب تجهیزات پیشنهادی", "مقایسه سریع هفت محیط", "افزودن پکیج به سبد"],
+  "/technology": ["محاسبه‌گر فضای هارد", "ColorVu", "نمودار راداری", "IP یا آنالوگ", "حجم روزانه"],
+  "/process": ["استاندارد فنی ایمن صنعت", "ساختار شفاف قیمت", "خروجی این مرحله", "چهار مرحله"],
+  "/blog": ["مجله ایمن", "مقاله ویژه", "خبرنامه فنی", "آموزش نصب"],
+  "/blog/garden-guide": ["خلاصه در سه نکته", "مقالات مرتبط", "راهنمای جامع خرید دوربین"],
+  "/consultation": ["فرم درخواست مشاوره", "سوالات متداول", "تماس مستقیم با میز فنی", "ثبت درخواست تماس"],
+  "/search": ["جستجوهای پرتکرار", "پکیج‌های پیشنهادی", "لیست تجهیزات"],
+  "/typo-404": ["این صفحه در دسترس نیست"],
 };
 
 for (const [route, keys] of Object.entries(suites)) {
@@ -83,7 +84,7 @@ for (const [route, keys] of Object.entries(suites)) {
 }
 
 // ---- interaction probe: add to cart + open drawer + system finder ----
-await goto("#/");
+await goto("/");
 const btns = [...host.querySelectorAll("button")].filter((b) => b.textContent.includes("افزودن به سبد خرید"));
 console.log("bestseller add-buttons:", btns.length);
 btns[0]?.click();

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { HashRouter, Route, Routes, useLocation, Link } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, Link } from "react-router-dom";
 import { ArrowUp, PhoneCall } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { ROUTES } from "@/lib/nav";
@@ -85,10 +85,16 @@ function NotFound() {
   );
 }
 
+function resolveBasename(baseUrl: string | undefined) {
+  const raw = typeof baseUrl === "string" ? baseUrl.trim() : "";
+  if (!raw || raw === "/") return "/";
+  return raw.replace(/\/+$/, "") || "/";
+}
+
 export default function App() {
   return (
     <ShopProvider>
-      <HashRouter>
+      <BrowserRouter basename={resolveBasename(import.meta.env.BASE_URL)}>
         <ScrollManager />
         <div className="flex min-h-screen flex-col bg-white">
           <Header />
@@ -112,7 +118,7 @@ export default function App() {
         <CartDrawer />
         <Toaster />
         <FloatingTools />
-      </HashRouter>
+      </BrowserRouter>
     </ShopProvider>
   );
 }

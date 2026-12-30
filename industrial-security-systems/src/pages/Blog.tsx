@@ -261,7 +261,14 @@ export function ArticlePage() {
                 <ol className="space-y-2 text-xs">
                   {article.body.map((b, i) => (
                     <li key={b.h}>
-                      <a href={`#s-${i}`} className="flex items-start gap-2 text-brand-steel transition hover:text-brand-graphite">
+                      <a
+                        href={`#s-${i}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          document.getElementById(`s-${i}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }}
+                        className="flex items-start gap-2 text-brand-steel transition hover:text-brand-graphite"
+                      >
                         <PenLine className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-yellow" /> {b.h}
                       </a>
                     </li>

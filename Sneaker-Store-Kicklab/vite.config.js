@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   base: process.env.VITE_BASE || "/",
+  ...(process.platform !== "win32" ? { cacheDir: "/tmp/.vite" } : {}),
   plugins: [react()],
   resolve: {
     dedupe: ["react", "react-dom"],
@@ -13,6 +14,7 @@ export default defineConfig({
   },
   server: {
     host: true,
-    port: 5175
+    port: 5175,
   },
 });
+

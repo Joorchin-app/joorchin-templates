@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, ScanSearch, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, Building2, Camera, Maximize2, ScanSearch, SlidersHorizontal } from "lucide-react";
 import { FINDER_AREAS, FINDER_COUNTS, FINDER_ENVS, FINDER_MAP, PACKAGES, type PackageCat } from "@/data/catalog";
 import { ROUTES, scrollToId } from "@/lib/nav";
 import { pickPackage } from "@/lib/pkgBus";
 import { toFa, toman } from "@/lib/format";
 import { useShop } from "@/store/shop";
 import { cn } from "@/utils/cn";
+import UkSelect from "@/components/UkSelect";
 
 /** Quick system finder: 3 selects → engineered package recommendation. */
 export default function SystemFinder({ compact = false }: { compact?: boolean }) {
@@ -55,48 +56,36 @@ export default function SystemFinder({ compact = false }: { compact?: boolean })
       </div>
 
       <form onSubmit={submit} className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="block">
+        <div className="block">
           <span className="mb-1.5 block text-xs text-gray-400">نوع کاربری</span>
-          <select
+          <UkSelect
             value={env}
-            onChange={(e) => setEnv(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-brand-surface px-3.5 py-3 text-sm text-white transition focus:border-brand-yellow focus:outline-none"
-          >
-            {FINDER_ENVS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
+            onChange={setEnv}
+            options={FINDER_ENVS}
+            ariaLabel="نوع کاربری"
+            icon={<Building2 className="h-4 w-4" />}
+          />
+        </div>
+        <div className="block">
           <span className="mb-1.5 block text-xs text-gray-400">مساحت فضا (مترمربع)</span>
-          <select
+          <UkSelect
             value={area}
-            onChange={(e) => setArea(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-brand-surface px-3.5 py-3 text-sm text-white transition focus:border-brand-yellow focus:outline-none"
-          >
-            {FINDER_AREAS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="block">
+            onChange={setArea}
+            options={FINDER_AREAS}
+            ariaLabel="مساحت فضا (مترمربع)"
+            icon={<Maximize2 className="h-4 w-4" />}
+          />
+        </div>
+        <div className="block">
           <span className="mb-1.5 block text-xs text-gray-400">تعداد دوربین مورد نیاز</span>
-          <select
+          <UkSelect
             value={count}
-            onChange={(e) => setCount(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-brand-surface px-3.5 py-3 text-sm text-white transition focus:border-brand-yellow focus:outline-none"
-          >
-            {FINDER_COUNTS.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </label>
+            onChange={setCount}
+            options={FINDER_COUNTS}
+            ariaLabel="تعداد دوربین مورد نیاز"
+            icon={<Camera className="h-4 w-4" />}
+          />
+        </div>
         <div className="flex items-end">
           <button
             type="submit"

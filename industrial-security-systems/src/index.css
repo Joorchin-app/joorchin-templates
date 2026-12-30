@@ -1,3 +1,4 @@
+@import "uikit/dist/css/uikit-rtl.min.css" layer(components);
 @import "tailwindcss";
 
 @theme {
@@ -59,6 +60,56 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+}
+
+/* ---------------- UIkit Dropdown (Industrial Design System) ---------------- */
+.uk-drop.uk-select-dropdown {
+  min-width: 180px;
+  padding: 6px;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background-color: #20252b;
+  color: #f3f4f6;
+  box-shadow: 0 24px 60px -18px rgb(21 26 31 / 0.72), 0 0 0 1px rgb(242 194 48 / 0.08);
+  z-index: 60;
+  backdrop-filter: blur(12px);
+}
+.uk-select-dropdown .uk-dropdown-nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.uk-select-dropdown .uk-select-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #e5e7eb;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-align: right;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.uk-select-dropdown .uk-select-option:hover,
+.uk-select-dropdown .uk-select-option:focus-visible {
+  background-color: #2a3038;
+  color: #ffffff;
+  outline: none;
+}
+.uk-select-dropdown .uk-select-option[aria-selected="true"] {
+  background-color: rgb(242 194 48 / 0.14);
+  color: #f2c230;
+  font-weight: 700;
 }
 
 /* ---------------- Architectural grids ---------------- */

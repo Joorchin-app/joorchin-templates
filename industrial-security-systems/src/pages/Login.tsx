@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -35,6 +35,7 @@ function formatCountdown(totalSeconds: number): string {
 }
 
 export default function Login() {
+  const navigate = useNavigate();
   const [mode, setMode] = useState<AuthMode>("otp");
   const [otpStep, setOtpStep] = useState<"phone" | "verify">("phone");
   const [phone, setPhone] = useState("");
@@ -165,6 +166,7 @@ export default function Login() {
       type: "success",
       message: "ورود با موفقیت انجام شد. در حال انتقال به پنل کاربری...",
     });
+    window.setTimeout(() => navigate(ROUTES.profile), 600);
   }
 
   function handlePasswordSubmit(e: React.FormEvent) {
@@ -181,6 +183,7 @@ export default function Login() {
       type: "success",
       message: "احراز هویت با موفقیت انجام شد. در حال انتقال به پنل کاربری...",
     });
+    window.setTimeout(() => navigate(ROUTES.profile), 600);
   }
 
   function openForgotPassword() {

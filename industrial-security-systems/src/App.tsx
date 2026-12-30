@@ -18,6 +18,7 @@ import Blog, { ArticlePage } from "@/pages/Blog";
 import Consultation from "@/pages/Consultation";
 import SearchPage from "@/pages/Search";
 import Login from "@/pages/Login";
+import Profile from "@/pages/Profile";
 import { ActionLink, MaskedHeading, SectionKicker } from "@/components/ui";
 
 function ScrollManager() {
@@ -95,14 +96,15 @@ function resolveBasename(baseUrl: string | undefined) {
 
 function AppShell() {
   const { pathname } = useLocation();
-  const isAuthPage = pathname === ROUTES.login;
+  const isStandalonePage = pathname === ROUTES.login || pathname === ROUTES.profile;
 
-  if (isAuthPage) {
+  if (isStandalonePage) {
     return (
       <>
         <ScrollManager />
         <Routes>
           <Route path={ROUTES.login} element={<Login />} />
+          <Route path={ROUTES.profile} element={<Profile />} />
         </Routes>
         <Toaster />
       </>

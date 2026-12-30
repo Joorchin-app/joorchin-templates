@@ -690,16 +690,20 @@ function PromiseBar() {
     { icon: Sparkles, t: "بازدید رایگان محل", d: "کارشناس فنی در ۳۱ شهر سراسر کشور" },
   ];
   return (
-    <section className="border-y border-gray-200 bg-white py-10">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-4 sm:grid-cols-2 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
+    <section className="border-y border-gray-200 bg-white py-7 sm:py-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-6 lg:grid-cols-4 lg:px-8">
         {items.map((it, i) => (
-          <Reveal key={it.t} delay={i * 70} className="flex items-start gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-graphite text-brand-yellow">
+          <Reveal
+            key={it.t}
+            delay={i * 70}
+            className="flex h-full flex-col items-center gap-2.5 rounded-2xl border border-gray-200/80 bg-brand-light/60 p-4 text-center sm:flex-row sm:items-start sm:gap-3 sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:text-right"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-graphite text-brand-yellow sm:h-11 sm:w-11">
               <it.icon className="h-5 w-5" />
             </span>
-            <span>
-              <span className="block text-sm font-bold text-brand-graphite">{it.t}</span>
-              <span className="mt-1 block text-xs leading-6 text-brand-steel">{it.d}</span>
+            <span className="min-w-0">
+              <span className="block text-xs font-extrabold text-brand-graphite sm:text-sm sm:font-bold">{it.t}</span>
+              <span className="mt-1 block text-[11px] leading-5 text-brand-steel sm:text-xs sm:leading-6">{it.d}</span>
             </span>
           </Reveal>
         ))}

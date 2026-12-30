@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import { CartDrawer, Toaster } from "@/components/Cart";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
+import ProductDetail from "@/pages/ProductDetail";
 import Packages from "@/pages/Packages";
 import Solutions from "@/pages/Solutions";
 import Technology from "@/pages/Technology";
@@ -102,6 +103,7 @@ export default function App() {
             <Routes>
               <Route path={ROUTES.home} element={<Home />} />
               <Route path={ROUTES.products} element={<Products />} />
+              <Route path={`${ROUTES.products}/:id`} element={<ProductDetail />} />
               <Route path={ROUTES.packages} element={<Packages />} />
               <Route path={ROUTES.solutions} element={<Solutions />} />
               <Route path={ROUTES.technology} element={<Technology />} />

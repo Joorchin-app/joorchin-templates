@@ -18,7 +18,10 @@ export function ProductCard({ product, dense = false }: { product: Product; dens
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-industrial">
       <div>
-        <div className="relative mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#F8F9FA] p-4">
+        <Link
+          to={`${ROUTES.products}/${product.id}`}
+          className="relative mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#F8F9FA] p-4"
+        >
           {product.badge && (
             <span className="absolute top-3 right-3 z-10 rounded-md bg-brand-yellow px-2 py-0.5 text-[11px] font-black text-brand-graphite">
               {product.badge}
@@ -43,7 +46,7 @@ export function ProductCard({ product, dense = false }: { product: Product; dens
           <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-wider text-brand-steel/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100" dir="ltr">
             {product.id}
           </span>
-        </div>
+        </Link>
 
         <div className="mb-1.5 flex items-center justify-between text-xs text-brand-steel">
           <span>{product.brand}</span>
@@ -52,7 +55,11 @@ export function ProductCard({ product, dense = false }: { product: Product; dens
             <span className="font-normal text-brand-steel/70">({toFa(product.reviews)})</span>
           </span>
         </div>
-        <h3 className="min-h-[48px] text-sm leading-6 font-extrabold text-brand-graphite">{product.name}</h3>
+        <h3 className="min-h-[48px] text-sm leading-6 font-extrabold text-brand-graphite">
+          <Link to={`${ROUTES.products}/${product.id}`} className="transition-colors hover:text-brand-yellow-hover">
+            {product.name}
+          </Link>
+        </h3>
         {!dense && <p className="mt-2 text-xs leading-6 text-brand-steel">{product.summary}</p>}
 
         <div className="mt-3 flex flex-wrap gap-1.5">

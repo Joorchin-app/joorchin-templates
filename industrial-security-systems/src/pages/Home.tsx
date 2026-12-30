@@ -77,7 +77,7 @@ function Hero() {
             <MaskedHeading
               as="h1"
               lines={["نظارت مهندسی،", <span key="a" className="text-brand-yellow">امنیت بی‌وقفه</span>]}
-              className="text-4xl leading-[1.2] font-black tracking-tight text-white sm:text-5xl lg:text-[54px]"
+              className="text-4xl leading-[1.3] font-black tracking-tight text-white sm:text-5xl lg:text-[54px]"
             />
 
             <div className="lg:hidden">{heroImage}</div>
@@ -206,9 +206,9 @@ function Solutions() {
             </span>
             <MaskedHeading
               lines={["دوربین مداربسته مناسب نیاز شما"]}
-              className="text-2xl font-black text-brand-graphite sm:text-4xl"
+              className="text-2xl leading-[1.35] font-black text-brand-graphite sm:text-4xl"
             />
-            <p className="mt-2 text-sm text-brand-steel sm:text-base">
+            <p className="mt-3 text-sm leading-7 text-brand-steel sm:text-base">
               راهکارهای نظارتی مهندسی‌شده بر اساس نوع کاربری، نور محیط و سطح امنیت مورد نیاز
             </p>
           </Reveal>
@@ -292,13 +292,13 @@ function PackagesSection() {
   return (
     <section id={HOME_SECTIONS.packages} className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto mb-10 max-w-3xl text-center">
+        <Reveal className="mx-auto mb-12 flex max-w-3xl flex-col items-center text-center">
           <SectionKicker>{`همخوانی کامل تجهیزات — ${toFa(PACKAGES.length)} پکیج آماده اجرا`}</SectionKicker>
           <MaskedHeading
             lines={["پکیج‌های دوربین مداربسته؛", "امنیت کامل، بدون پیچیدگی"]}
-            className="mt-2 text-2xl font-black text-brand-graphite sm:text-4xl"
+            className="mt-4 text-2xl leading-[1.45] font-black text-brand-graphite sm:text-4xl sm:leading-[1.4]"
           />
-          <p className="mt-3 text-sm text-brand-steel sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-brand-steel sm:text-base">
             به‌جای انتخاب جداگانه و ریسک عدم سازگاری قطعات، پکیج‌های آماده و تست‌شده مهندسی ایمن صنعت را انتخاب کنید.
           </p>
         </Reveal>

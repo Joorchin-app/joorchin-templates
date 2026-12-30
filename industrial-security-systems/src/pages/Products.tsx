@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Filter, LayoutGrid, List, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { faNumber, toFa } from "@/lib/format";
+import { ROUTES } from "@/lib/nav";
 import { CATEGORIES, PRODUCTS, type CategoryKey, type Product } from "@/data/catalog";
 import { CATEGORY_GLYPHS } from "@/components/glyphs";
 import { ProductCard } from "@/components/Cards";
@@ -347,10 +348,13 @@ function ProductRow({ product, onCompare, compared }: { product: Product; onComp
   const { addToCart, pushToast } = useShop();
   return (
     <div className="group flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-brand-yellow hover:shadow-industrial sm:flex-row">
-      <div className="relative h-32 w-full shrink-0 overflow-hidden rounded-xl bg-[#F8F9FA] sm:w-40">
+      <Link
+        to={`${ROUTES.products}/${product.id}`}
+        className="relative h-32 w-full shrink-0 overflow-hidden rounded-xl bg-[#F8F9FA] sm:w-40"
+      >
         <Img src={product.image} alt={product.name} fallbackText={product.form} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         {product.oldPrice && <span className="absolute top-2 right-2 rounded bg-brand-yellow px-1.5 py-0.5 text-[10px] font-black text-brand-graphite">تخفیف</span>}
-      </div>
+      </Link>
       <div className="flex-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-xs text-brand-steel">{product.brand}</span>
@@ -361,7 +365,11 @@ function ProductRow({ product, onCompare, compared }: { product: Product; onComp
             {product.stock === "in" ? "موجود در انبار" : product.stock === "low" ? "تعداد محدود" : "سفارش‌گذاری ۷ روزه"}
           </span>
         </div>
-        <h3 className="mt-1 text-sm font-extrabold text-brand-graphite sm:text-base">{product.name}</h3>
+        <h3 className="mt-1 text-sm font-extrabold text-brand-graphite sm:text-base">
+          <Link to={`${ROUTES.products}/${product.id}`} className="transition-colors hover:text-brand-yellow-hover">
+            {product.name}
+          </Link>
+        </h3>
         <p className="mt-1.5 text-xs leading-6 text-brand-steel">{product.summary}</p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {product.features.map((f) => (

@@ -1,3 +1,5 @@
 trustLockfile: true
+pmOnFail: ignore
 allowBuilds:
-  esbuild: true
+  esbuild: false
+

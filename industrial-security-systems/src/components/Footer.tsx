@@ -138,7 +138,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-gray-400">
+      <div className="border-t border-white/10 px-4 pt-4 pb-20 text-center text-xs text-gray-400 sm:pb-4">
         © ۱۴۰۵ تمامی حقوق مادی و معنوی برای <strong className="text-white">ایمن صنعت</strong> محفوظ است.
       </div>
     </footer>

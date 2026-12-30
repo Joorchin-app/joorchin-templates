@@ -76,7 +76,7 @@ export function ProductCard({ product, dense = false }: { product: Product; dens
             addToCart({ id: product.id, title: product.name, price: product.price, kind: "product", meta: product.brand });
             pushToast(`«${product.name}» به سبد خرید اضافه شد.`, "success");
           }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-yellow py-2.5 text-xs font-bold text-brand-graphite transition hover:bg-brand-yellow-hover sm:text-sm"
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-yellow py-2.5 text-xs font-bold text-brand-graphite transition-[transform,background-color] duration-200 hover:bg-brand-yellow-hover active:scale-[0.97] sm:text-sm"
         >
           <ShoppingCart className="h-4 w-4" />
           <span>افزودن به سبد خرید</span>
@@ -164,7 +164,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
               pushToast(`«${pkg.name}» به سبد خرید اضافه شد.`, "success");
             }}
             className={cn(
-              "flex-1 rounded-xl py-3 text-sm font-extrabold transition",
+              "flex-1 cursor-pointer rounded-xl py-3 text-sm font-extrabold transition-[transform,background-color] duration-200 active:scale-[0.97]",
               pkg.popular ? "bg-brand-graphite text-brand-yellow hover:bg-brand-surface" : "bg-brand-yellow text-brand-graphite hover:bg-brand-yellow-hover",
             )}
           >
@@ -259,24 +259,26 @@ export function SolutionCard({
 }) {
   const { pushToast } = useShop();
   return (
-    <div className={cn("group relative flex min-h-[270px] flex-col justify-end overflow-hidden rounded-2xl p-6 shadow-industrial", big && "p-8 sm:p-8")}>
+    <div className={cn("group relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-2xl bg-brand-graphite p-6 shadow-industrial sm:min-h-[300px]", big && "sm:p-8")}>
       <Img
         src={solution.image}
         alt={solution.title}
         fallbackText="CCTV SOLUTION"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.08]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-graphite via-brand-graphite/65 to-brand-graphite/20" />
-      <span className="absolute top-5 right-5 rounded-lg border border-white/15 bg-brand-graphite/85 px-3 py-1 text-xs font-bold text-brand-yellow backdrop-blur">
-        {solution.badge}
-      </span>
-      <div className={cn("relative z-10 max-w-lg")}>
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-graphite/95 via-brand-graphite/65 to-brand-graphite/25" />
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center rounded-lg border border-white/15 bg-brand-graphite/85 px-3 py-1 text-xs font-bold text-brand-yellow backdrop-blur">
+          {solution.badge}
+        </span>
+      </div>
+      <div className="relative z-10 mt-8 max-w-lg">
         <h3 className={cn("font-black text-white", big ? "text-xl sm:text-2xl" : "text-lg sm:text-xl")}>{solution.title}</h3>
         <p className={cn("mt-2 leading-6 text-gray-200", big ? "text-sm" : "text-xs sm:text-sm")}>{solution.intro}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             onClick={() => pushToast(`کارشناسان برای «${solution.title}» با شما تماس می‌گیرند؛ یا پکیج مرتبط را ببینید.`, "info")}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-xs font-bold text-brand-graphite transition hover:bg-brand-yellow-hover sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-xs font-bold text-brand-graphite transition-[transform,background-color] duration-200 hover:bg-brand-yellow-hover active:scale-[0.97] sm:text-sm"
           >
             <span>مشاهده راهکارها</span>
             <ArrowLeft className="h-4 w-4" />

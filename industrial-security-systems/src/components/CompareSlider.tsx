@@ -102,10 +102,10 @@ export default function CompareSlider({
         />
       </div>
 
-      <span className="absolute top-3 left-3 z-10 rounded-md bg-brand-yellow px-2.5 py-1 text-[11px] font-black text-brand-graphite shadow">
+      <span className="absolute top-3 left-3 z-10 max-w-[46%] truncate rounded-md bg-brand-yellow px-2 py-0.5 text-[10px] font-black text-brand-graphite shadow sm:px-2.5 sm:py-1 sm:text-[11px]">
         {overlayLabel}
       </span>
-      <span className="absolute top-3 right-3 z-10 rounded-md border border-white/15 bg-brand-graphite/85 px-2.5 py-1 text-[11px] font-bold text-gray-200">
+      <span className="absolute top-3 right-3 z-10 max-w-[44%] truncate rounded-md border border-white/15 bg-brand-graphite/85 px-2 py-0.5 text-[10px] font-bold text-gray-200 sm:px-2.5 sm:py-1 sm:text-[11px]">
         {baseLabel}
       </span>
 

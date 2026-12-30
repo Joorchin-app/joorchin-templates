@@ -260,10 +260,10 @@ export default function Header() {
                 to={ROUTES.login}
                 aria-label="ورود / عضویت"
                 title="ورود / عضویت"
-                className="hidden h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-2.5 text-[13px] font-medium whitespace-nowrap text-gray-100 transition-[border-color,background-color,color,transform] duration-150 ease-out hover:border-white/30 hover:bg-white/10 hover:text-white active:scale-[0.97] sm:inline-flex xl:px-3"
+                className="hidden h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 text-[13px] font-medium whitespace-nowrap text-gray-100 transition-[border-color,background-color,color,transform] duration-150 ease-out hover:border-white/30 hover:bg-white/10 hover:text-white active:scale-[0.97] sm:inline-flex"
               >
                 <User aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-yellow/90" />
-                <span className="hidden xl:inline">ورود / عضویت</span>
+                <span>ورود / عضویت</span>
               </Link>
 
               <button
@@ -282,14 +282,6 @@ export default function Header() {
                   {toFa(totalQty)}
                 </span>
               </button>
-
-              <Link
-                to={ROUTES.consultation}
-                className="hidden h-10 items-center gap-2 rounded-xl bg-brand-yellow px-3.5 text-[13px] font-bold whitespace-nowrap text-brand-graphite shadow-yellow-glow transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] md:inline-flex xl:px-4 xl:text-sm"
-              >
-                <span className="xl:hidden">مشاوره رایگان</span>
-                <span className="hidden xl:inline">درخواست مشاوره رایگان</span>
-              </Link>
 
               <button
                 type="button"
@@ -343,13 +335,6 @@ export default function Header() {
                 <User aria-hidden="true" className="h-3.5 w-3.5 text-brand-yellow/90" />
               </Link>
             </div>
-            <Link
-              to={ROUTES.consultation}
-              onClick={() => setMobileOpen(false)}
-              className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-brand-yellow py-2.5 text-center text-sm font-bold text-brand-graphite shadow-yellow-glow transition-[transform,background-color] duration-150 ease-out active:scale-[0.98]"
-            >
-              درخواست مشاوره رایگان
-            </Link>
           </div>
         </div>
       </header>

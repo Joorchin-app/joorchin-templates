@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
-  ArrowRight,
   BadgeCheck,
   Blocks,
   BrainCircuit,
@@ -97,7 +96,7 @@ function Hero() {
                 className="inline-flex -translate-y-0 items-center gap-2.5 rounded-xl bg-brand-yellow px-6 py-3.5 text-sm font-extrabold text-brand-graphite shadow-yellow-glow transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-yellow-hover sm:text-base"
               >
                 <span>مشاهده و برآورد محصولات</span>
-                <ArrowRight className="h-5 w-5" />
+                <ArrowLeft className="h-5 w-5" />
               </button>
               <button
                 onClick={() => navigate(ROUTES.consultation)}

@@ -3,7 +3,7 @@
 
 @theme {
   --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
+  --font-mono: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-yellow: #f2c230;
   --color-brand-yellow-hover: #e0b020;
@@ -22,6 +22,7 @@
 /* ---------------- Base ---------------- */
 html {
   scroll-behavior: smooth;
+  font-family: var(--font-sans);
 }
 body {
   font-family: var(--font-sans);
@@ -29,6 +30,24 @@ body {
   color: var(--color-brand-graphite);
   font-feature-settings: "tnum" on, "lnum" on;
   overflow-x: hidden;
+}
+/* Override UIkit component-layer font declarations so every element uses Vazirmatn */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea,
+optgroup,
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-sans);
 }
 ::selection {
   background: var(--color-brand-yellow);

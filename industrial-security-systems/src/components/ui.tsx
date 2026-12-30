@@ -1,6 +1,6 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link as RouterLink } from "react-router-dom";
 import { cn } from "@/utils/cn";
 import { useCountUp, useInView } from "@/lib/motion";
@@ -147,7 +147,7 @@ export function ActionLink({
   icon?: boolean;
 }) {
   const styles = cn(
-    "group/btn inline-flex items-center justify-center gap-2 rounded-xl text-sm font-bold transition-all duration-200",
+    "group/btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-all duration-200",
     variant === "yellow" && "bg-brand-yellow text-brand-graphite hover:bg-brand-yellow-hover shadow-sm hover:-translate-y-0.5",
     variant === "graphite" && "bg-brand-graphite text-brand-yellow hover:bg-brand-surface",
     variant === "ghost" &&
@@ -160,7 +160,7 @@ export function ActionLink({
       <span>{children}</span>
       {icon && (
         <span className="transition-transform duration-200 group-hover/btn:-translate-x-1">
-          <ArrowRight className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
         </span>
       )}
     </>

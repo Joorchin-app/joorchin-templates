@@ -51,7 +51,8 @@ export default function Header() {
 
   useEffect(() => {
     if (!searchOpen) return;
-    const raf = window.requestAnimationFrame(() => inputRef.current?.focus());
+    // Focus after visibility switches off `invisible` so browsers accept focus reliably.
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
 
     const onPointerDown = (e: MouseEvent) => {
       if (!searchContainerRef.current?.contains(e.target as Node)) {
@@ -67,7 +68,7 @@ export default function Header() {
     document.addEventListener("mousedown", onPointerDown);
     window.addEventListener("keydown", onEsc);
     return () => {
-      window.cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
       document.removeEventListener("mousedown", onPointerDown);
       window.removeEventListener("keydown", onEsc);
     };

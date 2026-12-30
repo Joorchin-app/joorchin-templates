@@ -50,7 +50,7 @@ export default function UkSelect({
 
     const instance = UIkit.dropdown(dropEl, {
       mode: "click",
-      pos: "bottom-justify",
+      pos: "bottom-right",
       offset: 6,
       flip: true,
       animation: "uk-animation-slide-top-small",
@@ -60,7 +60,16 @@ export default function UkSelect({
     });
     instanceRef.current = instance;
 
-    const offShow = UIkit.util.on(dropEl, "show", () => setOpen(true));
+    const offShow = UIkit.util.on(dropEl, "show", () => {
+      setOpen(true);
+      window.requestAnimationFrame(() => {
+        const selectedEl = dropEl.querySelector<HTMLButtonElement>('[role="option"][aria-selected="true"]');
+        if (selectedEl) {
+          const top = selectedEl.offsetTop - dropEl.clientHeight / 2 + selectedEl.offsetHeight / 2;
+          dropEl.scrollTop = Math.max(0, top);
+        }
+      });
+    });
     const offHide = UIkit.util.on(dropEl, "hide", () => setOpen(false));
 
     return () => {

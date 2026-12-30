@@ -117,7 +117,11 @@ h3 {
 
 /* ---------------- UIkit Dropdown (Industrial Design System) ---------------- */
 .uk-drop.uk-select-dropdown {
+  width: 100%;
   min-width: 180px;
+  max-height: 272px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   border-radius: 0.75rem;
   border: 1px solid rgb(255 255 255 / 0.14);
@@ -125,8 +129,22 @@ h3 {
   color: #f3f4f6;
   box-shadow: 0 24px 60px -18px rgb(21 26 31 / 0.72), 0 0 0 1px rgb(242 194 48 / 0.08);
   z-index: 60;
-  backdrop-filter: blur(12px);
   transform-origin: top center;
+  scrollbar-width: thin;
+  scrollbar-color: #697681 transparent;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar-thumb {
+  background: rgb(105 118 129 / 0.65);
+  border-radius: 9999px;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #f2c230;
 }
 .uk-select-dropdown .uk-dropdown-nav {
   margin: 0;
@@ -176,6 +194,13 @@ h3 {
   background-color: #ffffff;
   color: #20252b;
   box-shadow: 0 20px 44px -16px rgb(32 37 43 / 0.22), 0 0 0 1px rgb(32 37 43 / 0.04);
+  scrollbar-color: #9ca3af transparent;
+}
+.uk-drop.uk-select-dropdown.uk-select-dropdown-light::-webkit-scrollbar-thumb {
+  background: rgb(105 118 129 / 0.45);
+}
+.uk-drop.uk-select-dropdown.uk-select-dropdown-light::-webkit-scrollbar-thumb:hover {
+  background: #20252b;
 }
 .uk-select-dropdown-light .uk-select-option {
   color: #20252b;

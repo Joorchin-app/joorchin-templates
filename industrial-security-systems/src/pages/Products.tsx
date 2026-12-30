@@ -746,10 +746,10 @@ function ProductRow({ product, onCompare, compared }: { product: Product; onComp
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
 
   return (
-    <article className="card-lift group flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition-[transform,border-color,box-shadow] duration-200 ease-out sm:flex-row">
+    <article className="card-lift group grid grid-cols-[96px_minmax(0,1fr)] gap-3 rounded-2xl border border-gray-200 bg-white p-3 transition-[transform,border-color,box-shadow] duration-200 ease-out sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-4 sm:p-4 md:flex md:flex-row">
       <Link
         to={`${ROUTES.products}/${product.id}`}
-        className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl bg-[#F8F9FA] sm:aspect-auto sm:h-36 sm:w-44"
+        className="relative h-24 w-24 shrink-0 self-start overflow-hidden rounded-xl bg-[#F8F9FA] sm:h-28 sm:w-[120px] md:h-36 md:w-44 md:self-auto"
       >
         <Img
           src={product.image}
@@ -758,25 +758,30 @@ function ProductRow({ product, onCompare, compared }: { product: Product; onComp
           className="card-img-zoom h-full w-full object-cover transition-transform duration-300 ease-out"
         />
         {product.oldPrice && (
-          <span className="absolute top-2 right-2 rounded-md bg-brand-yellow px-1.5 py-0.5 text-[10px] font-black text-brand-graphite">
+          <span className="absolute top-1.5 right-1.5 rounded-md bg-brand-yellow px-1.5 py-0.5 text-[10px] font-black text-brand-graphite md:top-2 md:right-2">
             {off > 0 ? `${toFa(off)}٪ تخفیف` : "تخفیف"}
           </span>
         )}
       </Link>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs text-brand-steel">{product.brand}</span>
-          <span className="flex items-center gap-1.5 text-[11px] font-bold text-brand-steel">
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-[11px] text-brand-steel md:text-xs">{product.brand}</span>
+          <span className="flex shrink-0 items-center gap-1 text-[10px] font-bold text-brand-steel md:gap-1.5 md:text-[11px]">
             <span
               className={cn(
                 "inline-block h-2 w-2 rounded-full",
                 product.stock === "in" ? "bg-emerald-500" : product.stock === "low" ? "bg-amber-500" : "bg-gray-400",
               )}
             />
-            {product.stock === "in" ? "موجود در انبار" : product.stock === "low" ? "تعداد محدود" : "سفارش‌گذاری ۷ روزه"}
+            <span className="md:hidden">
+              {product.stock === "in" ? "موجود" : product.stock === "low" ? "محدود" : "سفارشی"}
+            </span>
+            <span className="hidden md:inline">
+              {product.stock === "in" ? "موجود در انبار" : product.stock === "low" ? "تعداد محدود" : "سفارش‌گذاری ۷ روزه"}
+            </span>
           </span>
         </div>
-        <h3 className="mt-1 text-sm leading-6 font-extrabold text-brand-graphite sm:text-base">
+        <h3 className="mt-1 line-clamp-2 text-[13px] leading-5 font-extrabold text-brand-graphite sm:text-sm sm:leading-6 md:line-clamp-none md:text-base">
           <Link
             to={`${ROUTES.products}/${product.id}`}
             className="decoration-brand-yellow decoration-2 underline-offset-4 transition-colors hover:underline"
@@ -784,45 +789,52 @@ function ProductRow({ product, onCompare, compared }: { product: Product; onComp
             {product.name}
           </Link>
         </h3>
-        <p className="mt-1.5 text-xs leading-6 text-brand-steel">{product.summary}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <p className="mt-1.5 hidden text-xs leading-6 text-brand-steel md:block">{product.summary}</p>
+        <div className="mt-2 flex flex-wrap gap-1 md:mt-3 md:gap-1.5">
           {product.features.map((f) => (
             <Chip key={f}>{f}</Chip>
           ))}
         </div>
       </div>
-      <div className="flex shrink-0 flex-col gap-3 border-t border-gray-100 pt-3 sm:w-52 sm:items-end sm:justify-between sm:border-t-0 sm:pt-0">
-        <div className="flex items-baseline justify-between gap-2 sm:w-full sm:flex-col sm:items-end sm:gap-0.5">
+      <div className="col-span-2 flex flex-wrap items-center justify-between gap-2.5 border-t border-gray-100 pt-2.5 md:col-span-1 md:w-52 md:shrink-0 md:flex-col md:flex-nowrap md:items-end md:justify-between md:gap-3 md:border-t-0 md:pt-0">
+        <div className="flex flex-col items-start gap-0.5 md:w-full md:items-end">
           {product.oldPrice && (
-            <span className="tnum text-[11px] text-brand-steel line-through">{faNumber(product.oldPrice)}</span>
+            <span className="tnum text-[10px] leading-tight text-brand-steel line-through sm:text-[11px]">
+              {faNumber(product.oldPrice)}
+            </span>
           )}
-          <span className="tnum text-base font-black text-brand-graphite">
-            {faNumber(product.price)} <span className="text-[11px] font-medium text-brand-steel">تومان</span>
+          <span className="tnum whitespace-nowrap text-sm font-black text-brand-graphite sm:text-base">
+            {faNumber(product.price)} <span className="text-[10px] font-medium text-brand-steel sm:text-[11px]">تومان</span>
           </span>
         </div>
-        <div className="flex w-full gap-2 sm:flex-col">
+        <div className="flex flex-1 items-center justify-end gap-2 sm:flex-initial md:w-full md:flex-col md:items-stretch">
           <button
             type="button"
             onClick={() => {
               addToCart({ id: product.id, title: product.name, price: product.price, kind: "product", meta: product.brand });
               pushToast(`«${product.name}» به سبد خرید اضافه شد.`, "success");
             }}
-            className="min-h-[44px] flex-1 cursor-pointer rounded-xl bg-brand-yellow px-3 py-2 text-xs font-extrabold text-brand-graphite transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] sm:min-h-[40px] sm:flex-initial"
+            className="min-h-[40px] flex-1 cursor-pointer whitespace-nowrap rounded-xl bg-brand-yellow px-3.5 py-2 text-xs font-extrabold text-brand-graphite transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] sm:flex-initial sm:px-4"
           >
             افزودن به سبد
           </button>
           <button
             type="button"
             aria-pressed={compared}
+            aria-label={compared ? `حذف «${product.name}» از مقایسه` : `افزودن «${product.name}» به مقایسه`}
+            title={compared ? "در حال مقایسه" : "افزودن به مقایسه"}
             onClick={onCompare}
             className={cn(
-              "min-h-[44px] cursor-pointer rounded-xl border px-3 py-2 text-xs font-bold transition-[transform,border-color,background-color,color] duration-150 ease-out active:scale-[0.97] sm:min-h-[38px] sm:text-[11px]",
+              "flex min-h-[40px] w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border px-0 py-2 text-xs font-bold transition-[transform,border-color,background-color,color] duration-150 ease-out active:scale-[0.97] sm:w-auto sm:px-3 md:min-h-[38px] md:text-[11px]",
               compared
                 ? "border-brand-yellow bg-brand-yellow/20 text-brand-graphite"
                 : "border-gray-300 text-brand-steel hover:border-brand-graphite hover:text-brand-graphite",
             )}
           >
-            {compared ? "در حال مقایسه" : "افزودن به مقایسه"}
+            <GitCompareArrows aria-hidden="true" className="h-4 w-4 sm:hidden" />
+            <span className="hidden whitespace-nowrap sm:inline">
+              {compared ? "در حال مقایسه" : "افزودن به مقایسه"}
+            </span>
           </button>
         </div>
       </div>

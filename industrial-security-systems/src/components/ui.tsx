@@ -247,8 +247,8 @@ export function Marquee({ items, className }: { items: string[]; className?: str
 export function CornerMarks({ className }: { className?: string }) {
   return (
     <>
-      <span className={cn("pointer-events-none absolute top-6 right-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
-      <span className={cn("pointer-events-none absolute top-6 left-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
+      <span className={cn("pointer-events-none absolute top-24 right-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
+      <span className={cn("pointer-events-none absolute top-24 left-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
       <span className={cn("pointer-events-none absolute bottom-6 right-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
       <span className={cn("pointer-events-none absolute bottom-6 left-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
     </>
@@ -274,7 +274,7 @@ export function PageHero({
 }) {
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.2 });
   return (
-    <section ref={ref} className="bg-arch-grid relative overflow-hidden pt-10 pb-14 text-white lg:pt-14 lg:pb-20">
+    <section ref={ref} className="bg-arch-grid relative overflow-hidden pt-24 pb-14 text-white lg:pt-28 lg:pb-20">
       <div className="pointer-events-none absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full bg-brand-yellow/10 blur-3xl" />
       <div className="noise-layer pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
       <CornerMarks />

@@ -71,7 +71,7 @@ function FloatingTools() {
 
 function NotFound() {
   return (
-    <section className="bg-arch-grid flex min-h-[70vh] items-center py-20 text-white">
+    <section className="bg-arch-grid flex min-h-[70vh] items-center pt-28 pb-20 text-white">
       <div className="mx-auto max-w-2xl px-6 text-center">
         <p className="font-mono text-xs tracking-[0.24em] text-brand-yellow uppercase" dir="ltr">
           SIGNAL LOST / 404

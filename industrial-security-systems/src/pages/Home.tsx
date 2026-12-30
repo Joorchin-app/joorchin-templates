@@ -56,7 +56,7 @@ function Hero() {
   );
 
   return (
-    <section id={HOME_SECTIONS.top} className="bg-arch-grid relative overflow-hidden pt-10 pb-24 text-white sm:pt-12 sm:pb-28 lg:pt-16 lg:pb-36">
+    <section id={HOME_SECTIONS.top} className="bg-arch-grid relative overflow-hidden pt-24 pb-24 text-white sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-36">
       <div className="pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-brand-yellow/10 blur-3xl" />
       <div className="noise-layer pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
       <CornerMarks className="hidden lg:block" />

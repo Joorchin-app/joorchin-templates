@@ -106,7 +106,7 @@ export default function Packages() {
 
   return (
     <>
-      <section className="bg-arch-grid relative overflow-hidden pt-10 pb-16 text-white lg:pt-14">
+      <section className="bg-arch-grid relative overflow-hidden pt-24 pb-16 text-white lg:pt-28">
         <div className="pointer-events-none absolute -top-28 right-0 h-[440px] w-[440px] rounded-full bg-brand-yellow/10 blur-3xl" />
         <div className="noise-layer pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

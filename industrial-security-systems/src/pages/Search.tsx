@@ -39,7 +39,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <section className="bg-arch-grid relative overflow-hidden pt-10 pb-14 text-white lg:pt-14">
+      <section className="bg-arch-grid relative overflow-hidden pt-24 pb-14 text-white lg:pt-28">
         <div className="noise-layer pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-yellow">

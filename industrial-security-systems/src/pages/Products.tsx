@@ -276,7 +276,7 @@ export default function Products() {
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* -------------------------- desktop filters -------------------------- */}
           <aside className="hidden lg:col-span-3 lg:block">
-            <div className="sticky top-[128px] max-h-[calc(100dvh-148px)] overflow-y-auto overscroll-contain rounded-2xl border border-gray-200 bg-white p-5 shadow-industrial">
+            <div className="sticky top-32 rounded-2xl border border-gray-200 bg-white p-5 shadow-industrial">
               <FilterPanel idPrefix="desktop" {...filterPanelProps} />
             </div>
           </aside>

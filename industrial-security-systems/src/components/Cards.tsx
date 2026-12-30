@@ -87,10 +87,19 @@ export function ProductCard({
 
       <div className="mt-5 border-t border-gray-100 pt-3">
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className="text-[11px] text-brand-steel">
-            {product.oldPrice && <span className="tnum line-through">{faNumber(product.oldPrice)}</span>}
+          <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-brand-steel">
+            {product.oldPrice && (
+              <>
+                <span className="tnum truncate line-through">{faNumber(product.oldPrice)}</span>
+                {off > 0 && (
+                  <span className="shrink-0 rounded bg-brand-yellow/25 px-1.5 py-0.5 text-[10px] font-black text-brand-graphite">
+                    {toFa(off)}٪
+                  </span>
+                )}
+              </>
+            )}
           </span>
-          <span className="tnum text-base font-black text-brand-graphite">
+          <span className="tnum shrink-0 whitespace-nowrap text-base font-black text-brand-graphite">
             {faNumber(product.price)} <span className="text-[11px] font-medium text-brand-steel">تومان</span>
           </span>
         </div>
@@ -101,11 +110,10 @@ export function ProductCard({
               addToCart({ id: product.id, title: product.name, price: product.price, kind: "product", meta: product.brand });
               pushToast(`«${product.name}» به سبد خرید اضافه شد.`, "success");
             }}
-            className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-yellow px-3 py-2.5 text-xs font-bold text-brand-graphite transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] sm:min-h-[42px] sm:text-sm"
+            className="flex h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-yellow px-3 text-xs font-bold text-brand-graphite transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] sm:h-[42px] sm:text-sm"
           >
             <ShoppingCart aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>افزودن به سبد خرید</span>
-            {off > 0 && <span className="rounded bg-brand-graphite/10 px-1.5 py-0.5 text-[10px] font-black">{toFa(off)}٪ تخفیف</span>}
           </button>
           {onCompare && (
             <button
@@ -115,7 +123,7 @@ export function ProductCard({
               aria-label={compared ? `حذف «${product.name}» از مقایسه` : `افزودن «${product.name}» به مقایسه`}
               title={compared ? "در حال مقایسه" : "افزودن به مقایسه"}
               className={cn(
-                "flex min-h-[44px] w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border transition-[transform,border-color,background-color,color] duration-150 ease-out active:scale-[0.95] sm:min-h-[42px] sm:w-10",
+                "flex h-[44px] w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border transition-[transform,border-color,background-color,color] duration-150 ease-out active:scale-[0.95] sm:h-[42px] sm:w-10",
                 compared
                   ? "border-brand-yellow bg-brand-yellow/20 text-brand-graphite"
                   : "border-gray-200 bg-white text-brand-steel hover:border-brand-graphite hover:text-brand-graphite",

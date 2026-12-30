@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { BadgeCheck, CalendarClock, CheckCircle2, Clock, Mail, MapPin, MessageSquare, Phone, ShieldCheck, Truck } from "lucide-react";
+import { BadgeCheck, Building2, CalendarClock, CheckCircle2, Clock, Mail, MapPin, MessageSquare, Phone, ShieldCheck, Truck } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { isPersianPhone, toFa } from "@/lib/format";
 import { ROUTES } from "@/lib/nav";
@@ -8,11 +8,14 @@ import { IMG, STATS } from "@/data/catalog";
 import { FAQS } from "@/data/editorial";
 import { FaqItem } from "./Packages";
 import { CounterStat, Img, MaskedHeading, PageHero, Reveal, SectionKicker } from "@/components/ui";
+import UkSelect from "@/components/UkSelect";
 import { useShop } from "@/store/shop";
 
 const PROJECT_TYPES = ["مسکونی / ویلا", "مغازه / تجاری", "شرکت / اداری", "کارخانه / سوله", "مدرسه / دانشگاه", "پارکینگ و مجتمع"];
 const TIMES = ["صبح (۹ تا ۱۲)", "ظهر (۱۲ تا ۱۵)", "عصر (۱۵ تا ۱۸)", "هر زمان"];
 const CITIES = ["تهران", "کرج", "اصفهان", "شیراز", "مشهد", "تبریز", "اهواز", "قم", "رشت", "یزد", "کرمان", "بندرعباس"];
+const CITY_OPTIONS = CITIES.map((c) => ({ value: c, label: c }));
+const PROJECT_TYPE_OPTIONS = PROJECT_TYPES.map((t) => ({ value: t, label: t }));
 
 export default function Consultation() {
   const navigate = useNavigate();
@@ -101,24 +104,32 @@ export default function Consultation() {
                   <Field label="ایمیل (اختیاری)" error={errors.email}>
                     <input value={form.email} onChange={(e) => set("email", e.target.value)} dir="ltr" placeholder="you@company.ir" className={inputCls} />
                   </Field>
-                  <Field label="شهر پروژه">
-                    <select value={form.city} onChange={(e) => set("city", e.target.value)} className={inputCls}>
-                      {CITIES.map((c) => (
-                        <option key={c}>{c}</option>
-                      ))}
-                    </select>
+                  <Field label="شهر پروژه" as="div">
+                    <UkSelect
+                      tone="light"
+                      value={form.city}
+                      onChange={(v) => set("city", v)}
+                      options={CITY_OPTIONS}
+                      ariaLabel="شهر پروژه"
+                      icon={<MapPin className="h-4 w-4" />}
+                      triggerClassName="min-h-[46px] px-4 py-3 sm:min-h-[46px]"
+                    />
                   </Field>
-                  <Field label="نوع پروژه">
-                    <select value={form.type} onChange={(e) => set("type", e.target.value)} className={inputCls}>
-                      {PROJECT_TYPES.map((t) => (
-                        <option key={t}>{t}</option>
-                      ))}
-                    </select>
+                  <Field label="نوع پروژه" as="div">
+                    <UkSelect
+                      tone="light"
+                      value={form.type}
+                      onChange={(v) => set("type", v)}
+                      options={PROJECT_TYPE_OPTIONS}
+                      ariaLabel="نوع پروژه"
+                      icon={<Building2 className="h-4 w-4" />}
+                      triggerClassName="min-h-[46px] px-4 py-3 sm:min-h-[46px]"
+                    />
                   </Field>
                   <Field label="متراژ تقریبی (مترمربع)">
                     <input type="number" min={10} value={form.area} onChange={(e) => set("area", e.target.value)} placeholder="۲۵۰" className={inputCls} />
                   </Field>
-                  <Field label="زمان مناسب برای تماس" className="sm:col-span-2">
+                  <Field label="زمان مناسب برای تماس" as="div" className="sm:col-span-2">
                     <div className="flex flex-wrap gap-2">
                       {TIMES.map((t) => (
                         <button
@@ -273,12 +284,24 @@ export default function Consultation() {
 const inputCls =
   "w-full rounded-xl border border-gray-200 bg-brand-light px-4 py-3 text-sm text-brand-graphite transition placeholder:text-brand-steel/70 focus:border-brand-yellow focus:bg-white focus:outline-none";
 
-function Field({ label, error, children, className }: { label: string; error?: string; children: React.ReactNode; className?: string }) {
+function Field({
+  label,
+  error,
+  children,
+  className,
+  as: Tag = "label",
+}: {
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+  className?: string;
+  as?: "label" | "div";
+}) {
   return (
-    <label className={cn("block", className)}>
+    <Tag className={cn("block", className)}>
       <span className="mb-1.5 block text-xs font-bold text-brand-graphite">{label}</span>
       {children}
       {error && <span className="mt-1 block text-[11px] font-bold text-red-500">{error}</span>}
-    </label>
+    </Tag>
   );
 }

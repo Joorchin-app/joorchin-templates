@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Battery, Check, HardDrive, Radio, ShieldCheck, ShoppingCart, Star, Truck, Zap } from "lucide-react";
+import { ArrowLeft, Battery, Check, GitCompareArrows, HardDrive, Radio, ShieldCheck, ShoppingCart, Star, Truck, Zap } from "lucide-react";
 import { cn } from "@/utils/cn";
-import { faNumber, toFa, toman } from "@/lib/format";
+import { faNumber, isLtrTechnical, toFa, toman } from "@/lib/format";
 import { ROUTES } from "@/lib/nav";
 import { usePackagePicker } from "@/lib/pkgBus";
 import { useShop } from "@/store/shop";
@@ -11,16 +11,32 @@ import { Chip, Img } from "./ui";
 
 /* ------------------------------ product card ----------------------------- */
 
-export function ProductCard({ product, dense = false }: { product: Product; dense?: boolean }) {
+export function ProductCard({
+  product,
+  dense = false,
+  onCompare,
+  compared = false,
+}: {
+  product: Product;
+  dense?: boolean;
+  onCompare?: () => void;
+  compared?: boolean;
+}) {
   const { addToCart, pushToast } = useShop();
   const off = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
 
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-gray-200 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-brand-yellow hover:shadow-industrial">
+    <article className="card-lift group flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-white p-4 transition-[transform,border-color,box-shadow] duration-200 ease-out">
       <div>
-        <div className="relative mb-4 flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-[#F8F9FA] p-4">
+        <Link
+          to={`${ROUTES.products}/${product.id}`}
+          className="relative mb-4 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl bg-[#F8F9FA] p-3 sm:aspect-square sm:p-4"
+        >
           {product.badge && (
-            <span className="absolute top-3 right-3 z-10 rounded-md bg-brand-yellow px-2 py-0.5 text-[11px] font-black text-brand-graphite">
+            <span
+              dir={isLtrTechnical(product.badge) ? "ltr" : undefined}
+              className="absolute top-3 right-3 z-10 rounded-md bg-brand-yellow px-2 py-0.5 text-[11px] font-black text-brand-graphite"
+            >
               {product.badge}
             </span>
           )}
@@ -38,21 +54,28 @@ export function ProductCard({ product, dense = false }: { product: Product; dens
             src={product.image}
             alt={product.name}
             fallbackText={product.form}
-            className="h-full w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-[1.07]"
+            className="card-img-zoom h-full w-full rounded-lg object-cover transition-transform duration-300 ease-out"
           />
-          <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-wider text-brand-steel/70 opacity-0 transition-opacity duration-300 group-hover:opacity-100" dir="ltr">
+          <span className="absolute bottom-3 left-3 font-mono text-[10px] tracking-wider text-brand-steel/80 opacity-0 transition-opacity duration-200 group-hover:opacity-100" dir="ltr">
             {product.id}
           </span>
-        </div>
+        </Link>
 
-        <div className="mb-1.5 flex items-center justify-between text-xs text-brand-steel">
-          <span>{product.brand}</span>
-          <span className="flex items-center gap-1 font-bold text-amber-500">
-            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {toFa(product.rating.toFixed(1))}
-            <span className="font-normal text-brand-steel/70">({toFa(product.reviews)})</span>
+        <div className="mb-1.5 flex items-center justify-between gap-2 text-xs text-brand-steel">
+          <span className="truncate">{product.brand}</span>
+          <span className="flex shrink-0 items-center gap-1 font-bold text-amber-600">
+            <Star aria-hidden="true" className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> {toFa(product.rating.toFixed(1))}
+            <span className="font-normal text-brand-steel">({toFa(product.reviews)})</span>
           </span>
         </div>
-        <h3 className="min-h-[48px] text-sm leading-6 font-extrabold text-brand-graphite">{product.name}</h3>
+        <h3 className="min-h-[48px] text-sm leading-6 font-extrabold text-brand-graphite">
+          <Link
+            to={`${ROUTES.products}/${product.id}`}
+            className="decoration-brand-yellow decoration-2 underline-offset-4 transition-colors hover:underline"
+          >
+            {product.name}
+          </Link>
+        </h3>
         {!dense && <p className="mt-2 text-xs leading-6 text-brand-steel">{product.summary}</p>}
 
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -63,25 +86,53 @@ export function ProductCard({ product, dense = false }: { product: Product; dens
       </div>
 
       <div className="mt-5 border-t border-gray-100 pt-3">
-        <div className="mb-3 flex items-center justify-between">
-          <span className="text-[11px] text-brand-steel">
-            {product.oldPrice && <span className="tnum ml-1 line-through">{faNumber(product.oldPrice)}</span>}
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-brand-steel">
+            {product.oldPrice && (
+              <>
+                <span className="tnum truncate line-through">{faNumber(product.oldPrice)}</span>
+                {off > 0 && (
+                  <span className="shrink-0 rounded bg-brand-yellow/25 px-1.5 py-0.5 text-[10px] font-black text-brand-graphite">
+                    {toFa(off)}٪
+                  </span>
+                )}
+              </>
+            )}
           </span>
-          <span className="tnum text-base font-black text-brand-graphite">
+          <span className="tnum shrink-0 whitespace-nowrap text-base font-black text-brand-graphite">
             {faNumber(product.price)} <span className="text-[11px] font-medium text-brand-steel">تومان</span>
           </span>
         </div>
-        <button
-          onClick={() => {
-            addToCart({ id: product.id, title: product.name, price: product.price, kind: "product", meta: product.brand });
-            pushToast(`«${product.name}» به سبد خرید اضافه شد.`, "success");
-          }}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-yellow py-2.5 text-xs font-bold text-brand-graphite transition hover:bg-brand-yellow-hover sm:text-sm"
-        >
-          <ShoppingCart className="h-4 w-4" />
-          <span>افزودن به سبد خرید</span>
-          {off > 0 && <span className="rounded bg-brand-graphite/10 px-1.5 py-0.5 text-[10px] font-black">{toFa(off)}٪ تخفیف</span>}
-        </button>
+        <div className="flex items-stretch gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              addToCart({ id: product.id, title: product.name, price: product.price, kind: "product", meta: product.brand });
+              pushToast(`«${product.name}» به سبد خرید اضافه شد.`, "success");
+            }}
+            className="flex h-[44px] flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-yellow px-3 text-xs font-bold text-brand-graphite transition-[transform,background-color] duration-150 ease-out hover:bg-brand-yellow-hover active:scale-[0.97] sm:h-[42px] sm:text-sm"
+          >
+            <ShoppingCart aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <span>افزودن به سبد خرید</span>
+          </button>
+          {onCompare && (
+            <button
+              type="button"
+              onClick={onCompare}
+              aria-pressed={compared}
+              aria-label={compared ? `حذف «${product.name}» از مقایسه` : `افزودن «${product.name}» به مقایسه`}
+              title={compared ? "در حال مقایسه" : "افزودن به مقایسه"}
+              className={cn(
+                "flex h-[44px] w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border transition-[transform,border-color,background-color,color] duration-150 ease-out active:scale-[0.95] sm:h-[42px] sm:w-10",
+                compared
+                  ? "border-brand-yellow bg-brand-yellow/20 text-brand-graphite"
+                  : "border-gray-200 bg-white text-brand-steel hover:border-brand-graphite hover:text-brand-graphite",
+              )}
+            >
+              <GitCompareArrows aria-hidden="true" className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -164,7 +215,7 @@ export function PackageCard({ pkg }: { pkg: Package }) {
               pushToast(`«${pkg.name}» به سبد خرید اضافه شد.`, "success");
             }}
             className={cn(
-              "flex-1 rounded-xl py-3 text-sm font-extrabold transition",
+              "flex-1 cursor-pointer rounded-xl py-3 text-sm font-extrabold transition-[transform,background-color] duration-200 active:scale-[0.97]",
               pkg.popular ? "bg-brand-graphite text-brand-yellow hover:bg-brand-surface" : "bg-brand-yellow text-brand-graphite hover:bg-brand-yellow-hover",
             )}
           >
@@ -259,24 +310,26 @@ export function SolutionCard({
 }) {
   const { pushToast } = useShop();
   return (
-    <div className={cn("group relative flex min-h-[270px] flex-col justify-end overflow-hidden rounded-2xl p-6 shadow-industrial", big && "p-8 sm:p-8")}>
+    <div className={cn("group relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-2xl bg-brand-graphite p-6 shadow-industrial sm:min-h-[300px]", big && "sm:p-8")}>
       <Img
         src={solution.image}
         alt={solution.title}
         fallbackText="CCTV SOLUTION"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.08]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-graphite via-brand-graphite/65 to-brand-graphite/20" />
-      <span className="absolute top-5 right-5 rounded-lg border border-white/15 bg-brand-graphite/85 px-3 py-1 text-xs font-bold text-brand-yellow backdrop-blur">
-        {solution.badge}
-      </span>
-      <div className={cn("relative z-10 max-w-lg")}>
+      <div className="absolute inset-0 bg-gradient-to-t from-brand-graphite/95 via-brand-graphite/65 to-brand-graphite/25" />
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <span className="inline-flex items-center rounded-lg border border-white/15 bg-brand-graphite/85 px-3 py-1 text-xs font-bold text-brand-yellow backdrop-blur">
+          {solution.badge}
+        </span>
+      </div>
+      <div className="relative z-10 mt-8 max-w-lg">
         <h3 className={cn("font-black text-white", big ? "text-xl sm:text-2xl" : "text-lg sm:text-xl")}>{solution.title}</h3>
         <p className={cn("mt-2 leading-6 text-gray-200", big ? "text-sm" : "text-xs sm:text-sm")}>{solution.intro}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             onClick={() => pushToast(`کارشناسان برای «${solution.title}» با شما تماس می‌گیرند؛ یا پکیج مرتبط را ببینید.`, "info")}
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-xs font-bold text-brand-graphite transition hover:bg-brand-yellow-hover sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-xs font-bold text-brand-graphite transition-[transform,background-color] duration-200 hover:bg-brand-yellow-hover active:scale-[0.97] sm:text-sm"
           >
             <span>مشاهده راهکارها</span>
             <ArrowLeft className="h-4 w-4" />

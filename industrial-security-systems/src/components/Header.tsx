@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { BadgeCheck, Bolt, ChevronDown, Menu, Phone, Search, ShoppingCart, User, X } from "lucide-react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, BadgeCheck, Bolt, ChevronDown, Menu, Phone, Search, ShoppingCart, User, X } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { NAV_ITEMS, ROUTES } from "@/lib/nav";
 import { useScrollProgress } from "@/lib/motion";
@@ -8,40 +8,83 @@ import { useShop } from "@/store/shop";
 import { toFa } from "@/lib/format";
 import { Logo } from "./glyphs";
 
-const SEARCH_HINTS = ["دوربین ColorVu", "پکیج باغ", "NVR 32 کاناله", "هارد بنفش"];
+const SEARCH_PLACEHOLDER = "جستجوی دوربین، برند، فناوری یا مدل…";
 
 export default function Header() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const progress = useScrollProgress();
   const { totalQty, setCartOpen, pushToast } = useShop();
+
   const [query, setQuery] = useState("");
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [compact, setCompact] = useState(false);
-  const [hint, setHint] = useState(0);
+  const [searchOpenFor, setSearchOpenFor] = useState<string | null>(null);
+  const [mobileOpenFor, setMobileOpenFor] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  const searchOpen = searchOpenFor === pathname;
+  const mobileOpen = mobileOpenFor === pathname;
+  const setSearchOpen = (next: boolean | ((prev: boolean) => boolean)) =>
+    setSearchOpenFor((prev) => {
+      const resolved = typeof next === "function" ? next(prev === pathname) : next;
+      return resolved ? pathname : null;
+    });
+  const setMobileOpen = (next: boolean | ((prev: boolean) => boolean)) =>
+    setMobileOpenFor((prev) => {
+      const resolved = typeof next === "function" ? next(prev === pathname) : next;
+      return resolved ? pathname : null;
+    });
+
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const id = window.setInterval(() => setHint((h) => (h + 1) % SEARCH_HINTS.length), 2800);
-    return () => window.clearInterval(id);
-  }, []);
+  // Product detail pages start on a light surface, so keep the header solid dark there.
+  const isLightTop = pathname.startsWith(`${ROUTES.products}/`);
+  const solidHeader = scrolled || isLightTop || mobileOpen;
 
   useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 140);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
+    if (!searchOpen) return;
+    // Focus after visibility switches off `invisible` so browsers accept focus reliably.
+    const timer = window.setTimeout(() => inputRef.current?.focus(), 30);
+
+    const onPointerDown = (e: MouseEvent) => {
+      if (!searchContainerRef.current?.contains(e.target as Node)) {
+        setSearchOpenFor(null);
+      }
+    };
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchOpenFor(null);
+        searchTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onEsc);
+    };
+  }, [searchOpen]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        navigate(ROUTES.search);
+        setMobileOpenFor(null);
+        setSearchOpenFor(pathname);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [navigate]);
+  }, [pathname]);
 
   function submitSearch() {
     const q = query.trim();
@@ -51,13 +94,14 @@ export default function Header() {
       return;
     }
     navigate(`${ROUTES.products}?q=${encodeURIComponent(q)}`);
+    setSearchOpen(false);
     setMobileOpen(false);
   }
 
   return (
     <>
       {/* ---------- top utility bar ---------- */}
-      <div className="bg-brand-graphite text-xs text-gray-300 border-b border-white/10">
+      <div className="relative z-40 border-b border-white/10 bg-brand-ink text-xs text-gray-300">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
             <Phone className="h-3.5 w-3.5 shrink-0 text-brand-yellow" />
@@ -79,93 +123,33 @@ export default function Header() {
         </div>
       </div>
 
-      {/* ---------- sticky main header ---------- */}
-      <header className={cn("sticky top-0 z-40 border-b border-gray-200 bg-white/95 backdrop-blur-md transition-shadow", compact ? "shadow-industrial" : "shadow-sm")}>
-        <div className="h-[3px] w-full bg-transparent">
+      {/* ---------- single-row sticky header integrated with dark heroes ---------- */}
+      <header
+        className={cn(
+          "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200 ease-out",
+          !isLightTop && "-mb-[70px] lg:-mb-[74px]",
+          solidHeader
+            ? "border-white/10 bg-brand-graphite/92 shadow-industrial backdrop-blur-md"
+            : "border-transparent bg-transparent",
+        )}
+      >
+        <div className="h-[2px] w-full bg-transparent">
           <div className="h-full bg-brand-yellow transition-[width] duration-150" style={{ width: `${progress * 100}%` }} />
         </div>
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className={cn("flex items-center justify-between gap-4 transition-all", compact ? "py-2.5" : "py-3.5")}>
-            <Link to={ROUTES.home} className="group flex shrink-0 items-center gap-3">
-              <Logo size={compact ? 38 : 44} />
-              <div>
-                <div className="text-xl leading-none font-black tracking-tight text-brand-graphite">ایمن صنعت</div>
-                <div className="mt-1 text-[11px] font-medium text-brand-steel">سیستم‌های حفاظتی و نظارتی</div>
+          <div className="flex h-[68px] items-center justify-between gap-3 lg:h-[72px] xl:gap-5">
+            {/* brand */}
+            <Link to={ROUTES.home} className="group flex shrink-0 items-center gap-2.5 xl:gap-3">
+              <Logo size={40} tone="surface" />
+              <div className="whitespace-nowrap">
+                <div className="text-lg leading-none font-black tracking-tight text-white xl:text-xl">ایمن صنعت</div>
+                <div className="mt-1 hidden text-[10px] font-medium text-gray-400 xl:block">سیستم‌های حفاظتی و نظارتی</div>
               </div>
             </Link>
 
-            {/* desktop search */}
-            <div className="mx-4 hidden max-w-xl flex-1 lg:flex">
-              <div className="relative w-full">
-                <input
-                  ref={inputRef}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && submitSearch()}
-                  type="text"
-                  placeholder={`جستجو در ${SEARCH_HINTS[hint]} …`}
-                  className="w-full rounded-xl border border-gray-200 bg-brand-light py-2.5 pr-4 pl-12 text-sm text-brand-graphite transition placeholder:text-brand-steel focus:border-brand-yellow focus:bg-white focus:outline-none"
-                />
-                <kbd className="pointer-events-none absolute top-1/2 left-11 hidden -translate-y-1/2 font-mono text-[10px] text-brand-steel/70 xl:block" dir="ltr">
-                  ⌘K
-                </kbd>
-                <button
-                  onClick={submitSearch}
-                  aria-label="جستجو"
-                  className="absolute top-1/2 left-1.5 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg bg-brand-graphite text-brand-yellow transition hover:bg-brand-surface"
-                >
-                  <Search className="h-4 w-4" strokeWidth={2.2} />
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 sm:gap-3">
-              <button
-                onClick={() => pushToast("ورود و عضویت در پنل مشتریان به‌زودی فعال می‌شود.", "info")}
-                className="hidden items-center gap-1.5 rounded-xl border border-gray-200 px-3 py-2 text-sm font-medium text-brand-graphite transition hover:border-gray-300 hover:text-brand-steel sm:inline-flex"
-              >
-                <User className="h-4 w-4 text-brand-steel" />
-                <span>ورود / عضویت</span>
-              </button>
-
-              <button
-                onClick={() => setCartOpen(true)}
-                aria-label="سبد خرید"
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-light text-brand-graphite transition hover:bg-gray-200"
-              >
-                <ShoppingCart className="h-5 w-5" />
-                <span
-                  className={cn(
-                    "absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-yellow px-1 text-[11px] font-extrabold text-brand-graphite shadow-sm transition-transform",
-                    totalQty > 0 && "scale-100",
-                    totalQty === 0 && "scale-90 opacity-70",
-                  )}
-                >
-                  {toFa(totalQty)}
-                </span>
-              </button>
-
-              <Link
-                to={ROUTES.consultation}
-                className="hidden items-center gap-2 rounded-xl bg-brand-yellow px-4 py-2.5 text-sm font-bold text-brand-graphite shadow-sm transition hover:bg-brand-yellow-hover md:inline-flex"
-              >
-                <span>درخواست مشاوره رایگان</span>
-              </Link>
-
-              <button
-                onClick={() => setMobileOpen((v) => !v)}
-                aria-label="منو"
-                aria-expanded={mobileOpen}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-brand-graphite lg:hidden"
-              >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-
-          {/* desktop secondary nav */}
-          <nav className="hidden items-center justify-between border-t border-gray-100 py-2.5 text-sm font-medium text-brand-graphite lg:flex">
-            <div className="flex items-center gap-7">
+            {/* desktop primary nav on first row */}
+            <nav aria-label="منوی اصلی" className="hidden items-center gap-3.5 whitespace-nowrap text-[13px] font-medium lg:flex xl:gap-6 xl:text-sm">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -173,8 +157,8 @@ export default function Header() {
                   end={item.to === ROUTES.home}
                   className={({ isActive }) =>
                     cn(
-                      "group relative pb-1 transition-colors",
-                      isActive ? "font-bold text-brand-graphite" : "text-brand-graphite/85 hover:text-brand-yellow-hover",
+                      "group relative py-1 transition-colors duration-150",
+                      isActive ? "font-bold text-brand-yellow" : "text-gray-200 hover:text-white",
                     )
                   }
                 >
@@ -183,7 +167,7 @@ export default function Header() {
                       {item.label}
                       <span
                         className={cn(
-                          "absolute right-0 -bottom-0.5 h-0.5 bg-brand-yellow transition-all duration-300",
+                          "absolute right-0 -bottom-0.5 h-0.5 rounded-full bg-brand-yellow transition-all duration-200 ease-out",
                           isActive ? "w-full" : "w-0 group-hover:w-full",
                         )}
                       />
@@ -191,54 +175,166 @@ export default function Header() {
                   )}
                 </NavLink>
               ))}
+            </nav>
+
+            {/* actions */}
+            <div className="flex shrink-0 items-center gap-2 xl:gap-2.5">
+              {/* search icon + dropdown */}
+              <div ref={searchContainerRef} className="sm:relative">
+                <button
+                  ref={searchTriggerRef}
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setSearchOpen((v) => !v);
+                  }}
+                  aria-label={searchOpen ? "بستن جستجو" : "باز کردن جستجو"}
+                  aria-expanded={searchOpen}
+                  aria-controls="header-search-dropdown"
+                  className={cn(
+                    "inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-[transform,border-color,background-color,color] duration-150 ease-out active:scale-[0.94]",
+                    searchOpen
+                      ? "border-brand-yellow bg-brand-yellow/15 text-brand-yellow"
+                      : "border-white/15 bg-white/5 text-gray-100 hover:border-brand-yellow/60 hover:bg-white/10 hover:text-brand-yellow",
+                  )}
+                >
+                  {searchOpen ? <X aria-hidden="true" className="h-[18px] w-[18px]" /> : <Search aria-hidden="true" className="h-[18px] w-[18px]" />}
+                </button>
+
+                <div
+                  id="header-search-dropdown"
+                  role="dialog"
+                  aria-label="جستجو در محصولات"
+                  aria-hidden={!searchOpen}
+                  className={cn(
+                    "absolute inset-x-4 top-[calc(100%+8px)] z-50 rounded-2xl border border-white/15 bg-brand-graphite/95 p-3 shadow-deep backdrop-blur-xl transition-[opacity,transform,visibility] duration-150 ease-out sm:inset-x-auto sm:top-[calc(100%+12px)] sm:left-0 sm:w-[370px]",
+                    searchOpen ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1.5 opacity-0",
+                  )}
+                >
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      submitSearch();
+                    }}
+                    className="relative flex items-center gap-2"
+                  >
+                    <input
+                      ref={inputRef}
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      type="text"
+                      aria-label="عبارت جستجو"
+                      enterKeyHint="search"
+                      dir="auto"
+                      placeholder={SEARCH_PLACEHOLDER}
+                      className="min-h-[42px] w-full rounded-xl border border-white/15 bg-brand-surface px-3.5 text-sm text-white transition-[border-color,background-color] duration-150 placeholder:text-gray-400 focus:border-brand-yellow focus:bg-brand-ink focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      aria-label="جستجو"
+                      className="inline-flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-xl bg-brand-yellow text-brand-graphite transition-[transform,background-color] duration-150 hover:bg-brand-yellow-hover active:scale-[0.94]"
+                    >
+                      <Search aria-hidden="true" className="h-4 w-4" strokeWidth={2.3} />
+                    </button>
+                  </form>
+                  <div className="mt-2.5 flex items-center justify-between border-t border-white/10 pt-2 text-[11px] text-gray-400">
+                    <Link
+                      to={ROUTES.search}
+                      onClick={() => setSearchOpen(false)}
+                      className="inline-flex items-center gap-1 font-medium text-gray-300 transition-colors hover:text-brand-yellow"
+                    >
+                      <span>جستجوی پیشرفته</span>
+                      <ArrowLeft aria-hidden="true" className="h-3 w-3" />
+                    </Link>
+                    <span className="inline-flex items-center gap-1">
+                      <kbd className="rounded border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] leading-none text-gray-300" dir="ltr">
+                        ⌘K
+                      </kbd>
+                      <span className="hidden sm:inline">میانبر</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <Link
+                to={ROUTES.login}
+                aria-label="ورود / عضویت"
+                title="ورود / عضویت"
+                className="hidden h-10 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 text-[13px] font-medium whitespace-nowrap text-gray-100 transition-[border-color,background-color,color,transform] duration-150 ease-out hover:border-white/30 hover:bg-white/10 hover:text-white active:scale-[0.97] sm:inline-flex"
+              >
+                <User aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-yellow/90" />
+                <span>ورود / عضویت</span>
+              </Link>
+
+              <button
+                type="button"
+                onClick={() => setCartOpen(true)}
+                aria-label="سبد خرید"
+                className="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-[transform,border-color,background-color] duration-150 ease-out hover:border-white/30 hover:bg-white/10 active:scale-[0.95]"
+              >
+                <ShoppingCart aria-hidden="true" className="h-[18px] w-[18px]" />
+                <span
+                  className={cn(
+                    "tnum absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-extrabold shadow-sm transition-[transform,background-color,color] duration-150 ease-out",
+                    totalQty > 0 ? "bg-brand-yellow text-brand-graphite" : "border border-white/20 bg-brand-ink text-white",
+                  )}
+                >
+                  {toFa(totalQty)}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchOpen(false);
+                  setMobileOpen((v) => !v);
+                }}
+                aria-label="منو"
+                aria-expanded={mobileOpen}
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white transition-[transform,border-color,background-color] duration-150 ease-out hover:border-brand-yellow/60 active:scale-[0.95] lg:hidden"
+              >
+                {mobileOpen ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
+              </button>
             </div>
-            <div className="flex items-center gap-2 text-xs text-brand-steel">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              <span>کارشناسان فنی هم‌اکنون آنلاین هستند</span>
-            </div>
-          </nav>
+          </div>
 
           {/* mobile menu */}
           <div
+            aria-hidden={!mobileOpen}
             className={cn(
-              "overflow-hidden border-gray-200 transition-all duration-300 lg:hidden",
-              mobileOpen ? "max-h-[640px] border-t py-4 opacity-100" : "max-h-0 py-0 opacity-0",
+              "overflow-hidden border-white/10 transition-[max-height,opacity,padding] duration-250 ease-out lg:hidden",
+              mobileOpen ? "max-h-[640px] border-t py-4 opacity-100" : "invisible max-h-0 py-0 opacity-0",
             )}
           >
-            <div className="relative mb-3">
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && submitSearch()}
-                type="text"
-                placeholder={`جستجو در ${SEARCH_HINTS[hint]} …`}
-                className="w-full rounded-xl border border-gray-200 bg-brand-light py-2.5 pr-4 pl-10 text-sm focus:border-brand-yellow focus:outline-none"
-              />
-              <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-brand-steel" />
-            </div>
             <div className="grid grid-cols-2 gap-2 text-sm font-medium">
-              {NAV_ITEMS.filter((i) => i.to !== ROUTES.home).map((item) => (
-                <Link
+              {NAV_ITEMS.map((item) => (
+                <NavLink
                   key={item.to}
                   to={item.to}
+                  end={item.to === ROUTES.home}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-lg bg-brand-light p-2.5 text-brand-graphite"
+                  className={({ isActive }) =>
+                    cn(
+                      "flex min-h-[44px] items-center justify-between rounded-xl border px-3 py-2.5 transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.98]",
+                      isActive
+                        ? "border-brand-yellow/60 bg-brand-yellow/15 font-bold text-brand-yellow"
+                        : "border-white/10 bg-brand-surface/80 text-gray-100 hover:bg-brand-surface",
+                    )
+                  }
                 >
                   <span>{item.label}</span>
-                  <ChevronDown className="h-3.5 w-3.5 -rotate-90 text-brand-steel" />
-                </Link>
+                  <ChevronDown aria-hidden="true" className="h-3.5 w-3.5 rotate-90 opacity-60" />
+                </NavLink>
               ))}
+              <Link
+                to={ROUTES.login}
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[44px] items-center justify-between rounded-xl border border-white/10 bg-brand-surface/80 px-3 py-2.5 text-gray-100 transition-[transform,background-color] duration-150 ease-out hover:bg-brand-surface active:scale-[0.98] sm:hidden"
+              >
+                <span>ورود / عضویت</span>
+                <User aria-hidden="true" className="h-3.5 w-3.5 text-brand-yellow/90" />
+              </Link>
             </div>
-            <Link
-              to={ROUTES.consultation}
-              onClick={() => setMobileOpen(false)}
-              className="mt-3 block w-full rounded-xl bg-brand-yellow py-2.5 text-center text-sm font-bold text-brand-graphite"
-            >
-              درخواست مشاوره رایگان
-            </Link>
           </div>
         </div>
       </header>

@@ -1,8 +1,9 @@
 import type { CSSProperties, ElementType, ReactNode } from "react";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link as RouterLink } from "react-router-dom";
 import { cn } from "@/utils/cn";
+import { isLtrTechnical } from "@/lib/format";
 import { useCountUp, useInView } from "@/lib/motion";
 
 /* ---------------------------------- Img ---------------------------------- */
@@ -73,19 +74,25 @@ export function MaskedHeading({
   as: Tag = "h2",
   accentIndex,
   accentClass = "text-brand-yellow",
+  immediate = false,
 }: {
   lines: (string | ReactNode)[];
   className?: string;
   as?: ElementType;
   accentIndex?: number;
   accentClass?: string;
+  immediate?: boolean;
 }) {
   const { ref, inView } = useInView<HTMLHeadingElement>();
+  const visible = immediate || inView;
   return (
-    <Tag ref={ref} className={cn("line-mask", inView && "is-visible", className)}>
+    <Tag ref={ref} className={cn("line-mask", visible && "is-visible", className)}>
       {lines.map((line, i) => (
         <span key={i}>
-          <span style={{ "--reveal-delay": `${i * 110}ms` } as CSSProperties} className={i === accentIndex ? accentClass : undefined}>
+          <span
+            style={immediate ? undefined : ({ "--reveal-delay": `${i * 110}ms` } as CSSProperties)}
+            className={i === accentIndex ? accentClass : undefined}
+          >
             {line}
           </span>
         </span>
@@ -113,8 +120,10 @@ export function SectionKicker({ children, tone = "dark" }: { children: ReactNode
 /* --------------------------------- Chips --------------------------------- */
 
 export function Chip({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" | "yellow" }) {
+  const ltr = typeof children === "string" && isLtrTechnical(children);
   return (
     <span
+      dir={ltr ? "ltr" : undefined}
       className={cn(
         "inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold",
         tone === "light" && "bg-brand-light text-brand-graphite",
@@ -147,7 +156,7 @@ export function ActionLink({
   icon?: boolean;
 }) {
   const styles = cn(
-    "group/btn inline-flex items-center justify-center gap-2 rounded-xl text-sm font-bold transition-all duration-200",
+    "group/btn inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-out active:scale-[0.97] sm:min-h-0",
     variant === "yellow" && "bg-brand-yellow text-brand-graphite hover:bg-brand-yellow-hover shadow-sm hover:-translate-y-0.5",
     variant === "graphite" && "bg-brand-graphite text-brand-yellow hover:bg-brand-surface",
     variant === "ghost" &&
@@ -159,8 +168,8 @@ export function ActionLink({
     <>
       <span>{children}</span>
       {icon && (
-        <span className="transition-transform duration-200 group-hover/btn:-translate-x-1">
-          <ArrowRight className="h-4 w-4" />
+        <span className="transition-transform duration-200 ease-out group-hover/btn:-translate-x-1" aria-hidden="true">
+          <ArrowLeft className="h-4 w-4" />
         </span>
       )}
     </>
@@ -238,8 +247,8 @@ export function Marquee({ items, className }: { items: string[]; className?: str
 export function CornerMarks({ className }: { className?: string }) {
   return (
     <>
-      <span className={cn("pointer-events-none absolute top-6 right-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
-      <span className={cn("pointer-events-none absolute top-6 left-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
+      <span className={cn("pointer-events-none absolute top-24 right-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
+      <span className={cn("pointer-events-none absolute top-24 left-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
       <span className={cn("pointer-events-none absolute bottom-6 right-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
       <span className={cn("pointer-events-none absolute bottom-6 left-6 font-mono text-lg text-brand-steel/40 select-none", className)}>+</span>
     </>
@@ -265,7 +274,7 @@ export function PageHero({
 }) {
   const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.2 });
   return (
-    <section ref={ref} className="bg-arch-grid relative overflow-hidden pt-10 pb-14 text-white lg:pt-14 lg:pb-20">
+    <section ref={ref} className="bg-arch-grid relative overflow-hidden pt-24 pb-14 text-white lg:pt-28 lg:pb-20">
       <div className="pointer-events-none absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full bg-brand-yellow/10 blur-3xl" />
       <div className="noise-layer pointer-events-none absolute inset-0 opacity-[0.06] mix-blend-overlay" />
       <CornerMarks />

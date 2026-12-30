@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Boxes, ChevronLeft, ChevronRight, Plus, Minus, Search, ShoppingCart, Star } from "lucide-react";
 import { cn } from "@/utils/cn";
 import { faNumber, toFa, toman } from "@/lib/format";
@@ -39,7 +39,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <section className="bg-arch-grid relative overflow-hidden pt-10 pb-14 text-white lg:pt-14">
+      <section className="bg-arch-grid relative overflow-hidden pt-24 pb-14 text-white lg:pt-28">
         <div className="noise-layer pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
         <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-yellow">
@@ -118,14 +118,16 @@ export default function SearchPage() {
                 return (
                   <Reveal key={p.id} delay={(i % 4) * 50}>
                     <div className="group flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-brand-yellow hover:shadow-industrial sm:flex-row">
-                      <img
-                        src={p.image}
-                        alt={p.name}
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).src = `https://placehold.co/320x240/20252B/F2C230?text=IMEN`;
-                        }}
-                        className="h-28 w-full shrink-0 rounded-xl object-cover sm:w-40"
-                      />
+                      <Link to={`${ROUTES.products}/${p.id}`} className="shrink-0">
+                        <img
+                          src={p.image}
+                          alt={p.name}
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = `https://placehold.co/320x240/20252B/F2C230?text=IMEN`;
+                          }}
+                          className="h-28 w-full shrink-0 rounded-xl object-cover sm:w-40"
+                        />
+                      </Link>
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-[11px] text-brand-steel">
                           <span>{p.brand}</span>
@@ -134,7 +136,11 @@ export default function SearchPage() {
                             <Star className="h-3 w-3 fill-amber-400" /> {toFa(p.rating.toFixed(1))}
                           </span>
                         </div>
-                        <h3 className="mt-1.5 text-sm font-extrabold text-brand-graphite sm:text-base">{p.name}</h3>
+                        <h3 className="mt-1.5 text-sm font-extrabold text-brand-graphite sm:text-base">
+                          <Link to={`${ROUTES.products}/${p.id}`} className="transition-colors hover:text-brand-yellow-hover">
+                            {p.name}
+                          </Link>
+                        </h3>
                         <p className="mt-1 text-xs text-brand-steel">{p.summary}</p>
                       </div>
                       <div className="flex shrink-0 flex-row items-center justify-between gap-3 border-t border-gray-100 pt-3 sm:w-56 sm:flex-col sm:items-end sm:border-0 sm:pt-0">

@@ -1,9 +1,10 @@
-@import "uikit/dist/css/uikit-rtl.min.css" layer(components);
+@layer uikit, theme, base, components, utilities;
+@import "uikit/dist/css/uikit-rtl.min.css" layer(uikit);
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
+  --font-mono: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
 
   --color-brand-yellow: #f2c230;
   --color-brand-yellow-hover: #e0b020;
@@ -17,11 +18,16 @@
   --shadow-industrial: 0 10px 30px -10px rgb(32 37 43 / 0.12);
   --shadow-yellow-glow: 0 8px 24px -4px rgb(242 194 48 / 0.35);
   --shadow-deep: 0 24px 60px -18px rgb(21 26 31 / 0.45);
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ---------------- Base ---------------- */
 html {
   scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
 }
 body {
   font-family: var(--font-sans);
@@ -29,6 +35,53 @@ body {
   color: var(--color-brand-graphite);
   font-feature-settings: "tnum" on, "lnum" on;
   overflow-x: hidden;
+}
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: inherit;
+  }
+}
+
+/* Override UIkit font declarations so every element uses Vazirmatn */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+select,
+textarea,
+optgroup,
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-sans);
+}
+/* Mobile-native control ergonomics */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
 }
 ::selection {
   background: var(--color-brand-yellow);
@@ -64,7 +117,11 @@ h3 {
 
 /* ---------------- UIkit Dropdown (Industrial Design System) ---------------- */
 .uk-drop.uk-select-dropdown {
+  width: 100%;
   min-width: 180px;
+  max-height: 272px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 6px;
   border-radius: 0.75rem;
   border: 1px solid rgb(255 255 255 / 0.14);
@@ -72,7 +129,22 @@ h3 {
   color: #f3f4f6;
   box-shadow: 0 24px 60px -18px rgb(21 26 31 / 0.72), 0 0 0 1px rgb(242 194 48 / 0.08);
   z-index: 60;
-  backdrop-filter: blur(12px);
+  transform-origin: top center;
+  scrollbar-width: thin;
+  scrollbar-color: #697681 transparent;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar-thumb {
+  background: rgb(105 118 129 / 0.65);
+  border-radius: 9999px;
+}
+.uk-drop.uk-select-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #f2c230;
 }
 .uk-select-dropdown .uk-dropdown-nav {
   margin: 0;
@@ -98,18 +170,125 @@ h3 {
   line-height: 1.4;
   text-align: right;
   cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 160ms var(--ease-out-ui), color 160ms var(--ease-out-ui);
 }
-.uk-select-dropdown .uk-select-option:hover,
 .uk-select-dropdown .uk-select-option:focus-visible {
   background-color: #2a3038;
   color: #ffffff;
   outline: none;
 }
+@media (hover: hover) and (pointer: fine) {
+  .uk-select-dropdown .uk-select-option:hover {
+    background-color: #2a3038;
+    color: #ffffff;
+  }
+}
 .uk-select-dropdown .uk-select-option[aria-selected="true"] {
   background-color: rgb(242 194 48 / 0.14);
   color: #f2c230;
   font-weight: 700;
+}
+
+.uk-drop.uk-select-dropdown.uk-select-dropdown-light {
+  border-color: #e5e7eb;
+  background-color: #ffffff;
+  color: #20252b;
+  box-shadow: 0 20px 44px -16px rgb(32 37 43 / 0.22), 0 0 0 1px rgb(32 37 43 / 0.04);
+  scrollbar-color: #9ca3af transparent;
+}
+.uk-drop.uk-select-dropdown.uk-select-dropdown-light::-webkit-scrollbar-thumb {
+  background: rgb(105 118 129 / 0.45);
+}
+.uk-drop.uk-select-dropdown.uk-select-dropdown-light::-webkit-scrollbar-thumb:hover {
+  background: #20252b;
+}
+.uk-select-dropdown-light .uk-select-option {
+  color: #20252b;
+}
+.uk-select-dropdown-light .uk-select-option:focus-visible {
+  background-color: #f2f4f5;
+  color: #151a1f;
+}
+@media (hover: hover) and (pointer: fine) {
+  .uk-select-dropdown-light .uk-select-option:hover {
+    background-color: #f2f4f5;
+    color: #151a1f;
+  }
+}
+.uk-select-dropdown-light .uk-select-option[aria-selected="true"] {
+  background-color: rgb(242 194 48 / 0.22);
+  color: #151a1f;
+  font-weight: 800;
+}
+
+/* ---------------- Range slider (RTL-aware industrial track) ---------------- */
+.range-industrial {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to left,
+    var(--color-brand-yellow) 0%,
+    var(--color-brand-yellow) var(--range-pct, 100%),
+    var(--color-brand-mist) var(--range-pct, 100%),
+    var(--color-brand-mist) 100%
+  );
+  cursor: pointer;
+}
+.range-industrial::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-brand-yellow);
+  border: 3px solid var(--color-brand-graphite);
+  box-shadow: 0 2px 8px rgb(32 37 43 / 0.25);
+  transition: transform 140ms var(--ease-out-ui);
+}
+.range-industrial:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.range-industrial::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--color-brand-yellow);
+  border: 3px solid var(--color-brand-graphite);
+  box-shadow: 0 2px 8px rgb(32 37 43 / 0.25);
+  transition: transform 140ms var(--ease-out-ui);
+}
+.range-industrial:active::-moz-range-thumb {
+  transform: scale(1.12);
+}
+
+/* ---------------- Pointer-fine hover guards ---------------- */
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-brand-yellow);
+    box-shadow: var(--shadow-industrial);
+  }
+  .group:hover .card-img-zoom {
+    transform: scale(1.06);
+  }
+}
+
+/* ---------------- Compare tray offsets ---------------- */
+body[data-compare-open="true"] [data-floating-tools] {
+  bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+}
+body[data-compare-open="true"] [data-toaster] {
+  bottom: calc(6.25rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 640px) {
+  body[data-compare-open="true"] [data-floating-tools] {
+    bottom: 5.25rem;
+  }
+  body[data-compare-open="true"] [data-toaster] {
+    bottom: 5.25rem;
+  }
 }
 
 /* ---------------- Architectural grids ---------------- */
@@ -239,6 +418,7 @@ h3 {
 .line-mask > span {
   display: block;
   overflow: hidden;
+  padding-block: 0.08em;
 }
 .line-mask > span > span {
   display: block;
@@ -278,8 +458,10 @@ h3 {
 .ticker-track {
   animation: ticker-x 26s linear infinite;
 }
-.ticker-track:hover {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
 }
 
 /* ---------------- Scanner sweep (signal line) ---------------- */
@@ -346,8 +528,10 @@ h3 {
   background-position: right bottom;
   transition: background-size 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.link-underline:hover {
-  background-size: 100% 1.5px;
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

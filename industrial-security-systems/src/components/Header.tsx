@@ -120,13 +120,13 @@ export default function Header() {
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <button
-                onClick={() => pushToast("ورود و عضویت در پنل مشتریان به‌زودی فعال می‌شود.", "info")}
+              <Link
+                to={ROUTES.login}
                 className="hidden items-center gap-1.5 rounded-xl border border-gray-200 px-3 py-2 text-sm font-medium text-brand-graphite transition hover:border-gray-300 hover:text-brand-steel sm:inline-flex"
               >
                 <User className="h-4 w-4 text-brand-steel" />
                 <span>ورود / عضویت</span>
-              </button>
+              </Link>
 
               <button
                 onClick={() => setCartOpen(true)}

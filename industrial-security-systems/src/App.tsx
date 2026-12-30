@@ -17,6 +17,7 @@ import Process from "@/pages/Process";
 import Blog, { ArticlePage } from "@/pages/Blog";
 import Consultation from "@/pages/Consultation";
 import SearchPage from "@/pages/Search";
+import Login from "@/pages/Login";
 import { ActionLink, MaskedHeading, SectionKicker } from "@/components/ui";
 
 function ScrollManager() {
@@ -92,34 +93,57 @@ function resolveBasename(baseUrl: string | undefined) {
   return raw.replace(/\/+$/, "") || "/";
 }
 
+function AppShell() {
+  const { pathname } = useLocation();
+  const isAuthPage = pathname === ROUTES.login;
+
+  if (isAuthPage) {
+    return (
+      <>
+        <ScrollManager />
+        <Routes>
+          <Route path={ROUTES.login} element={<Login />} />
+        </Routes>
+        <Toaster />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <ScrollManager />
+      <div className="flex min-h-screen flex-col bg-white">
+        <Header />
+        <main className="flex-1">
+          <Routes>
+            <Route path={ROUTES.home} element={<Home />} />
+            <Route path={ROUTES.products} element={<Products />} />
+            <Route path={`${ROUTES.products}/:id`} element={<ProductDetail />} />
+            <Route path={ROUTES.packages} element={<Packages />} />
+            <Route path={ROUTES.solutions} element={<Solutions />} />
+            <Route path={ROUTES.technology} element={<Technology />} />
+            <Route path={ROUTES.process} element={<Process />} />
+            <Route path={ROUTES.blog} element={<Blog />} />
+            <Route path={`${ROUTES.blog}/:slug`} element={<ArticlePage />} />
+            <Route path={ROUTES.consultation} element={<Consultation />} />
+            <Route path={ROUTES.search} element={<SearchPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+      <CartDrawer />
+      <Toaster />
+      <FloatingTools />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <ShopProvider>
       <BrowserRouter basename={resolveBasename(import.meta.env.BASE_URL)}>
-        <ScrollManager />
-        <div className="flex min-h-screen flex-col bg-white">
-          <Header />
-          <main className="flex-1">
-            <Routes>
-              <Route path={ROUTES.home} element={<Home />} />
-              <Route path={ROUTES.products} element={<Products />} />
-              <Route path={`${ROUTES.products}/:id`} element={<ProductDetail />} />
-              <Route path={ROUTES.packages} element={<Packages />} />
-              <Route path={ROUTES.solutions} element={<Solutions />} />
-              <Route path={ROUTES.technology} element={<Technology />} />
-              <Route path={ROUTES.process} element={<Process />} />
-              <Route path={ROUTES.blog} element={<Blog />} />
-              <Route path={`${ROUTES.blog}/:slug`} element={<ArticlePage />} />
-              <Route path={ROUTES.consultation} element={<Consultation />} />
-              <Route path={ROUTES.search} element={<SearchPage />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-        <CartDrawer />
-        <Toaster />
-        <FloatingTools />
+        <AppShell />
       </BrowserRouter>
     </ShopProvider>
   );

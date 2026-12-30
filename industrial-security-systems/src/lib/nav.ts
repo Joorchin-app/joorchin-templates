@@ -12,6 +12,7 @@ export const ROUTES = {
   blog: "/blog",
   consultation: "/consultation",
   search: "/search",
+  login: "/login",
 } as const;
 
 export const NAV_ITEMS: { label: string; hint: string; to: string }[] = [
